@@ -1,15 +1,60 @@
 {
-  "title": "The Cable Snapped. Why Didn't He Fall? #shorts",
-  "voice": 11, "speed": 1.14, "gap": 0.07,
-  "lines": [
-    {"id": "hook", "text": "The cable just snapped, and this guy thinks he's about to die."},
-    {"id": "fine", "text": "He's completely fine."},
-    {"id": "many", "text": "First, there isn't one cable. There's a whole bunch."},
-    {"id": "gov", "text": "But say they all snap. A spinning wheel up top is watching his speed."},
-    {"id": "fast", "text": "Too fast, and its weights fly outward, and jam the wheel."},
-    {"id": "yank", "text": "That yanks a rope, and slams steel wedges against the rails."},
-    {"id": "bite", "text": "And the harder it falls, the harder they bite."},
-    {"id": "otis", "say": "In the eighteen fifties, Elisha Otis proved it. He stood on a platform, and had the rope cut.", "text": "In the eighteen fifties, Elisha Otis proved it. He stood on a platform, and had the rope cut."},
-    {"id": "end", "text": "He didn't fall. And neither will you. You'll just be stuck with the music."}
-  ]
+ "title": "The Cable Snapped. Why Didn't He Fall? #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "The cable just snapped, and this guy thinks he's about to die."
+  },
+  {
+   "id": "fine",
+   "text": "He's completely fine."
+  },
+  {
+   "id": "many",
+   "text": "First, there isn't one cable. There's a whole bunch. And each one is way stronger than it needs to be."
+  },
+  {
+   "id": "weight",
+   "text": "There's also a counterweight on the other side. It's heavier than an empty car, so an empty elevator actually wants to fall up."
+  },
+  {
+   "id": "gov",
+   "text": "But say every cable snaps. A spinning wheel up top is watching his speed. And it has its own rope, so it doesn't care about the cables."
+  },
+  {
+   "id": "fast",
+   "text": "Too fast, and its weights fly outward, and jam the wheel."
+  },
+  {
+   "id": "yank",
+   "text": "That yanks a rope, and slams steel wedges against the rails."
+  },
+  {
+   "id": "bite",
+   "text": "And the harder it falls, the harder they bite."
+  },
+  {
+   "id": "otis",
+   "text": "In the eighteen fifties, Elisha Otis proved it. He stood on a platform, high above a crowd, and had the rope cut."
+  },
+  {
+   "id": "drop",
+   "text": "It dropped a few inches, and stopped. People have trusted elevators ever since."
+  },
+  {
+   "id": "pit",
+   "text": "And if all of that somehow fails, there are giant shock absorbers waiting at the bottom."
+  },
+  {
+   "id": "jump",
+   "text": "And no, jumping at the last second would not save you. But you'd never need to."
+  },
+  {
+   "id": "end",
+   "text": "So no, he didn't fall. And neither will you. You'll just be stuck with the music."
+  }
+ ]
 }

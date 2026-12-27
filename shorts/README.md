@@ -16,7 +16,7 @@ word-timed captions, sound effects and a music bed. It runs offline, with no pai
 - **3D cartoon** (`engine/kit.js`): round bold-outlined people, saturated sets. This is what a scene gets without `doodle()`.
 
 ## New episode
-1. `episodes/<name>/script.json`: 8-10 short lines, about 85 words (25-29 s). Open with something going wrong for a character, give one idea
+1. `episodes/<name>/script.json`: 14-17 short lines, about 200 words (around 60 s at speed 0.98), with a new visual for every line. Open with something going wrong for a character, give one idea
    per line, end on a joke. `voice` picks the narrator (11, "Adam", is the house voice). `say` overrides how a line is pronounced.
    Check every factual claim before rendering.
 2. `episodes/<name>/scene.js`: default export `(timing, renderer) => ({ sfx, look?, update(t, camera) -> { scene, ui } })`.

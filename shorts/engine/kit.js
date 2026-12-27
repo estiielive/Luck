@@ -94,6 +94,7 @@ export function clock(timing) {
 }
 // shots: [time, from[x,y,z,tx,ty,tz], to?, secondsToReach?, fov?]. Cuts between shots; snaps fast from->to, then keeps creeping in.
 export function shoot(cam, t, shots, shakes = []) {
+  shots = [...shots].sort((a, b) => a[0] - b[0]);
   let i = shots.findLastIndex(s => t >= s[0]); if (i < 0) i = 0; const [a, p, q = p, d = 0, fov = 36] = shots[i], end = shots[i + 1]?.[0] ?? a + 3;
   const k = d ? 1 - Math.pow(1 - clamp((t - a) / d), 3) : 1, v = p.map((n, j) => lerp(n, q[j], k)), creep = 1 - .05 * clamp((t - a) / Math.max(1, end - a)); let sx = 0, sy = 0;
   for (const [st, amp] of shakes) if (t >= st && t < st + .5) { const f = amp * Math.exp(-(t - st) * 9); sx += Math.sin(t * 97) * f; sy += Math.cos(t * 83) * f; }

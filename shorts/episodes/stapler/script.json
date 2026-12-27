@@ -1,15 +1,76 @@
 {
-  "title": "Your Stapler Has a Secret Second Mode #shorts",
-  "voice": 11, "speed": 1.14, "gap": 0.07,
-  "lines": [
-    {"id": "hook", "text": "This guy used a stapler for ten years, and missed its secret mode."},
-    {"id": "strip", "text": "Inside, your staples are all glued together in one long strip."},
-    {"id": "blade", "text": "Slam it down, and a steel blade snaps exactly one off."},
-    {"id": "stab", "text": "The legs stab through the paper, and hit this little metal plate."},
-    {"id": "curl", "text": "Two curved grooves catch them, and curl them inward."},
-    {"id": "spin", "text": "But that plate? It spins."},
-    {"id": "out", "text": "Flip it around, and the legs bend outward instead."},
-    {"id": "pull", "text": "Now it's a temporary staple. It slides right out."},
-    {"id": "end", "text": "Ten years. He's been using his teeth."}
-  ]
+ "title": "Your Stapler Has a Secret Second Mode #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This guy used a stapler for ten years, and missed its secret mode."
+  },
+  {
+   "id": "start",
+   "text": "To see it, we have to go inside."
+  },
+  {
+   "id": "strip",
+   "text": "Your staples are all glued together in one long strip."
+  },
+  {
+   "id": "glue",
+   "text": "It's really just glue. That's why they snap apart in your hand."
+  },
+  {
+   "id": "push",
+   "text": "A spring keeps shoving that strip forward, so the next staple is always ready."
+  },
+  {
+   "id": "blade",
+   "text": "Slam it down, and a steel blade snaps exactly one off."
+  },
+  {
+   "id": "stab",
+   "text": "The legs stab through the paper, and hit this little metal plate."
+  },
+  {
+   "id": "curl",
+   "text": "Two curved grooves catch them, and curl them inward."
+  },
+  {
+   "id": "tight",
+   "text": "That's a normal staple. It grips tight, and it does not want to come out."
+  },
+  {
+   "id": "spin",
+   "text": "But that plate? It spins."
+  },
+  {
+   "id": "under",
+   "text": "On most staplers, you can push it up from underneath, and turn it halfway."
+  },
+  {
+   "id": "out",
+   "text": "Now the grooves flip around, and the legs bend outward instead."
+  },
+  {
+   "id": "pull",
+   "text": "That's a temporary staple. Grab the top, and it slides right out."
+  },
+  {
+   "id": "use",
+   "text": "No claw. No ripped corners. It's made for papers you'll need to take apart later."
+  },
+  {
+   "id": "name",
+   "text": "It even has a name. It's called pinning, because it holds like a pin."
+  },
+  {
+   "id": "check",
+   "text": "So go flip your stapler over. There's a good chance it's been hiding this from you too."
+  },
+  {
+   "id": "end",
+   "text": "Ten years. He's been using his teeth."
+  }
+ ]
 }

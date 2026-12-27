@@ -1,16 +1,76 @@
 {
-  "title": "This Vending Machine Caught Him Red-Handed #shorts",
-  "voice": 11, "speed": 1.14, "gap": 0.07,
-  "lines": [
-    {"id": "hook", "text": "This kid just tried to scam a vending machine with a photocopied dollar."},
-    {"id": "spit", "text": "And it spit it right back in his face."},
-    {"id": "why", "text": "Because the second your money goes in, it gets interrogated."},
-    {"id": "light", "text": "First, lights blast straight through the paper, checking the pattern."},
-    {"id": "ir", "text": "Infrared shows it details your eyes can't even see."},
-    {"id": "mag", "text": "Then a magnetic sensor sniffs the ink. Real bills use magnetic ink."},
-    {"id": "copy", "text": "His inkjet printer? Yeah. It does not."},
-    {"id": "rev", "text": "So the rollers slam into reverse. Rejected."},
-    {"id": "real", "text": "Fine. He puts in a real dollar. It works!"},
-    {"id": "end", "text": "And his chips get stuck."}
-  ]
+ "title": "This Vending Machine Caught Him Red-Handed #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This kid just tried to scam a vending machine with a photocopied dollar."
+  },
+  {
+   "id": "spit",
+   "text": "And it spit it right back in his face."
+  },
+  {
+   "id": "why",
+   "text": "Because the second your money goes in, it gets interrogated."
+  },
+  {
+   "id": "roll",
+   "text": "Rubber rollers grab the bill, and drag it past a whole row of sensors."
+  },
+  {
+   "id": "light",
+   "text": "First, lights blast straight through the paper, checking the pattern."
+  },
+  {
+   "id": "comp",
+   "text": "A tiny computer compares it to a saved map of a real bill, stripe by stripe."
+  },
+  {
+   "id": "worth",
+   "text": "That's also how it knows a one from a five, without ever reading the number."
+  },
+  {
+   "id": "ir",
+   "text": "Next comes infrared. It shows details your eyes can't even see."
+  },
+  {
+   "id": "band",
+   "text": "On bigger bills, some of the ink completely disappears under it, and leaves hidden stripes."
+  },
+  {
+   "id": "mag",
+   "text": "Then a magnetic sensor sniffs the ink. Real bills use magnetic ink."
+  },
+  {
+   "id": "check",
+   "text": "It's the same trick banks use to read those weird numbers on a check."
+  },
+  {
+   "id": "copy",
+   "text": "But his inkjet printer? Yeah. It does not."
+  },
+  {
+   "id": "rev",
+   "text": "So the rollers slam into reverse. Rejected."
+  },
+  {
+   "id": "you",
+   "text": "Now, sometimes it rejects you too. With a perfectly good dollar."
+  },
+  {
+   "id": "flat",
+   "text": "If it's crumpled or dirty, the sensors can't read it. So flatten it out, and try again."
+  },
+  {
+   "id": "real",
+   "text": "Fine. He puts in a real dollar. It works!"
+  },
+  {
+   "id": "end",
+   "text": "And his chips get stuck. Of course they do."
+  }
+ ]
 }

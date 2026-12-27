@@ -1,15 +1,68 @@
 {
-  "title": "He Cut a Combination Lock in Half #shorts",
-  "voice": 11, "speed": 1.14, "gap": 0.07,
-  "lines": [
-    {"id": "hook", "text": "This guy forgot his locker combination, so he sliced the lock in half."},
-    {"id": "discs", "text": "Inside are three spinning discs, and every disc has one notch."},
-    {"id": "spin", "text": "Spin the dial, and little tabs drag all three discs around."},
-    {"id": "one", "text": "First number parks the first disc."},
-    {"id": "two", "text": "Go back the other way, and the second one parks."},
-    {"id": "three", "text": "Third number? Last disc."},
-    {"id": "line", "text": "Now all three notches line up, the latch drops in, and it pops open."},
-    {"id": "off", "text": "But get one number wrong, and the latch has nowhere to go."},
-    {"id": "end", "text": "Oh, and his combination? It was on his backpack."}
-  ]
+ "title": "He Cut a Combination Lock in Half #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This guy forgot his locker combination, so he sliced the lock in half."
+  },
+  {
+   "id": "discs",
+   "text": "Inside are three spinning discs, and every disc has one notch."
+  },
+  {
+   "id": "goal",
+   "text": "Your only job is to get all three notches to the top, at the same time."
+  },
+  {
+   "id": "front",
+   "text": "But the dial is only connected to the front one. So how do you move the others?"
+  },
+  {
+   "id": "spin",
+   "text": "Keep spinning, and little tabs drag all three discs around."
+  },
+  {
+   "id": "clear",
+   "text": "That's why you spin it a few times before you start. You're picking up every disc."
+  },
+  {
+   "id": "park",
+   "text": "And the numbers aren't magic. Each one is just a parking spot for a disc."
+  },
+  {
+   "id": "one",
+   "text": "Stop on your first number, and that parks the first disc."
+  },
+  {
+   "id": "two",
+   "text": "Now go back the other way. The first one stays put, and the second one parks."
+  },
+  {
+   "id": "three",
+   "text": "Third number? Last disc."
+  },
+  {
+   "id": "line",
+   "text": "Now all three notches line up, the latch drops in, and it pops open."
+  },
+  {
+   "id": "math",
+   "text": "Forty numbers, three spots. That's sixty four thousand combinations. Try one every ten seconds, and you'd be here all week."
+  },
+  {
+   "id": "off",
+   "text": "Get just one number wrong, and the latch has nowhere to go."
+  },
+  {
+   "id": "tell",
+   "text": "And it never tells you which one you messed up. It just sits there."
+  },
+  {
+   "id": "end",
+   "text": "Oh, and his combination? It was on his backpack the whole time."
+  }
+ ]
 }

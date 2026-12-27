@@ -1,15 +1,68 @@
 {
-  "title": "The Tiny Wedge Hiding in Your Zipper #shorts",
-  "voice": 11, "speed": 1.14, "gap": 0.07,
-  "lines": [
-    {"id": "hook", "text": "This guy's zipper just exploded in front of his entire class."},
-    {"id": "teeth", "text": "Every zipper tooth has a bump on one side, and a hole on the other."},
-    {"id": "force", "text": "You can't just smash them together. They only lock at an angle."},
-    {"id": "slider", "text": "And that's the slider's whole job. Two lanes in, one lane out."},
-    {"id": "snap", "text": "It tilts each tooth, and snaps every bump into the next hole."},
-    {"id": "wedge", "text": "Pull it back down, and a hidden wedge splits them apart."},
-    {"id": "worn", "text": "But when the slider gets loose, it stops squeezing. And, pop."},
-    {"id": "fix", "text": "The fix? Gently pinch the slider with pliers."},
-    {"id": "end", "text": "He used a stapler."}
-  ]
+ "title": "The Tiny Wedge Hiding in Your Zipper #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This guy's zipper just exploded in front of his entire class."
+  },
+  {
+   "id": "why",
+   "text": "And to see why, we need to get really, really close."
+  },
+  {
+   "id": "teeth",
+   "text": "Every zipper tooth has a bump on one side, and a hole on the other."
+  },
+  {
+   "id": "force",
+   "text": "You can't just smash them together. They only lock at an angle."
+  },
+  {
+   "id": "slider",
+   "text": "And that's the slider's whole job. Two lanes in, one lane out."
+  },
+  {
+   "id": "snap",
+   "text": "It tilts each tooth, and snaps every bump into the next hole."
+  },
+  {
+   "id": "fast",
+   "text": "Zip up a jacket, and that happens over a hundred times, in about a second."
+  },
+  {
+   "id": "hold",
+   "text": "Now every tooth is trapped between two others. Pull sideways as hard as you want. It holds."
+  },
+  {
+   "id": "wedge",
+   "text": "So how do you open it? Pull the slider back down, and a hidden wedge splits them apart."
+  },
+  {
+   "id": "old",
+   "text": "The first zipper came out in eighteen ninety three. It was made for boots, and it kept jamming, or popping open."
+  },
+  {
+   "id": "years",
+   "text": "It took twenty more years to get it right."
+  },
+  {
+   "id": "worn",
+   "text": "But even today, when the slider gets loose, it stops squeezing. And, pop."
+  },
+  {
+   "id": "tip",
+   "text": "So most of the time, the teeth aren't broken. It's just the slider."
+  },
+  {
+   "id": "fix",
+   "text": "The fix? Gently pinch the slider with pliers, and it grips again."
+  },
+  {
+   "id": "end",
+   "text": "He used a stapler. Do not use a stapler."
+  }
+ ]
 }

@@ -1,14 +1,64 @@
 {
-  "title": "This Burglar Got Destroyed by 5 Tiny Pins #shorts",
-  "voice": 11, "speed": 1.14, "gap": 0.07,
-  "lines": [
-    {"id": "hook",  "text": "This burglar just got destroyed by five tiny pins."},
-    {"id": "try",   "text": "He finds a key, jams it in, and... nothing."},
-    {"id": "cyl",   "text": "Because inside your lock is a cylinder, and springs are slamming metal pins straight through it."},
-    {"id": "cut",   "text": "But every single pin is secretly chopped in two."},
-    {"id": "wrong", "text": "Wrong key? Some cuts sit too high. Some too low. Still jammed."},
-    {"id": "right", "text": "Right key? Boom. Every cut hits one perfect line."},
-    {"id": "spin",  "text": "Now nothing's holding it. It spins, the bolt flies back, and the door pops open."},
-    {"id": "loop",  "text": "But he doesn't have the right key. Which is exactly why"}
-  ]
+ "title": "This Burglar Got Destroyed by 5 Tiny Pins #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This burglar just got destroyed by five tiny pins."
+  },
+  {
+   "id": "try",
+   "text": "He finds a key, jams it in, and... nothing."
+  },
+  {
+   "id": "rice",
+   "text": "And the thing that stopped him? It's about the size of a grain of rice."
+  },
+  {
+   "id": "cyl",
+   "text": "So let's slice the lock open. Inside is a cylinder. It has to spin, or the bolt stays shut."
+  },
+  {
+   "id": "pins",
+   "text": "But springs are slamming five metal pins straight through it. So right now, it's stuck."
+  },
+  {
+   "id": "cut",
+   "text": "Here's the clever part. Every single pin is secretly chopped in two."
+  },
+  {
+   "id": "half",
+   "text": "The top half belongs to the lock. The bottom half rides on your key."
+  },
+  {
+   "id": "key",
+   "text": "That's why a key looks like a tiny mountain range. Every valley is cut to fit one pin."
+  },
+  {
+   "id": "wrong",
+   "text": "So with the wrong key, some cuts sit too high. Some sit too low. Still jammed."
+  },
+  {
+   "id": "right",
+   "text": "But the right key? Boom. Every cut hits one perfect line."
+  },
+  {
+   "id": "spin",
+   "text": "Now nothing's holding it. It spins, the bolt flies back, and the door pops open."
+  },
+  {
+   "id": "many",
+   "text": "Five pins, and up to ten heights for each one. That's up to a hundred thousand different keys."
+  },
+  {
+   "id": "pick",
+   "text": "Lock pickers can cheat. They push the pins up one at a time, and feel for each tiny click."
+  },
+  {
+   "id": "loop",
+   "text": "But he never learned how. And he still doesn't have the right key. Which is exactly why"
+  }
+ ]
 }

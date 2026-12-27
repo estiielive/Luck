@@ -1,16 +1,68 @@
 {
-  "title": "Why the Gas Pump Always Knows When to Stop #shorts",
-  "voice": 11, "speed": 1.14, "gap": 0.07,
-  "lines": [
-    {"id": "hook", "text": "This guy just walked away from a running gas pump."},
-    {"id": "fear", "text": "Gas is blasting into his tank, and nobody's watching it."},
-    {"id": "click", "text": "But right before it overflows... click. It shuts itself off."},
-    {"id": "no", "text": "No camera. No computer. Just a tiny hole in the tip of the nozzle."},
-    {"id": "air", "text": "While gas flows, that hole keeps sucking in air."},
-    {"id": "rise", "text": "But the second the gas rises and covers it, no more air."},
-    {"id": "dia", "text": "So the suction yanks on a rubber diaphragm instead."},
-    {"id": "latch", "text": "That trips a latch, and the valve slams shut."},
-    {"id": "end", "text": "So when it clicks, stop squeezing."},
-    {"id": "joke", "text": "He did not stop squeezing."}
-  ]
+ "title": "Why the Gas Pump Always Knows When to Stop #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This guy just walked away from a running gas pump."
+  },
+  {
+   "id": "fear",
+   "text": "Gas is blasting into his tank, and nobody's watching it."
+  },
+  {
+   "id": "click",
+   "text": "But right before it overflows... click. It shuts itself off."
+  },
+  {
+   "id": "no",
+   "text": "No camera. No computer. Just a tiny hole in the tip of the nozzle."
+  },
+  {
+   "id": "tube",
+   "text": "That hole leads to a skinny tube, and the tube runs all the way up into the handle."
+  },
+  {
+   "id": "air",
+   "text": "While gas flows, that hole keeps sucking in air. The whole time you're pumping."
+  },
+  {
+   "id": "ven",
+   "text": "The gas does that by itself. It rushes through a tight spot, and drags the air along with it."
+  },
+  {
+   "id": "rise",
+   "text": "But the second the gas rises and covers the hole, no more air."
+  },
+  {
+   "id": "straw",
+   "text": "It's like covering the end of a straw while you suck on it. Your cheeks cave in."
+  },
+  {
+   "id": "dia",
+   "text": "Here, the suction yanks on a rubber diaphragm instead."
+  },
+  {
+   "id": "latch",
+   "text": "That trips a latch, and a spring slams the valve shut."
+  },
+  {
+   "id": "room",
+   "text": "And it stops a little early on purpose. Gas swells up when it gets warm, so the tank needs some empty room."
+  },
+  {
+   "id": "top",
+   "text": "Keep topping it off, and you can flood the part that catches the fumes. That's an expensive squeeze."
+  },
+  {
+   "id": "end",
+   "text": "So when you hear that click, believe it. Stop squeezing."
+  },
+  {
+   "id": "joke",
+   "text": "He did not stop squeezing."
+  }
+ ]
 }

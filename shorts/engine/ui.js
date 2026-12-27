@@ -5,7 +5,7 @@ export function makeUI(g, cam, t) {
   const at = (x, y, s, r, f) => { if (s <= 0) return; g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); f(); g.restore(); };
   const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   const u = {
-    t, W, H, pop,
+    t, W, H, pop, draw: f => { g.save(); f(g, at); g.restore(); },
     P: v => { const p = cam.position.clone().set(...v).project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; },
     on: (a, b, f) => { if (t >= a && t < b) f(t - a, (t - a) / (b - a)); },
     // comic stamp: big coloured word at an angle
