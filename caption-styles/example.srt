@@ -1,0 +1,11 @@
+1
+00:00:00,200 --> 00:00:01,400
+I found a SECRET
+
+2
+00:00:01,400 --> 00:00:02,400
+too heavy
+
+3
+00:00:02,500 --> 00:00:05,700
+now the captions show up to FOUR words at a time
