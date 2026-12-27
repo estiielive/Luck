@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Burn tight white Coolvetica captions (black outline, 1-2 words at a time, with a pop) into a video.
+"""Burn tight white Coolvetica captions (black outline, up to 4 words at a time, with a pop) into a video.
 
   python3 captions.py clip.mp4 --srt clip.srt            # captions from an SRT
   python3 captions.py clip.mp4 --caps "secret,heavy"     # transcribe, shout some words
@@ -17,7 +17,9 @@ from PIL import Image, ImageDraw, ImageFont
 # Measured on a 1280x720 frame, as fractions of the short side / frame height.
 SIZE, OUTLINE = 89 / 720, 6 / 720
 BASELINE_WIDE, BASELINE_TALL = 640 / 720, 0.72  # tall videos clear the Shorts/TikTok buttons
-MAX_WORDS, MAX_CHARS = 2, 12
+MAX_WORDS, MAX_CHARS = 4, 26
+STRIP_BASE = 2.2  # text baseline inside its strip, leaving room for two lines, in font sizes
+LINE = 0.95  # line spacing when a caption needs two lines, in font sizes
 # Pop: each caption lands small, swells past full size and settles (seconds, scale).
 POP, POP_STEP = [(0, 0.6), (0.08, 1.08), (0.17, 1.0)], 1 / 60
 
@@ -78,7 +80,7 @@ def transcribe(video, model):
             for s in segments for w in s.words if w.word.strip()]
 
 
-def group(words, caps):
+def group(words, caps, max_words):
     cues, cur = [], []
     for start, end, w, stop in words:
         clean = w.strip(".,!?;:\"“”…")
@@ -86,7 +88,7 @@ def group(words, caps):
             continue
         if clean.lower() in caps:
             clean = clean.upper()
-        if cur and (len(cur) == MAX_WORDS or len(" ".join(x[2] for x in cur)) + 1 + len(clean) > MAX_CHARS
+        if cur and (len(cur) >= max_words or len(" ".join(x[2] for x in cur)) + 1 + len(clean) > MAX_CHARS
                     or start - cur[-1][1] > 0.4):
             cues.append(cur)
             cur = []
@@ -103,32 +105,46 @@ def group(words, caps):
     return cues
 
 
+def wrap(text, font, width):
+    """Two evenly filled lines if one is too wide for the frame."""
+    words = text.split()
+    if font.getlength(text) <= width or len(words) == 1:
+        return [text]
+    splits = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    return list(min(splits, key=lambda s: max(map(font.getlength, s))))
+
+
 def draw(text, w, h, font):
-    """One caption on a transparent strip as wide as the frame, drawn at 2x and scaled down."""
-    size, stroke = min(w, h) * SIZE * 2, round(min(w, h) * OUTLINE * 2)
+    """One caption on a transparent strip as wide as the frame, at 2x, and the height it pops around."""
+    size, stroke, width = min(w, h) * SIZE * 2, round(min(w, h) * OUTLINE * 2), w * 2 * 0.9
     f = ImageFont.truetype(str(font), size)
-    if f.getlength(text) > w * 2 * 0.9:  # shrink a very long word to stay in frame
-        f = ImageFont.truetype(str(font), size * w * 2 * 0.9 / f.getlength(text))
+    lines = wrap(text, f, width)
+    longest = max(map(f.getlength, lines))
+    if longest > width:  # shrink a very long word to stay in frame
+        f = ImageFont.truetype(str(font), size * width / longest)
     strip = Image.new("RGBA", (w * 2, strip_height(w, h) * 2), (0, 0, 0, 0))
-    ImageDraw.Draw(strip).text((w, round(size * 1.2)), text, font=f, anchor="ms", fill="white",
-                               stroke_width=stroke, stroke_fill="black")
-    return strip
+    d = ImageDraw.Draw(strip)
+    # All outlines first, so one line's outline never covers the other's letters.
+    for outline in (stroke, 0):
+        for i, line in enumerate(reversed(lines)):
+            d.text((w, round(size * (STRIP_BASE - i * LINE))), line, font=f, anchor="ms",
+                   fill="black" if outline else "white", stroke_width=outline, stroke_fill="black")
+    middle = min(w, h) * SIZE * (STRIP_BASE - 0.33 - (len(lines) - 1) * LINE / 2)
+    return strip, middle
 
 
-def scaled(strip, scale, w, h):
-    """The 2x strip at final size, grown or shrunk around the middle of the capitals."""
-    k, cx, cy = 2 / scale, w / 2, min(w, h) * SIZE * 0.87
+def scaled(strip, middle, scale, w, h):
+    """The 2x strip at final size, grown or shrunk around the middle of its text."""
     if scale == 1:
         return strip.resize((w, strip_height(w, h)), Image.LANCZOS)
-    # Shrink by resampling first, so small steps stay smooth, then place it.
-    small = strip.resize((round(strip.width / k), round(strip.height / k)), Image.LANCZOS)
+    small = strip.resize((round(strip.width * scale / 2), round(strip.height * scale / 2)), Image.LANCZOS)
     out = Image.new("RGBA", (w, strip_height(w, h)), (0, 0, 0, 0))
-    out.paste(small, (round(cx - cx * scale), round(cy - cy * scale)))
+    out.paste(small, (round(w / 2 * (1 - scale)), round(middle * (1 - scale))))
     return out
 
 
 def strip_height(w, h):
-    return round(min(w, h) * SIZE * 1.6)
+    return round(min(w, h) * SIZE * (STRIP_BASE + 0.4))
 
 
 def write_strips(cues, w, h, font, folder, pop):
@@ -146,17 +162,17 @@ def write_strips(cues, w, h, font, folder, pop):
             continue
         if start > t:
             show("blank.png", start - t)
-        strip, now, step = draw(text, w, h, font), start, 0
+        (strip, middle), now, step = draw(text, w, h, font), start, 0
         while pop and step * POP_STEP < POP[-1][0]:
             # Whole milliseconds, rounded down so a step never just misses its frame.
             until = int(min(end, start + (step + 1) * POP_STEP) * 1000 + 1e-6) / 1000
             if until <= now:
                 break
-            scaled(strip, pop_scale(step * POP_STEP), w, h).save(folder / f"{i}_{step}.png", compress_level=1)
+            scaled(strip, middle, pop_scale(step * POP_STEP), w, h).save(folder / f"{i}_{step}.png", compress_level=1)
             show(f"{i}_{step}.png", until - now)
             now, step = until, step + 1
         if end > now:
-            scaled(strip, 1, w, h).save(folder / f"{i}.png", compress_level=1)
+            scaled(strip, middle, 1, w, h).save(folder / f"{i}.png", compress_level=1)
             show(f"{i}.png", end - now)
         t = max(now, end)
     show("blank.png", 86400)
@@ -169,6 +185,7 @@ def main():
     p.add_argument("video", type=Path)
     p.add_argument("--srt", type=Path)
     p.add_argument("--caps", default="", help="comma-separated words to put in CAPITALS")
+    p.add_argument("--words", type=int, default=MAX_WORDS, help="most words shown at once (default %(default)s)")
     p.add_argument("--no-pop", action="store_true", help="switch captions instantly, without the pop")
     p.add_argument("--font", type=Path, default=Path(__file__).parent / "fonts/coolvetica.otf")
     p.add_argument("--model", default="small", help="whisper model used without --srt")
@@ -179,9 +196,11 @@ def main():
     out = a.output or a.video.with_name(a.video.stem + "_captioned.mp4")
     if out.resolve() == a.video.resolve():
         sys.exit("The output would overwrite the input; choose another -o.")
+    if a.words < 1:
+        sys.exit("--words must be at least 1.")
     w, h = probe(a.video)
     caps = {c.strip().lower() for c in a.caps.split(",") if c.strip()}
-    cues = group(read_srt(a.srt) if a.srt else transcribe(a.video, a.model), caps)
+    cues = group(read_srt(a.srt) if a.srt else transcribe(a.video, a.model), caps, a.words)
     if not cues:
         sys.exit("No words to caption.")
     if not a.srt:
@@ -189,7 +208,7 @@ def main():
         srt.write_text("\n".join(f"{i}\n{stamp(s)} --> {stamp(e)}\n{t}\n" for i, (s, e, t) in enumerate(cues, 1)),
                        encoding="utf-8")
         print(f"Captions saved to {srt}")
-    top = round(h * (BASELINE_WIDE if w >= h else BASELINE_TALL) - min(w, h) * SIZE * 1.2)
+    top = round(h * (BASELINE_WIDE if w >= h else BASELINE_TALL) - min(w, h) * SIZE * STRIP_BASE)
     with tempfile.TemporaryDirectory() as tmp:
         write_strips(cues, w, h, a.font, Path(tmp), not a.no_pop)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(a.video), "-f", "concat", "-safe", "0", "-i", str(Path(tmp, "list.txt")),
