@@ -1,4 +1,5 @@
 import { THREE, mat, mesh, box, cyl, canvasTex, planks, lamp, seg, back, lerp, clamp, rnd, rot, person, idle, room, windowSet, plant, burst, clock, shoot, slab, sunburst } from '../../engine/kit.js';
+import { doodle } from '../../engine/flat.js'; doodle();
 const LEG = 1.5, W2 = .95; // staple leg length, half width
 // a staple whose legs are chains, so they can curl: curl 0 = straight, 1 = clinched inward, -1 = splayed outward
 function staple(parent, m, r = .085) {

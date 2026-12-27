@@ -1,10 +1,11 @@
 // Reusable cast, sets and camera work for story-style episodes.
-import { THREE, mat, mesh, box, cyl, planks, canvasTex, lights, lamp, seg, back, lerp, clamp, rnd } from './engine.js';
+import { THREE, mat, mesh, box, cyl, planks, canvasTex, lights, lamp, seg, back, lerp, clamp, rnd, STYLE } from './engine.js';
 const V = (a) => new THREE.Vector3(...a), UP = new THREE.Vector3(0, 1, 0);
 export const rot = (g, x, y, z) => (g.rotateX(x), g.rotateY(y), g.rotateZ(z), g);
 
 // ---------- people. Local units: feet y=0, head centre y=3.2, faces +z ----------
 export function person({ skin = 0xffe2c4, hair = 'tuft', hairColor = 0x5a2f1c, shirt = 0xf2b51d, pants = 0x2f4f8f, shoes = 0xf4f1ea, group = 1, hood = true, mask = false, shirtMap = null, sleeves = shirt } = {}) {
+  if (STYLE.person) return STYLE.person(arguments[0] || {});
   const M = (c, o = {}) => mat(c, { group, blot: .1, ...o }), blk = M(0x0d0b12, { flat: true, blot: 0 }), wht = M(0xffffff, { glow: .94, blot: 0 });
   const root = new THREE.Group(), body = new THREE.Group(), head = new THREE.Group(), face = new THREE.Group(), R = .84; root.add(body); body.add(head); head.add(face);
   const sk = M(skin), hr = M(hairColor, { blot: .3 }), sh = M(shirtMap ? 0xffffff : shirt, { map: shirtMap }), sl = M(sleeves), pt = M(pants), so = M(shoes);
@@ -63,6 +64,7 @@ export const stripes = (a, b, n = 8) => canvasTex(64, 256, (c, w, h) => { for (l
 
 // ---------- sets ----------
 export function room(o = {}) {
+  if (STYLE.room) return STYLE.room(o);
   const { wall = 0x4b6a9b, floor = ['#a9653a', '#43210f'], key = 0xffe0b0, z = -4.5, w = 16, sky = 0xb9c6ff, ground = 0x55406a, fi = 1.2, ki = 2.8, wallMap = null, lx = -5, ly = 9, lz = 8, fy = 0 } = o, s = new THREE.Scene();
   lights(s, lx, ly, lz, { key, ki, sky, ground, fi }); s.background = new THREE.Color(0x120e1c);
   mesh(box(w, .4, 16), Array.isArray(floor) ? mat(0xffffff, { map: planks(floor[0], floor[1], 6, 2, 2) }) : mat(floor), 0, fy - .2, 2, s); mesh(box(w, 14, .3), mat(wallMap ? 0xffffff : wall, { map: wallMap, scale: .7 }), 0, 6.8, z, s);
@@ -104,4 +106,4 @@ export { drop } from './engine.js';
 export const poly = pts => { const s = new THREE.Shape(); pts.forEach((p, i) => i ? s.lineTo(...p) : s.moveTo(...p)); return s; };
 export const slab = (pts, depth, bevel = 0) => new THREE.ExtrudeGeometry(poly(pts), bevel ? { depth, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3 } : { depth, bevelEnabled: false });
 // two-tone sunburst backdrop for close-ups
-export const sunburst = (parent, x, y, z, c1, c2, size = 16, glow = .8) => { const m = mesh(box(size, size, .1), mat(0xffffff, { glow, blot: .1, map: canvasTex(1024, 1024, g => { g.fillStyle = c1; g.fillRect(0, 0, 1024, 1024); g.fillStyle = c2; for (let i = 0; i < 24; i += 2) { g.beginPath(); g.moveTo(512, 512); g.arc(512, 512, 900, i / 24 * 6.2832, (i + 1) / 24 * 6.2832); g.fill(); } }) }), x, y, z, parent); m.castShadow = false; return m; };
+export const sunburst = (parent, x, y, z, c1, c2, size = 16, glow = .8) => { if (STYLE.on) return null; const m = mesh(box(size, size, .1), mat(0xffffff, { glow, blot: .1, map: canvasTex(1024, 1024, g => { g.fillStyle = c1; g.fillRect(0, 0, 1024, 1024); g.fillStyle = c2; for (let i = 0; i < 24; i += 2) { g.beginPath(); g.moveTo(512, 512); g.arc(512, 512, 900, i / 24 * 6.2832, (i + 1) / 24 * 6.2832); g.fill(); } }) }), x, y, z, parent); m.castShadow = false; return m; };

@@ -5,10 +5,10 @@ from scipy.signal import resample_poly
 ep = sys.argv[1]; root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = root + '/.cache/'; out = ep + '/build'; os.makedirs(out, exist_ok=True)
 S = json.load(open(ep + '/script.json'))
-k = C + 'kokoro-en-v0_19/'
+k = C + 'kokoro-multi-lang-v1_0/'
 tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(
     kokoro=so.OfflineTtsKokoroModelConfig(model=k+'model.onnx', voices=k+'voices.bin',
-        tokens=k+'tokens.txt', data_dir=k+'espeak-ng-data'), num_threads=4)))
+        tokens=k+'tokens.txt', data_dir=k+'espeak-ng-data', lexicon=k+'lexicon-us-en.txt'), num_threads=4)))
 z = C + 'sherpa-onnx-zipformer-small-en-2023-06-26/'
 asr = so.OfflineRecognizer.from_transducer(encoder=z+'encoder-epoch-99-avg-1.onnx',
     decoder=z+'decoder-epoch-99-avg-1.onnx', joiner=z+'joiner-epoch-99-avg-1.onnx',

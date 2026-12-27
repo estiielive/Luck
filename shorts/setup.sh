@@ -7,4 +7,4 @@ cd "$(dirname "$0")"; mkdir -p .cache; npm install --silent
   .cache/venv/bin/python -m pip -q install 'sherpa-onnx==1.12.40' numpy soundfile scipy; }
 R=https://github.com/k2-fsa/sherpa-onnx/releases/download
 get(){ [ -d ".cache/$2" ] || { curl -fsSL "$R/$1/$2.tar.bz2" -o ".cache/$2.tbz"; tar xjf ".cache/$2.tbz" -C .cache; rm ".cache/$2.tbz"; }; }
-get tts-models kokoro-en-v0_19 & get asr-models sherpa-onnx-zipformer-small-en-2023-06-26 & wait
+get tts-models kokoro-multi-lang-v1_0 & get asr-models sherpa-onnx-zipformer-small-en-2023-06-26 & wait

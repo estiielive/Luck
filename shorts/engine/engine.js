@@ -4,6 +4,7 @@ import { makeUI } from './ui.js';
 export { THREE };
 export const W = 1080, H = 1920;
 let nextId = 1;
+export const STYLE = {}; // filled in by doodle() in flat.js: { on, look, person, room, sunburst, onScene }
 const NOISE = `
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
@@ -13,8 +14,8 @@ float fbm(vec3 p){return .64*n3(p)+.36*n3(p*2.7+7.);}`;
 
 // opts: map, flat (unlit), glow (>1 blooms, implies flat), blot (paint texture strength), scale, metal (0-1 chrome bands), gloss (0-1), group (1-7: bold outline round that group)
 export function mat(color, o = {}) {
-  const { map = null, blot = .22, scale = 1.6, side = THREE.FrontSide, glow = 0, metal = 0, gloss = 0, group = 0, real = false, rough = .55, cut = false } = o; const flat = o.flat || glow > 0; // real: physically lit with wear; cut: map alpha cuts the shape out
-  const pbr = real && !flat, m = pbr ? new THREE.MeshStandardMaterial({ color, map, side, metalness: metal, roughness: rough }) : new (flat ? THREE.MeshBasicMaterial : THREE.MeshLambertMaterial)({ color, map, side }); if (cut) m.alphaTest = .5;
+  const { map = null, blot = .22, scale = 1.6, side = THREE.FrontSide, glow = 0, metal = 0, gloss = 0, group = 0, cut = false } = o; const flat = o.flat || glow > 0, real = o.real ?? !!STYLE.on, rough = o.rough ?? (gloss ? .32 : .6); // real: physically lit with wear; cut: map alpha cuts the shape out
+  const pbr = real && !flat, m = pbr ? new THREE.MeshStandardMaterial({ color, map, side, metalness: Math.min(metal, .85) * (o.real ? 1 : .9), roughness: rough }) : new (flat ? THREE.MeshBasicMaterial : THREE.MeshLambertMaterial)({ color, map, side }); if (cut) m.alphaTest = .5; if (pbr && !o.real) m.color.offsetHSL(0, -.1, -.015);
   const id = (nextId++ * 7) % 251 + 1 + group * 256; if (glow) m.color.multiplyScalar(glow);
   m.onBeforeCompile = s => {
     s.uniforms.uId = { value: id }; s.uniforms.uB = { value: blot }; s.uniforms.uS = { value: scale }; s.uniforms.uM = { value: new THREE.Vector3(pbr ? 0 : metal, gloss, group ? .5 : .12) };
@@ -63,13 +64,13 @@ export const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 export const cyl = (r, h, r2 = r, s = 40) => new THREE.CylinderGeometry(r2, r, h, s);
 // key/fill lighting. o: key, fill colours; ki, fi intensities; span = shadow area
 export function lights(scene, x, y, z, o = {}) {
-  const { span = 9, key = 0xfff0d8, ki = 2.9, sky = 0xcfdcff, ground = 0x6a5a78, fi = 1.35 } = o;
+  const { span = 9, key = 0xfff0d8, ki = 2.9, sky = 0xcfdcff, ground = 0x6a5a78, fi = 1.35 } = STYLE.on ? { span: o.span, key: 0xffe6c4, ki: 2.6, sky: 0xc4d4ff, ground: 0x6b5648, fi: .85 } : o;
   scene.add(new THREE.HemisphereLight(sky, ground, fi));
   const d = new THREE.DirectionalLight(key, ki); d.position.set(x, y, z); d.castShadow = true;
   Object.assign(d.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: .5, far: 60 });
   d.shadow.mapSize.set(1536, 1536); d.shadow.bias = -.0006; d.shadow.normalBias = .02; scene.add(d, d.target); return d;
 }
-export function lamp(scene, x, y, z, color, i, dist = 14) { const l = new THREE.PointLight(color, i, dist); l.position.set(x, y, z); scene.add(l); return l; }
+export function lamp(scene, x, y, z, color, i, dist = 14) { const l = STYLE.on ? new THREE.PointLight(new THREE.Color(color).lerp(new THREE.Color(0xffd9a8), .55), i * .55, dist) : new THREE.PointLight(color, i, dist); l.position.set(x, y, z); scene.add(l); return l; }
 // easing
 export const clamp = x => Math.min(1, Math.max(0, x));
 export const lerp = (a, b, k) => a + (b - a) * k;
@@ -114,14 +115,14 @@ void main(){ vec2 px=1./vec2(${W}.,${H}.); vec4 m=texture2D(i,u);
     const two = b && !/[.,!?]$/.test(a) && (a + b[0]).length <= 9; i += two ? 2 : 1;
     caps.push({ t, text: (two ? a + ' ' + b[0] : a).replace(/[.,]+$/, ''), end: L.words[i]?.[1] ?? L.end });
   }
-  const ep = episode(timing, r); if (ep.look) post.uniforms.look.value.set(...ep.look, 1); // look: [ink, bloom, saturation]
+  const ep = episode(timing, r); const lk = ep.look || STYLE.look; if (lk) post.uniforms.look.value.set(...lk, 1); // look: [ink, bloom, saturation]
   window.sfx = ep.sfx; window.duration = timing.duration;
   window.prof = t => { const px = new Uint8Array(4), gl = r.getContext(), T = f => { const a = performance.now(); f(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return Math.round(performance.now() - a); };
     const { scene } = ep.update(t, cam); cam.updateProjectionMatrix(); const o = {}; o.warm = T(() => { r.setRenderTarget(rt); r.render(scene, cam); finish(); });
     o.scene = T(() => { r.setRenderTarget(rt); r.render(scene, cam); r.setRenderTarget(null); }); r.shadowMap.autoUpdate = false; o.noShadowPass = T(() => { r.setRenderTarget(rt); r.render(scene, cam); r.setRenderTarget(null); }); r.shadowMap.autoUpdate = true;
     o.post = T(finish); const a = performance.now(); g.drawImage(r.domElement, 0, 0); out.toDataURL('image/jpeg', .95); o.jpg = Math.round(performance.now() - a); return o; };
   window.draw = t => {
-    cam.up.set(0, 1, 0); const { scene, ui } = ep.update(t, cam); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.up.set(0, 1, 0); const { scene, ui } = ep.update(t, cam); STYLE.onScene?.(r, scene); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     r.setRenderTarget(rt); r.render(scene, cam); finish();
     g.drawImage(r.domElement, 0, 0); if (ui) ui(makeUI(g, cam, t));
     const c = caps.find(c => t >= c.t && t < c.end);

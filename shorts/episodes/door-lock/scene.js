@@ -1,11 +1,10 @@
 import { THREE, mat, mesh, box, cyl, planks, lights, lamp, seg, back, drop, lerp, clamp, rot, person, runPose, idle, stripes, room, windowSet, plant, burst, clock, shoot } from '../../engine/kit.js';
+import { doodle } from '../../engine/flat.js'; doodle();
 import { R, PX, REST, DRV, TOP, SH, RIGHT, WRONG, LEN, C, ride, pinGeo, makeKey, makeLock } from './lock.js';
 
 function bench() {
   const s = room({ fy: -4.8, wall: 0x3c4f9a, lx: -5, ly: 9, lz: 9 });
   mesh(box(18, .5, 9), mat(0xffffff, { map: planks('#b8703c', '#431d0e', 5, 1.4, 1) }), 0, -1.72, 1.5, s); mesh(box(18, 3, .2), mat(0x5e3018), 0, -3.4, 5.9, s);
-  windowSet(s, -1.6, 5.4, -4.3, true, 3, 3.4); mesh(box(5, .18, 1.1), mat(0xa85f2e), 4.2, 4.3, -3.9, s);
-  [[3, 0xffb52e, .7], [3.75, 0x18b39b, .55], [4.4, 0xff5340, .85]].forEach(([x, c, h]) => mesh(cyl(.28, h), mat(c, { gloss: 1 }), x, 4.4 + h / 2, -3.8, s));
   plant(s, -3.4, -1.47, -2.4, 1.2); mesh(cyl(.42, 1), mat(0xff8f2b), 2.7, -.97, -2.3, s); [[0xff4438, -.14, .1], [0x2f8fff, .05, -.12], [0xffffff, .16, .2]].forEach(([c, x, a]) => { mesh(cyl(.07, 1.7), mat(c), 2.7 + x, -.2, -2.3, s).rotation.z = a; });
   [-.8, .8].forEach(x => mesh(box(.5, .32, 2.3), mat(0xd08a48), x, -1.31, 0, s)); lamp(s, 3, 5, 3, 0xff9a4a, 30); return s;
 }
@@ -38,7 +37,7 @@ export default function (timing) {
     H.hinge.rotation.y = 0; H.face.rotation.z = 0; H.bolt.position.x = 2.55; H.keys.forEach(k => k.visible = false); H.pop.forEach(p => p.visible = false); hero.root.visible = false; thief.root.visible = true; H.bits.G.position.set(.9, .5, .8); H.bits.at(t, hook ? hit : -9);
     let shots, sh = [], ui;
     if (hook) { // pins fly out of the lock and boot him backwards
-      const k = clamp((t - hit) / .55), fly = t > hit; thief.set({ x: lerp(-.15, .2, k), y: F + Math.sin(k * Math.PI) * .9, z: lerp(1.6, 2.4, k), ry: fly ? .5 : .75, rz: fly ? k * .9 : 0, mood: fly ? 'shock' : 'angry', lh: fly ? [-1.2, 2.9, .4] : [-.2, 2.5, 1.0], rh: fly ? [1.2, 2.9, .4] : [.55, 2.55 + Math.sin(t * 40) * .06, 1.1], lf: fly ? [-.7, .5, .6] : [-.3, 0, 0], rf: fly ? [.7, .7, .7] : [.3, 0, 0], look: [.6, 0], lean: fly ? 0 : Math.sin(t * 40) * .03 });
+      const k = clamp((t - hit) / .55), fly = t > hit; thief.set({ x: lerp(-.15, .2, k), y: F + Math.sin(k * Math.PI) * .9, z: lerp(1.6, 2.4, k), ry: fly ? .5 : .75, rz: fly ? k * .9 : 0, mood: fly ? 'shock' : 'angry', lh: fly ? [-1.2, 2.9, .4] : [-.75, 1.7, 1.0], rh: fly ? [1.2, 2.9, .4] : [.75, 2.25 + Math.sin(t * 40) * .06, 1.1], lf: fly ? [-.7, .5, .6] : [-.3, 0, 0], rf: fly ? [.7, .7, .7] : [.3, 0, 0], look: [.6, 0], lean: fly ? 0 : Math.sin(t * 40) * .03 });
       H.pop.forEach((p, i) => { const q = back(t, hit - .08 + i * .03, hit + .2 + i * .03); p.visible = t > hit - .08 + i * .03; p.position.set(lerp(.9, -.35 + i * .52, q), lerp(.42, 1.75 + Math.sin(t * 7 + i) * .07, q), lerp(.2, 2.6, q)); p.scale.setScalar(.95 * Math.max(.02, q)); p.rotation.z = (1 - q) * 7 + Math.sin(t * 6 + i) * .1; });
       const five = w('hook', 'five'); shots = [[0, [2.9, .9, 10, .25, .1, .8], [2.2, .7, 8.8, .35, .2, .8], .8], [hit - .03, [.8, .9, 10.6, 0, -.1, 1], [.3, .8, 12, 0, 0, 1], .3], [five, [.7, 1.4, 11, .68, .9, 2.4], [.7, 1.4, 9.6, .68, .95, 2.4], .3]]; sh = [[hit, .35], [five, .1]];
       ui = u => { u.impact(...u.P([.7, .5, .4]), hit - .02, 300); u.speed(hit, hit + .5); u.flash(hit); u.stamp('5 PINS', 540, 1130, five, T.try, { color: '#ff4b3e', size: 170 }); };
@@ -54,7 +53,7 @@ export default function (timing) {
       shots = [[bolt - .1, [-.4, 1.0, 5.0, 1.05, .25, 0], [.3, .8, 3.9, 1.2, .35, 0], .4], [door - .05, [.3, .5, 13, .1, -.2, 0], [.2, .4, 9.4, .15, -.2, 0], .7]]; sh = [[bolt + .3, .1], [pops, .25]]; H.bits.G.position.set(.1, 3.2, .6); H.bits.at(t, pops);
       ui = u => { u.stamp('CLACK', 380, 560, w('spin', 'flies') + .05, door - .05, { color: '#3ee06a', size: 140 }); u.flash(pops, .12); u.speed(pops, pops + .35); };
     } else { // locked out again; ends on the opening frame
-      const why = w('loop', 'which'), r = Math.sin(t * 40); thief.set({ x: -.15, y: F, z: 1.6, ry: .75, mood: t < why ? 'sad' : 'angry', lh: [-.2, 2.5, 1], rh: [.55, 2.55 + r * .06, 1.1], look: [.6, 0], lean: r * .03 });
+      const why = w('loop', 'which'), r = Math.sin(t * 40); thief.set({ x: -.15, y: F, z: 1.6, ry: .75, mood: t < why ? 'sad' : 'angry', lh: [-.75, 1.7, 1], rh: [.75, 2.25 + r * .06, 1.1], look: [.6, 0], lean: r * .03 });
       if (t < why) thief.set({ x: 0, y: F, z: 2.4, ry: 0, mood: 'sad', lh: [-1.05, 2.1, .6], rh: [1.05, 2.1, .6], look: [0, .1], ...idle(t), tilt: .16 });
       shots = [[T.loop, [.1, .5, 12, 0, 0, 2.2], [.1, .5, 9.8, 0, .1, 2.2], .35], [why - .02, [3.4, 1.1, 11.2, .2, 0, .8], [2.92, .9, 10.05, .25, .1, .8], .9]]; ui = u => { u.tag('KEYS: 0', 540, 330, w('loop', "doesn't"), why, { color: '#ff4b3e', size: 76 }); };
     }
