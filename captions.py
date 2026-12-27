@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Burn tight white Coolvetica captions (black outline, 1-2 words at a time) into a video.
+"""Burn tight white Coolvetica captions (black outline, 1-2 words at a time, with a pop) into a video.
 
   python3 captions.py clip.mp4 --srt clip.srt            # captions from an SRT
   python3 captions.py clip.mp4 --caps "secret,heavy"     # transcribe, shout some words
@@ -18,6 +18,16 @@ from PIL import Image, ImageDraw, ImageFont
 SIZE, OUTLINE = 89 / 720, 6 / 720
 BASELINE_WIDE, BASELINE_TALL = 640 / 720, 0.72  # tall videos clear the Shorts/TikTok buttons
 MAX_WORDS, MAX_CHARS = 2, 12
+# Pop: each caption lands small, swells past full size and settles (seconds, scale).
+POP, POP_STEP = [(0, 0.6), (0.08, 1.08), (0.17, 1.0)], 1 / 60
+
+
+def pop_scale(t):
+    for (t0, s0), (t1, s1) in zip(POP, POP[1:]):
+        if t < t1:
+            x = (t - t0) / (t1 - t0)
+            return s0 + (s1 - s0) * x * (2 - x)  # ease out
+    return 1.0
 
 
 def probe(video):
@@ -102,27 +112,55 @@ def draw(text, w, h, font):
     strip = Image.new("RGBA", (w * 2, strip_height(w, h) * 2), (0, 0, 0, 0))
     ImageDraw.Draw(strip).text((w, round(size * 1.2)), text, font=f, anchor="ms", fill="white",
                                stroke_width=stroke, stroke_fill="black")
-    return strip.resize((w, strip_height(w, h)), Image.LANCZOS)
+    return strip
+
+
+def scaled(strip, scale, w, h):
+    """The 2x strip at final size, grown or shrunk around the middle of the capitals."""
+    k, cx, cy = 2 / scale, w / 2, min(w, h) * SIZE * 0.87
+    if scale == 1:
+        return strip.resize((w, strip_height(w, h)), Image.LANCZOS)
+    # Shrink by resampling first, so small steps stay smooth, then place it.
+    small = strip.resize((round(strip.width / k), round(strip.height / k)), Image.LANCZOS)
+    out = Image.new("RGBA", (w, strip_height(w, h)), (0, 0, 0, 0))
+    out.paste(small, (round(cx - cx * scale), round(cy - cy * scale)))
+    return out
 
 
 def strip_height(w, h):
     return round(min(w, h) * SIZE * 1.6)
 
 
-def write_strips(cues, w, h, font, folder):
+def write_strips(cues, w, h, font, folder, pop):
     """PNG captions plus an ffmpeg concat list that shows each one on time."""
     Image.new("RGBA", (w, strip_height(w, h)), (0, 0, 0, 0)).save(folder / "blank.png")
     lines, t = ["ffconcat version 1.0"], 0
+
+    def show(name, duration):
+        # Images default to 25 fps timestamps, too coarse for the pop.
+        lines.extend([f"file {name}", "option framerate 1000", f"duration {duration:.3f}"])
+
     for i, (start, end, text) in enumerate(cues):
         start = max(start, t)
         if end <= start:
             continue
         if start > t:
-            lines += ["file blank.png", f"duration {start - t:.3f}"]
-        draw(text, w, h, font).save(folder / f"{i}.png")
-        lines += [f"file {i}.png", f"duration {end - start:.3f}"]
-        t = end
-    lines += ["file blank.png", "duration 86400", "file blank.png"]  # outlasts the video, which ends the output
+            show("blank.png", start - t)
+        strip, now, step = draw(text, w, h, font), start, 0
+        while pop and step * POP_STEP < POP[-1][0]:
+            # Whole milliseconds, rounded down so a step never just misses its frame.
+            until = int(min(end, start + (step + 1) * POP_STEP) * 1000 + 1e-6) / 1000
+            if until <= now:
+                break
+            scaled(strip, pop_scale(step * POP_STEP), w, h).save(folder / f"{i}_{step}.png", compress_level=1)
+            show(f"{i}_{step}.png", until - now)
+            now, step = until, step + 1
+        if end > now:
+            scaled(strip, 1, w, h).save(folder / f"{i}.png", compress_level=1)
+            show(f"{i}.png", end - now)
+        t = max(now, end)
+    show("blank.png", 86400)
+    lines.append("file blank.png")  # outlasts the video, which ends the output
     (folder / "list.txt").write_text("\n".join(lines) + "\n")
 
 
@@ -131,6 +169,7 @@ def main():
     p.add_argument("video", type=Path)
     p.add_argument("--srt", type=Path)
     p.add_argument("--caps", default="", help="comma-separated words to put in CAPITALS")
+    p.add_argument("--no-pop", action="store_true", help="switch captions instantly, without the pop")
     p.add_argument("--font", type=Path, default=Path(__file__).parent / "fonts/coolvetica.otf")
     p.add_argument("--model", default="small", help="whisper model used without --srt")
     p.add_argument("-o", "--output", type=Path)
@@ -152,8 +191,8 @@ def main():
         print(f"Captions saved to {srt}")
     top = round(h * (BASELINE_WIDE if w >= h else BASELINE_TALL) - min(w, h) * SIZE * 1.2)
     with tempfile.TemporaryDirectory() as tmp:
-        write_strips(cues, w, h, a.font, Path(tmp))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(a.video), "-f", "concat", "-i", str(Path(tmp, "list.txt")),
+        write_strips(cues, w, h, a.font, Path(tmp), not a.no_pop)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(a.video), "-f", "concat", "-safe", "0", "-i", str(Path(tmp, "list.txt")),
                         "-filter_complex", f"[0:v][1:v]overlay=0:{top}:shortest=1,format=yuv420p[v]",
                         "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-crf", "17", "-preset", "medium",
                         "-c:a", "copy", "-movflags", "+faststart", str(out)], check=True)
