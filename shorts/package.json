@@ -1,0 +1,1 @@
+{"name":"shorts","private":true,"type":"module","scripts":{"setup":"bash setup.sh","make":"bash make.sh"},"dependencies":{"@fontsource/poppins":"^6.0.0","esbuild":"^0.28.2","three":"^0.188.0","three-bvh-csg":"^0.0.19","three-mesh-bvh":"^0.10.1"}}
