@@ -1,0 +1,15 @@
+{
+  "title": "The Cable Snapped. Why Didn't He Fall? #shorts",
+  "voice": 6, "speed": 1.14, "gap": 0.07,
+  "lines": [
+    {"id": "hook", "text": "The cable just snapped, and this guy thinks he's about to die."},
+    {"id": "fine", "text": "He's completely fine."},
+    {"id": "many", "text": "First, there isn't one cable. There's a whole bunch."},
+    {"id": "gov", "text": "But say they all snap. A spinning wheel up top is watching his speed."},
+    {"id": "fast", "text": "Too fast, and its weights fly outward, and jam the wheel."},
+    {"id": "yank", "text": "That yanks a rope, and slams steel wedges against the rails."},
+    {"id": "bite", "text": "And the harder it falls, the harder they bite."},
+    {"id": "otis", "say": "In the eighteen fifties, Illie-shuh Otis proved it. He stood on a platform, and had the rope cut.", "text": "In the eighteen fifties, Elisha Otis proved it. He stood on a platform, and had the rope cut."},
+    {"id": "end", "text": "He didn't fall. And neither will you. You'll just be stuck with the music."}
+  ]
+}

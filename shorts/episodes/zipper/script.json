@@ -1,0 +1,15 @@
+{
+  "title": "The Tiny Wedge Hiding in Your Zipper #shorts",
+  "voice": 6, "speed": 1.14, "gap": 0.07,
+  "lines": [
+    {"id": "hook", "text": "This guy's zipper just exploded in front of his entire class."},
+    {"id": "teeth", "text": "Every zipper tooth has a bump on one side, and a hole on the other."},
+    {"id": "force", "text": "You can't just smash them together. They only lock at an angle."},
+    {"id": "slider", "text": "And that's the slider's whole job. Two lanes in, one lane out."},
+    {"id": "snap", "text": "It tilts each tooth, and snaps every bump into the next hole."},
+    {"id": "wedge", "text": "Pull it back down, and a hidden wedge splits them apart."},
+    {"id": "worn", "text": "But when the slider gets loose, it stops squeezing. And, pop."},
+    {"id": "fix", "text": "The fix? Gently pinch the slider with pliers."},
+    {"id": "end", "text": "He used a stapler."}
+  ]
+}

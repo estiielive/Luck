@@ -1,15 +1,14 @@
 {
-  "title": "How Your Door Lock Knows the Right Key #shorts",
-  "voice": 6, "speed": 1.12, "gap": 0.13,
+  "title": "This Burglar Got Destroyed by 5 Tiny Pins #shorts",
+  "voice": 6, "speed": 1.14, "gap": 0.07,
   "lines": [
-    {"id": "hook",   "text": "Five tiny metal pins are guarding your house right now."},
-    {"id": "slice",  "text": "Slice your lock open, and there's a cylinder that wants to spin."},
-    {"id": "jam",    "text": "But springs shove those pins down into it, and jam it shut."},
-    {"id": "trick",  "text": "Here's the trick. Every pin is cut into two pieces, each at a different height."},
-    {"id": "wrong",  "text": "Push in the wrong key, and some cuts land too high, others too low. So it won't budge."},
-    {"id": "right",  "text": "But the right key lifts every pin by exactly the right amount."},
-    {"id": "line",   "text": "All five cuts line up, and nothing is blocking the cylinder anymore."},
-    {"id": "open",   "text": "It turns, the bolt slides back, and you're in."},
-    {"id": "loop",   "text": "So the only thing between a stranger and your couch is"}
+    {"id": "hook",  "text": "This burglar just got destroyed by five tiny pins."},
+    {"id": "try",   "text": "He finds a key, jams it in, and... nothing."},
+    {"id": "cyl",   "text": "Because inside your lock is a cylinder, and springs are slamming metal pins straight through it."},
+    {"id": "cut",   "text": "But every single pin is secretly chopped in two."},
+    {"id": "wrong", "text": "Wrong key? Some cuts sit too high. Some too low. Still jammed."},
+    {"id": "right", "text": "Right key? Boom. Every cut hits one perfect line."},
+    {"id": "spin",  "text": "Now nothing's holding it. It spins, the bolt flies back, and the door pops open."},
+    {"id": "loop",  "text": "But he doesn't have the right key. Which is exactly why"}
   ]
 }

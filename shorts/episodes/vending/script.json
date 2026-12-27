@@ -1,0 +1,16 @@
+{
+  "title": "This Vending Machine Caught Him Red-Handed #shorts",
+  "voice": 6, "speed": 1.14, "gap": 0.07,
+  "lines": [
+    {"id": "hook", "text": "This kid just tried to scam a vending machine with a photocopied dollar."},
+    {"id": "spit", "text": "And it spit it right back in his face."},
+    {"id": "why", "text": "Because the second your money goes in, it gets interrogated."},
+    {"id": "light", "text": "First, lights blast straight through the paper, checking the pattern."},
+    {"id": "ir", "text": "Infrared shows it details your eyes can't even see."},
+    {"id": "mag", "text": "Then a magnetic sensor sniffs the ink. Real bills use magnetic ink."},
+    {"id": "copy", "text": "His inkjet printer? Yeah. It does not."},
+    {"id": "rev", "text": "So the rollers slam into reverse. Rejected."},
+    {"id": "real", "text": "Fine. He puts in a real dollar. It works!"},
+    {"id": "end", "text": "And his chips get stuck."}
+  ]
+}

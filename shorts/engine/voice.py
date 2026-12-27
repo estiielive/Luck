@@ -18,8 +18,8 @@ audio, lines, t, sr = [], [], 0.0, 24000
 for L in S['lines']:
     a = tts.generate(L.get('say', L['text']), sid=S['voice'], speed=S['speed'])
     x, sr = np.array(a.samples), a.sample_rate
-    nz = np.where(np.abs(x) > 0.01)[0]; x = x[max(0, nz[0]-480): nz[-1]+1200]
-    st = asr.create_stream(); st.accept_waveform(16000, resample_poly(x, 2, 3).astype('float32'))
+    nz = np.where(np.abs(x) > 0.01)[0]; x = x[max(0, nz[0]-1700): nz[-1]+1200]
+    st = asr.create_stream(); st.accept_waveform(16000, resample_poly(np.concatenate([np.zeros(9600), x, np.zeros(4800)]), 2, 3).astype('float32'))
     asr.decode_stream(st); heard = []
     for tok, ts in zip(st.result.tokens, st.result.timestamps):
         if tok.startswith((' ', '▁')) or not heard: heard.append([tok.strip(' ▁'), ts])
@@ -27,7 +27,7 @@ for L in S['lines']:
     words = L['text'].split(); d = len(x)/sr; ts = [None]*len(words)
     m = difflib.SequenceMatcher(None, [norm(w) for w in words], [norm(h[0]) for h in heard], False)
     for b in m.get_matching_blocks():
-        for i in range(b.size): ts[b.a+i] = max(0, heard[b.b+i][1]-0.04)
+        for i in range(b.size): ts[b.a+i] = max(0, heard[b.b+i][1]-0.44)
     ts[0] = 0.0; known = [i for i, v in enumerate(ts) if v is not None]
     for i in range(len(words)):
         if ts[i] is None:   # interpolate by position between known neighbours

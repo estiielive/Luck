@@ -1,0 +1,15 @@
+{
+  "title": "He Cut a Combination Lock in Half #shorts",
+  "voice": 6, "speed": 1.14, "gap": 0.07,
+  "lines": [
+    {"id": "hook", "text": "This guy forgot his locker combination, so he sliced the lock in half."},
+    {"id": "discs", "text": "Inside are three spinning discs, and every disc has one notch."},
+    {"id": "spin", "text": "Spin the dial, and little tabs drag all three discs around."},
+    {"id": "one", "text": "First number parks the first disc."},
+    {"id": "two", "text": "Go back the other way, and the second one parks."},
+    {"id": "three", "text": "Third number? Last disc."},
+    {"id": "line", "text": "Now all three notches line up, the latch drops in, and it pops open."},
+    {"id": "off", "text": "But get one number wrong, and the latch has nowhere to go."},
+    {"id": "end", "text": "Oh, and his combination? It was on his backpack."}
+  ]
+}

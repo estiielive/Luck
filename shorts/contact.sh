@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# contact sheet of stills: bash contact.sh episodes/<name> 0.2,1,2.5,...
+set -e; cd "$(dirname "$0")"; b="$1/build"; rm -f "$b"/still*; node engine/render.mjs "$1" --at "$2"; ffmpeg -loglevel error -y -i "$b/still-%02d.jpg" -vf "scale=300:-1,tile=8x3" -frames:v 1 "$b/sheet.jpg"

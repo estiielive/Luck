@@ -1,0 +1,15 @@
+{
+  "title": "Your Stapler Has a Secret Second Mode #shorts",
+  "voice": 6, "speed": 1.14, "gap": 0.07,
+  "lines": [
+    {"id": "hook", "text": "This guy used a stapler for ten years, and missed its secret mode."},
+    {"id": "strip", "text": "Inside, your staples are all glued together in one long strip."},
+    {"id": "blade", "text": "Slam it down, and a steel blade snaps exactly one off."},
+    {"id": "stab", "text": "The legs stab through the paper, and hit this little metal plate."},
+    {"id": "curl", "text": "Two curved grooves catch them, and curl them inward."},
+    {"id": "spin", "text": "But that plate? It spins."},
+    {"id": "out", "text": "Flip it around, and the legs bend outward instead."},
+    {"id": "pull", "text": "Now it's a temporary staple. It slides right out."},
+    {"id": "end", "text": "Ten years. He's been using his teeth."}
+  ]
+}

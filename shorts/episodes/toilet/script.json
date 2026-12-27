@@ -1,0 +1,15 @@
+{
+  "title": "Why Your Toilet Still Works in a Blackout #shorts",
+  "voice": 6, "speed": 1.14, "gap": 0.07,
+  "lines": [
+    {"id": "hook", "text": "The power just went out, and this guy really has to go."},
+    {"id": "good", "text": "Good news. Your toilet doesn't need electricity. It runs on gravity."},
+    {"id": "flap", "text": "Push the handle, and a rubber flap pops open."},
+    {"id": "dump", "text": "The whole tank slams into the bowl at once."},
+    {"id": "bend", "text": "The water climbs over this hidden bend, and then it gets crazy."},
+    {"id": "siphon", "text": "As it falls, it sucks everything down behind it. That's a siphon."},
+    {"id": "air", "text": "Then air sneaks in, and the siphon snaps. That's the gurgle."},
+    {"id": "fill", "text": "The flap drops, the tank refills, and a float shuts it off."},
+    {"id": "end", "text": "He's saved! Except... there's no toilet paper."}
+  ]
+}

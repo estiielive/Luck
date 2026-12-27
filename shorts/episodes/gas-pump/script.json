@@ -1,0 +1,16 @@
+{
+  "title": "Why the Gas Pump Always Knows When to Stop #shorts",
+  "voice": 6, "speed": 1.14, "gap": 0.07,
+  "lines": [
+    {"id": "hook", "text": "This guy just walked away from a running gas pump."},
+    {"id": "fear", "text": "Gas is blasting into his tank, and nobody's watching it."},
+    {"id": "click", "text": "But right before it overflows... click. It shuts itself off."},
+    {"id": "no", "text": "No camera. No computer. Just a tiny hole in the tip of the nozzle."},
+    {"id": "air", "text": "While gas flows, that hole keeps sucking in air."},
+    {"id": "rise", "text": "But the second the gas rises and covers it, no more air."},
+    {"id": "dia", "text": "So the suction yanks on a rubber diaphragm instead."},
+    {"id": "latch", "text": "That trips a latch, and the valve slams shut."},
+    {"id": "end", "text": "So when it clicks, stop squeezing."},
+    {"id": "joke", "text": "He did not stop squeezing."}
+  ]
+}
