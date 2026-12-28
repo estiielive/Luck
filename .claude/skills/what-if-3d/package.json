@@ -1,0 +1,1 @@
+{"name":"what-if-3d","private":true,"type":"module","version":"1.0.0","description":"Cel-shaded 3D long-form what-if video engine","dependencies":{"@fontsource/dela-gothic-one":"^6.0.0","@fontsource/rubik":"^6.0.0","three":"0.187.0"}}
