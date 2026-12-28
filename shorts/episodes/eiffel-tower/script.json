@@ -1,0 +1,52 @@
+{
+ "title": "The Man Who Sold the Eiffel Tower #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This man sold the Eiffel Tower. He didn't own it. And then, he tried to sell it again."
+  },
+  {
+   "id": "setup",
+   "text": "It's nineteen twenty five. The tower is rusty, it costs a fortune to paint, and it was only supposed to stand for twenty years."
+  },
+  {
+   "id": "idea",
+   "text": "A con man named Victor Lustig reads about that in the newspaper, and gets an idea."
+  },
+  {
+   "id": "fake",
+   "text": "He prints fake government letters, and invites the biggest scrap metal dealers in Paris to a fancy hotel."
+  },
+  {
+   "id": "pitch",
+   "text": "He tells them the city is secretly tearing it down. Seven thousand tons of iron, for whoever pays the most. But, don't tell anyone."
+  },
+  {
+   "id": "mark",
+   "text": "One dealer really wants it. But something feels a little off."
+  },
+  {
+   "id": "bribe",
+   "text": "So Lustig does something genius. He asks for a bribe. And the dealer relaxes. Now this guy sounds like a real government official."
+  },
+  {
+   "id": "run",
+   "text": "He pays up. Lustig grabs the cash, and runs to Austria."
+  },
+  {
+   "id": "wait",
+   "text": "Then he checks the newspaper, every single day. Nothing. The dealer is too embarrassed to tell the police."
+  },
+  {
+   "id": "again",
+   "text": "So Lustig goes back to Paris, and tries it again."
+  },
+  {
+   "id": "end",
+   "text": "This time, the buyer calls the cops, and he barely gets away. Ten years later, they finally caught him, for printing fake money. And the tower? Still not for sale."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "title": "Why Roller Coaster Loops Aren't Round #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This roller coaster has no engine. So how does it make it through a loop?"
+  },
+  {
+   "id": "lift",
+   "text": "First, a chain drags you up the hill. That clicking sound is a metal hook, dropping into teeth, so you can't roll backwards."
+  },
+  {
+   "id": "top",
+   "text": "At the top, the chain lets go. From here on, it's just gravity."
+  },
+  {
+   "id": "energy",
+   "text": "Going down, height turns into speed. Going up, speed turns back into height. But you lose a little every time. That's why the first hill is the tallest."
+  },
+  {
+   "id": "wheels",
+   "text": "And you can't fall off, because every car has three kinds of wheels. On top of the track, on the side, and underneath. It's basically locked on."
+  },
+  {
+   "id": "loop",
+   "text": "Now, look closely at the loop. It isn't a circle. It's a teardrop."
+  },
+  {
+   "id": "circle",
+   "text": "Early loops were perfect circles. They slammed people down so hard, it hurt their necks."
+  },
+  {
+   "id": "tear",
+   "text": "A teardrop is wide at the bottom, so you turn gently. And it's tight at the top, so you whip around before you can fall."
+  },
+  {
+   "id": "seat",
+   "text": "So when you're upside down, the track is actually pushing you into your seat."
+  },
+  {
+   "id": "end",
+   "text": "Which means, even without the bar, you'd probably stay in. But please, keep the bar."
+  }
+ ]
+}

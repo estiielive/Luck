@@ -1,0 +1,44 @@
+{
+ "title": "Why the \"Unsinkable\" Titanic Sank #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "The Titanic was designed to stay afloat, even with a hole in it. So how did one iceberg sink it?"
+  },
+  {
+   "id": "comps",
+   "text": "The bottom of the ship was split into sixteen sections, with steel walls between them. If one flooded, the doors dropped shut, and the rest stayed dry."
+  },
+  {
+   "id": "four",
+   "text": "It could even float with the first four sections full of water. So people called it practically unsinkable."
+  },
+  {
+   "id": "night",
+   "text": "Then, on a freezing night in nineteen twelve, a lookout spots an iceberg. They turn. But it's too late."
+  },
+  {
+   "id": "scrape",
+   "text": "The ice didn't rip one giant hole. It opened a row of thin gaps, all along the side. And now, too many sections were flooding at once."
+  },
+  {
+   "id": "tray",
+   "text": "Here's the real problem. Those steel walls didn't go all the way up. So as the front sank lower, water spilled over the top, into the next section. And then the next. Just like an ice cube tray."
+  },
+  {
+   "id": "boats",
+   "text": "There were about twenty two hundred people on board, and lifeboat seats for only half of them. And that was completely legal."
+  },
+  {
+   "id": "sink",
+   "text": "In less than three hours, the ship was gone. Around fifteen hundred people died."
+  },
+  {
+   "id": "end",
+   "text": "Because of that night, ships now need a lifeboat seat for every single person on board."
+  }
+ ]
+}

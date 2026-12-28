@@ -1,0 +1,48 @@
+{
+ "title": "What an Airbag Does Before You Blink #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This car just hit a wall. And in less time than a blink, something has to catch his face."
+  },
+  {
+   "id": "sensor",
+   "text": "Inside the car, there's a tiny sensor that feels how fast you're slowing down. Slam on the brakes, and it doesn't care. But a crash feels very different."
+  },
+  {
+   "id": "decide",
+   "text": "In about a hundredth of a second, it decides this is real, and sends a signal to the steering wheel."
+  },
+  {
+   "id": "boom",
+   "text": "In there, there's an igniter, and a small pack of solid fuel. It burns almost instantly, and turns into a huge puff of gas."
+  },
+  {
+   "id": "fast",
+   "text": "The bag bursts out, at up to two hundred miles an hour. A blink takes about a tenth of a second. The bag is full in a third of that."
+  },
+  {
+   "id": "holes",
+   "text": "But here's the clever part. When your face gets there, the bag is already leaking, through holes in the back."
+  },
+  {
+   "id": "why",
+   "text": "A hard balloon would just bounce you off. A leaky one lets you sink in, and slows you down gently."
+  },
+  {
+   "id": "belt",
+   "text": "And that's why you still need a seat belt. Without it, you fly forward too early, and hit the bag while it's still exploding."
+  },
+  {
+   "id": "feet",
+   "text": "It's also why you never, ever put your feet on the dashboard."
+  },
+  {
+   "id": "end",
+   "text": "And all of that is over, before you even know you crashed."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "title": "Why the Claw Always Lets Go #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You didn't miss. This claw machine let go on purpose."
+  },
+  {
+   "id": "secret",
+   "text": "Inside the machine, there's a setting that players never see. It decides how hard the claw squeezes."
+  },
+  {
+   "id": "coil",
+   "text": "The claw is closed by an electromagnet. Lots of electricity, and it grips like a fist. Just a little, and it can barely hold a sock."
+  },
+  {
+   "id": "setting",
+   "text": "And on a lot of machines, the owner can choose how often it pays out. Like, one win for every fifteen plays."
+  },
+  {
+   "id": "weak",
+   "text": "So most of the time, the claw grabs the toy, lifts it up, and then goes weak, right before the end. That's why it always feels so close."
+  },
+  {
+   "id": "strong",
+   "text": "But once enough money has gone in, the machine finally turns on full power. And that player goes home with the bear."
+  },
+  {
+   "id": "turn",
+   "text": "They think it was skill. Really, it was just their turn. But you still have to aim. Miss on the lucky turn, and it's wasted."
+  },
+  {
+   "id": "tips",
+   "text": "So here's how to play smarter. Skip the machines that are packed tight. Go for a toy sitting loose on top, close to the hole."
+  },
+  {
+   "id": "end",
+   "text": "Or, just go to the store and buy the bear. It's probably cheaper."
+  }
+ ]
+}

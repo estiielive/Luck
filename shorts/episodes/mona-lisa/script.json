@@ -1,0 +1,48 @@
+{
+ "title": "He Stole the Mona Lisa Under His Coat #shorts",
+ "voice": 11,
+ "speed": 0.98,
+ "gap": 0.26,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This man is stealing the Mona Lisa. His whole plan is to put it under his coat, and walk out."
+  },
+  {
+   "id": "before",
+   "text": "It's nineteen eleven. Art lovers know the painting, but most people have never even heard of it."
+  },
+  {
+   "id": "worker",
+   "text": "Vincenzo Peruggia used to work at the museum. He even helped build the glass case around it."
+  },
+  {
+   "id": "monday",
+   "text": "So on a Monday, when the museum is closed, he puts on a white work coat, takes the painting off the wall, and slips it out of the frame."
+  },
+  {
+   "id": "door",
+   "text": "On the way out, he gets stuck at a locked door. And a plumber, who thinks he works there, opens it for him."
+  },
+  {
+   "id": "notice",
+   "text": "Here's the crazy part. Nobody notices until the next day. The guards figured someone had taken it to be photographed."
+  },
+  {
+   "id": "empty",
+   "text": "Now it's on the front page, all over the world. Thousands of people line up, just to stare at an empty wall."
+  },
+  {
+   "id": "cops",
+   "text": "Police even question Pablo Picasso. And they talk to Peruggia too, while the painting is hidden in his room, in a wooden trunk."
+  },
+  {
+   "id": "caught",
+   "text": "Two years later, he tries to sell it to an art dealer in Italy, and gets arrested."
+  },
+  {
+   "id": "end",
+   "text": "He spent less than a year in jail. And the painting went home, as the most famous painting on Earth."
+  }
+ ]
+}
