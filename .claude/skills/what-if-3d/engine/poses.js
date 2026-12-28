@@ -13,7 +13,8 @@ export const REST = {
   lfx: .13, lfy: 0, lfz: 0, lfp: 0, rfx: .13, rfy: 0, rfz: 0, rfp: 0, toe: .22,
   knee: .15,
   // face
-  open: 1, lookX: 0, lookY: 0, browT: 0, browY: 0, mouth: .12, wide: .5, smile: .25, teeth: 0, sweat: 0, blush: 0, dizzy: 0, dead: 0,
+  open: 1, lookX: 0, lookY: 0, browT: 0, browY: 0, mouth: .12, wide: .5, smile: .25, teeth: 0, sweat: 0, blush: 0, dizzy: 0, dead: 0, tear: 0, glow: 0,
+  aimL: 0, aimR: 0, aimLF: 0, aimRF: 0, fistL: 1, fistR: 1, footL: 1, footR: 1,
 };
 const P = o => ({ ...REST, ...o });
 
@@ -24,7 +25,8 @@ export const FACES = {
   scream: { open: 1.4, browT: -.6, browY: .5, mouth: 1, wide: .8, teeth: 1, smile: -.1, sweat: 1 },
   strain: { open: .55, browT: .9, browY: -.2, mouth: .45, wide: .9, teeth: 1, smile: -.3, sweat: 1, blush: 1 },
   angry: { open: .8, browT: 1, browY: -.2, mouth: .1, smile: -.7 }, tired: { open: .4, browT: -.35, smile: -.4 },
-  think: { lookX: .5, lookY: .6, browT: .2, browY: .2, smile: -.2, wide: .3 }, out: { dead: 1, mouth: .4, smile: -.2 }, dizzy: { dizzy: 1, mouth: .4, wide: .6, smile: -.4 },
+  think: { lookX: .5, lookY: .6, browT: .2, browY: .2, smile: -.2, wide: .3 }, out: { dead: 1, mouth: .4, smile: -.2 }, sad: { browT: -.9, browY: .15, open: .75, smile: -.8, mouth: .08, lookY: -.3 }, cry: { browT: -1, browY: .2, open: .6, smile: -.8, mouth: .3, wide: .7, tear: 1 }, gentle: { browT: -.45, browY: .15, open: .8, smile: .5, mouth: .12, tear: .6 }, cold: { open: .55, browT: .55, browY: -.15, smile: -.35, mouth: .06, wide: .4 }, rage: { open: 1, browT: 1, browY: -.2, mouth: .85, wide: .9, teeth: 1, smile: -.3 }, hollow: { open: 1.25, browT: -.6, browY: .35, smile: -.35, mouth: .22, wide: .35 },
+  dizzy: { dizzy: 1, mouth: .4, wide: .6, smile: -.4 },
 };
 
 export const POSES = {
@@ -67,6 +69,11 @@ export const POSES = {
   // flat on the back, head toward -z
   lie: t => P({ pitch: -Math.PI / 2, by: .16, bz: .8, hipY: .84, lhx: .34, lhy: -.38, lhz: -.05, rhx: .34, rhy: -.38, rhz: -.05, lex: 1, rex: 1, lez: -.1, rez: -.1, lfx: .24, rfx: .24, lfp: .7, rfp: .7, lcurl: .1, rcurl: .1 }),
   lie_front: t => P({ pitch: Math.PI / 2, by: .16, bz: -.8, hipY: .84, lhx: .3, lhy: .22, lhz: .02, rhx: .3, rhy: .22, rhz: .02, lex: 1, rex: 1, lez: -.1, rez: -.1, lfx: .22, rfx: .22, lfp: .9, rfp: .9, headPitch: -.35, lcurl: .1, rcurl: .1 }),
+  hold_baby: t => P({ lhx: -.16, lhy: -.22, lhz: .34, rhx: -.12, rhy: -.3, rhz: .34, ley: -1, rey: -1, lex: .7, rex: .7, lcurl: .1, rcurl: .1, headPitch: .38, lean: .06, side: Math.sin(t * 1.4) * .04 }),
+  slump: t => P({ hipY: .43, hipZ: -.02, lean: .5 + Math.sin(t * 2.4) * .02, headPitch: .35, lfz: -.12, lfx: .16, lfp: 1.3, lfy: .05, rfz: -.12, rfx: .16, rfp: 1.3, rfy: .05, lhx: .06, lhy: -.6, lhz: .12, rhx: .06, rhy: -.6, rhz: .12, lcurl: .15, rcurl: .15 }),
+  reach: t => P({ rhx: .02, rhy: .06, rhz: .62, rcurl: .05, rroll: 1.2, rey: -1, lhx: .1, lhy: -.5, lhz: .1, lean: .16, lfz: .16, rfz: -.14 }),
+  hands: t => P({ lhx: -.06, lhy: -.12, lhz: .38, rhx: -.06, rhy: -.12, rhz: .38, ley: -1, rey: -1, lcurl: .15, rcurl: .15, lroll: 1.5, rroll: 1.5, headPitch: .45, lean: .08 }),
+  stand: t => P({ lfx: .2, rfx: .2, lhx: .16, lhy: -.55, lhz: .04, rhx: .16, rhy: -.55, rhz: .04, lcurl: 1, rcurl: 1, lex: 1, rex: 1, lean: .02 + Math.sin(t * 2) * .008, headPitch: .06 }),
   float: t => P({ pitch: wob(t * .5) * .5, roll: wob(t * .4, 3) * .5, hipY: .8, lfz: .16, lfy: .12, rfz: -.1, rfy: .06, lfp: .7, rfp: .7, lhx: .46, lhy: .1 + wob(t, 1) * .12, lhz: .1, rhx: .46, rhy: -.02 + wob(t, 7) * .12, rhz: .12, lcurl: .1, rcurl: .1, lex: 1, rex: 1 }),
 };
 

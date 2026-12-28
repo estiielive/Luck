@@ -8,7 +8,7 @@ B = f'{ep}/build'; os.makedirs(f'{B}/vo', exist_ok=True); D = json.load(open(f'{
 voice = arg('--voice', D['voice'].get('name', 'am_michael')); speed = float(arg('--speed', D['voice'].get('speed', 1.08)))
 C = os.environ.get('WHATIF_MODELS', os.path.expanduser('~/.cache/what-if-3d')); os.makedirs(C, exist_ok=True)
 kok = wh = None
-def tts(text):
+def tts(text, voice, speed):
     global kok
     if kok is None:
         from kokoro_onnx import Kokoro
@@ -50,14 +50,15 @@ def align(a, words, dur):
         else: i += 1
     return out
 T = {}
-for id, spoken, say in D['lines']:
+for id, spoken, say, *who in D['lines']:
+    vn = (who[0] if who else None) or voice; vs = float((who[1] if len(who) > 1 else None) or speed)
     own = next((f'{ep}/vo/{id}.{x}' for x in ('wav', 'mp3', 'm4a') if os.path.exists(f'{ep}/vo/{id}.{x}')), None); w = f'{B}/vo/{id}.wav'
-    key = hashlib.md5((f'{own}{os.path.getmtime(own)}' if own else f'{spoken}{voice}{speed}').encode() + say.encode()).hexdigest(); j = f'{B}/vo/{id}.json'
+    key = hashlib.md5((f'{own}{os.path.getmtime(own)}' if own else f'{spoken}{vn}{vs}').encode() + say.encode()).hexdigest(); j = f'{B}/vo/{id}.json'
     if os.path.exists(j) and os.path.exists(w) and json.load(open(j))['key'] == key: T[id] = json.load(open(j)); continue
     if own: a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', own, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
-    else: a = tts(spoken)
+    else: a = tts(spoken, vn, vs)
     a = trim(np.array(a)); a = a / max(1e-6, np.abs(a).max()) * .85; sf.write(w, a, SR); dur = len(a) / SR; words = say.split(); al = align(a, words, dur)
     n = SR // 24; amp = [float(np.sqrt(np.mean(a[i:i + n] ** 2))) for i in range(0, len(a), n)]; mx = max(amp) or 1
     T[id] = dict(key=key, dur=dur, words=[dict(w=x, s=round(s, 3), e=round(e, 3)) for x, (s, e) in zip(words, al)], amp=[round(min(1, x / mx * 1.2), 2) for x in amp]); json.dump(T[id], open(j, 'w'))
-    print(f'{id:14s} {dur:5.2f}s  {"your recording" if own else voice}')
+    print(f'{id:14s} {dur:5.2f}s  {"your recording" if own else vn}')
 json.dump(T, open(f'{B}/timing.json', 'w')); print(f'Voice total {sum(x["dur"] for x in T.values()):.1f}s')

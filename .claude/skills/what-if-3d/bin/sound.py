@@ -38,6 +38,8 @@ SFX = dict(boom=boom, thud=thud, debris=debris, crack=crack, heart=heart,
     riser=lambda: (sweepnoise(1.6, 300, 5000, lambda u: u ** 2.2)[:len(T(1.6))] * .8 + sw(110 * 2 ** (T(1.6) / 1.6 * 2)) * (T(1.6) / 1.6) ** 2 * .25), rumble=lambda: bp(ns(2.6), None, 110, 4) * np.sin(np.pi * np.linspace(0, 1, int(2.6 * SR))) ** .6 * 5,
     ding=lambda: sum(np.sin(2 * np.pi * f * T(1.1)) * E(T(1.1), k) * g for f, k, g in ((1318, 4, .3), (2637, 6, .15), (3951, 9, .08))), jump=lambda: sw(260 + 460 * T(.22) / .22) * .35 * (1 - T(.22) / .22), step=lambda: bp(ns(.12), 120, 900) * E(T(.12), 42) * .8,
     creak=lambda: np.tanh(sw(95 + 40 * np.sin(T(.9) * 7) + 18 * np.sin(T(.9) * 61)) * 3) * bp(ns(.9), None, 60) * 1.4, wind=lambda: sweepnoise(2.4, 350, 700, lambda u: np.sin(np.pi * u)) * .5, tick=lambda: bp(ns(.03), 2500, 7000) * E(T(.03), 160) * .9, sting=lambda: np.tanh(sum(sw(np.full(len(T(1.6)), f)) for f in (55, 82.4, 110, 116.5)) * E(T(1.6), 1.8) * .5) * .7)
+SAGA = C.get('score') == 'saga'
+if SAGA: import saga; SFX.update(saga.SFX)
 def load(p):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; return np.frombuffer(r, np.float32).reshape(-1, 2).copy()
 ir = np.stack([bp(ns(.9), 250, 6000) * E(T(.9), 6.5) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0))
@@ -45,13 +47,19 @@ def level(x):  # even out a voice clip: slow compressor, then a fixed loudness
     m = np.abs(x).max(1); h = SR // 100; e = np.repeat([m[i:i + h].max() for i in range(0, len(m), h)], h)[:len(m)]; e = fftconvolve(e, np.hanning(SR // 12) / (SR / 24), 'same').clip(1e-3)
     x = bp(x.T, 85, None).T * (np.minimum(1, (.16 / e)) ** .6)[:, None]; loud = m > .05; r = np.sqrt((x[loud] ** 2).mean()) if loud.any() else 1
     return np.tanh(x * .2 / max(r, 1e-4) * 1.0)
+def voicefx(x, kind):
+    if kind == 'monster':  # how the lens makes people sound: lower, doubled, dirty. Same length as the real line
+        f = lambda k: (lambda r: np.frombuffer(r, np.float32).reshape(-1, 2))(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.4f}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout); a, b = f(.76), f(.6); n = min(len(a), len(b), len(x)); t = np.arange(n) / SR; y = a[:n] * .75 + b[:n] * .5 + x[:n] * .16; y = np.tanh(y * (1 + .22 * np.sin(2 * np.pi * 43 * t))[:, None] * 1.7) * .72; return bp(y.T, None, 6500).T
+    if kind == 'radio': y = np.tanh(bp(x.T, 380, 3300).T * 2.2) * .62; return y + np.stack([bp(ns(len(x) / SR + .01), 1500, 4000)[:len(x)]] * 2, 1) * .012
+    if kind == 'far': d = np.zeros_like(x); [d.__setitem__(slice(k, None), d[k:] + x[:-k] * g) for k, g in ((4200, .5), (9100, .33), (15800, .2))]; return bp(x.T, None, 2600).T * .8 + d * .8
+    return x
 vo = np.zeros((N, 2)); fx = np.zeros((N, 2)); cache = {}
 def put(buf, x, t, g=1.):
     i = int(t * SR); x = x if x.ndim == 2 else np.stack([x, x], 1); n = min(len(x), N - i)
     if i >= 0 and n > 0: buf[i:i + n] += x[:n] * g
 for s in C['shots']:
     p = f'{B}/vo/{s["id"]}.wav'
-    if os.path.exists(p) and s['id'] in json.load(open(f'{B}/timing.json')): put(vo, level(load(p)), s['start'] + s['pre'])
+    if os.path.exists(p) and s['id'] in json.load(open(f'{B}/timing.json')): put(vo, voicefx(level(load(p)), s.get('fx')), s['start'] + s['pre'])
 for t, name, g in C['cues']:
     if name not in cache:
         own = next((f'{ep}/sfx/{name}.{e}' for e in ('wav', 'mp3') if os.path.exists(f'{ep}/sfx/{name}.{e}')), None)
@@ -78,9 +86,34 @@ def score():
     return m
 own = next((f'{ep}/music.{e}' for e in ('mp3', 'wav', 'm4a') if os.path.exists(f'{ep}/music.{e}')), None)
 if own: x = load(own); mus = np.concatenate([x] * int(np.ceil(N / len(x))))[:N] * .32
+elif SAGA: mus = saga.score(C, N) * .62
 else: mus = score()
 mus *= np.minimum(1, (C['dur'] - np.arange(N) / SR) / 1.5).clip(0)[:, None]
 # duck music under the voice, and under big hits
 a = np.abs(vo).max(1); h = SR // 50; e = np.repeat([a[i:i + h].max() for i in range(0, N, h)], h)[:N]; duck = 1 - .62 * np.clip(fftconvolve(e, np.hanning(SR // 3) / (SR / 6), 'same') * 3, 0, 1)
-mix = vo * .95 + fx * (1 - .25 * np.clip(e * 2, 0, 1))[:, None] + mus * .62 * duck[:, None]; mix = np.tanh(mix * 1.15) ; mix *= .89 / np.abs(mix).max()
-sf.write(f'{B}/mix_raw.wav', mix, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{B}/mix_raw.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), f'{B}/mix.wav'], check=True); os.remove(f'{B}/mix_raw.wav'); print('Mixed', f'{B}/mix.wav')
+amb = np.zeros((N, 2))
+if SAGA:
+    i = 0; S = C['shots']
+    while i < len(S):  # neighbouring shots with the same ambience share one take
+        j = i
+        while j + 1 < len(S) and S[j + 1].get('amb') == S[i].get('amb'): j += 1
+        if S[i].get('amb'): put(amb, saga.ambience(S[i]['amb'], S[j]['start'] + S[j]['dur'] - S[i]['start']), S[i]['start'])
+        i = j + 1
+    hush = np.ones(N); r = int(.03 * SR)  # the world goes silent while a big hit is frozen
+    for s in S:
+        for a, d in s.get('hush', []): i, j = int((a + .06) * SR), int((a + d) * SR); hush[i:j] = np.minimum(hush[i:j], .1)
+    hush = fftconvolve(hush, np.ones(r) / r, 'same'); mus *= hush[:, None]; amb *= hush[:, None]
+    tail = np.ones(N)  # and the hit's own tail drops away, so the release lands harder
+    for s in S:
+        for a, d in s.get('hush', []): i, j = int((a + .16) * SR), int((a + d - 1 / 24) * SR); tail[i:j] = np.minimum(tail[i:j], .2)
+    fx *= fftconvolve(tail, np.ones(r) / r, 'same')[:, None]
+    mus *= (1 - .55 * np.clip(fftconvolve(e, np.hanning(SR // 3) / (SR / 6), 'same') * 3, 0, 1))[:, None]; fx *= (1 - .5 * np.clip(e * 3, 0, 1))[:, None]; vo *= 1.12
+fx += amb
+mix = vo * .95 + fx * (1 - .25 * np.clip(e * 2, 0, 1))[:, None] + mus * .62 * duck[:, None]; mix = np.tanh(mix * 1.15) ; mix *= (np.minimum(1, (C['dur'] - np.arange(N) / SR) / .5).clip(0))[:, None]; mix *= .89 / np.abs(mix).max()
+sf.write(f'{B}/mix_raw.wav', mix, SR); LIM = 'aresample=192000,alimiter=limit=0.8:level=false,aresample=48000'
+if SAGA:  # one fixed gain keeps the quiet scenes quiet and the hits big
+    import re; g = 0
+    for _ in range(3): g += -14 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', f'{B}/mix_raw.wav', '-af', f'volume={g}dB,{LIM},ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
+    AF = f'volume={g:.2f}dB,{LIM}'
+else: AF = 'loudnorm=I=-14:TP=-1.5:LRA=11'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{B}/mix_raw.wav', '-af', AF, '-ar', str(SR), f'{B}/mix.wav'], check=True); os.remove(f'{B}/mix_raw.wav'); print('Mixed', f'{B}/mix.wav')

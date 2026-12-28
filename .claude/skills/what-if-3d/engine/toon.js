@@ -13,15 +13,15 @@ const ramp = (() => {
 export const col = c => new THREE.Color(c);
 
 export function toon(color, o = {}) {
-  const { rim = 0.22, ...rest } = o;
+  const { rim = 0.22, rimC = null, ...rest } = o, rc = rimC && col(rimC).multiplyScalar(1.15);
   const m = new THREE.MeshToonMaterial({ color, gradientMap: ramp, ...rest });
   m.onBeforeCompile = s => {
     s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `
       float rimF = 1.0 - saturate(dot(normalize(vViewPosition), normal));
-      outgoingLight += diffuseColor.rgb * step(0.72, rimF) * step(0.1, normal.y + normal.x * .4) * ${rim.toFixed(3)};
+      outgoingLight += diffuseColor.rgb * step(0.72, rimF) * step(0.1, normal.y + normal.x * .4) * ${rim.toFixed(3)};${rc ? `\n      outgoingLight = mix(outgoingLight, vec3(${rc.r.toFixed(3)},${rc.g.toFixed(3)},${rc.b.toFixed(3)}), smoothstep(.56,.62,rimF) * (.35 + .65 * step(-.1, normal.y + abs(normal.x) * .6)));` : ''}
       #include <opaque_fragment>`);
   };
-  m.customProgramCacheKey = () => 'toon' + rim;
+  m.customProgramCacheKey = () => 'toon' + rim + (rimC || '');
   return m;
 }
 

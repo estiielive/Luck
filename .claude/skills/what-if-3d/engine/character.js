@@ -17,7 +17,7 @@ export const DEFAULT = {
   name: 'Host', head: 'ball', build: 'athletic', height: 1, headSize: 1,
   skin: '#f7f5ef', hair: 'none', hairColor: '#17131a', facialHair: 'none', eyes: 'dot', eyeColor: '#4a2c1a',
   top: 'tee', topColor: '#ff5a36', underColor: '#f4f1ea', bottom: 'pants', bottomColor: '#24304f', shoeColor: '#f4f1ea', soleColor: '#c9c3b8',
-  extras: [], extraColor: '#8c1f3a', chestText: '',
+  extras: [], extraColor: '#8c1f3a', chestText: '', glowColor: '', rimColor: '',
 };
 export const PRESETS = {
   classic: { name: 'Classic', topColor: '#ff5a36' },
@@ -156,7 +156,7 @@ function hairCap(hg, { front = .42, side = -.1, back = -.45, thick = .07, top = 
 const tuft = (r, l) => { const c = new THREE.ConeGeometry(r, l, 12, 5); c.translate(0, l / 2, 0); const p = c.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) - (p.getY(i) / l) ** 2 * l * .28); c.computeVertexNormals(); return c; };
 
 function buildHair(cfg, hg) {
-  const G = new THREE.Group(), m = toon(cfg.hairColor, { rim: .35 }), add = (geo, x = 0, y = 0, z = 0, o) => { const q = mesh(geo, m, { ink: 2.8, ...o }); q.position.set(x, y, z); G.add(q); return q; };
+  const G = new THREE.Group(), m = toon(cfg.hairColor, { rim: .35, ...(cfg.rimColor ? { rimC: cfg.rimColor } : {}) }), add = (geo, x = 0, y = 0, z = 0, o) => { const q = mesh(geo, m, { ink: 2.8, ...o }); q.position.set(x, y, z); G.add(q); return q; };
   const S = (r, d = 18) => new THREE.SphereGeometry(r, d, d), R = rng(7), H = cfg.hair;
   const scatter = (n, r, size, ok) => { // even points over the sphere
     for (let i = 0; i < n; i++) { const y = 1 - (i + .5) / n * 2, a = i * 2.39996, q = Math.sqrt(1 - y * y), v = V(Math.cos(a) * q, y, Math.sin(a) * q); if (!ok(v)) continue; const s = size * (.85 + R() * .35); add(S(s, 12), v.x * r * .92, v.y * r, v.z * r); }
@@ -222,6 +222,8 @@ export function drawFace(c, cfg, p) {
     const by = eyeY - (human ? .27 : .25) - p.browY * .1 - (p.open - 1) * .08, t = p.browT * .09;
     c.strokeStyle = cfg.hair === 'none' && cfg.head === 'ball' ? ink : hc; c.lineWidth = human ? .062 : .042; c.beginPath(); c.moveTo(x - s * .12, by + t); c.quadraticCurveTo(x + s * .03, by - .045 - Math.abs(t) * .2, x + s * .14, by + .02 - t * .8); c.stroke();
   }
+  if (p.glow > .05) { const gc = cfg.glowColor || '#ff2a3a'; for (const s of [-1, 1]) { const x = s * ex; c.save(); c.globalAlpha = p.glow; const g = c.createRadialGradient(x, eyeY, .02, x, eyeY, .34); g.addColorStop(0, gc); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - .36, eyeY - .36, .72, .72); c.beginPath(); c.moveTo(x - s * .15, eyeY + .05); c.quadraticCurveTo(x, eyeY - .11 * Math.max(.3, p.open), x + s * .17, eyeY - .1 * Math.max(.3, p.open)); c.quadraticCurveTo(x + s * .06, eyeY + .11, x - s * .15, eyeY + .05); c.fillStyle = gc; c.fill(); c.beginPath(); c.ellipse(x, eyeY - .005, .06, .035, 0, 0, TAU); c.fillStyle = '#fff'; c.fill(); c.restore(); } }
+  if (p.tear > .02) for (const s of [-1, 1]) { c.save(); c.globalAlpha = Math.min(1, p.tear * 1.2); c.strokeStyle = '#8fdcff'; c.lineWidth = .05; c.beginPath(); c.moveTo(s * (ex + .05), eyeY + .11); c.quadraticCurveTo(s * (ex + .1), eyeY + .28, s * (ex + .07), eyeY + .12 + .42 * p.tear); c.stroke(); c.fillStyle = '#dff6ff'; c.beginPath(); c.arc(s * (ex + .07), eyeY + .14 + .42 * p.tear, .042, 0, TAU); c.fill(); c.restore(); }
   // mouth
   const h = p.mouth * .23, sm = p.smile * .11;
   c.lineWidth = .036; c.strokeStyle = ink;
@@ -239,7 +241,7 @@ export function buildCharacter(config = {}) {
   const cfg = { ...DEFAULT, ...config }; cfg.extras = cfg.extras || [];
   const has = x => cfg.extras.includes(x), B = BUILD[cfg.build] || BUILD.athletic;
   const group = new THREE.Group(), body = new THREE.Group(); group.add(body); group.scale.setScalar(cfg.height);
-  const skin = toon(cfg.skin), top = toon(cfg.topColor), bot = toon(cfg.bottomColor), under = toon(cfg.underColor), xm = toon(cfg.extraColor), shoe = toon(cfg.shoeColor), sole = toon(cfg.soleColor), dark = toon('#23222b');
+  const RC = cfg.rimColor ? { rimC: cfg.rimColor } : {}, skin = toon(cfg.skin, RC), top = toon(cfg.topColor, RC), bot = toon(cfg.bottomColor, RC), under = toon(cfg.underColor, RC), xm = toon(cfg.extraColor), shoe = toon(cfg.shoeColor, RC), sole = toon(cfg.soleColor), dark = toon('#23222b');
   const TL = .46, R = (cfg.head === 'human' ? .235 : .27) * cfg.headSize;
   const bare = cfg.top === 'shirtless', tank = cfg.top === 'tank', long = ['longsleeve', 'hoodie', 'jacket', 'suit'].includes(cfg.top), bulky = ['hoodie', 'jacket'].includes(cfg.top) ? 1.13 : cfg.top === 'suit' ? 1.07 : 1.03;
 
@@ -308,12 +310,14 @@ export function buildCharacter(config = {}) {
   if (has('earrings')) for (const s of [-1, 1]) { const e = mesh(new THREE.OctahedronGeometry(.07), toon('#eaf6ff', { rim: 1 }), { ink: 1.8, hard: true }); e.position.set(s * (cfg.head === 'human' ? .99 : 1), -.24, .02); skull.add(e); }
   if (has('headphones')) { const b = mesh(new THREE.TorusGeometry(1.1, .06, 10, 40, Math.PI), xm); b.position.y = .05; b.scale.x = wideX * .98; skull.add(b); for (const s of [-1, 1]) { const c = mesh(new THREE.CylinderGeometry(.27, .3, .2, 24), xm); c.rotation.z = Math.PI / 2; c.position.set(s * wideX * 1.06, 0, 0); skull.add(c); } }
 
+  let lens = null; if (has('lens')) { // the facility's eyepiece, over the left eye
+    lens = new THREE.Group(); lens.add(mesh(new THREE.TorusGeometry(.25, .05, 10, 32), '#39424f', { ink: 2.2 })); const g = new THREE.Mesh(new THREE.CircleGeometry(.235, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color('#38d6ff').multiplyScalar(1.5) })); g.position.z = .01; lens.add(g); const d = new THREE.Mesh(new THREE.RingGeometry(.09, .125, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color('#eaffff').multiplyScalar(2.2) })); d.position.z = .02; lens.add(d); const a = mesh(new THREE.BoxGeometry(.5, .1, .06), '#39424f', { hard: true, ink: 2 }); a.position.set(.42, .02, -.2); a.rotation.y = .75; lens.add(a); lens.position.set(.31, .0, .99); lens.rotation.y = .3; lens.glass = g; skull.add(lens); }
   // ---- posing
   const qP = Q(), qC = Q(), qH = Q(), e = new THREE.Euler(), A = V(), J = V(), I = Q(), DOWN = V(0, -1, 0);
-  const rig = { group, body, head, chest, hands, feet, cfg, R, last: null };
+  const rig = { group, body, head, chest, hands, feet, cfg, R, last: null, lens, skull };
   rig.pose = (p, t = 0) => {
-    p = { ...REST, ...p }; rig.last = p;
-    group.position.set(p.x, p.y, p.z); body.position.set(0, p.by, p.bz); group.rotation.set(0, p.yaw, 0); body.rotation.set(p.pitch, 0, p.roll, 'XYZ'); body.scale.set(p.sx, p.sy, p.sx);
+    p = { ...REST, ...p }; const lite = rig.lite; if (!lite) rig.last = p;
+    group.position.set(p.x, p.y, p.z); body.position.set(0, p.by, p.bz); group.rotation.set(0, p.yaw, 0); body.rotation.set(p.pitch, 0, p.roll, 'XYZ'); body.scale.set(p.sx, p.sy, p.sx); const aimAt = () => { body.updateWorldMatrix(true, false); return body.worldToLocal(rig.aim.clone()); };
     const P0 = V(p.hipX, p.hipY, p.hipZ); qP.setFromEuler(e.set(p.hipPitch + p.lean * .35, p.twist * .3, p.side * .3, 'YXZ')); qC.setFromEuler(e.set(p.lean, p.twist, p.side, 'YXZ'));
     const mid = V(0, TL * .5, 0).applyQuaternion(qP).add(P0), C = V(0, TL * .5, 0).applyQuaternion(qC).add(mid);
     const spine = (s, o) => { // s from -.2 (crotch) to 1.12 (neck)
@@ -321,29 +325,29 @@ export function buildCharacter(config = {}) {
       if (s < 0) o.p.set(0, s * TL, 0).applyQuaternion(qP).add(P0); else if (s > 1) o.p.set(0, (s - 1) * TL, 0).applyQuaternion(qC).add(C); else { const u = 1 - s; o.p.set(0, 0, 0).addScaledVector(P0, u * u).addScaledVector(mid, 2 * u * s).addScaledVector(C, s * s); }
       const k = (s + .2) / 1.32; o.rx = prof(wd, k); o.rz = prof(dp, k);
     };
-    torsoSkin.update((u, o) => { spine(lerp(.05, 1.12, u), o); });
-    hips.update((u, o) => { const s = lerp(-.2, .2, u); spine(s, o); const k = u < .2 ? Math.sqrt(1 - (1 - u / .2) ** 2 * .7) : 1; o.rx = (o.rx + .016) * k; o.rz = (o.rz + .014) * k; });
-    shirt?.update((u, o) => { const s = lerp(.1, tank ? .86 : 1.09, u); spine(s, o); o.rx = o.rx * bulky + .014; o.rz = o.rz * bulky + .014; });
-    sash?.update((u, o) => { spine(lerp(.09, has('sash') ? .23 : .17, u), o); const k = .026 + .008 * Math.sin(u * Math.PI); o.rx = o.rx * bulky + k; o.rz = o.rz * bulky + k; });
+    if (!lite) torsoSkin.update((u, o) => { spine(lerp(.05, 1.12, u), o); });
+    if (!lite) hips.update((u, o) => { const s = lerp(-.2, .2, u); spine(s, o); const k = u < .2 ? Math.sqrt(1 - (1 - u / .2) ** 2 * .7) : 1; o.rx = (o.rx + .016) * k; o.rz = (o.rz + .014) * k; });
+    if (!lite) shirt?.update((u, o) => { const s = lerp(.1, tank ? .86 : 1.09, u); spine(s, o); o.rx = o.rx * bulky + .014; o.rz = o.rz * bulky + .014; });
+    if (!lite) sash?.update((u, o) => { spine(lerp(.09, has('sash') ? .23 : .17, u), o); const k = .026 + .008 * Math.sin(u * Math.PI); o.rx = o.rx * bulky + k; o.rz = o.rz * bulky + k; });
     chest.quaternion.copy(qC); chest.position.copy(V(0, -TL, 0).applyQuaternion(qC).add(C));
-    if (cape) { const g = cape.geometry.attributes.position; for (let i = 0; i < g.count; i++) { const v = (.475 - g.getY(i)); if (cape.geometry.userData.b === undefined) cape.geometry.userData.b = Array.from({ length: g.count }, (_, j) => [g.getX(j), g.getY(j) - .475]); const [bx, by] = cape.geometry.userData.b[i], d = -by; g.setXYZ(i, bx * (1 + d * .5), by * (1 - .05 * d), -d * .16 - Math.sin(d * 6 - t * 5 + bx * 6) * .05 * d - Math.abs(p.lean) * d * .3); } g.needsUpdate = true; cape.geometry.computeVertexNormals(); }
+    if (cape && !lite) { const g = cape.geometry.attributes.position; for (let i = 0; i < g.count; i++) { const v = (.475 - g.getY(i)); if (cape.geometry.userData.b === undefined) cape.geometry.userData.b = Array.from({ length: g.count }, (_, j) => [g.getX(j), g.getY(j) - .475]); const [bx, by] = cape.geometry.userData.b[i], d = -by; g.setXYZ(i, bx * (1 + d * .5), by * (1 - .05 * d), -d * .16 - Math.sin(d * 6 - t * 5 + bx * 6) * .05 * d - Math.abs(p.lean) * d * .3); } g.needsUpdate = true; cape.geometry.computeVertexNormals(); }
     // arms
     const fwd = V(0, 0, 1).applyQuaternion(qC);
     [1, -1].forEach((s, i) => {
       const k = i ? 'r' : 'l', S = V(s * B.sh, TL * .37, 0).applyQuaternion(qC).add(mid);
-      const T1 = V(s * p[k + 'hx'], p[k + 'hy'], p[k + 'hz']).applyQuaternion(qC).add(S), T2 = V(s * p[k + 'hx'], p[k + 'hy'], p[k + 'hz']), T = T1.lerp(T2, p.handW);
-      const pole = V(s * p[k + 'ex'], p[k + 'ey'], p[k + 'ez']).applyQuaternion(qC), E = ik(S, T, .3, .29, pole, J); arms[i](S, J, E, fwd);
-      const d = E.clone().sub(J).normalize().applyQuaternion(qC.clone().invert()), h = hands[i]; h.quaternion.copy(qC).multiply(I.setFromUnitVectors(DOWN, d)); h.quaternion.multiply(I.setFromAxisAngle(V(0, 1, 0), -s * p[k + 'roll'])); h.position.copy(E); h.curl(p[k + 'curl'], p[k + 'point']);
+      const T1 = V(s * p[k + 'hx'], p[k + 'hy'], p[k + 'hz']).applyQuaternion(qC).add(S), T2 = V(s * p[k + 'hx'], p[k + 'hy'], p[k + 'hz']), T = T1.lerp(T2, p.handW); const am = i ? p.aimR : p.aimL; if (am > 0 && rig.aim) T.lerp(aimAt(), am);
+      const pole = V(s * p[k + 'ex'], p[k + 'ey'], p[k + 'ez']).applyQuaternion(qC), E = ik(S, T, .3, .29, pole, J); if (!lite) arms[i](S, J, E, fwd);
+      const d = E.clone().sub(J).normalize().applyQuaternion(qC.clone().invert()), h = hands[i]; h.quaternion.copy(qC).multiply(I.setFromUnitVectors(DOWN, d)); h.quaternion.multiply(I.setFromAxisAngle(V(0, 1, 0), -s * p[k + 'roll'])); h.position.copy(E); if (!lite) { h.curl(p[k + 'curl'], p[k + 'point']); const fs = (i ? p.fistR : p.fistL) || 1; h.scale.set(handScale * s * fs, handScale * fs, handScale * fs); }
     });
     // legs
     [1, -1].forEach((s, i) => {
-      const k = i ? 'r' : 'l', S = V(s * B.w[0] * .55, -.03, 0).applyQuaternion(qP).add(P0), T = V(s * p[k + 'fx'], .09 + p[k + 'fy'], p[k + 'fz']);
-      const E = ik(S, T, .41, .37, V(s * p.knee, .1, 1), A); legs[i](S, A, E, V(0, 0, 1)); feet[i].position.copy(E); feet[i].rotation.set(p[k + 'fp'], s * p.toe, 0, 'YXZ');
+      const k = i ? 'r' : 'l', S = V(s * B.w[0] * .55, -.03, 0).applyQuaternion(qP).add(P0), T = V(s * p[k + 'fx'], .09 + p[k + 'fy'], p[k + 'fz']); const am = i ? p.aimRF : p.aimLF; if (am > 0 && rig.aim) T.lerp(aimAt(), am);
+      const E = ik(S, T, .41, .37, V(s * p.knee, .1, 1), A); if (!lite) legs[i](S, A, E, V(0, 0, 1)); feet[i].position.copy(E); feet[i].scale.setScalar((i ? p.footR : p.footL) || 1); feet[i].rotation.set(p[k + 'fp'], s * p.toe, 0, 'YXZ');
     });
     // head
     const N = V(0, TL * .5 + .015, 0).applyQuaternion(qC).add(mid); qH.copy(qC).slerp(I.identity(), .35).multiply(I.setFromEuler(e.set(p.headPitch, p.headYaw, p.headRoll, 'YXZ')));
     head.quaternion.copy(qH); head.position.copy(N).add(V(0, .055 + p.headUp, 0).applyQuaternion(qC)); skull.position.set(0, R * .86, .012);
-    const hb = V(0, R * .2, 0).applyQuaternion(qH).add(head.position); neck.update((u, o) => { o.p.lerpVectors(N, hb, u); o.x.set(1, 0, 0).applyQuaternion(qC); o.z.set(0, 0, -1).applyQuaternion(qC); o.rx = o.rz = cfg.build === 'buff' ? .078 : .056; });
+    const hb = V(0, R * .2, 0).applyQuaternion(qH).add(head.position); if (lite) return; neck.update((u, o) => { o.p.lerpVectors(N, hb, u); o.x.set(1, 0, 0).applyQuaternion(qC); o.z.set(0, 0, -1).applyQuaternion(qC); o.rx = o.rz = cfg.build === 'buff' ? .078 : .056; });
     const bl = (t + (cfg.name.length % 3)) % 3.4; drawFace(fctx, cfg, bl < .13 && p.open < 1.2 && p.open > .3 ? { ...p, open: .05 } : p); tex.needsUpdate = true;
   };
   rig.pose(REST);

@@ -1,6 +1,6 @@
 ---
 name: what-if-3d
-description: Make long-form (16:9) or vertical "What if...?" explainer videos in a cel-shaded 3D cartoon style, with a customizable host character, voiceover, word-synced action, captions, sound effects and music, all rendered from code. Use when the user asks for a what-if video, a 3D explainer in this style, a new episode, or to change their host character.
+description: Make long-form (16:9) or vertical "What if...?" explainer videos in a cel-shaded 3D cartoon style, with a customizable host character, voiceover, word-synced action, captions, sound effects and music, all rendered from code. Use when the user asks for a what-if video, a 3D explainer in this style, a new episode, or to change their host character. Also has a `saga` preset for dramatic story videos with anime-style fights (hit-freeze, impact frames): use it for any what-if that has a story, a villain, a twist or a fight.
 ---
 
 # What-if 3D
@@ -17,6 +17,15 @@ Before writing a new episode, **ask the user how their man should look**, unless
 Save the answer as `host.json`; `whatif new` copies it into each episode as `character.json`. Fields and allowed values are `OPTIONS` and `DEFAULT` in `engine/character.js`. Show a still of him before going further.
 
 Also ask, if not said: the question, the length, and whether they will record their own voice.
+
+## Pick a preset
+
+| Preset | For | Start with |
+|---|---|---|
+| (none) | Bright explainer: "what if gravity doubled?" Levels, meters, jokes | `whatif new episodes/<name>` |
+| `saga` | Story, villains, fights, a twist. Letterbox, film grade, glow, dark orchestral score, several voices | `whatif new episodes/<name> --preset saga` |
+
+**Default to `saga` for this user's story videos**: they asked for every next project to follow its rules. Reference: `episodes/born-stolen` (53 shots, 5 fights).
 
 ## 2. Setup (once)
 
@@ -91,3 +100,47 @@ Always read the contact sheet before a full render: is the subject clear at thum
 - One number on screen all episode long (`meter`), climbing.
 - His face carries the joke. Change expression at least once per shot.
 - Three strong colours per frame at most: sky, ground, and the accent.
+
+## Saga preset: the fight rules
+
+These live in `RULES` at the top of `engine/fight.js`. An episode that breaks one fails to load, and the message names the shot.
+
+| Rule | Value |
+|---|---|
+| Strike, from full wind-up to contact | 1 to 3 frames (24 fps) |
+| Hit reaction | snaps on the very next frame |
+| Freeze on impact, by `power` 1 / 2 / 3 / 4 | 1 / 4 / 12 / 20 frames. Fighters, dust, rain and camera all stop; music cuts out |
+| Manga impact frames | 1 at power 2, 3 at power 3, 4 at power 4 |
+| Two big hits (power 3+) | at least 1 second apart, so the flashing stays at a safe rate |
+
+Feel, which the code cannot check:
+- **Never stop between moves.** Each move starts 3 frames after the last contact. Use `wait()` only after a big hit or a launch.
+- **Mix outcomes**: about a third blocked, a third dodged, a third landed. Build to one power 4 per fight, two at most.
+- **The other fighter must be good.** Let them land something that matters to the story.
+- **Cut on action**: a new camera every 1 to 2 seconds, changed a few frames before a contact, never during one.
+- After a big hit, use `track` to follow the body to the crater, then hold for about 20 frames.
+
+```js
+fightShot({ id: 'fight1', world: 'citynight', amb: 'rain', foe: dark(RIVAL), start: { a: { x: -2.4 }, b: { x: 1.2 } },
+  fight(f) {                       // 'a' is the host, 'b' the foe. Everything counts in frames
+    f.go('a', { x: .2 }, 7)        // dash. `arc` makes it a jump, z moves in depth
+     .hit('a', 'cross', { power: 2, to: 'gut', name: 'first' })   // name = a mark for cameras
+     .hit('b', 'hook', { outcome: 'miss', dodge: 'duck' })        // or 'sway'; outcome 'block' also works
+     .flurry('a', 6)
+     .hit('a', 'spin', { power: 4, name: 'big', launch: { d: 4.5, h: .9, n: 15, end: 'down', crater: true } }).wait(20); },
+  cams: [[0, 'low', { a: -.4 }], ['first+-6', 'side', { a: .25 }], ['big+3', 'track', { w: 'b' }]],
+  during(s, t, f) { ... } })       // extras: s.streaks(), rain, embers
+```
+
+Moves: `jab cross hook upper kick spin slam drop`. Cameras: `side low over face top track`. Keep about 9 m clear in the direction of the last launch. `freeze` and `impact` on a hit override the table when the story needs a longer hold.
+
+## Saga preset: story tools
+
+- `dark(person)`: the same character as a red-eyed, red-rimmed shadow. Use the normal config for the reveal.
+- `grade`: `memory lab lens dusk storm evil truth villain warm`. Worlds: `citynight canyon blizzard ash home inside`.
+- Sets: `s.nursery s.lab s.steelDoor s.fortress s.house s.crib s.baby s.tank s.monitor s.photo`. Effects: `s.aura s.clash s.streaks s.rain s.embers s.bolt s.shards s.beamLight`.
+- `mood` (score): `mystery dread lab chase fight final hero hollow memory cradle truth none`. One lullaby runs through `cradle`, `memory`, `truth` and the `hum` sound, so a tune planted early pays off at the end.
+- `amb`: `rain wind lab fire night`. `voice`: a name from the episode's `cast`. `fx`: `monster radio far` treats that line only.
+- `s.fx.glitch`, `s.fx.sat`, `s.fx.fade`, `s.ov.cracks`, `s.ov.slam = { text, sub, t, life, size, y, color }`, `s.ov.huds`.
+
+Twist recipe that worked: show every clue in plain sight, give the "villains" lines that mean two things, then replay the same recording, framing and pose with the lie removed.
