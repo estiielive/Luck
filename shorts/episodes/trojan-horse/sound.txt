@@ -1,0 +1,31 @@
+music -15
+bed night/crickets hook hook/nobody-.2 -24
+hook/sneeze-.05 sneeze/person -5
+bed wind/open war plan -25
+war+.5 hammer/drop -12
+war/walls impact/slam -9
+plan/what-.2 blip/soft -14
+build+.3 hammer/nail -10 *4
+build+1.6 saw/wood -14 ~1.2
+build/inside+.6 door/close -9
+build/burn-.3 fire/whoosh -7
+bed fire/camp build/burn-.2 sail -20
+bed waves/sand sail gift -20
+sail+.4 cloth/flag -11 ~1.2
+sail/except-.2 pop/mouth -13
+bed waves/sand gift liar -23
+gift+.6 crow/caw -13
+liar/unbeatable-.4 sparkle/magic -13
+warn/nobody-.1 crowd/boo -14 ~1.4
+pull floor/creak -11
+pull+.7 gate/metal -9
+pull/party-.1 crowd/cheer -8 ~2.4
+bed night/crickets night fall -21
+night/door-.1 door/creak -8 ~1.6
+night/climb-.4 step/wood -13 *3
+night/unlock-.1 lock/key -8
+fall sword/draw -9
+fall/finished-.1 boom/deep -7
+bed fire/large fall end -20
+end/we-.15 swipe/paper -13
+end/viruses-.45 ui/error_buzz -9

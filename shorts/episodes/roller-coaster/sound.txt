@@ -1,0 +1,34 @@
+music -13
+bed wind/open hook hook/so -19
+hook+.1 train/pass -12 ~1.6
+hook/so scream/person -10 ~1.3
+hook/loop-.4 whoosh/heavy -9
+lift/chain-.1 chain/rattle -9
+lift/clicking ratchet/wrench -9
+lift/hook-.1 clip/snap -9
+lift/teeth-.1 trap/snap -11
+lift/backwards-.1 lock/latch -9
+top/lets-.1 lock/latch -8
+bed wind/gale top/from energy/up -19
+top/gravity+.1 scream/person -10 ~1.4
+energy whoosh_big/gust -8
+energy/up-.2 whoosh_big/swell -10
+energy/lose-.1 power_down/fall -13
+energy/tallest-.1 checkpoint/chime -14
+bed factory/workshop wheels loop -26
+wheels/top-.1 hit/metal -10
+wheels/side-.1 hit/metal -10
+wheels/underneath-.1 hit/metal -10
+wheels/locked-.1 car_door/slam -8
+loop+.4 train/pass -13 ~2
+loop/teardrop-.2 water/drop -9
+circle+.3 floor/creak -11
+circle/slammed-.2 hit/wood -6
+circle/hurt-.05 knuckles/crack -8
+tear/wide-.1 swish/soft -11
+tear/tight-.1 swish/fast -10
+tear/whip-.2 whip/crack -9
+seat/upside-.1 floor/creak -12
+seat/pushing-.2 sofa/sit -8
+end/without-.3 gasp/breath -9
+end/keep-.15 belt/buckle -7

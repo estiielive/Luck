@@ -1,0 +1,38 @@
+music -13
+bed wind/gale hook roof -18
+hook warning/pulse -11
+hook/two-.1 warning/pulse -13
+hook/pulls-.05 clip/snap -8
+hook/blasts-.12 explosion/near -4
+hook/blasts fire/whoosh -8
+bed wind/gale roof gun -18
+roof/rockets-.1 match/strike -8
+roof/rip-.1 hit/metal -6
+roof/wind-.1 whoosh_big/gust -8
+gun/charge-.08 shot/heavy -5
+gun/shoots-.1 whoosh_big/thump -6
+gun/cannon-.05 explosion/distant -10
+straps+.3 belt/buckle -13
+straps/yank-.1 zip_tie/pull -7
+straps/tight-.1 leather/grab -9
+rocket/lights-.1 fire/whoosh -6
+bed fire/large rocket/lights force -19
+rocket/clear-.1 pass/jet -11 ~2
+force/ten-.12 anvil/strike -6
+force/squeeze-.1 knuckles/crack -7
+force/shorter-.6 toy/squeak -10
+bed wind/open drogue main/opens -19
+drogue/pops-.1 pop/pluck -8
+drogue/stop-.1 cloth/flag -10 ~1
+main/lets-.1 lock/latch -8
+main/opens-.3 whoosh/cloth -6
+main/opens cloth/flag -10
+main/two-.1 stopwatch/tick -11
+bed city/distant ground end -26
+ground/jet-.25 explosion/near -6
+ground/nineteen-.1 stamp/press -10
+ground/volunteered-.2 gasp/breath -10
+end/seven-.2 success/triad -12
+end/saved+.3 applause/audience -12 ~2.6
+end/get+.45 cloth/rustle -9
+end/tie-.05 party_popper/pop -8

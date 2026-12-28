@@ -1,0 +1,86 @@
+# name | seconds (b = background) | search, or clip ids | what it should sound like
+door/creak | 2.2 | door creak | an old wooden door slowly creaks open
+door/close | 1 | door close | a wooden door closes with a thud
+door/slam | 1.3 | door slam | a heavy door slams shut
+door/knock | 1.2 | door knock | someone knocks on a wooden door
+floor/creak | 1.4 | floor creak | an old wooden floor creaks
+sneeze/person | 1.2 | sneeze | a person sneezes
+night/crickets | b | crickets | crickets chirping at night
+wind/open | b | wind | steady wind blowing outdoors
+wind/gale | b | wind strong | strong howling wind
+fire/camp | b | fire crackling | a crackling campfire
+fire/large | b | 370938 188038 378639 410404 | a large roaring fire
+fire/whoosh | 1.4 | fire whoosh | a burst of flame, fire whoosh
+waves/sand | b | waves beach | gentle ocean waves on a beach
+waves/rocks | b | waves rocks | sea waves crashing on rocks
+hammer/nail | 1.4 | hammer nail | hammering a nail into wood
+saw/wood | 1.4 | saw wood | sawing wood with a hand saw
+cloth/flag | 1.4 | flag | a flag flapping in the wind
+crow/caw | 1.4 | crow | a crow cawing
+crowd/cheer | 3 | crowd cheer | a big crowd cheering
+crowd/boo | 2 | crowd boo | a crowd booing
+applause/audience | 3.5 | applause | an audience applauding
+step/wood | 1.6 | footsteps wood | footsteps on a wooden floor
+step/concrete | 1.6 | footsteps concrete | footsteps on concrete
+step/heels | 1.6 | footsteps heels | high heels walking on a hard floor
+step/tile | 1.6 | footsteps tile | footsteps on a tile floor
+step/metal | 1.6 | footsteps metal | footsteps on metal stairs
+lock/key | 1.2 | lock key | a key turning in a lock
+sword/draw | 1.2 | sword draw | a sword is drawn from its sheath
+gate/metal | 1.6 | gate metal | a heavy metal gate slams
+ship_horn/blast | 3 | ship horn | a big ship horn blast
+gasp/breath | 1 | gasp | a person gasps in surprise
+ice/crack | 1 | ice crack | ice cracking
+ice/cubes | 1.2 | ice cubes | ice cubes clinking in a glass
+water/pour | 2.5 | water pour | pouring water
+splash/small | 1.2 | water splash | a splash of water
+bell/desk | 1.6 | bell desk | a service desk bell rings
+geese/honk | 1.8 | seagull | seagulls calling
+drill/electric | 1.8 | drill | an electric drill
+cutlery/plate | 1 | cutlery | metal spoon and cutlery clinking
+scissors/snip | 1 | scissors | scissors cutting
+helicopter/rotor | b | helicopter | a helicopter flying
+drawer/slide | 1.2 | drawer | a drawer sliding open
+camera/shutter | .8 | camera shutter | a camera shutter click
+page/turn | 1 | paper page | turning a page of a newspaper
+paper/tear | 1 | paper tear | tearing a sheet of paper
+paper/crumple | 1 | paper crumpling | crumpling paper
+glass/set | .8 | glass clink | a glass clinks
+siren/pass | 2.4 | siren police | a police siren
+cafe/busy | b | chatter crowd | people talking in a busy cafe
+city/street | b | city street traffic | busy city street traffic
+city/distant | b | city ambience | distant city ambience
+coins/floor | 1.2 | coins | coins dropping on the floor
+coins/handful | 1.2 | coins jingle | a handful of coins jingling
+coin/drop | 1.2 | coin drop | a coin dropped on a table
+cash_register/open | 1.6 | cash register | a cash register opens with a ding
+sigh/person | 1.4 | sigh | a person sighs with relief
+train/horn | 2.4 | horn train | a train horn
+train/pass | 2.4 | train passing | a train passing by
+phone/ring | 1.6 | phone ring old | an old telephone rings
+tyres/screech | 1.4 | 104026 131385 426021 | car tyres screeching
+impact/car | 1.6 | 346300 346299 131385 426021 | a car crash
+glass/break | 1.2 | glass shatter | glass shattering
+balloon/burst | .7 | balloon pop | a balloon pops loudly
+clock/ticktock | 2.2 | clock ticking | a clock ticking
+microwave/run | b | microwave | a microwave oven humming
+pan/sizzle | 1.6 | sizzle | food sizzling in a pan
+bubblewrap/pop | 1.6 | bubble wrap | bubble wrap popping
+explosion/near | 1.8 | explosion | a loud explosion
+explosion/small | 1 | small explosion | a small explosion
+explosion/distant | 2 | explosion distant | a distant explosion
+ratchet/wrench | 1.8 | 171510 319996 193058 108849 | a ratchet clicking
+chain/rattle | 1.6 | chain metal rattle | a metal chain rattling
+scream/person | 1.6 | scream | a person screaming in fear
+knuckles/crack | 1 | knuckles crack | cracking knuckles
+pass/jet | 2.4 | jet plane | a jet plane flying past
+whip/crack | .8 | whip | a whip crack
+hit/metal | 1.2 | clang metal | a metal clang
+belt/zip | 1 | zipper | a zipper
+stopwatch/tick | 1.6 | 275802 353108 | a stopwatch ticking
+egg/crack | .8 | egg crack | an egg cracking
+crisp_packet/rustle | 1.2 | wrapper crinkling | a plastic wrapper crinkling
+match/strike | 1.2 | match lighting | striking a match
+spray_can/spray | 1 | spray | a spray can spraying
+keys/bunch | 1.2 | keys | a bunch of keys jingling
+car_door/slam | 1 | car door | a car door slams

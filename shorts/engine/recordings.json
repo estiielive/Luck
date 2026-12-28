@@ -1,0 +1,2802 @@
+{
+ "door/creak": {
+  "takes": [
+   {
+    "file": "fsd/316558.wav",
+    "trim": [
+     1.63,
+     3.83
+    ],
+    "title": "Screechy Door_Sample_15.07.15.wav",
+    "by": "else_fucker",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/316558/",
+    "match": 5.0
+   },
+   {
+    "file": "fsd/216881.wav",
+    "trim": [
+     0.44,
+     2.64
+    ],
+    "title": "opening squeaky wooden door.wav",
+    "by": "CastIronCarousel",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/216881/",
+    "match": 4.6
+   },
+   {
+    "file": "fsd/390124.wav",
+    "trim": [
+     0.05,
+     2.25
+    ],
+    "title": "Door Creak 01",
+    "by": "XPLOman",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/390124/",
+    "match": 4.4
+   }
+  ]
+ },
+ "sneeze/person": {
+  "takes": [
+   {
+    "file": "fsd/418335.wav",
+    "trim": [
+     0.01,
+     0.62
+    ],
+    "title": "sneeze.wav",
+    "by": "DeezSoundzTho",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/418335/",
+    "match": 4.1
+   },
+   {
+    "file": "fsd/185619.wav",
+    "trim": [
+     1.08,
+     2.11
+    ],
+    "title": "sneeze",
+    "by": "organicmanpl",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/185619/",
+    "match": 3.8
+   },
+   {
+    "file": "fsd/362258.wav",
+    "trim": [
+     0.42,
+     1.18
+    ],
+    "title": "Sneeze.wav",
+    "by": "Zabuhailo",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/362258/",
+    "match": 3.3
+   }
+  ]
+ },
+ "night/crickets": {
+  "takes": [
+   {
+    "file": "fsd/220281.wav",
+    "trim": [
+     8.5,
+     22.5
+    ],
+    "title": "Crickets.wav",
+    "by": "michaeljblake",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/220281/",
+    "match": 4.6
+   }
+  ]
+ },
+ "step/wood": {
+  "takes": [
+   {
+    "file": "fsd/119913.wav",
+    "trim": [
+     0.59,
+     2.19
+    ],
+    "title": "Footsteps on Wooden Floor and Carpet.aif",
+    "by": "ftpalad",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/119913/",
+    "match": 4.9
+   },
+   {
+    "file": "fsd/148853.wav",
+    "trim": [
+     0.14,
+     1.74
+    ],
+    "title": "119132__esperri__footsteps-on-hardwood-Denoised.wav",
+    "by": "hubyduby",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/148853/",
+    "match": 4.7
+   },
+   {
+    "file": "fsd/119914.wav",
+    "trim": [
+     0.33,
+     1.93
+    ],
+    "title": "Footsteps on Wooden Floor.aif",
+    "by": "ftpalad",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/119914/",
+    "match": 4.7
+   }
+  ]
+ },
+ "lock/key": {
+  "takes": [
+   {
+    "file": "fsd/181160.wav",
+    "trim": [
+     0.42,
+     1.62
+    ],
+    "title": "opening_door_using_keys.wav",
+    "by": "l4red0",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/181160/",
+    "match": 3.5
+   },
+   {
+    "file": "fsd/232918.wav",
+    "trim": [
+     1.06,
+     2.26
+    ],
+    "title": "Key In Door.mp3",
+    "by": "bmusic92",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/232918/",
+    "match": 3.1
+   }
+  ]
+ },
+ "door/close": {
+  "takes": [
+   {
+    "file": "fsd/335764.wav",
+    "trim": [
+     0.05,
+     0.96
+    ],
+    "title": "wood_door_close.wav",
+    "by": "j1987",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/335764/",
+    "match": 4.1
+   }
+  ]
+ },
+ "door/slam": {
+  "takes": [
+   {
+    "file": "fsd/131991.wav",
+    "trim": [
+     0.14,
+     0.74
+    ],
+    "title": "Doorslam.wav",
+    "by": "a-row",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/131991/",
+    "match": 4.2
+   },
+   {
+    "file": "fsd/164663.wav",
+    "trim": [
+     0.08,
+     0.66
+    ],
+    "title": "Door_slam_2.wav",
+    "by": "Adam_N",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/164663/",
+    "match": 4.0
+   },
+   {
+    "file": "fsd/244421.wav",
+    "trim": [
+     2.66,
+     3.96
+    ],
+    "title": "shower-door-slam01.flac",
+    "by": "Aiyumi",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/244421/",
+    "match": 4.0
+   }
+  ]
+ },
+ "door/knock": {
+  "takes": [
+   {
+    "file": "fsd/426736.wav",
+    "trim": [
+     0.38,
+     1.34
+    ],
+    "title": "DOOR KNOCKING",
+    "by": "SamuelGremaud",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/426736/",
+    "match": 3.8
+   },
+   {
+    "file": "fsd/413271.wav",
+    "trim": [
+     0.81,
+     2.01
+    ],
+    "title": "Door Knock 2",
+    "by": "Timmeh515",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/413271/",
+    "match": 3.7
+   },
+   {
+    "file": "fsd/342552.wav",
+    "trim": [
+     0.0,
+     0.98
+    ],
+    "title": "Door knock (Hurried)",
+    "by": "Terry93D",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/342552/",
+    "match": 3.5
+   }
+  ]
+ },
+ "floor/creak": {
+  "takes": [
+   {
+    "file": "fsd/248258.wav",
+    "trim": [
+     0.32,
+     1.72
+    ],
+    "title": "floorboards creaking",
+    "by": "stondi",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/248258/",
+    "match": 4.1
+   },
+   {
+    "file": "fsd/265754.wav",
+    "trim": [
+     1.28,
+     2.68
+    ],
+    "title": "creaky_Stairs.wav",
+    "by": "vacuumfan7072",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/265754/",
+    "match": 2.8
+   }
+  ]
+ },
+ "wind/open": {
+  "takes": [
+   {
+    "file": "fsd/151853.wav",
+    "trim": [
+     0.0,
+     8.63
+    ],
+    "title": "Wind.aif",
+    "by": "carroll27",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/151853/",
+    "match": 3.3
+   }
+  ]
+ },
+ "wind/gale": {
+  "takes": [
+   {
+    "file": "fsd/344887.wav",
+    "trim": [
+     0.5,
+     14.5
+    ],
+    "title": "Sound Of Strong Wind.mp3",
+    "by": "thearxx08",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/344887/",
+    "match": 4.8
+   }
+  ]
+ },
+ "fire/camp": {
+  "takes": [
+   {
+    "file": "fsd/410404.wav",
+    "trim": [
+     2.0,
+     16.0
+    ],
+    "title": "Fire.000924_0418.wav",
+    "by": "AlexanderChe",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/410404/",
+    "match": 5.3
+   }
+  ]
+ },
+ "fire/large": {
+  "takes": [
+   {
+    "file": "fsd/410404.wav",
+    "trim": [
+     2.0,
+     16.0
+    ],
+    "title": "Fire.000924_0418.wav",
+    "by": "AlexanderChe",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/410404/",
+    "match": 4.9
+   }
+  ]
+ },
+ "fire/whoosh": {
+  "takes": [
+   {
+    "file": "fsd/267887.wav",
+    "trim": [
+     0.01,
+     0.97
+    ],
+    "title": "Short-Fireball-Woosh.flac",
+    "by": "wjl",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/267887/",
+    "match": 5.7
+   },
+   {
+    "file": "fsd/249809.wav",
+    "trim": [
+     1.9,
+     3.15
+    ],
+    "title": "Waving Torch.wav",
+    "by": "spookymodem",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/249809/",
+    "match": 5.1
+   },
+   {
+    "file": "fsd/244926.wav",
+    "trim": [
+     0.16,
+     1.56
+    ],
+    "title": "fire-whoosh.wav",
+    "by": "hnhnh",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/244926/",
+    "match": 4.8
+   }
+  ]
+ },
+ "waves/sand": {
+  "takes": [
+   {
+    "file": "fsd/333923.wav",
+    "trim": [
+     9.5,
+     23.5
+    ],
+    "title": "Cley_beach_waves_160124_0096S12.wav",
+    "by": "norfolksoundman9",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/333923/",
+    "match": 5.4
+   }
+  ]
+ },
+ "waves/rocks": {
+  "takes": [
+   {
+    "file": "fsd/391974.wav",
+    "trim": [
+     9.5,
+     23.5
+    ],
+    "title": "Waves and Rocks",
+    "by": "brentsimpson",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/391974/",
+    "match": 6.1
+   }
+  ]
+ },
+ "hammer/nail": {
+  "takes": [
+   {
+    "file": "fsd/337815.wav",
+    "trim": [
+     0.83,
+     1.06
+    ],
+    "title": "hammer v2.wav",
+    "by": "blukotek",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/337815/",
+    "match": 4.2
+   },
+   {
+    "file": "fsd/420105.wav",
+    "trim": [
+     0.28,
+     0.48
+    ],
+    "title": "01_hammering_the_nail.wav",
+    "by": "14F_Panska_Dittrichova_Diana",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/420105/",
+    "match": 3.4
+   },
+   {
+    "file": "fsd/379013.wav",
+    "trim": [
+     0.51,
+     0.77
+    ],
+    "title": "Nail.wav",
+    "by": "13FPanska_Cerny_Jan",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/379013/",
+    "match": 3.3
+   }
+  ]
+ },
+ "saw/wood": {
+  "takes": [
+   {
+    "file": "fsd/320734.wav",
+    "trim": [
+     3.22,
+     4.62
+    ],
+    "title": "Sawing Wood.wav",
+    "by": "PapercutterJohn",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/320734/",
+    "match": 7.7
+   },
+   {
+    "file": "fsd/333288.wav",
+    "trim": [
+     0.49,
+     1.89
+    ],
+    "title": "Handsawing Wood.mp3",
+    "by": "larryblag",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/333288/",
+    "match": 6.7
+   }
+  ]
+ },
+ "cloth/flag": {
+  "takes": [
+   {
+    "file": "fsd/244976.wav",
+    "trim": [
+     0.0,
+     0.41
+    ],
+    "title": "Wing Flap (Flag Flapping) 4a",
+    "by": "ani_music",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/244976/",
+    "match": 2.8
+   }
+  ]
+ },
+ "crow/caw": {
+  "takes": [
+   {
+    "file": "fsd/54973.wav",
+    "trim": [
+     0.0,
+     0.48
+    ],
+    "title": "crow1.wav",
+    "by": "davidworksonline",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/54973/",
+    "match": 5.3
+   }
+  ]
+ },
+ "crowd/cheer": {
+  "takes": [
+   {
+    "file": "fsd/430046.wav",
+    "trim": [
+     0.15,
+     3.15
+    ],
+    "title": "Crowd cheer.wav",
+    "by": "BeeProductive",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/430046/",
+    "match": 4.8
+   },
+   {
+    "file": "fsd/400587.wav",
+    "trim": [
+     0.09,
+     3.09
+    ],
+    "title": "Medium crowd cheering 01",
+    "by": "misjoc",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/400587/",
+    "match": 4.6
+   },
+   {
+    "file": "fsd/333404.wav",
+    "trim": [
+     0.17,
+     3.17
+    ],
+    "title": "Cheer 2.wav",
+    "by": "jayfrosting",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/333404/",
+    "match": 4.5
+   }
+  ]
+ },
+ "crowd/boo": {
+  "takes": [
+   {
+    "file": "fsd/25270.wav",
+    "trim": [
+     0.06,
+     2.06
+    ],
+    "title": "To_Be_Booed2_ses1.wav",
+    "by": "freesound",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/25270/",
+    "match": 4.5
+   },
+   {
+    "file": "fsd/333392.wav",
+    "trim": [
+     0.23,
+     2.23
+    ],
+    "title": "Boo 6 Get Off the Stage.wav",
+    "by": "jayfrosting",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/333392/",
+    "match": 4.4
+   },
+   {
+    "file": "fsd/333391.wav",
+    "trim": [
+     0.07,
+     2.07
+    ],
+    "title": "Boo 1 very angry.wav",
+    "by": "jayfrosting",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/333391/",
+    "match": 4.3
+   }
+  ]
+ },
+ "applause/audience": {
+  "takes": [
+   {
+    "file": "fsd/198320.wav",
+    "trim": [
+     0.03,
+     3.53
+    ],
+    "title": "applauses.wav",
+    "by": "schafferdavid",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/198320/",
+    "match": 4.8
+   },
+   {
+    "file": "fsd/403061.wav",
+    "trim": [
+     0.06,
+     3.56
+    ],
+    "title": "applause.wav",
+    "by": "modestos1994",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/403061/",
+    "match": 4.8
+   },
+   {
+    "file": "fsd/334941.wav",
+    "trim": [
+     0.15,
+     3.65
+    ],
+    "title": "Applause ",
+    "by": "Kubuzz",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/334941/",
+    "match": 4.6
+   }
+  ]
+ },
+ "step/concrete": {
+  "takes": [
+   {
+    "file": "fsd/219673.wav",
+    "trim": [
+     0.01,
+     1.61
+    ],
+    "title": "Footsteps on Concrete.mp3",
+    "by": "harrietniamh",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/219673/",
+    "match": 5.2
+   },
+   {
+    "file": "fsd/52285.wav",
+    "trim": [
+     0.66,
+     2.26
+    ],
+    "title": "leaving walk.aif",
+    "by": "trip2000",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/52285/",
+    "match": 4.7
+   },
+   {
+    "file": "fsd/166509.wav",
+    "trim": [
+     0.0,
+     0.26
+    ],
+    "title": "concrete footstep 1",
+    "by": "Yoyodaman234",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/166509/",
+    "match": 3.7
+   }
+  ]
+ },
+ "step/heels": {
+  "takes": [
+   {
+    "file": "fsd/406674.wav",
+    "trim": [
+     0.79,
+     2.39
+    ],
+    "title": "Heels_3 people.wav",
+    "by": "tlcolbe",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/406674/",
+    "match": 4.3
+   },
+   {
+    "file": "fsd/52285.wav",
+    "trim": [
+     0.66,
+     2.26
+    ],
+    "title": "leaving walk.aif",
+    "by": "trip2000",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/52285/",
+    "match": 4.0
+   },
+   {
+    "file": "fsd/118984.wav",
+    "trim": [
+     0.14,
+     1.74
+    ],
+    "title": "female-foot-run-walk-marble.wav",
+    "by": "ragamuffin",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/118984/",
+    "match": 4.0
+   }
+  ]
+ },
+ "step/tile": {
+  "takes": [
+   {
+    "file": "fsd/50725.wav",
+    "trim": [
+     2.08,
+     3.68
+    ],
+    "title": "Footsteps on Tiles.wav",
+    "by": "RutgerMuller",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/50725/",
+    "match": 4.9
+   },
+   {
+    "file": "fsd/371015.wav",
+    "trim": [
+     0.24,
+     1.84
+    ],
+    "title": "Footsteps on tile.wav",
+    "by": "theshuggie",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/371015/",
+    "match": 4.5
+   },
+   {
+    "file": "fsd/260118.wav",
+    "trim": [
+     0.66,
+     2.26
+    ],
+    "title": "01-22 Footsteps, Tile, Slippers, Running.wav",
+    "by": "SpliceSound",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/260118/",
+    "match": 4.2
+   }
+  ]
+ },
+ "step/metal": {
+  "takes": [
+   {
+    "file": "fsd/422687.wav",
+    "trim": [
+     0.11,
+     1.55
+    ],
+    "title": "footsteps on metal floor.wav",
+    "by": "niamhd00145229",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/422687/",
+    "match": 3.9
+   },
+   {
+    "file": "fsd/39473.wav",
+    "trim": [
+     0.08,
+     1.68
+    ],
+    "title": "0129_Walking on Metal 1.wav",
+    "by": "hello_flowers",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/39473/",
+    "match": 3.8
+   },
+   {
+    "file": "fsd/392303.wav",
+    "trim": [
+     1.1,
+     2.7
+    ],
+    "title": "Pasos sobre metal.wav",
+    "by": "Viliguis",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/392303/",
+    "match": 3.7
+   }
+  ]
+ },
+ "sword/draw": {
+  "takes": [
+   {
+    "file": "fsd/394338.wav",
+    "trim": [
+     0.03,
+     0.89
+    ],
+    "title": "Drawing a sword",
+    "by": "Denys",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/394338/",
+    "match": 5.0
+   },
+   {
+    "file": "fsd/245204.wav",
+    "trim": [
+     0.11,
+     0.75
+    ],
+    "title": "Machette drawn from a sheath",
+    "by": "Mafon2",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/245204/",
+    "match": 4.7
+   }
+  ]
+ },
+ "gate/metal": {
+  "takes": [
+   {
+    "file": "fsd/54269.wav",
+    "trim": [
+     0.6,
+     2.2
+    ],
+    "title": "gate_1.wav",
+    "by": "jaava73",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/54269/",
+    "match": 4.6
+   },
+   {
+    "file": "fsd/399449.wav",
+    "trim": [
+     0.0,
+     1.6
+    ],
+    "title": "cemeterygate16.aif",
+    "by": "celadon_noise",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/399449/",
+    "match": 3.9
+   },
+   {
+    "file": "fsd/209772.wav",
+    "trim": [
+     0.23,
+     1.36
+    ],
+    "title": "Metal Boom",
+    "by": "Johnnyfarmer",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/209772/",
+    "match": 3.9
+   }
+  ]
+ },
+ "ship_horn/blast": {
+  "takes": [
+   {
+    "file": "fsd/420716.wav",
+    "trim": [
+     0.07,
+     3.07
+    ],
+    "title": "ship horn very close",
+    "by": "tierrafilm@gmail.com",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/420716/",
+    "match": 5.5
+   },
+   {
+    "file": "fsd/208891.wav",
+    "trim": [
+     0.0,
+     3.0
+    ],
+    "title": "P&O Arcadia Ships Horn - Evening Departure from Cozumel. Mexico.wav",
+    "by": "T David Pattison",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/208891/",
+    "match": 5.3
+   },
+   {
+    "file": "fsd/352374.wav",
+    "trim": [
+     0.32,
+     3.32
+    ],
+    "title": "Cruise Ship Horn, 3x",
+    "by": "Kinoton",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/352374/",
+    "match": 4.9
+   }
+  ]
+ },
+ "gasp/breath": {
+  "takes": [
+   {
+    "file": "fsd/204606.wav",
+    "trim": [
+     0.41,
+     0.9
+    ],
+    "title": "Gasping",
+    "by": "pikachu09",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/204606/",
+    "match": 5.8
+   },
+   {
+    "file": "fsd/333402.wav",
+    "trim": [
+     0.05,
+     1.05
+    ],
+    "title": "Gasp 5.wav",
+    "by": "jayfrosting",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/333402/",
+    "match": 5.7
+   },
+   {
+    "file": "fsd/414213.wav",
+    "trim": [
+     0.5,
+     1.01
+    ],
+    "title": "gasp.wav",
+    "by": "iokera",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/414213/",
+    "match": 4.9
+   }
+  ]
+ },
+ "ice/crack": {
+  "takes": [
+   {
+    "file": "fsd/263905.wav",
+    "trim": [
+     0.0,
+     1.0
+    ],
+    "title": "Ice 1",
+    "by": "JarredGibb",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/263905/",
+    "match": 4.9
+   },
+   {
+    "file": "fsd/177214.wav",
+    "trim": [
+     1.04,
+     2.04
+    ],
+    "title": "Ice Crack 8.wav",
+    "by": "ecfike",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/177214/",
+    "match": 4.0
+   },
+   {
+    "file": "fsd/263931.wav",
+    "trim": [
+     0.25,
+     1.25
+    ],
+    "title": "Ice 4",
+    "by": "JarredGibb",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/263931/",
+    "match": 3.4
+   }
+  ]
+ },
+ "ice/cubes": {
+  "takes": [
+   {
+    "file": "fsd/119917.wav",
+    "trim": [
+     1.36,
+     2.53
+    ],
+    "title": "Ice Cubes Dropped in a Glass.aif",
+    "by": "ftpalad",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/119917/",
+    "match": 5.7
+   },
+   {
+    "file": "fsd/380285.wav",
+    "trim": [
+     0.0,
+     1.2
+    ],
+    "title": "Ice Cubes Glass Shake 01.wav",
+    "by": "Glitchedtones",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/380285/",
+    "match": 5.5
+   },
+   {
+    "file": "fsd/380273.wav",
+    "trim": [
+     0.04,
+     0.79
+    ],
+    "title": "Ice Cubes Drop Glass 04.wav",
+    "by": "Glitchedtones",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/380273/",
+    "match": 4.5
+   }
+  ]
+ },
+ "water/pour": {
+  "takes": [
+   {
+    "file": "fsd/108678.wav",
+    "trim": [
+     0.5,
+     3.0
+    ],
+    "title": "WaterPour.wav",
+    "by": "Hotlavaman",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/108678/",
+    "match": 5.4
+   },
+   {
+    "file": "fsd/423493.wav",
+    "trim": [
+     0.01,
+     2.51
+    ],
+    "title": "pouring water 4.wav",
+    "by": "swordofkings128",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/423493/",
+    "match": 5.3
+   },
+   {
+    "file": "fsd/119113.wav",
+    "trim": [
+     0.0,
+     2.5
+    ],
+    "title": "Water pouring; quick_1-2.aif",
+    "by": "domrodrig",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/119113/",
+    "match": 4.6
+   }
+  ]
+ },
+ "splash/small": {
+  "takes": [
+   {
+    "file": "fsd/420223.wav",
+    "trim": [
+     0.02,
+     1.22
+    ],
+    "title": "37 - 16 Water splash.WAV",
+    "by": "14FPanska_Nemec_Petr",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/420223/",
+    "match": 4.2
+   },
+   {
+    "file": "fsd/269008.wav",
+    "trim": [
+     0.2,
+     1.23
+    ],
+    "title": "water splash 5.wav",
+    "by": "lwdickens",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/269008/",
+    "match": 3.9
+   },
+   {
+    "file": "fsd/398039.wav",
+    "trim": [
+     0.02,
+     0.94
+    ],
+    "title": "water splash 2",
+    "by": "swordofkings128",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/398039/",
+    "match": 3.9
+   }
+  ]
+ },
+ "bell/desk": {
+  "takes": [
+   {
+    "file": "fsd/221515.wav",
+    "trim": [
+     0.26,
+     1.86
+    ],
+    "title": "service bell ring",
+    "by": "AlaskaRobotics",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/221515/",
+    "match": 4.8
+   },
+   {
+    "file": "fsd/116779.wav",
+    "trim": [
+     0.28,
+     1.19
+    ],
+    "title": "Ringing bell - happy.wav",
+    "by": "domrodrig",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/116779/",
+    "match": 4.4
+   },
+   {
+    "file": "fsd/149270.wav",
+    "trim": [
+     0.14,
+     1.74
+    ],
+    "title": "ding 1.wav",
+    "by": "organicmanpl",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/149270/",
+    "match": 4.1
+   }
+  ]
+ },
+ "geese/honk": {
+  "takes": [
+   {
+    "file": "fsd/166704.wav",
+    "trim": [
+     0.66,
+     2.46
+    ],
+    "title": "seagull echo 140bpm.wav",
+    "by": "Snapper4298",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/166704/",
+    "match": 6.0
+   },
+   {
+    "file": "fsd/174905.wav",
+    "trim": [
+     2.78,
+     4.58
+    ],
+    "title": "110728_01 (6) seagull.wav",
+    "by": "toiletrolltube",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/174905/",
+    "match": 5.8
+   },
+   {
+    "file": "fsd/166710.wav",
+    "trim": [
+     0.66,
+     2.46
+    ],
+    "title": "seagull 2 fx.wav",
+    "by": "Snapper4298",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/166710/",
+    "match": 5.5
+   }
+  ]
+ },
+ "drill/electric": {
+  "takes": [
+   {
+    "file": "fsd/420056.wav",
+    "trim": [
+     0.38,
+     2.18
+    ],
+    "title": "drill.wav",
+    "by": "14FPanskaPavlik_Filip",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/420056/",
+    "match": 5.5
+   },
+   {
+    "file": "fsd/95562.wav",
+    "trim": [
+     1.92,
+     3.72
+    ],
+    "title": "drill.wav",
+    "by": "j1987",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/95562/",
+    "match": 5.0
+   },
+   {
+    "file": "fsd/127538.wav",
+    "trim": [
+     0.12,
+     1.92
+    ],
+    "title": "Drill.wav",
+    "by": "romulofs",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/127538/",
+    "match": 4.8
+   }
+  ]
+ },
+ "cutlery/plate": {
+  "takes": [
+   {
+    "file": "fsd/322394.wav",
+    "trim": [
+     0.29,
+     1.29
+    ],
+    "title": "Cutlery Clash 01.wav",
+    "by": "Glitchedtones",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/322394/",
+    "match": 3.3
+   },
+   {
+    "file": "fsd/275582.wav",
+    "trim": [
+     0.26,
+     1.26
+    ],
+    "title": "cutlery, knife and fork.wav",
+    "by": "hinzebeat",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/275582/",
+    "match": 3.3
+   },
+   {
+    "file": "fsd/322395.wav",
+    "trim": [
+     0.23,
+     0.95
+    ],
+    "title": "Cutlery Clash 02.wav",
+    "by": "Glitchedtones",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/322395/",
+    "match": 3.2
+   }
+  ]
+ },
+ "scissors/snip": {
+  "takes": [
+   {
+    "file": "fsd/426268.wav",
+    "trim": [
+     0.0,
+     1.0
+    ],
+    "title": "Scissors.m4a",
+    "by": "Clurky",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/426268/",
+    "match": 4.0
+   },
+   {
+    "file": "fsd/406958.wav",
+    "trim": [
+     0.51,
+     1.51
+    ],
+    "title": "Scissors FX",
+    "by": "masmxd",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/406958/",
+    "match": 3.6
+   },
+   {
+    "file": "fsd/401595.wav",
+    "trim": [
+     0.39,
+     1.24
+    ],
+    "title": "scissors.aif",
+    "by": "brunchik",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/401595/",
+    "match": 3.6
+   }
+  ]
+ },
+ "helicopter/rotor": {
+  "takes": [
+   {
+    "file": "fsd/181071.wav",
+    "trim": [
+     7.5,
+     21.5
+    ],
+    "title": "helicopter1.wav",
+    "by": "dwareing",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/181071/",
+    "match": 4.7
+   }
+  ]
+ },
+ "drawer/slide": {
+  "takes": [
+   {
+    "file": "fsd/237698.wav",
+    "trim": [
+     0.39,
+     1.3
+    ],
+    "title": "Drawer.wav",
+    "by": "dmitrydiez",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/237698/",
+    "match": 4.4
+   },
+   {
+    "file": "fsd/189665.wav",
+    "trim": [
+     0.43,
+     1.63
+    ],
+    "title": "Open Drawer",
+    "by": "sangtao",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/189665/",
+    "match": 4.1
+   },
+   {
+    "file": "fsd/245782.wav",
+    "trim": [
+     0.0,
+     0.71
+    ],
+    "title": "Open Drawer",
+    "by": "Rocotilos",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/245782/",
+    "match": 3.3
+   }
+  ]
+ },
+ "camera/shutter": {
+  "takes": [
+   {
+    "file": "fsd/362817.wav",
+    "trim": [
+     0.35,
+     0.72
+    ],
+    "title": "CameraShutter.wav",
+    "by": "Tony01726",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/362817/",
+    "match": 4.9
+   },
+   {
+    "file": "fsd/351296.wav",
+    "trim": [
+     0.17,
+     0.54
+    ],
+    "title": "Camera shutter.wav",
+    "by": "apolloaiello",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/351296/",
+    "match": 4.6
+   },
+   {
+    "file": "fsd/119903.wav",
+    "trim": [
+     0.56,
+     0.81
+    ],
+    "title": "Camera Shutter.aif",
+    "by": "ftpalad",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/119903/",
+    "match": 4.5
+   }
+  ]
+ },
+ "page/turn": {
+  "takes": [
+   {
+    "file": "fsd/211246.wav",
+    "trim": [
+     0.47,
+     1.47
+    ],
+    "title": "PageRustle",
+    "by": "Tomoyo Ichijouji",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/211246/",
+    "match": 4.1
+   }
+  ]
+ },
+ "paper/tear": {
+  "takes": [
+   {
+    "file": "fsd/170311.wav",
+    "trim": [
+     0.35,
+     1.0
+    ],
+    "title": "Tearing paper",
+    "by": "ludde44",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/170311/",
+    "match": 5.4
+   },
+   {
+    "file": "fsd/360489.wav",
+    "trim": [
+     1.13,
+     2.13
+    ],
+    "title": "Paper tearing",
+    "by": "chrillz3r",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/360489/",
+    "match": 5.0
+   },
+   {
+    "file": "fsd/367684.wav",
+    "trim": [
+     0.26,
+     1.2
+    ],
+    "title": "Paper Tear.MP3",
+    "by": "FunWithSound",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/367684/",
+    "match": 4.7
+   }
+  ]
+ },
+ "paper/crumple": {
+  "takes": [
+   {
+    "file": "fsd/114299.wav",
+    "trim": [
+     0.16,
+     1.16
+    ],
+    "title": "Paper crumpling.wav",
+    "by": "fcsimba",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/114299/",
+    "match": 5.1
+   },
+   {
+    "file": "fsd/272015.wav",
+    "trim": [
+     0.2,
+     1.2
+    ],
+    "title": "Crumpling Paper",
+    "by": "aldenroth2",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/272015/",
+    "match": 4.8
+   },
+   {
+    "file": "fsd/429508.wav",
+    "trim": [
+     1.46,
+     2.46
+    ],
+    "title": "Crumpling Newspaper.aif",
+    "by": "settings",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/429508/",
+    "match": 4.5
+   }
+  ]
+ },
+ "glass/set": {
+  "takes": [
+   {
+    "file": "fsd/203172.wav",
+    "trim": [
+     0.0,
+     0.8
+    ],
+    "title": "INT CLINK GLASSES.wav",
+    "by": "vhlam",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/203172/",
+    "match": 3.6
+   },
+   {
+    "file": "fsd/104815.wav",
+    "trim": [
+     0.2,
+     1.0
+    ],
+    "title": "clinking glass.aiff",
+    "by": "TheWah",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/104815/",
+    "match": 3.4
+   },
+   {
+    "file": "fsd/32918.wav",
+    "trim": [
+     0.63,
+     1.43
+    ],
+    "title": "more glasses clinking.wav",
+    "by": "ToddBradley",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/32918/",
+    "match": 3.2
+   }
+  ]
+ },
+ "siren/pass": {
+  "takes": [
+   {
+    "file": "fsd/159750.wav",
+    "trim": [
+     0.71,
+     3.11
+    ],
+    "title": "MISC_Police_Siren_Start_Away_001.wav",
+    "by": "conleec",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/159750/",
+    "match": 5.6
+   },
+   {
+    "file": "fsd/159745.wav",
+    "trim": [
+     0.27,
+     2.67
+    ],
+    "title": "MISC_Police_Siren_Start_Away_002.wav",
+    "by": "conleec",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/159745/",
+    "match": 5.6
+   },
+   {
+    "file": "fsd/431651.wav",
+    "trim": [
+     0.09,
+     2.49
+    ],
+    "title": "police siren.wav",
+    "by": "blukotek",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/431651/",
+    "match": 5.3
+   }
+  ]
+ },
+ "cafe/busy": {
+  "takes": [
+   {
+    "file": "fsd/199340.wav",
+    "trim": [
+     11.5,
+     25.5
+    ],
+    "title": "small crowd outside hot weather",
+    "by": "s9ames",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/199340/",
+    "match": 4.2
+   }
+  ]
+ },
+ "city/street": {
+  "takes": [
+   {
+    "file": "fsd/425077.wav",
+    "trim": [
+     0.0,
+     14.0
+    ],
+    "title": "Traffic",
+    "by": "joaocardoso9",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/425077/",
+    "match": 4.4
+   }
+  ]
+ },
+ "city/distant": {
+  "takes": [
+   {
+    "file": "fsd/344573.wav",
+    "trim": [
+     8.5,
+     22.5
+    ],
+    "title": "City_Ambience_Cars_Night.wav",
+    "by": "kmyers1316",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/344573/",
+    "match": 2.9
+   }
+  ]
+ },
+ "coins/floor": {
+  "takes": [
+   {
+    "file": "fsd/250650.wav",
+    "trim": [
+     0.34,
+     1.54
+    ],
+    "title": "coins.wav",
+    "by": "pieltain",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/250650/",
+    "match": 4.6
+   },
+   {
+    "file": "fsd/347229.wav",
+    "trim": [
+     0.68,
+     1.88
+    ],
+    "title": "coins.wav",
+    "by": "BraveFrog",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/347229/",
+    "match": 4.3
+   },
+   {
+    "file": "fsd/268824.wav",
+    "trim": [
+     0.98,
+     2.18
+    ],
+    "title": "Coins.wav",
+    "by": "Rainkiljoy",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/268824/",
+    "match": 4.3
+   }
+  ]
+ },
+ "coins/handful": {
+  "takes": [
+   {
+    "file": "fsd/336571.wav",
+    "trim": [
+     0.14,
+     0.54
+    ],
+    "title": "coins 05.wav",
+    "by": "Anthousai",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/336571/",
+    "match": 5.1
+   },
+   {
+    "file": "fsd/349283.wav",
+    "trim": [
+     0.12,
+     0.36
+    ],
+    "title": "Coin on coins_09.wav",
+    "by": "Adam_N",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/349283/",
+    "match": 3.8
+   },
+   {
+    "file": "fsd/349279.wav",
+    "trim": [
+     0.06,
+     0.52
+    ],
+    "title": "Coin on coins_07.wav",
+    "by": "Adam_N",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/349279/",
+    "match": 3.6
+   }
+  ]
+ },
+ "coin/drop": {
+  "takes": [
+   {
+    "file": "fsd/346168.wav",
+    "trim": [
+     0.13,
+     1.03
+    ],
+    "title": "Coin Drop.wav",
+    "by": "VSokorelos",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/346168/",
+    "match": 4.5
+   },
+   {
+    "file": "fsd/368203.wav",
+    "trim": [
+     0.0,
+     0.31
+    ],
+    "title": "Coin Dropped",
+    "by": "kermite607",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/368203/",
+    "match": 3.9
+   },
+   {
+    "file": "fsd/233410.wav",
+    "trim": [
+     0.2,
+     0.78
+    ],
+    "title": "Drop Coin.wav",
+    "by": "Agaxly",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/233410/",
+    "match": 3.8
+   }
+  ]
+ },
+ "cash_register/open": {
+  "takes": [
+   {
+    "file": "fsd/79030.wav",
+    "trim": [
+     6.32,
+     7.92
+    ],
+    "title": "checkout.wav",
+    "by": "labailey",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/79030/",
+    "match": 4.0
+   },
+   {
+    "file": "fsd/378272.wav",
+    "trim": [
+     0.2,
+     1.8
+    ],
+    "title": "13. Cash-register.wav",
+    "by": "13GPanska_Jirova_Tereza",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/378272/",
+    "match": 3.2
+   },
+   {
+    "file": "fsd/83915.wav",
+    "trim": [
+     1.3,
+     2.9
+    ],
+    "title": "cash register.wav",
+    "by": "cognito perceptu",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/83915/",
+    "match": 3.2
+   }
+  ]
+ },
+ "sigh/person": {
+  "takes": [
+   {
+    "file": "fsd/265249.wav",
+    "trim": [
+     0.53,
+     1.43
+    ],
+    "title": " sigh",
+    "by": "wjtaylor",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/265249/",
+    "match": 6.1
+   },
+   {
+    "file": "fsd/377736.wav",
+    "trim": [
+     0.83,
+     2.23
+    ],
+    "title": "Girl sighs",
+    "by": "BlueSiren",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/377736/",
+    "match": 5.5
+   },
+   {
+    "file": "fsd/425681.wav",
+    "trim": [
+     0.96,
+     2.36
+    ],
+    "title": "sigh.mp3",
+    "by": "Camo1018",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/425681/",
+    "match": 5.2
+   }
+  ]
+ },
+ "train/horn": {
+  "takes": [
+   {
+    "file": "fsd/91559.wav",
+    "trim": [
+     1.1,
+     3.5
+    ],
+    "title": "rocky_mtns_train_horn_moving.wav",
+    "by": "polymorpheva",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/91559/",
+    "match": 4.8
+   },
+   {
+    "file": "fsd/91558.wav",
+    "trim": [
+     0.0,
+     2.4
+    ],
+    "title": "rocky_mtns_train_horn.wav",
+    "by": "polymorpheva",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/91558/",
+    "match": 4.1
+   },
+   {
+    "file": "fsd/209970.wav",
+    "trim": [
+     0.93,
+     3.33
+    ],
+    "title": "Trainwhistle with natural delay.flac",
+    "by": "jrosin",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/209970/",
+    "match": 4.0
+   }
+  ]
+ },
+ "train/pass": {
+  "takes": [
+   {
+    "file": "fsd/380685.wav",
+    "trim": [
+     3.23,
+     5.63
+    ],
+    "title": "S-Bahn Train passing close 1",
+    "by": "simgo",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/380685/",
+    "match": 4.1
+   },
+   {
+    "file": "fsd/417660.wav",
+    "trim": [
+     2.63,
+     5.03
+    ],
+    "title": "Long-haul train passing by very fast.wav",
+    "by": "dersinnsspace",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/417660/",
+    "match": 3.8
+   },
+   {
+    "file": "fsd/323059.wav",
+    "trim": [
+     2.06,
+     4.46
+    ],
+    "title": "Zagreb Train Passing Tracks slowly.WAV",
+    "by": "freesoundjon01",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/323059/",
+    "match": 3.4
+   }
+  ]
+ },
+ "phone/ring": {
+  "takes": [
+   {
+    "file": "fsd/267199.wav",
+    "trim": [
+     0.0,
+     1.6
+    ],
+    "title": "Old Phone_01.flac",
+    "by": "shandonsound",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/267199/",
+    "match": 5.2
+   },
+   {
+    "file": "fsd/245445.wav",
+    "trim": [
+     0.18,
+     1.78
+    ],
+    "title": "old phone ringtone Poland.wav",
+    "by": "blukotek",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/245445/",
+    "match": 5.1
+   },
+   {
+    "file": "fsd/406235.wav",
+    "trim": [
+     0.0,
+     1.6
+    ],
+    "title": "Telephone ring_mono_near.wav",
+    "by": "_stubb",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/406235/",
+    "match": 5.0
+   }
+  ]
+ },
+ "tyres/screech": {
+  "takes": [
+   {
+    "file": "fsd/104026.wav",
+    "trim": [
+     0.06,
+     1.46
+    ],
+    "title": "Tires Squeaking.aif",
+    "by": "RutgerMuller",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/104026/",
+    "match": 4.3
+   }
+  ]
+ },
+ "impact/car": {
+  "takes": [
+   {
+    "file": "fsd/346300.wav",
+    "trim": [
+     3.61,
+     5.21
+    ],
+    "title": "Car Crash_INT.wav",
+    "by": "PauliusI",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/346300/",
+    "match": 3.4
+   }
+  ]
+ },
+ "glass/break": {
+  "takes": [
+   {
+    "file": "fsd/203375.wav",
+    "trim": [
+     0.0,
+     0.84
+    ],
+    "title": "glass-shattering_01.ogg",
+    "by": "C_Rogers",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/203375/",
+    "match": 6.5
+   },
+   {
+    "file": "fsd/203373.wav",
+    "trim": [
+     0.0,
+     0.48
+    ],
+    "title": "glass-shattering_03.ogg",
+    "by": "C_Rogers",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/203373/",
+    "match": 6.5
+   },
+   {
+    "file": "fsd/203377.wav",
+    "trim": [
+     0.0,
+     0.81
+    ],
+    "title": "glass-shattering_05.ogg",
+    "by": "C_Rogers",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/203377/",
+    "match": 5.9
+   }
+  ]
+ },
+ "balloon/burst": {
+  "takes": [
+   {
+    "file": "fsd/321670.wav",
+    "trim": [
+     0.0,
+     0.49
+    ],
+    "title": "BalloonPop.wav",
+    "by": "vacuumfan7072",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/321670/",
+    "match": 4.7
+   },
+   {
+    "file": "fsd/403570.wav",
+    "trim": [
+     0.0,
+     0.22
+    ],
+    "title": "Balloon_Pop.wav",
+    "by": "LamaMakesMusic",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/403570/",
+    "match": 3.2
+   },
+   {
+    "file": "fsd/54012.wav",
+    "trim": [
+     0.04,
+     0.46
+    ],
+    "title": "Balloon pop.wav",
+    "by": "Mart1001",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/54012/",
+    "match": 3.1
+   }
+  ]
+ },
+ "clock/ticktock": {
+  "takes": [
+   {
+    "file": "fsd/81972.wav",
+    "trim": [
+     0.0,
+     2.2
+    ],
+    "title": "ticking clock 1.WAV",
+    "by": "Monkay",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/81972/",
+    "match": 3.3
+   },
+   {
+    "file": "fsd/417593.wav",
+    "trim": [
+     0.02,
+     0.67
+    ],
+    "title": "Clock ticking.wav",
+    "by": "ZoeVixen",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/417593/",
+    "match": 3.3
+   },
+   {
+    "file": "fsd/81973.wav",
+    "trim": [
+     0.0,
+     2.2
+    ],
+    "title": "ticking clock 2.WAV",
+    "by": "Monkay",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/81973/",
+    "match": 3.1
+   }
+  ]
+ },
+ "microwave/run": {
+  "takes": [
+   {
+    "file": "fsd/257436.wav",
+    "trim": [
+     1.5,
+     15.5
+    ],
+    "title": "Microwave.wav",
+    "by": "bormane",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/257436/",
+    "match": 5.0
+   }
+  ]
+ },
+ "pan/sizzle": {
+  "takes": [
+   {
+    "file": "fsd/234469.wav",
+    "trim": [
+     0.01,
+     1.61
+    ],
+    "title": "Skillet sizzle.wav",
+    "by": "beansqueso31",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/234469/",
+    "match": 4.1
+   },
+   {
+    "file": "fsd/239639.wav",
+    "trim": [
+     0.0,
+     1.6
+    ],
+    "title": "BACON FRYING SIZZLE POP.wav",
+    "by": "applauseav",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/239639/",
+    "match": 4.0
+   },
+   {
+    "file": "fsd/133448.wav",
+    "trim": [
+     0.0,
+     1.6
+    ],
+    "title": "Cigarette Sizzle 01",
+    "by": "chaosportal",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/133448/",
+    "match": 3.9
+   }
+  ]
+ },
+ "bubblewrap/pop": {
+  "takes": [
+   {
+    "file": "fsd/164473.wav",
+    "trim": [
+     0.71,
+     2.31
+    ],
+    "title": "Snapcracklepop (bubble wrap).wav",
+    "by": "Adam_N",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/164473/",
+    "match": 4.3
+   },
+   {
+    "file": "fsd/199925.wav",
+    "trim": [
+     0.01,
+     1.61
+    ],
+    "title": "Bubble Wrap Crumple",
+    "by": "thedapperdan",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/199925/",
+    "match": 2.9
+   }
+  ]
+ },
+ "explosion/near": {
+  "takes": [
+   {
+    "file": "fsd/94185.wav",
+    "trim": [
+     0.0,
+     1.33
+    ],
+    "title": "Explosion.wav",
+    "by": "Nbs Dark",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/94185/",
+    "match": 4.4
+   },
+   {
+    "file": "fsd/95058.wav",
+    "trim": [
+     0.02,
+     1.82
+    ],
+    "title": "explosion.aif",
+    "by": "plamdi1",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/95058/",
+    "match": 3.6
+   },
+   {
+    "file": "fsd/195874.wav",
+    "trim": [
+     0.0,
+     1.8
+    ],
+    "title": "Explosion.wav",
+    "by": "Backlash12",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/195874/",
+    "match": 3.3
+   }
+  ]
+ },
+ "explosion/small": {
+  "takes": [
+   {
+    "file": "fsd/186957.wav",
+    "trim": [
+     0.0,
+     0.61
+    ],
+    "title": "explosion6.wav",
+    "by": "ReadeOnly",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/186957/",
+    "match": 3.4
+   },
+   {
+    "file": "fsd/186955.wav",
+    "trim": [
+     0.0,
+     0.36
+    ],
+    "title": "explosion_small.wav",
+    "by": "ReadeOnly",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/186955/",
+    "match": 2.9
+   },
+   {
+    "file": "fsd/315826.wav",
+    "trim": [
+     0.0,
+     0.39
+    ],
+    "title": "small explosion",
+    "by": "benjaminharveydesign",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/315826/",
+    "match": 2.6
+   }
+  ]
+ },
+ "explosion/distant": {
+  "takes": [
+   {
+    "file": "fsd/132861.wav",
+    "trim": [
+     0.12,
+     2.12
+    ],
+    "title": "Distant Explosion.wav",
+    "by": "ecfike",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/132861/",
+    "match": 3.1
+   },
+   {
+    "file": "fsd/372086.wav",
+    "trim": [
+     0.0,
+     2.0
+    ],
+    "title": "Distant Explosion.wav",
+    "by": "Mr_KeybOred",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/372086/",
+    "match": 2.9
+   }
+  ]
+ },
+ "ratchet/wrench": {
+  "takes": [
+   {
+    "file": "fsd/319996.wav",
+    "trim": [
+     0.08,
+     1.53
+    ],
+    "title": "Ratchet.wav",
+    "by": "KenRT",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/319996/",
+    "match": 4.3
+   },
+   {
+    "file": "fsd/193058.wav",
+    "trim": [
+     0.06,
+     0.31
+    ],
+    "title": "ratchet.wav",
+    "by": "Nomadyag",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/193058/",
+    "match": 4.1
+   },
+   {
+    "file": "fsd/108849.wav",
+    "trim": [
+     1.09,
+     2.48
+    ],
+    "title": "Ratchet1.wav",
+    "by": "orestes910",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/108849/",
+    "match": 3.8
+   }
+  ]
+ },
+ "chain/rattle": {
+  "takes": [
+   {
+    "file": "fsd/431156.wav",
+    "trim": [
+     0.08,
+     1.68
+    ],
+    "title": "Rattling_chain_necklace_01.wav",
+    "by": "_Stregone_",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/431156/",
+    "match": 3.4
+   }
+  ]
+ },
+ "scream/person": {
+  "takes": [
+   {
+    "file": "fsd/381951.wav",
+    "trim": [
+     1.28,
+     2.47
+    ],
+    "title": "Scream",
+    "by": "ngrib",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/381951/",
+    "match": 5.6
+   },
+   {
+    "file": "fsd/219867.wav",
+    "trim": [
+     0.39,
+     1.68
+    ],
+    "title": "Scream!!!",
+    "by": "estefaniabonnin",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/219867/",
+    "match": 5.2
+   },
+   {
+    "file": "fsd/175385.wav",
+    "trim": [
+     0.09,
+     1.69
+    ],
+    "title": "Scream",
+    "by": "DigitalDominic",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/175385/",
+    "match": 5.1
+   }
+  ]
+ },
+ "knuckles/crack": {
+  "takes": [
+   {
+    "file": "fsd/71221.wav",
+    "trim": [
+     0.2,
+     1.2
+    ],
+    "title": "27 Knuckles cracking.wav",
+    "by": "adegenerate",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/71221/",
+    "match": 4.5
+   },
+   {
+    "file": "fsd/118256.wav",
+    "trim": [
+     2.07,
+     3.07
+    ],
+    "title": "Cracking Knuckles.wav",
+    "by": "pwausc1",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/118256/",
+    "match": 4.3
+   },
+   {
+    "file": "fsd/402759.wav",
+    "trim": [
+     0.0,
+     0.38
+    ],
+    "title": "CrackingKnuckles.wav",
+    "by": "AnusProductions",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/402759/",
+    "match": 3.9
+   }
+  ]
+ },
+ "pass/jet": {
+  "takes": [
+   {
+    "file": "fsd/251962.wav",
+    "trim": [
+     3.44,
+     5.84
+    ],
+    "title": "Jet Plane 6 (cleanest recording)",
+    "by": "cliftonmcarlson",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/251962/",
+    "match": 3.8
+   },
+   {
+    "file": "fsd/251963.wav",
+    "trim": [
+     0.85,
+     3.25
+    ],
+    "title": "Jet Plane 5",
+    "by": "cliftonmcarlson",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/251963/",
+    "match": 3.8
+   },
+   {
+    "file": "fsd/251961.wav",
+    "trim": [
+     1.87,
+     4.27
+    ],
+    "title": "Jet Plane 7",
+    "by": "cliftonmcarlson",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/251961/",
+    "match": 3.5
+   }
+  ]
+ },
+ "whip/crack": {
+  "takes": [
+   {
+    "file": "fsd/394099.wav",
+    "trim": [
+     0.05,
+     0.85
+    ],
+    "title": "Whip Crack Swish",
+    "by": "deleted_user_6479820",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/394099/",
+    "match": 3.5
+   },
+   {
+    "file": "fsd/433611.wav",
+    "trim": [
+     0.03,
+     0.25
+    ],
+    "title": "Whip Swoosh",
+    "by": "JonasTisell",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/433611/",
+    "match": 2.9
+   }
+  ]
+ },
+ "hit/metal": {
+  "takes": [
+   {
+    "file": "fsd/164247.wav",
+    "trim": [
+     0.0,
+     0.26
+    ],
+    "title": "Metallic Sound Pack 13.wav",
+    "by": "soniktec",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/164247/",
+    "match": 3.1
+   },
+   {
+    "file": "fsd/386196.wav",
+    "trim": [
+     0.16,
+     0.45
+    ],
+    "title": "Leg vise - Clang",
+    "by": "ldezem",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/386196/",
+    "match": 2.9
+   }
+  ]
+ },
+ "belt/zip": {
+  "takes": [
+   {
+    "file": "fsd/188044.wav",
+    "trim": [
+     0.0,
+     0.82
+    ],
+    "title": "Zipper",
+    "by": "AntumDeluge",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/188044/",
+    "match": 4.4
+   },
+   {
+    "file": "fsd/56274.wav",
+    "trim": [
+     0.03,
+     0.42
+    ],
+    "title": "Zipper.wav",
+    "by": "Q.K.",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/56274/",
+    "match": 4.3
+   },
+   {
+    "file": "fsd/391355.wav",
+    "trim": [
+     0.31,
+     1.31
+    ],
+    "title": "Zipper",
+    "by": "VithorMoraes",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/391355/",
+    "match": 4.2
+   }
+  ]
+ },
+ "stopwatch/tick": {
+  "takes": [
+   {
+    "file": "fsd/275802.wav",
+    "trim": [
+     0.0,
+     1.6
+    ],
+    "title": "Ticking Stopwatch (dry)",
+    "by": "DavidJGurney",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/275802/",
+    "match": 3.3
+   }
+  ]
+ },
+ "egg/crack": {
+  "takes": [
+   {
+    "file": "fsd/336631.wav",
+    "trim": [
+     0.02,
+     0.82
+    ],
+    "title": "shell crunch - wide 09.wav",
+    "by": "Anthousai",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/336631/",
+    "match": 3.7
+   },
+   {
+    "file": "fsd/244736.wav",
+    "trim": [
+     0.11,
+     0.82
+    ],
+    "title": "egg crack5.wav",
+    "by": "Reitanna",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/244736/",
+    "match": 3.5
+   }
+  ]
+ },
+ "crisp_packet/rustle": {
+  "takes": [
+   {
+    "file": "fsd/235934.wav",
+    "trim": [
+     0.07,
+     1.27
+    ],
+    "title": "foodwrapper02.wav",
+    "by": "KFerentchak",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/235934/",
+    "match": 3.3
+   },
+   {
+    "file": "fsd/391128.wav",
+    "trim": [
+     0.08,
+     1.28
+    ],
+    "title": "Candy bag crinkle.wav",
+    "by": "Voicebox",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/391128/",
+    "match": 3.0
+   }
+  ]
+ },
+ "match/strike": {
+  "takes": [
+   {
+    "file": "fsd/326463.wav",
+    "trim": [
+     0.21,
+     1.41
+    ],
+    "title": "Lighting A Match OWI.wav",
+    "by": "miekyj",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/326463/",
+    "match": 5.0
+   },
+   {
+    "file": "fsd/174461.wav",
+    "trim": [
+     0.49,
+     1.69
+    ],
+    "title": "Lighting up a match",
+    "by": "guilhermeop",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/174461/",
+    "match": 4.9
+   },
+   {
+    "file": "fsd/370362.wav",
+    "trim": [
+     0.0,
+     1.2
+    ],
+    "title": "Match Lighting Candle",
+    "by": "devilqube",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/370362/",
+    "match": 4.5
+   }
+  ]
+ },
+ "spray_can/spray": {
+  "takes": [
+   {
+    "file": "fsd/344664.wav",
+    "trim": [
+     0.0,
+     1.0
+    ],
+    "title": "Spray Bottle.mp3",
+    "by": "daymonjlong",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/344664/",
+    "match": 5.4
+   },
+   {
+    "file": "fsd/164685.wav",
+    "trim": [
+     0.04,
+     0.55
+    ],
+    "title": "Spray 3.wav",
+    "by": "Adam_N",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/164685/",
+    "match": 5.3
+   },
+   {
+    "file": "fsd/178751.wav",
+    "trim": [
+     0.04,
+     0.49
+    ],
+    "title": "Febreze Spray.wav",
+    "by": "forestclay",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/178751/",
+    "match": 4.8
+   }
+  ]
+ },
+ "keys/bunch": {
+  "takes": [
+   {
+    "file": "fsd/234866.wav",
+    "trim": [
+     0.2,
+     1.4
+    ],
+    "title": "Keys.wav",
+    "by": "mlsulli",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/234866/",
+    "match": 5.0
+   },
+   {
+    "file": "fsd/95005.wav",
+    "trim": [
+     0.95,
+     1.38
+    ],
+    "title": "keys.mp3",
+    "by": "j1987",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/95005/",
+    "match": 4.8
+   },
+   {
+    "file": "fsd/386773.wav",
+    "trim": [
+     1.11,
+     2.31
+    ],
+    "title": "Keys.wav",
+    "by": "ken788",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/386773/",
+    "match": 4.7
+   }
+  ]
+ },
+ "car_door/slam": {
+  "takes": [
+   {
+    "file": "fsd/170244.wav",
+    "trim": [
+     0.33,
+     1.33
+    ],
+    "title": "Car Door.wav",
+    "by": "BeatsbyCasper",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/170244/",
+    "match": 3.1
+   },
+   {
+    "file": "fsd/32415.wav",
+    "trim": [
+     0.38,
+     1.36
+    ],
+    "title": "car-door_slam.wav",
+    "by": "KRAFTWERK2K1",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/32415/",
+    "match": 3.1
+   },
+   {
+    "file": "fsd/154753.wav",
+    "trim": [
+     0.06,
+     1.06
+    ],
+    "title": "Car Door Handle.wav",
+    "by": "jpkweli",
+    "licence": "CC0 1.0",
+    "page": "https://freesound.org/s/154753/",
+    "match": 2.9
+   }
+  ]
+ }
+}

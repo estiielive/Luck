@@ -1,0 +1,34 @@
+music -15
+hook+.2 step/concrete -11 *3
+hook/fake-.3 stop/tape -10
+bed waves/rocks place dig -20
+place+.6 geese/honk -17 ~1
+place/nobody-.15 door/slam -9
+dig/spoons-.35 cutlery/plate -9
+drill/built drill/electric -9 ~1.6
+raft+.3 switch/light -13
+raft/fifty-.3 cloth/rustle -9
+raft/glued-.2 tape/peel -10
+heads/dummy-.1 pop/bubble -12 
+heads/soap-.2 pop/soft -13
+heads/toilet-.05 pop/soft -13
+heads/hair-.1 scissors/snip -9
+bed night/crickets night water -22
+night/tucked-.2 cloth/rustle -11
+night/squeezed-.1 floor/creak -11
+night/climbed-.1 step/metal -12 *3
+bed waves/rocks water morning -19
+water/slid whoosh/pipe -10
+water/blew-.2 blow/puff -9
+water/disappeared-.1 splash/small -11
+morning step/concrete -13 *3
+morning/reached-.1 cloth/rustle -14
+morning/fell+.02 thump/soft -7
+morning/fell+.45 gasp/breath -9
+bed helicopter/rotor search search/but -24
+search/bits-.2 cloth/rustle -13
+bed waves/sand search/but end -21
+end+.3 stamp/press -11
+end/so-.1 drawer/slide -11
+dig/night-.2 hammer/nail -14 *3
+search/paddle-.1 knock/wood -10

@@ -47,7 +47,7 @@ def zipp(): t = T(.4); return bp(noise(.4), 1500, 8000)*(.5+.5*np.sign(np.sin(2*
 F = dict(boom=boom, womp=womp, splash=splash, water=water, spray=spray, gurgle=gurgle, zap=zap, beep=beep, creak=creak, riser=riser, screech=screech, rip=rip, crash=crash, zip=zipp, pop=pop, tick=tick, clack=clack, thunk=thunk, whoosh=whoosh, slide=slide, slice=slice_, buzz=buzz, rattle=rattle,
     snap=clack, ding=lambda: ring([1318.5, 2637, 1975.5], 1.2, 4))
 fx = np.zeros(N+SR*2)
-for name, t, g in json.load(open(b+'sfx.json')):
+for name, t, g in (json.load(open(b+'sfx.json')) if len(sys.argv) < 3 else []):
     x = ring([[523.25, 587.33, 659.25, 783.99, 1046.5][int(name[4])]]*1+[2093], .6, 7) if name.startswith('note') else F[name]()
     x = x/np.abs(x).max()*g; i = max(0, int(t*SR)); x = x[:len(fx)-i]; fx[i:i+len(x)] += x
 fx = fx[:N]
@@ -65,6 +65,7 @@ for bar in range(bars):
     for k, m, d in ((0, 0, .28), (3, 0, .14), (6, 12, .14), (8, 0, .22), (11, 7, .14), (14, 12, .12)): t = T(d+.05); f = mid(c[0]-24+m); put(np.tanh(2.2*np.sin(2*np.pi*f*t)+.7*np.sin(4*np.pi*f*t))*np.minimum(1, t*300)*np.minimum(1, (d+.05-t)*40), o+k, .42)
     for k, n in ((2, 1), (3, 2), (6, 3), (10, 2), (11, 3), (14, 1)): t = T(.3); f = mid(c[n]+12); put((np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t)*np.exp(-t*12)+.2*np.sin(6*np.pi*f*t)*np.exp(-t*20))*np.exp(-t*13)*np.minimum(1, t*500), o+k, .4)
 mus[:SR*3] += mus[N:N+SR*3]; mus = mus[:N]
+if len(sys.argv) > 2 and sys.argv[2] == 'music': sf.write(b+'music.wav', mus/np.abs(mus).max()*.8, SR); sys.exit()
 env = np.convolve(np.abs(v[::480]), np.ones(18)/18, 'same'); env = np.interp(np.arange(N), np.arange(len(env))*480, env)
 duck = 1-.45*np.clip(env/.05, 0, 1)
 m = v/np.abs(v).max()*.85 + fx*.34*(1-.25*np.clip(env/.05, 0, 1)) + mus/np.abs(mus).max()*.24*duck

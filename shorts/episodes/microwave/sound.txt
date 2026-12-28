@@ -1,0 +1,35 @@
+music -14
+hook/candy-.2 crisp_packet/rustle -10
+hook/melted-.1 receive/drop -12
+bed room_tone/quiet percy test -24
+percy/radar-.1 power_up/synth -14
+percy/invisible-.1 magic/cast -16
+percy/pants-.2 cloth/rustle -13
+percy/gooey-.1 pop/mouth -9
+test/tries-.1 cup/set -11
+test/pops-.1 bubblewrap/pop -8 *6
+test/egg-.1 egg/crack -11
+test/blows-.08 explosion/small -5
+big+.13 heavy_drop/floor -6
+big/six-.2 slide/panel -12
+big/weighed-.1 floor/creak -10
+bed microwave/run how how/food -20
+bed underwater/deep how/food flip -22
+how/plus-.1 pro_pop/boop -11
+how/minus-.1 pro_pop/bloop -11
+flip/one swish/soft -10
+flip/other swish/flick -10
+flip/billions-.1 bee/buzz -13 ~2
+flip/heat-.3 fire/whoosh -9
+cold/lava-.1 pan/sizzle -9 ~1.2
+cold/ice-.1 teeth/chatter -9 ~1.2
+cold/inch-.2 tick/wood -11
+cold/middle#1-.1 ice/crack -11
+bed microwave/run spin door -21
+spin/bounce-.1 ping_pong/rally -13 ~1.6
+spin/that's-.1 slide/sweep -13
+door/holes-.1 tick/glass -13
+door/light sparkle/burst -14
+door/waves-.1 hit/metal -9
+door/stuck-.1 thump/door -10
+end/two-.3 cash_register/open -8

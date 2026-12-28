@@ -1,0 +1,32 @@
+music -13
+hook/let-.1 lock/latch -9
+hook/let+.25 thump/soft -8
+hook/purpose-.1 lose/descend -11
+secret/decides dial/click -10 *4
+secret/squeezes-.1 trap/snap -10
+coil/electromagnet-.1 power_up/rise -11
+coil/grips-.05 clip/snap -8
+coil/just-.2 power_down/fall -11
+coil/sock+.1 cloth/rustle -10
+bed cafe/busy setting weak -26
+setting/choose-.2 dial/click -10 *3
+setting/one-.1 coin/drop -9
+setting/fifteen-.1 countdown/beep -14
+weak/grabs-.15 clip/snap -9
+weak/lifts+.05 pro_zip/up -15
+weak/weak-.1 power_down/fall -10
+weak/end-.1 thump/soft -8
+weak/close-.1 gasp/breath -10
+strong/money-.2 coin/cup -9
+strong/full-.2 power_up/synth -10
+strong/goes-.3 win/fanfare -9
+turn/skill-.1 blip/soft -14
+turn/turn-.1 bell/desk -11
+turn/miss-.2 swing/creak -13
+turn/wasted-.2 buzzer/deny -10
+tips/skip-.1 ui/error_buzz -13
+tips/loose-.1 pop/bubble -11
+tips/hole-.2 bag/drop -10
+end/store-.1 bell/shop -9
+end/buy cash_register/open -9
+end/cheaper+.2 toy/squeak -10

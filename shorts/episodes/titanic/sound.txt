@@ -1,0 +1,27 @@
+music -16
+bed waves/rocks hook comps -20
+hook+.5 ship_horn/blast -9 ~2.6
+hook/iceberg-.1 impact/deep -8
+comps+.4 slide/panel -12
+comps/flooded water/pour -11 ~1.4
+comps/dropped heavy_drop/floor -8
+four+.5 water/pour -13 ~1.6
+four/practically-.15 stamp/press -10
+bed wind/open night scrape -20
+night/spots-.15 gasp/breath -8
+night/spots+.35 bell/desk -9 *3
+night/turn-.3 floor/creak -11
+night/late boom/deep -7
+scrape+.1 ice/crack -8
+scrape/thin-.4 paper/rip -11
+bed water/pour scrape/and tray -20
+tray/front-.2 floor/creak -10
+tray/water water/pour -11 ~2
+tray/just-.3 ice/cubes -9
+bed waves/rocks boats sink -22
+boats/half-.15 delete/drop -12
+boats/legal-.1 stamp/press -9
+bed wind/open sink end -21
+sink+.3 floor/creak -13
+sink/gone-.2 water/drop -10
+end/every-.2 checkpoint/chime -14

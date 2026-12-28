@@ -1,0 +1,30 @@
+music -14
+hook tyres/screech -9 ~.8
+hook/hit-.05 impact/car -3
+hook/hit glass/break -9
+hook/face-.05 thump/soft -7
+sensor+.3 shine/glint -14
+sensor/slam-.1 tyres/screech -9 ~1
+sensor/crash-.05 impact/metal -6
+decide/decides-.1 tick/metal -12
+decide/real-.1 warning/pulse -11
+decide/sends zap/laser -13
+boom/igniter-.1 click/thock -10
+boom/burns-.05 match/strike -7
+boom/huge-.1 fire/whoosh -6
+fast/bursts-.05 balloon/burst -6
+fast/bursts whoosh/heavy -8
+fast/blink clock/ticktock -11 ~2
+fast/full-.1 cloth/flag -11
+holes/gets-.1 thump/soft -8
+holes/leaking-.1 blow/puff -9
+holes/holes-.1 spray_can/spray -16 ~.9
+why/bounce-.1 ball/bounce -8
+why/leaky-.1 sofa/sit -9
+belt/seat-.1 belt/buckle -8
+belt/fly-.1 whoosh/fast -9
+belt/hit balloon/burst -6
+feet/never-.1 buzzer/deny -10
+feet/dashboard-.3 thump/soft -9 *2
+end/over-.1 sigh/person -11
+end/know-.1 crow/caw -14

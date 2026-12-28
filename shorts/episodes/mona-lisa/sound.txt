@@ -1,0 +1,31 @@
+music -15
+hook+.2 step/wood -12 *3
+hook/coat-.3 cloth/rustle -9
+hook/walk-.1 whoosh/soft -13
+before+.2 paper/page -14
+bed cafe/busy before before/but -24
+worker+.6 hammer/nail -12 *3
+worker/glass-.4 glass/set -10
+monday/closed-.1 door/close -10
+monday/puts-.2 cloth/rustle -11
+monday/takes-.1 pop/pluck -10
+monday/slips-.2 swipe/paper -10
+door/locked-.3 lock/latch -8
+door/locked-.05 door/knock -10
+door/plumber-.4 step/tile -13 *3
+door/opens-.15 door/creak -8 ~1.6
+notice/nobody-.1 whistle/person -13
+notice/guards-.2 step/heels -14 *3
+notice/photographed-.1 camera/shutter -8
+empty/page-.2 thump/appear -10
+cops+.2 siren/pass -15 ~1.8
+cops/picasso-.1 gasp/breath -10
+cops/hidden-.1 floor/creak -13
+caught/sell-.2 paper/crumple -12
+caught/gets-.2 whistle/referee -9
+caught/arrested keys/bunch -10
+end/jail-.1 gate/metal -9
+end/painting+.1 hammer/nail -13
+end/famous-.1 applause/audience -11 ~3
+cops/trunk-.05 door/shut -9
+bed cafe/busy empty/thousands cops -21

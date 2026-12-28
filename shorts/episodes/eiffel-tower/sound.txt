@@ -1,0 +1,36 @@
+music -14
+hook/sold-.1 stamp/press -7
+hook/again-.5 whoosh/fast -11
+bed city/distant setup idea -23
+setup/rusty-.15 floor/creak -11
+setup/costs-.3 coins/floor -10
+setup/paint+.2 spray_can/spray -15 ~.8
+setup/twenty-.2 paper/tear -11
+idea/reads-.3 page/turn -9
+idea/gets success/fifth -11
+fake/prints stamp/press -9
+fake/government-.3 flick/paper -11
+fake/invites-.1 swoosh/out -12
+fake/fancy-.1 bell/desk -10
+pitch/tearing-.1 metal/drop -8
+pitch/thousand-.1 heavy_drop/floor -9
+pitch/whoever-.2 coins/handful -11
+mark/little-.1 floor/creak -13
+bribe/asks-.2 hands/rub -12
+bribe/relaxes-.2 sigh/person -9
+bribe/real-.35 checkpoint/chime -14
+run/pays cash_register/open -7
+run/grabs-.1 bag/drop -10
+run/runs whoosh/fast -10
+run/runs+.3 train/horn -11 ~2
+wait+.4 page/turn -10
+wait/single-.1 page/turn -11
+wait/nothing-.1 crow/caw -13
+bed city/street again end -23
+again/goes train/pass -16 ~1.6
+again/again-.1 stamp/press -9
+end/calls-.2 phone/ring -9 ~1.2
+end/barely-.3 siren/pass -11 ~2
+end/caught-.05 gate/metal -9
+end/fake-.3 paper/ball -12
+end/still-.15 title/bag -9
