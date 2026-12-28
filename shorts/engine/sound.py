@@ -79,7 +79,7 @@ else: subprocess.run([sys.executable, root + '/engine/mix.py', ep, 'music'], che
 m = np.pad(m, ((0, N - len(m)), (0, 0))); m = m * 10 ** ((VL + music[1] - loud(m, 3.)) / 20)
 low = np.stack([sosfilt(butter(1, 45, 'high', fs=SR, output='sos'), q) for q in (fx[:N] + bg).T], 1); hit = np.sqrt(np.maximum(0, uniform_filter1d((fx[:N].mean(1)) ** 2, 4800)))
 mix = v[:, None] + (low - bg) * (1 - .22 * sp)[:, None] + bg * (1 - .4 * sp)[:, None] + m * (1 - .42 * sp)[:, None] * (1 - .35 * np.clip(hit / .1, 0, 1))[:, None]
-def limit(x, top=.68): g = np.minimum(1, top / np.maximum(1e-9, np.abs(x).max(1))); g = uniform_filter1d(minimum_filter1d(g, 481), 481); return x * g[:, None]
+def limit(x, top=.68): q = np.abs(resample_poly(x, 4, 1, axis=0)).max(1)[:len(x) * 4].reshape(-1, 4).max(1); g = np.minimum(1, top / np.maximum(1e-9, q)); g = uniform_filter1d(minimum_filter1d(g, 481), 481); return x * g[:, None]
 def lufs(x): sf.write(b + 'mix.wav', x, SR, subtype='FLOAT'); return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', b + 'mix.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
 for c in cues:  # can it be heard? its loudest 0.1 s against everything else there, in three bands
     i, x = c.pop('x'); n = min(len(x), N - i); c['over'] = -99.
