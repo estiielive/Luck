@@ -14,7 +14,7 @@ Before writing a new episode, **ask the user how their man should look**, unless
 1. The live creator, `studio/creator.html` (the user may already have it as a page): they build him, press Copy settings and paste the result.
 2. Or just describe him. Ask in one go: head (round stickman or human), build, skin, hair and facial hair, clothes and colours, any gear.
 
-Save the answer as `host.json` and copy it to each episode as `character.json`. Fields and allowed values are `OPTIONS` and `DEFAULT` in `engine/character.js`. Show a still of him before going further.
+Save the answer as `host.json`; `whatif new` copies it into each episode as `character.json`. Fields and allowed values are `OPTIONS` and `DEFAULT` in `engine/character.js`. Show a still of him before going further.
 
 Also ask, if not said: the question, the length, and whether they will record their own voice.
 
@@ -68,6 +68,7 @@ Always read the contact sheet before a full render: is the subject clear at thum
 
 - **Sync to words.** Any time can be a word from the line: `s.at('jump')`, `s.at('the', 2)`. Hits land on the word, never near it.
 - `s.act(rig, [[time, pose, face, overrides, blendSeconds], ...], overridesForAll)`. Poses and faces: `engine/poses.js`. `s.cast(config)` adds other characters.
+- Close shots of the host: add `fit: 1` to the camera so it follows his height (0-1 for partly). `s.H` is his height.
 - `play` must depend only on `t`: no `Math.random()`, no counters, no physics state. Shots render out of order.
 - Worlds: `meadow sunset desert snow dead night city space void`, or `{ kind:'void', color:'#7a4fd0' }`. Let the sky get worse as levels rise.
 - Props: `block scale bird car weight screen cutout makeTree makeRock makePlanet makeBuilding`. `cutout('/ep/img/x.png', 2)` stands the user's own image in the world.

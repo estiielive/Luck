@@ -313,7 +313,7 @@ export function buildCharacter(config = {}) {
   const rig = { group, body, head, chest, hands, feet, cfg, R, last: null };
   rig.pose = (p, t = 0) => {
     p = { ...REST, ...p }; rig.last = p;
-    group.position.set(p.x, p.y, p.z); group.rotation.set(0, p.yaw, 0); body.rotation.set(p.pitch, 0, p.roll, 'XYZ'); body.scale.set(p.sx, p.sy, p.sx);
+    group.position.set(p.x, p.y, p.z); body.position.set(0, p.by, p.bz); group.rotation.set(0, p.yaw, 0); body.rotation.set(p.pitch, 0, p.roll, 'XYZ'); body.scale.set(p.sx, p.sy, p.sx);
     const P0 = V(p.hipX, p.hipY, p.hipZ); qP.setFromEuler(e.set(p.hipPitch + p.lean * .35, p.twist * .3, p.side * .3, 'YXZ')); qC.setFromEuler(e.set(p.lean, p.twist, p.side, 'YXZ'));
     const mid = V(0, TL * .5, 0).applyQuaternion(qP).add(P0), C = V(0, TL * .5, 0).applyQuaternion(qC).add(mid);
     const spine = (s, o) => { // s from -.2 (crotch) to 1.12 (neck)

@@ -15,7 +15,7 @@ export class Player {
   world(def) { const d = typeof def === 'string' ? { kind: def } : def || { kind: 'meadow' }, k = JSON.stringify(d); if (!this.worlds.has(k)) this.worlds.set(k, buildWorld(d.kind, d)); return this.worlds.get(k); }
   async stage(i) {
     if (this.stages.has(i)) return this.stages.get(i); const sh = this.shots[i], scene = new THREE.Scene(), actors = new THREE.Group(); scene.add(actors); const P = this;
-    const s = { shot: sh, scene, actors, world: this.world(sh.world || this.ep.world), dur: sh.dur, portrait: this.H > this.W, words: sh.words, groups: groups(sh.words), captions: sh.captions ?? this.ep.captions ?? true, accent: this.ep.accent || '#ff5a36', inType: sh.inType, outType: sh.outType, wait: [], THREE, ...K, ...PR,
+    const s = { shot: sh, scene, actors, world: this.world(sh.world || this.ep.world), dur: sh.dur, H: this.hostCfg.height || 1, portrait: this.H > this.W, words: sh.words, groups: groups(sh.words), captions: sh.captions ?? this.ep.captions ?? true, accent: this.ep.accent || '#ff5a36', inType: sh.inType, outType: sh.outType, wait: [], THREE, ...K, ...PR,
       add(o, x = 0, y = 0, z = 0, ry = 0) { o.position.set(x, y, z); if (ry) o.rotation.y = ry; actors.add(o); if (o.ready) s.wait.push(o.ready); return o; },
       cast(cfg) { const r = buildCharacter(typeof cfg === 'string' ? PRESETS[cfg] : cfg); actors.add(r.group); return r; },
       // time a word is spoken in this shot: s.at('gravity') or s.at('gravity', 2) for the 2nd time
@@ -39,6 +39,7 @@ export class Player {
     const w = s.world; if (w.group.parent !== s.scene) s.scene.add(w.group); for (let k = 0; k < 4; k++) w.dent(0, 0, 0, 0, k);
     s.host && s.host.pose(POSES.idle(t), t); sh.play?.(s, t, p); s.actors.updateMatrixWorld(true);
     const c = typeof sh.cam === 'function' ? sh.cam(t, p, s) : sh.cam || {}, pos = new THREE.Vector3(...(c.pos || [0, 1.4, 5])), look = new THREE.Vector3(...(c.look || [0, 1.1, 0]));
+    if (c.fit && s.host) { const k = 1 + (s.host.cfg.height - 1) * c.fit; pos.multiplyScalar(k); look.multiplyScalar(k); } // frame the host whatever his height
     const drift = c.drift ?? .018, d = pos.distanceTo(look); look.x += wob(sh.start + t, 1) * drift * d * .3; look.y += wob(sh.start + t, 2) * drift * d * .25; if (s.shake) { const k = s.shake * (c.shakeScale ?? 1) * d * .16; look.x += Math.sin(t * 97) * k; look.y += Math.cos(t * 113) * k; pos.y += Math.sin(t * 131) * k * .4; }
     this.cam.position.copy(pos); this.cam.up.set(Math.sin(c.roll || 0), Math.cos(c.roll || 0), 0); if (this.cam.fov !== (c.fov || 35)) { this.cam.fov = c.fov || 35; } this.cam.updateProjectionMatrix(); this.cam.lookAt(look); this.cam.updateMatrixWorld();
     w.update(sh.start + t, c.focus ? new THREE.Vector3(...c.focus) : look.clone().setY(0)); for (const l of s._labels) { const q = new THREE.Vector3(...(Array.isArray(l.pos) ? l.pos : l.pos.toArray())).project(this.cam); s.ov.labels.push({ ...l, p: { x: q.x * .5 + .5, y: .5 - q.y * .5, z: q.z } }); }

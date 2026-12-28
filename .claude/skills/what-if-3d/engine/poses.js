@@ -4,7 +4,7 @@
 import { clamp, lerp, wob } from './toon.js';
 
 export const REST = {
-  x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, sx: 1, sy: 1,
+  x: 0, y: 0, z: 0, by: 0, bz: 0, yaw: 0, pitch: 0, roll: 0, sx: 1, sy: 1,
   hipX: 0, hipY: .84, hipZ: 0, hipPitch: 0, lean: 0, side: 0, twist: 0,
   headYaw: 0, headPitch: 0, headRoll: 0, headUp: 0,
   lhx: .1, lhy: -.6, lhz: .06, rhx: .1, rhy: -.6, rhz: .06, handW: 0,
@@ -65,8 +65,8 @@ export const POSES = {
   sit: t => P({ hipY: .5, hipZ: 0, lfz: .42, rfz: .42, lhx: -.02, lhy: -.38, lhz: .36, rhx: -.02, rhy: -.38, rhz: .36, lean: .06, lfx: .15, rfx: .15 }),
   sit_ground: t => P({ hipY: .14, lean: .12, lfz: .66, rfz: .66, lfx: .24, rfx: .2, lfp: -.9, rfp: -.9, lhx: .12, lhy: -.42, lhz: -.16, rhx: .12, rhy: -.42, rhz: -.16, lcurl: .1, rcurl: .1 }),
   // flat on the back, head toward -z
-  lie: t => P({ pitch: -Math.PI / 2, y: .16, z: .8, hipY: .84, lhx: .34, lhy: -.38, lhz: -.05, rhx: .34, rhy: -.38, rhz: -.05, lex: 1, rex: 1, lez: -.1, rez: -.1, lfx: .24, rfx: .24, lfp: .7, rfp: .7, lcurl: .1, rcurl: .1 }),
-  lie_front: t => P({ pitch: Math.PI / 2, y: .16, z: -.8, hipY: .84, lhx: .3, lhy: .22, lhz: .02, rhx: .3, rhy: .22, rhz: .02, lex: 1, rex: 1, lez: -.1, rez: -.1, lfx: .22, rfx: .22, lfp: .9, rfp: .9, headPitch: -.35, lcurl: .1, rcurl: .1 }),
+  lie: t => P({ pitch: -Math.PI / 2, by: .16, bz: .8, hipY: .84, lhx: .34, lhy: -.38, lhz: -.05, rhx: .34, rhy: -.38, rhz: -.05, lex: 1, rex: 1, lez: -.1, rez: -.1, lfx: .24, rfx: .24, lfp: .7, rfp: .7, lcurl: .1, rcurl: .1 }),
+  lie_front: t => P({ pitch: Math.PI / 2, by: .16, bz: -.8, hipY: .84, lhx: .3, lhy: .22, lhz: .02, rhx: .3, rhy: .22, rhz: .02, lex: 1, rex: 1, lez: -.1, rez: -.1, lfx: .22, rfx: .22, lfp: .9, rfp: .9, headPitch: -.35, lcurl: .1, rcurl: .1 }),
   float: t => P({ pitch: wob(t * .5) * .5, roll: wob(t * .4, 3) * .5, hipY: .8, lfz: .16, lfy: .12, rfz: -.1, rfy: .06, lfp: .7, rfp: .7, lhx: .46, lhy: .1 + wob(t, 1) * .12, lhz: .1, rhx: .46, rhy: -.02 + wob(t, 7) * .12, rhz: .12, lcurl: .1, rcurl: .1, lex: 1, rex: 1 }),
 };
 
