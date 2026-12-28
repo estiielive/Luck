@@ -4,7 +4,7 @@ keep up to 3 good takes in engine/recordings.json. A name with no good match sta
 import sys, os, json, re, time, numpy as np, soundfile as sf
 from concurrent.futures import ThreadPoolExecutor
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, root + '/engine'); import fsd
-from earshot import api
+os.environ.setdefault('HF_HUB_DISABLE_XET', '1'); from earshot import api
 RP = root + '/engine/recordings.json'; REC = json.load(open(RP)) if os.path.exists(RP) else {}; tmp = root + '/.cache/rec/trim/'; os.makedirs(tmp, exist_ok=True); os.makedirs(fsd.rec, exist_ok=True)
 rows = [[q.strip() for q in l.split('|')] for l in open(root + '/engine/recordings.txt') if l.strip() and l[0] != '#']; rows = [r for r in rows if (r[0] in sys.argv[1:] if len(sys.argv) > 1 else r[0] not in REC)]
 def cand(q):

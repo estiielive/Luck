@@ -22,5 +22,7 @@ word-timed captions, sound effects and a music bed. It runs offline, with no pai
 2. `episodes/<name>/scene.js`: default export `(timing, renderer) => ({ sfx, look?, update(t, camera) -> { scene, ui } })`.
    Time every action off the spoken words with `w('line', 'word')`, so the episode survives a change of voice.
    `shoot()` handles cuts, push-ins and shakes; `ui` draws stamps, tags, ticks and flashes (`engine/ui.js`).
-3. Run `voice.py` first (it writes `build/timing.json`), check stills for every line, then do the full render.
+3. `episodes/<name>/sound.txt`: the sound cues (format at the top of `engine/sound.py`, rules in `CLAUDE.md`). They use real public-domain
+   recordings from `engine/recordings.json`, or sounds made by earshot. Episodes without this file get the older built-in sounds.
+4. Run `voice.py` first (it writes `build/timing.json`), check stills for every line, then do the full render.
    Keep the action above the captions, which sit 70% down the frame.
