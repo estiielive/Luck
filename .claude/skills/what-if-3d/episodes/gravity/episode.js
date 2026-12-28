@@ -85,7 +85,7 @@ export default {
 
     { id: 'tease', mood: 'awe', cut: 'iris', say: 'So what happens if it switches off instead?', pad: 1.5,
       sfx: s => [['switches', 'pop', 1], ['off', 'wind', 1], [s.at('off') + .5, 'riser', .5]],
-      setup(s) { s.rk = Array.from({ length: 12 }, (_, i) => { const a = i * 2.4, r = 1.3 + (i % 5) * .5; return { o: s.add(s.makeRock(.09 + (i % 4) * .05, '#8d8178', i), Math.cos(a) * r, 0, Math.sin(a) * r), x: Math.cos(a) * r, z: Math.sin(a) * r, v: .35 + (i % 4) * .14 }; }); },
+      setup(s) { s.rk = Array.from({ length: 12 }, (_, i) => { const a = i * 2.4, r = 1.3 + (i % 5) * .5, x = Math.cos(a) * r, z = Math.abs(x) < 1.1 ? -Math.abs(Math.sin(a) * r) : Math.sin(a) * r; /* never in front of his face */ return { o: s.add(s.makeRock(.09 + (i % 4) * .05, '#8d8178', i), x, 0, z), x, z, v: .35 + (i % 4) * .14 }; }); },
       play(s, t) { const a = s.at('off'), d = Math.max(0, t - a), y = d * d * .55; s.rk.forEach((r, i) => { r.o.position.set(r.x, .05 + d * d * r.v * 1.2, r.z); r.o.rotation.set(d * (i % 3), d, 0); }); s.act(s.host, [[0, 'idle', 'tired', { hipY: .74, lean: .2 }], ['switches', 'idle', 'think'], ['off', 'float', 'shocked', {}, .5], [a + 1.4, 'float', 'scream', {}, .2]], { y, yaw: .2 + d * .25 }); s.meter('GRAVITY', t > a ? 0 : 1, 10, { unit: 'G' }); },
       cam: (t, p, s) => { const d = Math.max(0, t - s.at('off')), y = d * d * .55; return { pos: [.8, .5, 4.6 + d * .35], look: [0, 1.15 + y * .8, 0], fov: 40 }; } },
   ],
