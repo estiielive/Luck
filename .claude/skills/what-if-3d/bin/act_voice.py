@@ -1,7 +1,7 @@
 """Acted voices. Every line is recorded as emotional beats: same person, different feeling, several takes, best one kept.
   voices/<name>.flac is the reference that fixes who is speaking (made once from cast.<name>.design, reused by every episode).
   python act_voice.py <episode> [--takes 2]      reads build/lines.json, writes build/acted/<shot>.wav + .json"""
-import os, sys, json, glob, hashlib, time, re, difflib, warnings; warnings.filterwarnings('ignore')
+import os, sys, subprocess, json, glob, hashlib, time, re, difflib, warnings; warnings.filterwarnings('ignore')
 C = os.environ.get('WHATIF_MODELS', os.path.expanduser('~/.cache/what-if-3d')); os.environ.setdefault('HF_HOME', C + '/hf'); os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
 import numpy as np, torch, soundfile as sf, librosa
 ep = sys.argv[1]; arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
@@ -60,11 +60,13 @@ for r in range(TAKES + 2):  # everyone gets TAKES takes; only weak ones get more
         print(f'take {r + 1}: {min(a + 10, len(act))}/{len(act)}  {time.time() - t0:.0f}s', flush=True)
     for j in act:
         if r >= TAKES - 1 and (best[j['key']][0] >= 2.3 or r == TAKES + 1): json.dump(dict(text=j['text'], who=j['who'], score=round(best[j['key']][0], 2), **best[j['key']][1]), open(P(j) + '.json', 'w'))
+def brisk(y, n, want=2.7, most=1.15):  # a slow reading gets up to 15% quicker, same pitch
+    k = float(np.clip(want / max(.1, n / (len(y) / SR)), 1, most)); return y if k < 1.02 or n < 3 else np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={k:.3f}', '-f', 'f32le', '-'], input=y.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32).astype(np.float64).copy()
 # ---- assemble the beats of each line, keeping some of the loudness difference between them
 for l in D['lines']:
     js = [j for j in J if j['id'] == l['id']]; out = []; marks = []; t = 0
     for k, j in enumerate(js):
-        y = sf.read(P(j) + '.wav')[0]; e = np.abs(y); loud = y[e > .02 * e.max() + .003]; r = np.sqrt((loud ** 2).mean()) if len(loud) else .05; y = y * (.1 / max(r, 1e-3)) ** .72; y[:120] *= np.linspace(0, 1, 120); y[-600:] *= np.linspace(1, 0, 600)
+        y = sf.read(P(j) + '.wav')[0]; e = np.abs(y); loud = y[e > .02 * e.max() + .003]; r = np.sqrt((loud ** 2).mean()) if len(loud) else .05; y = y * (.1 / max(r, 1e-3)) ** .72; y = brisk(y, len(j['text'].split())); y[:120] *= np.linspace(0, 1, 120); y[-600:] *= np.linspace(1, 0, 600)
         if k: g = l['beats'][k].get('gap', .16 if re.search(r'[.!?]$', js[k - 1]['text']) else .05); out.append(np.zeros(int(g * SR))); t += g
         marks.append(round(t, 3)); out.append(y); t += len(y) / SR
     y = np.concatenate(out); y = y / max(1e-6, np.abs(y).max()) * .85; sf.write(f'{A}/{l["id"]}.wav', y, SR); json.dump(dict(marks=marks), open(f'{A}/{l["id"]}.json', 'w'))
