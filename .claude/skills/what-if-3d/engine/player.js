@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import * as K from './toon.js'; import * as PR from './props.js'; import { buildWorld } from './world.js'; import { buildCharacter, PRESETS } from './character.js'; import { POSES, FACES, blend } from './poses.js'; import { drawOverlay } from './overlay.js'; import { Post, GRADES } from './post.js'; import * as FX from './fxsaga.js'; import { Fight, cuts, FCAM } from './fight.js'; import { PRESET } from './preset.js'; import * as SETS from './sets.js'; import * as SET2 from './sets2.js'; import * as DET from './detail.js'; import { EMOTIONS, parse, checkLine } from './acting.js';
+import * as K from './toon.js'; import * as PR from './props.js'; import { buildWorld } from './world.js'; import { buildCharacter, PRESETS } from './character.js'; import { POSES, FACES, blend } from './poses.js'; import { drawOverlay } from './overlay.js'; import { Post, GRADES } from './post.js'; import * as FX from './fxsaga.js'; import { Fight, cuts, FCAM } from './fight.js'; import { PRESET } from './preset.js'; import * as SETS from './sets.js'; import * as SET2 from './sets2.js'; import * as DET from './detail.js'; import { line, norm, groups, buildShots } from './timeline.js';
 const { clamp, lerp, ease, ss, wob } = K;
 
 export class Player {
@@ -8,10 +8,7 @@ export class Player {
     this.gl = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); this.gl.setPixelRatio(1); this.gl.setSize(this.W, this.H, false); this.gl.shadowMap.enabled = true; this.gl.shadowMap.type = THREE.PCFShadowMap; K.inkUniforms.uRes.value.set(this.W, this.H);
     if (ep.preset) { this.gl.autoClear = true; this.post = new Post(this.gl, this.W, this.H); }
     this.cam = new THREE.PerspectiveCamera(35, this.W / this.H, .08, 900); this.worlds = new Map(); this.stages = new Map(); this.hostCfg = host || (typeof ep.host === 'string' ? PRESETS[ep.host] : ep.host) || {};
-    let t0 = 0; this.fps = ep.fps || 24; this.shots = ep.shots.map((s, i) => { const tm = timing[s.id] || {}; const vo = tm.dur || (s.say ? s.say.split(/\s+/).length / 2.7 : 0), pre = s.pre ?? .12, dur = Math.round((s.dur ? Math.max(s.dur, vo ? pre + vo + .1 : 0) : pre + vo + (s.pad ?? .3)) * this.fps) / this.fps;
-      const words = (tm.words || estimate(s.say, vo)).map(w => ({ w: w.w, s: w.s + pre, e: w.e + pre })); const o = { ...s, i, start: t0, dur, pre, words, amp: tm.amp || null }; if (o.beats) o.beats = o.beats.map((b, k) => ({ ...b, t: k ? (words[b.from]?.s ?? pre) - .1 : Math.max(0, pre - .45) })); t0 += dur; return o; });
-    this.shots.forEach((s, i) => { s.inType = s.cut && s.cut !== 'cut' ? s.cut : null; s.outType = this.shots[i + 1]?.cut && this.shots[i + 1].cut !== 'cut' ? this.shots[i + 1].cut : null; });
-    this.dur = t0;
+    const T = buildShots(ep, timing, this.fps = ep.fps || 24); this.shots = T.shots; this.dur = T.dur;
   }
   world(def) { const d = { ...(this.ep.rich ? { rich: 1 } : {}), ...(typeof def === 'string' ? { kind: def } : def || { kind: 'meadow' }) }, k = JSON.stringify(d); if (!this.worlds.has(k)) this.worlds.set(k, buildWorld(d.kind, d)); return this.worlds.get(k); }
   async stage(i) {
@@ -55,12 +52,6 @@ export class Player {
   async cues() { const out = []; this.hush = {}; for (const sh of this.shots) { const s = await this.stage(sh.i); if (s.f?.stops) this.hush[sh.i] = s.f.stops.filter(e => e.big).map(e => [sh.start + s.f.real(e.f), e.freeze / this.fps]); if (sh.cut === 'wipe') out.push([Math.max(0, sh.start - .2), 'whoosh', .5]); for (const [a, name, g = 1] of (typeof sh.sfx === 'function' ? sh.sfx(s) : sh.sfx) || []) out.push([sh.start + s.at(a), name, g]); } return { dur: this.dur, score: this.ep.score || null, cues: out.sort((a, b) => a[0] - b[0]), shots: this.shots.map(s => ({ id: s.id, start: s.start, dur: s.dur, pre: s.pre, mood: s.mood || null, amb: s.amb || null, fx: s.fx || null, hush: this.hush[s.i] || [] })) }; }
 }
 const blank = () => ({ speed: 0, tunnel: 0, flash: 0, invert: false, labels: [], pops: [], huds: [], meter: null, tint: null });
-// script lines: ep.lines[id] = 'who: {emotion} words {emotion} words'
-function line(s, ep) { let raw = ep.lines?.[s.line || s.id] ?? s.say; if (!raw || s.mute) return s; const m = raw.match(/^(\w+):\s*(.*)$/s), who = m && ep.cast[m[1]] ? m[1] : s.voice || ep.voice?.name, { say, beats } = parse(m && ep.cast[m[1]] ? m[2] : raw); if (ep.twoEmotions) checkLine(s.id, beats); const c = ep.cast[who] || {}; return { ...s, say, beats: beats?.map(b => ({ ...b, how: `Speak as ${c.role || 'a storyteller'}, ${EMOTIONS[b.emo].v}.` })), voice: who, who }; }
-const norm = w => w.toLowerCase().replace(/[^a-z0-9]/g, '');
-function estimate(say, dur) { if (!say) return []; const w = say.split(/\s+/), L = w.map(x => x.length + 2 + (/[.,!?]$/.test(x) ? 4 : 0)), T = L.reduce((a, b) => a + b, 0); let t = 0; return w.map((x, i) => { const s = t; t += L[i] / T * dur; return { w: x, s, e: t }; }); }
-function groups(words) { const g = []; let c = []; words.forEach((w, i) => { c.push(w); const n = c.reduce((a, b) => a + b.w.length + 1, 0), nx = words[i + 1]; if (/[.!?,:;]$/.test(w.w) || c.length >= 5 || n > 22 || !nx || nx.s - w.e > .35) { g.push({ w: c, s: c[0].s, e: nx ? Math.min(nx.s, w.e + .5) : w.e + .4 }); c = []; } }); return g; }
-
 // Camera moves for the shot's `cam`
 const L3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 export const move = ({ from, to = from, look = [0, 1.1, 0], lookTo = look, fov = 35, fovTo = fov, ease: e = 'io', roll = 0, rollTo = roll, ...r }) => (t, p) => { const k = typeof e === 'function' ? e(p) : e === 'linear' ? p : ease[e](p); return { ...r, pos: L3(from, to, k), look: L3(look, lookTo, k), fov: lerp(fov, fovTo, k), roll: lerp(roll, rollTo, k) }; };

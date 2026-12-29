@@ -1,0 +1,1131 @@
+{
+"amb_bells": {
+"kind": "loop",
+"id": 266525,
+"title": "Bells_distant_in_town.wav",
+"by": "ivolipa"
+},
+"amb_birds": {
+"kind": "loop",
+"id": 392635,
+"title": "birds.wav",
+"by": "romabelenya"
+},
+"amb_crickets": {
+"kind": "loop",
+"id": 220281,
+"title": "Crickets.wav",
+"by": "michaeljblake"
+},
+"amb_crowd": {
+"kind": "loop",
+"id": 260123,
+"title": "Indoor adult murmur, large group.wav",
+"by": "SpliceSound"
+},
+"amb_park": {
+"kind": "loop",
+"id": 387964,
+"title": "Birds 3 (city park)",
+"by": "giddster"
+},
+"amb_rain": {
+"kind": "loop",
+"id": 415236,
+"title": "rain_tin_roof.flac",
+"by": "Cheeseness"
+},
+"amb_town": {
+"kind": "loop",
+"id": 405054,
+"title": "small town early morning city haze distant rooster nearby bird chirp nice echo short Saravena, Colombia 2016.flac",
+"by": "kyles"
+},
+"amb_wind": {
+"kind": "loop",
+"id": 407021,
+"title": "Wind_Arctic_Storm_Breeze-020.wav",
+"by": "erothebest"
+},
+"applause": {
+"kind": "fx",
+"id": 334941,
+"title": "Applause ",
+"by": "Kubuzz"
+},
+"bell": {
+"kind": "fx",
+"id": 189784,
+"title": "Ceramic Bell - Copy.wav",
+"by": "dnewtonjr"
+},
+"bite": {
+"kind": "fx",
+"id": 250106,
+"title": "Apple Bite",
+"by": "phatcorns"
+},
+"bodyfall": {
+"kind": "fx",
+"id": 346694,
+"title": "Body fall_02.wav",
+"by": "Adam_N"
+},
+"boom": {
+"kind": "fx",
+"id": 343452,
+"title": "Boom 2",
+"by": "greenvwbeetle"
+},
+"boom2": {
+"kind": "fx",
+"id": 401630,
+"title": "Booms.wav",
+"by": "studiomandragore"
+},
+"bsn-0": {
+"kind": "note",
+"id": 372628,
+"note": 34.0,
+"title": "Bassoon - staccato - A#1 (PSBassoon_A#0_v2_rr1.wav)",
+"by": "Samulis"
+},
+"bsn-1": {
+"kind": "note",
+"id": 372635,
+"note": 38.0,
+"title": "Bassoon - staccato - D2 (PSBassoon_D1_v2_rr1.wav)",
+"by": "Samulis"
+},
+"bsn-2": {
+"kind": "note",
+"id": 372625,
+"note": 41.0,
+"title": "Bassoon - staccato - E#2 (PSBassoon_F1_v1_rr1.wav)",
+"by": "Samulis"
+},
+"bsn-3": {
+"kind": "note",
+"id": 372618,
+"note": 45.0,
+"title": "Bassoon - staccato - A2 (PSBassoon_A1_v1_rr1.wav)",
+"by": "Samulis"
+},
+"bsn-4": {
+"kind": "note",
+"id": 372620,
+"note": 48.1,
+"title": "Bassoon - staccato - C3 (PSBassoon_C2_v1_rr1.wav)",
+"by": "Samulis"
+},
+"bsn-5": {
+"kind": "note",
+"id": 372623,
+"note": 52.0,
+"title": "Bassoon - staccato - E3 (PSBassoon_E2_v1_rr1.wav)",
+"by": "Samulis"
+},
+"bsn-6": {
+"kind": "note",
+"id": 372626,
+"note": 55.0,
+"title": "Bassoon - staccato - F#3 (PSBassoon_G2_v1_rr1.wav)",
+"by": "Samulis"
+},
+"bsn-7": {
+"kind": "note",
+"id": 372619,
+"note": 56.9,
+"title": "Bassoon - staccato - A3 (PSBassoon_A2_v1_rr1.wav)",
+"by": "Samulis"
+},
+"buzz": {
+"kind": "fx",
+"id": 341612,
+"title": "Electricity 4",
+"by": "PureAudioNinja"
+},
+"cello-0": {
+"kind": "note",
+"id": 372817,
+"note": 36.0,
+"title": "Cello Section - vibrato sustain - C2 (susvib_C1_v1_1.wav)",
+"by": "Samulis"
+},
+"cello-1": {
+"kind": "note",
+"id": 372822,
+"note": 40.0,
+"title": "Cello Section - vibrato sustain - E2 (susvib_E1_v1_2.wav)",
+"by": "Samulis"
+},
+"cello-2": {
+"kind": "note",
+"id": 372815,
+"note": 47.0,
+"title": "Cello Section - vibrato sustain - B2 (susvib_B1_v1_1.wav)",
+"by": "Samulis"
+},
+"cello-3": {
+"kind": "note",
+"id": 372819,
+"note": 50.0,
+"title": "Cello Section - vibrato sustain - D3 (susvib_D2_v1_1.wav)",
+"by": "Samulis"
+},
+"cello-4": {
+"kind": "note",
+"id": 372824,
+"note": 53.0,
+"title": "Cello Section - vibrato sustain - E#3 (susvib_F2_v1_1.wav)",
+"by": "Samulis"
+},
+"cello-5": {
+"kind": "note",
+"id": 372820,
+"note": 74.2,
+"title": "Cello Section - vibrato sustain - D5 (susvib_D4_v1_1.wav)",
+"by": "Samulis"
+},
+"cheer": {
+"kind": "fx",
+"id": 333404,
+"title": "Cheer 2.wav",
+"by": "jayfrosting"
+},
+"chimes": {
+"kind": "fx",
+"id": 246258,
+"title": "chimes.wav",
+"by": "Mike888"
+},
+"clar-0": {
+"kind": "note",
+"id": 372967,
+"note": 49.7,
+"title": "Clarinet - staccato - D3 (DCClar_stac_D2_v2_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clar-1": {
+"kind": "note",
+"id": 372971,
+"note": 52.7,
+"title": "Clarinet - staccato - E#3 (DCClar_stac_F2_v2_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clar-2": {
+"kind": "note",
+"id": 372954,
+"note": 57.8,
+"title": "Clarinet - staccato - A#3 (DCClar_stac_A#2_v1_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clar-3": {
+"kind": "note",
+"id": 372979,
+"note": 61.7,
+"title": "Clarinet - staccato - D4 (DCClar_stac_D3_v3_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clar-4": {
+"kind": "note",
+"id": 372961,
+"note": 64.7,
+"title": "Clarinet - staccato - E#4 (DCClar_stac_F3_v1_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clar-5": {
+"kind": "note",
+"id": 372976,
+"note": 69.9,
+"title": "Clarinet - staccato - A#4 (DCClar_stac_A#3_v3_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clar-6": {
+"kind": "note",
+"id": 372959,
+"note": 73.8,
+"title": "Clarinet - staccato - D5 (DCClar_stac_D4_v1_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clar-7": {
+"kind": "note",
+"id": 372994,
+"note": 76.9,
+"title": "Clarinet - staccato - E#5 (DCClar_stac_F4_v1_rr2_sum.wav)",
+"by": "Samulis"
+},
+"clarl-0": {
+"kind": "note",
+"id": 372935,
+"note": 50.0,
+"title": "Clarinet - long sustain - D3 (DCClar_susLong_D2_v2_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clarl-1": {
+"kind": "note",
+"id": 372929,
+"note": 53.0,
+"title": "Clarinet - long sustain - E#3 (DCClar_susLong_F2_v1_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clarl-2": {
+"kind": "note",
+"id": 372952,
+"note": 65.0,
+"title": "Clarinet - long sustain - E#4 (DCClar_susLong_F3_v3_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clarl-3": {
+"kind": "note",
+"id": 372923,
+"note": 82.1,
+"title": "Clarinet - long sustain - A#5 (DCClar_susLong_A#4_v1_rr1_sum.wav)",
+"by": "Samulis"
+},
+"clatter": {
+"kind": "fx",
+"id": 349273,
+"title": "Clatter wood_11.wav",
+"by": "Adam_N"
+},
+"clatter2": {
+"kind": "fx",
+"id": 349271,
+"title": "Clatter wood_10.wav",
+"by": "Adam_N"
+},
+"cloth": {
+"kind": "fx",
+"id": 396429,
+"title": "ClothingEquip.mp3",
+"by": "SoundEffEcks"
+},
+"clunk": {
+"kind": "fx",
+"id": 117556,
+"title": "Schlonk.aif",
+"by": "kougloff"
+},
+"cork": {
+"kind": "fx",
+"id": 434143,
+"title": "Cork pop.wav",
+"by": "mfearnley"
+},
+"cpizz-0": {
+"kind": "note",
+"id": 372713,
+"note": 36.0,
+"title": "Cello Section - tight pizzicato - C2 (pizzT_C1_v1_RR1.wav)",
+"by": "Samulis"
+},
+"cpizz-1": {
+"kind": "note",
+"id": 372730,
+"note": 40.0,
+"title": "Cello Section - tight pizzicato - E2 (pizzT_E1_v2_RR1.wav)",
+"by": "Samulis"
+},
+"cpizz-2": {
+"kind": "note",
+"id": 372734,
+"note": 43.1,
+"title": "Cello Section - tight pizzicato - F#2 (pizzT_G1_v2_RR1.wav)",
+"by": "Samulis"
+},
+"cpizz-3": {
+"kind": "note",
+"id": 372745,
+"note": 53.1,
+"title": "Cello Section - tight pizzicato - E#3 (pizzT_F2_v1_RR2.wav)",
+"by": "Samulis"
+},
+"cpizz-4": {
+"kind": "note",
+"id": 372710,
+"note": 57.1,
+"title": "Cello Section - tight pizzicato - A3 (pizzT_A2_v1_RR1.wav)",
+"by": "Samulis"
+},
+"cpizz-5": {
+"kind": "note",
+"id": 372714,
+"note": 60.0,
+"title": "Cello Section - tight pizzicato - C4 (pizzT_C3_v1_RR1.wav)",
+"by": "Samulis"
+},
+"cpizz-6": {
+"kind": "note",
+"id": 372718,
+"note": 64.0,
+"title": "Cello Section - tight pizzicato - E4 (pizzT_E3_v1_RR1.wav)",
+"by": "Samulis"
+},
+"ctrem-0": {
+"kind": "note",
+"id": 372860,
+"note": 40.0,
+"title": "Cello Section - tremolo - E2 (trem_E1_v2_1.wav)",
+"by": "Samulis"
+},
+"ctrem-1": {
+"kind": "note",
+"id": 372842,
+"note": 47.2,
+"title": "Cello Section - tremolo - B2 (trem_B1_v1_1.wav)",
+"by": "Samulis"
+},
+"ctrem-2": {
+"kind": "note",
+"id": 372845,
+"note": 49.7,
+"title": "Cello Section - tremolo - D3 (trem_D2_v1_1.wav)",
+"by": "Samulis"
+},
+"ctrem-3": {
+"kind": "note",
+"id": 372849,
+"note": 52.8,
+"title": "Cello Section - tremolo - E#3 (trem_F2_v1_1.wav)",
+"by": "Samulis"
+},
+"ctrem-4": {
+"kind": "note",
+"id": 372844,
+"note": 60.0,
+"title": "Cello Section - tremolo - C4 (trem_C3_v1_1.wav)",
+"by": "Samulis"
+},
+"dog": {
+"kind": "fx",
+"id": 317538,
+"title": "Small Dog barks",
+"by": "hebrewsheol"
+},
+"doorclose": {
+"kind": "fx",
+"id": 413272,
+"title": "Door Close",
+"by": "Timmeh515"
+},
+"dooropen": {
+"kind": "fx",
+"id": 125956,
+"title": "Door creak 2.wav",
+"by": "Ryding"
+},
+"flock": {
+"kind": "fx",
+"id": 164475,
+"title": "Birds_flapping 3.wav",
+"by": "Adam_N"
+},
+"flute-0": {
+"kind": "note",
+"id": 373356,
+"note": 69.0,
+"title": "Flute - staccato - A4 (LDFlute_stac_A3_v3_rr2.wav)",
+"by": "Samulis"
+},
+"flute-1": {
+"kind": "note",
+"id": 373319,
+"note": 72.0,
+"title": "Flute - staccato - C5 (LDFlute_stac_C4_v1_rr1.wav)",
+"by": "Samulis"
+},
+"flute-2": {
+"kind": "note",
+"id": 373322,
+"note": 75.9,
+"title": "Flute - staccato - E5 (LDFlute_stac_E4_v1_rr1.wav)",
+"by": "Samulis"
+},
+"flute-3": {
+"kind": "note",
+"id": 373317,
+"note": 81.0,
+"title": "Flute - staccato - A5 (LDFlute_stac_A4_v1_rr1.wav)",
+"by": "Samulis"
+},
+"gasp": {
+"kind": "fx",
+"id": 333396,
+"title": "Gasp 4.wav",
+"by": "jayfrosting"
+},
+"gasp2": {
+"kind": "fx",
+"id": 324895,
+"title": "Crowd gasp.wav",
+"by": "Adam_N"
+},
+"glass": {
+"kind": "fx",
+"id": 353626,
+"title": "Smashing Glass",
+"by": "drmarkreuter"
+},
+"glock-0": {
+"kind": "note",
+"id": 373364,
+"note": 84.1,
+"title": "Glockenspiel - C5 (glock_medium_C5.wav)",
+"by": "Samulis"
+},
+"glock-1": {
+"kind": "note",
+"id": 373365,
+"note": 96.2,
+"title": "Glockenspiel - C6 (glock_medium_C6.wav)",
+"by": "Samulis"
+},
+"glock-3": {
+"kind": "note",
+"id": 373367,
+"note": 79.1,
+"title": "Glockenspiel - F#4 (glock_medium_G4.wav)",
+"by": "Samulis"
+},
+"glock-4": {
+"kind": "note",
+"id": 373368,
+"note": 91.1,
+"title": "Glockenspiel - F#5 (glock_medium_G5.wav)",
+"by": "Samulis"
+},
+"harp-0": {
+"kind": "note",
+"id": 373562,
+"note": 48.0,
+"title": "Harp - C3 (KSHarp_C3_mf.wav)",
+"by": "Samulis"
+},
+"harp-1": {
+"kind": "note",
+"id": 373569,
+"note": 40.9,
+"title": "Harp - E#2 (KSHarp_F2_mf.wav)",
+"by": "Samulis"
+},
+"harp-2": {
+"kind": "note",
+"id": 373572,
+"note": 55.0,
+"title": "Harp - F#3 (KSHarp_G3_mf.wav)",
+"by": "Samulis"
+},
+"harp-3": {
+"kind": "note",
+"id": 373559,
+"note": 58.9,
+"title": "Harp - B3 (KSHarp_B3_mf.wav)",
+"by": "Samulis"
+},
+"harp-4": {
+"kind": "note",
+"id": 373565,
+"note": 61.9,
+"title": "Harp - D4 (KSHarp_D4_mf.wav)",
+"by": "Samulis"
+},
+"harp-5": {
+"kind": "note",
+"id": 373556,
+"note": 68.9,
+"title": "Harp - A4 (KSHarp_A4_mf.wav)",
+"by": "Samulis"
+},
+"harp-6": {
+"kind": "note",
+"id": 373563,
+"note": 71.9,
+"title": "Harp - C5 (KSHarp_C5_mf.wav)",
+"by": "Samulis"
+},
+"harp-7": {
+"kind": "note",
+"id": 373568,
+"note": 75.9,
+"title": "Harp - E5 (KSHarp_E5_mf.wav)",
+"by": "Samulis"
+},
+"harp-8": {
+"kind": "note",
+"id": 373560,
+"note": 82.9,
+"title": "Harp - B5 (KSHarp_B5_mf.wav)",
+"by": "Samulis"
+},
+"harp-9": {
+"kind": "note",
+"id": 373566,
+"note": 85.9,
+"title": "Harp - D6 (KSHarp_D6_mf.wav)",
+"by": "Samulis"
+},
+"horn-0": {
+"kind": "note",
+"id": 373179,
+"note": 46.0,
+"title": "F Horn - muted sustain - A#2 (MOHorn_mute_A#1_v2_1.wav)",
+"by": "Samulis"
+},
+"horn-1": {
+"kind": "note",
+"id": 373184,
+"note": 53.0,
+"title": "F Horn - muted sustain - E#3 (MOHorn_mute_F2_v2_1.wav)",
+"by": "Samulis"
+},
+"horn-2": {
+"kind": "note",
+"id": 373174,
+"note": 63.0,
+"title": "F Horn - muted sustain - D#4 (MOHorn_mute_D#3_v1_1.wav)",
+"by": "Samulis"
+},
+"horn-3": {
+"kind": "note",
+"id": 373175,
+"note": 74.0,
+"title": "F Horn - muted sustain - D5 (MOHorn_mute_D4_v1_1.wav)",
+"by": "Samulis"
+},
+"laugh": {
+"kind": "fx",
+"id": 403058,
+"title": "laughs",
+"by": "wrc4all"
+},
+"marim-0": {
+"kind": "note",
+"id": 373579,
+"note": 48.0,
+"title": "Marimba - C3 (Marimba_hit_Outrigger_C2_loud_01.wav)",
+"by": "Samulis"
+},
+"marim-1": {
+"kind": "note",
+"id": 373586,
+"note": 79.0,
+"title": "Marimba - F#5 (Marimba_hit_Outrigger_G4_loud_01.wav)",
+"by": "Samulis"
+},
+"marim-2": {
+"kind": "note",
+"id": 373577,
+"note": 59.0,
+"title": "Marimba - B3 (Marimba_hit_Outrigger_B2_loud_01.wav)",
+"by": "Samulis"
+},
+"marim-3": {
+"kind": "note",
+"id": 373583,
+"note": 65.0,
+"title": "Marimba - E#4 (Marimba_hit_Outrigger_F3_loud_01.wav)",
+"by": "Samulis"
+},
+"marim-4": {
+"kind": "note",
+"id": 373580,
+"note": 72.1,
+"title": "Marimba - C5 (Marimba_hit_Outrigger_C4_loud_01.wav)",
+"by": "Samulis"
+},
+"marim-5": {
+"kind": "note",
+"id": 373578,
+"note": 83.0,
+"title": "Marimba - B5 (Marimba_hit_Outrigger_B4_loud_01.wav)",
+"by": "Samulis"
+},
+"match": {
+"kind": "fx",
+"id": 189299,
+"title": "match strike.wav",
+"by": "vedas"
+},
+"matchstrike": {
+"kind": "fx",
+"id": 160485,
+"title": "light_match.wav",
+"by": "jonesen"
+},
+"meow": {
+"kind": "fx",
+"id": 66518,
+"title": "meow9.wav",
+"by": "freemaster2"
+},
+"meow2": {
+"kind": "fx",
+"id": 110011,
+"title": "cat meow",
+"by": "tuberatanka"
+},
+"murmur": {
+"kind": "fx",
+"id": 333395,
+"title": "Murmur 1.wav",
+"by": "jayfrosting"
+},
+"oboe-0": {
+"kind": "note",
+"id": 373659,
+"note": 62.0,
+"title": "Oboe - vibrato - D4 (Oboe_Vib_D3_v1_Main.wav)",
+"by": "Samulis"
+},
+"oboe-1": {
+"kind": "note",
+"id": 373662,
+"note": 65.0,
+"title": "Oboe - vibrato - E#4 (Oboe_Vib_F3_v1_Main.wav)",
+"by": "Samulis"
+},
+"oboe-2": {
+"kind": "note",
+"id": 373657,
+"note": 70.0,
+"title": "Oboe - vibrato - A#4 (Oboe_Vib_A#3_v1_Main.wav)",
+"by": "Samulis"
+},
+"oboe-3": {
+"kind": "note",
+"id": 373660,
+"note": 74.0,
+"title": "Oboe - vibrato - D5 (Oboe_Vib_D4_v1_Main.wav)",
+"by": "Samulis"
+},
+"paper": {
+"kind": "fx",
+"id": 211246,
+"title": "PageRustle",
+"by": "Tomoyo Ichijouji"
+},
+"pencil": {
+"kind": "fx",
+"id": 270360,
+"title": "Pencil.wav",
+"by": "asuli513"
+},
+"pizz-0": {
+"kind": "note",
+"id": 374498,
+"note": 55.0,
+"title": "Violin Section - pizzicato - F#3 (VlnEns_Pizz_G2_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-1": {
+"kind": "note",
+"id": 374489,
+"note": 57.0,
+"title": "Violin Section - pizzicato - A3 (VlnEns_Pizz_A2_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-10": {
+"kind": "note",
+"id": 374495,
+"note": 86.0,
+"title": "Violin Section - pizzicato - D6 (VlnEns_Pizz_D5_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-11": {
+"kind": "note",
+"id": 374512,
+"note": 69.0,
+"title": "Violin Section - pizzicato - A4 (VlnEns_Pizz_A3_v1_rr2.wav)",
+"by": "Samulis"
+},
+"pizz-12": {
+"kind": "note",
+"id": 374515,
+"note": 72.0,
+"title": "Violin Section - pizzicato - C5 (VlnEns_Pizz_C4_v1_rr2.wav)",
+"by": "Samulis"
+},
+"pizz-13": {
+"kind": "note",
+"id": 374527,
+"note": 62.0,
+"title": "Violin Section - pizzicato - D4 (VlnEns_Pizz_D3_v2_rr2.wav)",
+"by": "Samulis"
+},
+"pizz-2": {
+"kind": "note",
+"id": 374491,
+"note": 59.1,
+"title": "Violin Section - pizzicato - B3 (VlnEns_Pizz_B2_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-3": {
+"kind": "note",
+"id": 374494,
+"note": 62.1,
+"title": "Violin Section - pizzicato - D4 (VlnEns_Pizz_D3_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-4": {
+"kind": "note",
+"id": 374497,
+"note": 65.8,
+"title": "Violin Section - pizzicato - F4 (VlnEns_Pizz_F#3_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-5": {
+"kind": "note",
+"id": 374490,
+"note": 69.0,
+"title": "Violin Section - pizzicato - A4 (VlnEns_Pizz_A3_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-6": {
+"kind": "note",
+"id": 374493,
+"note": 72.0,
+"title": "Violin Section - pizzicato - C5 (VlnEns_Pizz_C4_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-7": {
+"kind": "note",
+"id": 374496,
+"note": 75.8,
+"title": "Violin Section - pizzicato - E5 (VlnEns_Pizz_E4_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-8": {
+"kind": "note",
+"id": 374499,
+"note": 79.0,
+"title": "Violin Section - pizzicato - F#5 (VlnEns_Pizz_G4_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pizz-9": {
+"kind": "note",
+"id": 374492,
+"note": 82.9,
+"title": "Violin Section - pizzicato - B5 (VlnEns_Pizz_B4_v1_rr1.wav)",
+"by": "Samulis"
+},
+"pop": {
+"kind": "fx",
+"id": 212974,
+"title": "Pop.wav",
+"by": "AnthonyRox"
+},
+"pop2": {
+"kind": "fx",
+"id": 212974,
+"title": "Pop.wav",
+"by": "AnthonyRox"
+},
+"roll-0": {
+"kind": "note",
+"id": 373943,
+"note": 41,
+"title": "Timpani - rolls - F2 (Timpani1_Roll_v5_rr1_Sum.wav)",
+"by": "Samulis"
+},
+"roll-1": {
+"kind": "note",
+"id": 373938,
+"note": 46,
+"title": "Timpani - rolls - A#2 (Timpani2_Roll_v3_rr1_Sum.wav)",
+"by": "Samulis"
+},
+"roll-2": {
+"kind": "note",
+"id": 373940,
+"note": 52,
+"title": "Timpani - rolls - E3 (Timpani4_Roll_v3_rr1_Sum.wav)",
+"by": "Samulis"
+},
+"rooster": {
+"kind": "fx",
+"id": 245668,
+"title": "Cockerel.aif",
+"by": "TicAshfield"
+},
+"sadtrombone": {
+"kind": "fx",
+"id": 175409,
+"title": "wah wah sad trombone.wav",
+"by": "kirbydx"
+},
+"scratch": {
+"kind": "fx",
+"id": 431779,
+"title": "Record Scratch #6",
+"by": "musicvision31"
+},
+"scratch2": {
+"kind": "fx",
+"id": 431774,
+"title": "Record Scratch #1",
+"by": "musicvision31"
+},
+"shaker-0": {
+"kind": "fx",
+"id": 388684,
+"title": "Egg Shaker 01.wav",
+"by": "totalcult"
+},
+"shaker-1": {
+"kind": "fx",
+"id": 388688,
+"title": "Egg Shaker 05.wav",
+"by": "totalcult"
+},
+"shutter": {
+"kind": "fx",
+"id": 195826,
+"title": "Camera Shutter",
+"by": "animationIsaac"
+},
+"smash": {
+"kind": "fx",
+"id": 147867,
+"title": "shatter.wav",
+"by": "letssfx"
+},
+"snap": {
+"kind": "fx",
+"id": 272017,
+"title": "Canon Shutter",
+"by": "aldenroth2"
+},
+"spic-0": {
+"kind": "note",
+"id": 374544,
+"note": 57.0,
+"title": "Violin Section - spiccato - A3 (VlnEns_Spic_A2_v2_rr1.wav)",
+"by": "Samulis"
+},
+"spic-1": {
+"kind": "note",
+"id": 374538,
+"note": 62.0,
+"title": "Violin Section - spiccato - D4 (VlnEns_Spic_D3_v1_rr1.wav)",
+"by": "Samulis"
+},
+"spic-2": {
+"kind": "note",
+"id": 374541,
+"note": 66.1,
+"title": "Violin Section - spiccato - F4 (VlnEns_Spic_F#3_v1_rr1.wav)",
+"by": "Samulis"
+},
+"spic-3": {
+"kind": "note",
+"id": 374534,
+"note": 69.1,
+"title": "Violin Section - spiccato - A4 (VlnEns_Spic_A3_v1_rr1.wav)",
+"by": "Samulis"
+},
+"spic-4": {
+"kind": "note",
+"id": 374537,
+"note": 72.0,
+"title": "Violin Section - spiccato - C5 (VlnEns_Spic_C4_v1_rr1.wav)",
+"by": "Samulis"
+},
+"spring": {
+"kind": "fx",
+"id": 418229,
+"title": "Spring loaded release",
+"by": "KieranKeegan"
+},
+"squeak": {
+"kind": "fx",
+"id": 343937,
+"title": "pathetic squeak.wav",
+"by": "Reitanna"
+},
+"step": {
+"kind": "fx",
+"id": 166509,
+"title": "concrete footstep 1",
+"by": "Yoyodaman234"
+},
+"step2": {
+"kind": "fx",
+"id": 422756,
+"title": "Footsteps_Stone_2.wav",
+"by": "KieranKeegan"
+},
+"swish": {
+"kind": "fx",
+"id": 395368,
+"lead": 0.02,
+"title": "Swish 5",
+"by": "ihitokage"
+},
+"swoosh": {
+"kind": "fx",
+"id": 60011,
+"lead": 0.23,
+"title": "whoosh 24",
+"by": "qubodup"
+},
+"tamb-0": {
+"kind": "fx",
+"id": 375715,
+"title": "Tambourine (tambourine_Down.wav)",
+"by": "Samulis"
+},
+"tamb-1": {
+"kind": "fx",
+"id": 375719,
+"title": "Tambourine (tambourine_down_6.wav)",
+"by": "Samulis"
+},
+"tear": {
+"kind": "fx",
+"id": 211001,
+"title": "Paper Rip.mp3",
+"by": "MrOmNomNom3"
+},
+"thud": {
+"kind": "fx",
+"id": 332661,
+"title": "big thud.wav",
+"by": "Reitanna"
+},
+"tick": {
+"kind": "fx",
+"id": 335905,
+"title": "Ticking.mp3",
+"by": "LittleRainySeasons"
+},
+"tock": {
+"kind": "fx",
+"id": 335905,
+"title": "Ticking.mp3",
+"by": "LittleRainySeasons"
+},
+"townbell": {
+"kind": "fx",
+"id": 69511,
+"title": "town_bell 2.wav",
+"by": "Zixem"
+},
+"trem-0": {
+"kind": "note",
+"id": 374600,
+"note": 69.0,
+"title": "Violin Section - tremolo - A4 (VlnEns_Trem_A3_v1.wav)",
+"by": "Samulis"
+},
+"trem-1": {
+"kind": "note",
+"id": 374614,
+"note": 71.9,
+"title": "Violin Section - tremolo - C5 (VlnEns_Trem_C4_v2.wav)",
+"by": "Samulis"
+},
+"trem-2": {
+"kind": "note",
+"id": 374606,
+"note": 76.0,
+"title": "Violin Section - tremolo - E5 (VlnEns_Trem_E4_v1.wav)",
+"by": "Samulis"
+},
+"trem-3": {
+"kind": "note",
+"id": 374609,
+"note": 79.0,
+"title": "Violin Section - tremolo - F#5 (VlnEns_Trem_G4_v1.wav)",
+"by": "Samulis"
+},
+"trem-4": {
+"kind": "note",
+"id": 374613,
+"note": 83.0,
+"title": "Violin Section - tremolo - B5 (VlnEns_Trem_B4_v2.wav)",
+"by": "Samulis"
+},
+"tuba-0": {
+"kind": "note",
+"id": 374193,
+"note": 34.0,
+"title": "Tuba - staccato - A#1 (Tuba3_stac_A#0_v2_rr1_Sum.wav)",
+"by": "Samulis"
+},
+"tuba-1": {
+"kind": "note",
+"id": 374212,
+"note": 39.0,
+"title": "Tuba - staccato - D#2 (Tuba3_stac_D#1_v2_rr2_Sum.wav)",
+"by": "Samulis"
+},
+"tuba-2": {
+"kind": "note",
+"id": 374191,
+"note": 40.6,
+"title": "Tuba - staccato - E#2 (Tuba3_stac_F1_v1_rr1_Sum.wav)",
+"by": "Samulis"
+},
+"tuba-3": {
+"kind": "note",
+"id": 374202,
+"note": 45.8,
+"title": "Tuba - staccato - A#2 (Tuba3_stac_A#1_v1_rr2_Sum.wav)",
+"by": "Samulis"
+},
+"tuba-4": {
+"kind": "note",
+"id": 374189,
+"note": 49.9,
+"title": "Tuba - staccato - D3 (Tuba3_stac_D2_v1_rr1_Sum.wav)",
+"by": "Samulis"
+},
+"umbrella": {
+"kind": "fx",
+"id": 164476,
+"title": "Birds_flapping 2.wav",
+"by": "Adam_N"
+},
+"viola-0": {
+"kind": "note",
+"id": 374444,
+"note": 50.0,
+"title": "Viola Section - vibrato sustain - D3 (ViolaEns_susvib_D2_v1_1.wav)",
+"by": "Samulis"
+},
+"viola-1": {
+"kind": "note",
+"id": 374462,
+"note": 65.0,
+"title": "Viola Section - vibrato sustain - E#4 (ViolaEns_susvib_F3_v2_1.wav)",
+"by": "Samulis"
+},
+"viola-2": {
+"kind": "note",
+"id": 374443,
+"note": 71.9,
+"title": "Viola Section - vibrato sustain - C5 (ViolaEns_susvib_C4_v1_1.wav)",
+"by": "Samulis"
+},
+"whip": {
+"kind": "fx",
+"id": 60007,
+"lead": 0.03,
+"title": "Swipe Whoosh",
+"by": "qubodup"
+},
+"whoosh": {
+"kind": "fx",
+"id": 393943,
+"lead": 0.02,
+"title": "Whoosh",
+"by": "jsbarrett"
+},
+"zippo": {
+"kind": "fx",
+"id": 202748,
+"title": "Zippo Lighter ",
+"by": "DapperDaniel"
+}
+}

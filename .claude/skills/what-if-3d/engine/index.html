@@ -3,11 +3,11 @@
 @font-face{font-family:Rubik;font-weight:700;src:url(/node_modules/@fontsource/rubik/files/rubik-latin-700-normal.woff2)}@font-face{font-family:Rubik;font-weight:900;src:url(/node_modules/@fontsource/rubik/files/rubik-latin-900-normal.woff2)}
 body{margin:0;background:#17131a;color:#fff;font:700 16px Rubik,sans-serif}canvas{display:block;width:100vw;max-height:calc(100vh - 56px);object-fit:contain}#bar{display:flex;gap:12px;align-items:center;padding:8px 16px;height:40px}#seek{flex:1}body.r #bar{display:none}button{font:inherit;padding:8px 18px}</style>
 <canvas id=c></canvas><div id=bar><button id=play>Play</button><input id=seek type=range min=0 max=1 step=.0001 value=0><span id=lab></span></div><audio id=au src="/ep/build/mix.wav"></audio>
-<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","what-if":"/engine/player.js"}}</script>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","what-if":"/engine/player.js","what-if/cutout":"/engine/cutout/player.js"}}</script>
 <script type="module">
-import {Player} from 'what-if'; const q=new URLSearchParams(location.search), J=async u=>{const r=await fetch(u);return r.ok?r.json():null};
+const q=new URLSearchParams(location.search), J=async u=>{const r=await fetch(u);return r.ok?r.json():null};
 await Promise.all(['400 40px "Dela Gothic One"','700 40px Rubik','900 40px Rubik'].map(f=>document.fonts.load(f)));
-const ep=(await import('/ep/episode.js')).default, size=q.get('h')&&[Math.round(q.get('h')*(ep.size?ep.size[0]/ep.size[1]:16/9)/2)*2,+q.get('h')];
+const ep=(await import('/ep/episode.js')).default, {Player}=await import(ep.preset==='cutout'?'what-if/cutout':'what-if'), size=q.get('h')&&[Math.round(q.get('h')*(ep.size?ep.size[0]/ep.size[1]:16/9)/2)*2,+q.get('h')];
 const P=window.P=new Player(c,ep,await J('/ep/build/timing.json')||{},await J('/ep/character.json'),size);
 window.shoot=async(i,f)=>{await P.draw(i,f/P.fps);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));return await new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result.slice(23));x.readAsDataURL(b)})};
 if(q.get('render'))document.body.className='r'; else { // live preview

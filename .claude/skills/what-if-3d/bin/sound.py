@@ -40,8 +40,9 @@ SFX = dict(boom=boom, thud=thud, debris=debris, crack=crack, heart=heart,
     creak=lambda: np.tanh(sw(95 + 40 * np.sin(T(.9) * 7) + 18 * np.sin(T(.9) * 61)) * 3) * bp(ns(.9), None, 60) * 1.4, wind=lambda: sweepnoise(2.4, 350, 700, lambda u: np.sin(np.pi * u)) * .5, knock=lambda: np.concatenate([(sw(np.full(len(T(.2)), 118.)) * E(T(.2), 34) * 1.1 + bp(ns(.2), 300, 1500) * E(T(.2), 70) * .8) * a for a in (.8, 1.)]),
     clap=lambda: sum(np.pad(bp(ns(.16), 700, 5200) * E(T(.16), 42), (d, 900 - d)) for d in (0, 330, 700)) * .7, clang=lambda: np.tanh(sum(sw(np.full(len(T(1.5)), f)) * E(T(1.5), k) for f, k in ((212, 3), (347, 4), (561, 5.5), (893, 7), (1410, 9))) * .4 + bp(ns(1.5), 1500, 7000) * E(T(1.5), 45)) * .8,
     tick=lambda: bp(ns(.03), 2500, 7000) * E(T(.03), 160) * .9, sting=lambda: np.tanh(sum(sw(np.full(len(T(1.6)), f)) for f in (55, 82.4, 110, 116.5)) * E(T(1.6), 1.8) * .5) * .7)
-SAGA = C.get('score') == 'saga'
-if SAGA: import saga; SFX.update(saga.SFX)
+SAGA = C.get('score') in ('saga', 'cutout'); LEAD = {}  # SAGA: film-style mixing
+if C.get('score') == 'saga': import saga; SFX.update(saga.SFX)
+elif SAGA: import story as saga; SFX.update(saga.SFX); LEAD = saga.LEAD  # cue time = the loudest moment of a whoosh, not its start
 def load(p):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; return np.frombuffer(r, np.float32).reshape(-1, 2).copy()
 ir = np.stack([bp(ns(.9), 250, 6000) * E(T(.9), 6.5) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0))
@@ -68,7 +69,7 @@ for t, name, g in C['cues']:
         own = next((f'{ep}/sfx/{name}.{e}' for e in ('wav', 'mp3') if os.path.exists(f'{ep}/sfx/{name}.{e}')), None)
         if not own and name not in SFX: sys.exit(f'Unknown sound "{name}". Available: {", ".join(sorted(SFX))}')
         cache[name] = load(own) if own else SFX[name]()
-    put(fx, cache[name], t, g * .62)
+    put(fx, cache[name], max(0, t - LEAD.get(name, 0)), g * .62)
 fx += np.stack([fftconvolve(fx[:, c], ir[:, c])[:N] for c in (0, 1)], 1) * .16
 # score: pulse bass, plucks, soft pad; each shot's `mood` picks the chords and drive
 MOOD = dict(light=([[0, 4, 7, 11], [9, 12, 16, 19], [5, 9, 12, 16], [7, 11, 14, 17]], 1., 45), tense=([[0, 3, 7, 12], [0, 3, 8, 12], [-2, 2, 5, 10], [-1, 2, 7, 11]], 1., 45), dread=([[0, 3, 6, 12], [0, 1, 7, 12], [0, 3, 6, 11], [-1, 3, 6, 11]], .55, 41), awe=([[0, 7, 12, 16], [5, 12, 16, 21], [9, 12, 16, 23], [7, 14, 17, 21]], .5, 45), none=([[0]], 0, 45))
