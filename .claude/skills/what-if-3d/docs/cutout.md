@@ -1,6 +1,6 @@
 # The cutout preset
 
-Flat, thick-outlined paper puppets standing in a painted 3D town, filmed by a real camera with depth of field. A dry storyteller talks to "you" about one impossible thing, and follows it until it hurts. Start with `whatif new episodes/<name> --preset cutout`. The finished example is `episodes/one-day-ahead` (28 lines, 75 pictures, 2:18).
+Flat, thick-outlined paper puppets standing in a painted 3D town, filmed by a real camera with depth of field. A dry storyteller talks to "you" about one impossible thing, and follows it until it hurts. Start with `whatif new episodes/<name> --preset cutout`. The finished example is `episodes/one-day-ahead` (@@LINES@@ lines, @@PICS@@ pictures, @@LEN@@).
 
 **Where the rules come from.** The look was measured on ten public still frames from four videos of the reference channel, and the opening of one of them. Its motion, sound and full transcript could not be opened from here. The pacing, camera and sound numbers below are the working targets of this preset, not measurements of that channel. To replace them with real ones, see "Match a real video".
 
@@ -18,6 +18,25 @@ One line of `script.js` is one shot. Every line has two different emotions (`che
 | The cost | 25% | It becomes personal. Slower, closer, quieter |
 | The reveal | 10% | The rule was true, but it meant something else. Told in three steps, each one wider |
 | Last picture | 5% | Answers nothing. It opens a door |
+
+### Ten minutes
+
+About 1,100 words in 110 to 120 lines, and six turns instead of one. A new question must open before the last one closes.
+
+| Minutes | What happens | In the example |
+|---|---|---|
+| 0:00 - 0:50 | Hook, town, everybody's routine. Every routine is set up here to be broken later | Burnt toast, Gus's flower, Wen's bus, the mayor's ribbon |
+| 0:50 - 2:20 | The rule, tested four times. Each test is bigger and goes wrong in a new way | Trip, chicken, flood, slap; then the attempt to cheat |
+| 2:20 - 3:20 | It works! Then everybody wants it, and nobody wants you | Umbrella, the rescue, the queue, the gift shop |
+| 3:20 - 4:50 | What it really is: a friend. The quiet heart of the film | One room, one lamp, two of you |
+| 4:50 - 6:10 | The turn and the goodbye | It points at three things, and it is gone |
+| 6:10 - 8:00 | The reveal, and a race against a clock | It was never about you. Eleven hours |
+| 8:00 - 10:00 | You do what you did not understand before. Dark. Then the answer, and one new question | Same wall, same three signs, from the other side |
+
+- **Film the same moment twice.** The strongest scene is one the viewer has already seen, from the other side: same wall, same poses, same camera, new meaning. Keep the poses in `kit.js`, so that they really are the same.
+- Running jokes come three times: planted, repeated, and then with a different feeling. The toast is a joke, a habit, and the first thing you want when the world does not end.
+- Change place, light or game every 40 to 60 seconds. After three fast scenes, one slow one.
+- Write the acts in separate files (`act1.js` ...), with what they share in `kit.js`. Changing one act then renders only the shots that changed.
 
 - Sentences of 3 to 10 words. A joke is a short sentence after a long one: "Tuesday. So do you."
 - The picture tells the joke before or after the voice, never the same thing at the same time.
@@ -68,9 +87,9 @@ Cut on a word, 0.05 to 0.1 s early (`'falls-.1'`): the eye needs a moment to arr
 
 ## Light and colour
 
-Sets: `square`, `wall`, `empty`. Times: `day dusk night dawn rain match dark`, as `set: { kind: 'wall', time: 'dusk' }`. Several in one shot: `set: [[0, card], ['so', 'wall']]`. Your own places: add functions to `sets: {}` in the episode, copying `engine/cutout/sets.js`.
+Sets: `square`, `wall`, `home`, `bakery`, `tower`, `hill`, `empty`. Times: `day dusk night dawn rain match dark`, and `moon` for rooms with the lamp off, as `set: { kind: 'wall', time: 'dusk' }`. Several in one shot: `set: [[0, card], ['so', 'wall']]`. Your own places: add functions to `sets: {}` in the episode, copying `engine/cutout/sets.js`.
 
-The colour carries the story: cream and red brick while it is fun, orange when it turns, blue for goodbye, pale pink for the reveal, one flame for the end. Dusk and night add a thin bright rim and long shadows by themselves. `light: { spot: { hand: [s.host, 'r'], r: .8 } }` is a match or a lamp.
+The colour carries the story: cream and red brick while it is fun, orange when it turns, blue for goodbye, pale pink for the reveal, one flame for the end. Dusk and night add a thin bright rim and long shadows by themselves. `light: { spot: { hand: [s.host, 'r'], r: .8 } }` is a match or a lamp; in `play`, set `s.light.spot` and let `r` grow as more candles arrive. `light: { sun: null }` takes everybody's shadow away. The tower clock is a drawing: `s.put(s.clock(7, 14), { x: 0, y: 2, z: .06 })` in `tower`, `clock: [7, 14]` in `square`.
 
 ## People
 
@@ -78,9 +97,11 @@ The colour carries the story: cream and red brick while it is fun, orange when i
 
 `s.act(rig, [[when, pose, face, overrides, seconds], ...])`, `s.walk(rig, [[when, x, z], ...])`, `s.hold(rig, 'l', s.basket(4))`, `s.put(drawing, { x, y, z })`. Change pose on the word, with a blend of .12 to .25 s: fast into the pose, then hold it. The person who listens reacts 0.3 to 0.5 s after the word.
 
-`s.ghost(rig, { wall: z })` is a shadow with a mind of its own.
+`s.ghost(rig, { wall: z, dx, k, link: 0 })` is a shadow with a mind of its own. `link: 0` hides the ordinary shadow, `g.o.w` makes it thin as paper, `g.extra = (c, pen) => ...` draws something onto it (a chicken, a scream). `rig.alpha = .4` makes a person half there: yourself, yesterday.
 
-Props: `loaf baguette basket pot umbrella cup ball paper matchstick notebook binoculars cat van calendar sandwich ladder branch`. Effects: `puff bits ticks mark lines`. Screen: `s.hit(when, power)`, `s.flash`, `s.black`.
+Poses: `idle arms_crossed hips shrug point point_up explain wave cheer flex think facepalm scared walk run trudge crouch jump fall strain hold_up kneel hands_knees sit sit_ground lie lie_front hold_baby slump reach hands stand float swim skip dance slap dig`.
+
+Props: `loaf baguette basket pot umbrella cup ball paper matchstick notebook binoculars cat van calendar sandwich ladder branch clock chicken duck bird wasp toast smoke wateringcan pour gush water spade hammer shoes bus busstop ribbon scissors flowers bowl candle glow sign platform booth ticket giraffe tv megaphone coins heartshape moon doorway bubble tag`. Effects: `puff bits ticks mark lines`. Screen: `s.hit(when, power)`, `s.flash`, `s.black`.
 
 ## Sound
 
@@ -91,9 +112,9 @@ Props: `loaf baguette basket pot umbrella cup ball paper matchstick notebook bin
 - Jokes get one dry instrument after the line: `button plink plonk ta wah ding`.
 - **Silence is an effect.** `hush: [['gone', 1.2]]` stops everything. Use it before the reveal and after the biggest hit.
 - Rooms (`amb`): `town quiet crowd rain evening night dawn wind dead`.
-- Score (`mood`): `town bounce sneak puzzle wonder tender dread reveal void end none`. All share one tune: cheerful at first, slow and alone at the end.
+- Score (`mood`): `town bounce sneak puzzle wonder tender dread reveal rush hope void end none`. All share one tune: cheerful at first, racing in `rush`, slow and alone at the end.
 
-Effects: `whip swoosh swish snap pop pop2 bell meow meow2 gasp gasp2 umbrella match step step2 shutter scratch bite murmur cheer laugh dog pencil paper tear rooster thud bodyfall clatter smash dooropen townbell slide slideup powerdown flicker stinger button subdrop shimmer spook heart rise bonk potsmash plink plonk ding ta wah thunder applause boom boom2 buzz chimes cloth clunk cork doorclose flock glass matchstrike sadtrombone spring squeak tick tock whoosh zippo`.
+Effects: `whip swoosh swish snap pop pop2 bell meow meow2 gasp gasp2 umbrella match step step2 shutter scratch bite murmur cheer laugh dog pencil paper tear rooster thud bodyfall clatter smash dooropen townbell slide slideup powerdown flicker stinger button subdrop shimmer spook heart rise bonk potsmash plink plonk ding ta wah thunder applause boom boom2 buzz chimes cloth clunk cork doorclose flock glass matchstrike sadtrombone spring squeak tick tock whoosh zippo slap chicken hammer bus duck coins knock splash water scissors`.
 
 Need another one? `bin/sfx.py find <words>` searches about 15,000 public domain recordings, `bin/sfx.py add <name> <id> [start] [seconds]` puts one in `kit/`. Credits are kept in `kit/CREDITS.md`.
 

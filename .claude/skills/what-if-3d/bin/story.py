@@ -90,12 +90,31 @@ def section(mood, d):
     elif mood == 'reveal':
         lay = [('ctrem', 40, 0, .6), ('ctrem', 47, .15, .5), ('trem', 71, .3, .3), ('trem', 76, .45, .3), ('trem', 78, .58, .32), ('trem', 83, .7, .34), ('horn', 52, .5, .4), ('horn', 58, .72, .5)]; [swell(w, q, f * d, d * (1 - f) + .1, v, (-1) ** i * .35, 1.2) for i, (w, q, f, v) in enumerate(lay)]; t = np.arange(n) / SR; m *= (.25 + 1.1 * (t / d).clip(0, 1) ** 1.8)[:, None]
         x = note('roll', 41, 3.); k = min(len(x), int(d * SR)); j = int(d * SR) - k; m[j:j + k] += (x[:k] * np.linspace(0, 1, k) ** 2 * .9)[:, None]
+    elif mood == 'rush':  # a race against a clock: strings that never stop, the tune in the minor, one more player every eight beats
+        b = 60 / 152; n8 = int(d / (b / 2)) + 1; R = [(45, 3), (45, 3), (41, 4), (40, 4)]
+        for i in range(n8):
+            r, th = R[i // 8 % 4]; g = min(1, .45 + i / 64); put('spic', r + 12 + [0, 0, 12, 0, 7, 0, 12, 7][i % 8], i * b / 2, v=(.5 if i % 4 == 0 else .34) * g, pan=-.3)
+            if i >= 16: put('spic', r + 24 + [th, 7, th, 12][i % 4], i * b / 2, v=.2 * g, pan=.35)
+            if i % 2 == 0: put('cpizz', r - (12 if r > 44 else 0) + (7 if i % 8 == 6 else 0), i * b / 2, v=.85, pan=-.1); put('tick' if i % 4 else 'tock', None, i * b / 2, v=.16, pan=.5)
+            if i >= 32: put('shaker-0' if i % 2 else 'shaker-1', None, i * b / 2, v=.12 if i % 2 else .2, pan=.4); (i % 4 == 2) and put('tamb-0', None, i * b / 2, v=.18, pan=-.4)
+        for lap in range(int(d / (16 * b)) + 1):
+            for s, q, l in TUNE: (lap or s >= 8) and put('horn' if lap % 2 else 'bsn', minor(q) - (12 if lap % 2 else 24) - 3, (lap * 16 + s) * b, l * b, .5, .15)
+    elif mood == 'hope':  # the first tune again, slow and warm; the orchestra comes in one by one
+        b = 60 / 76; bar = 0; t = 0.
+        while t < d:
+            r, th = CH[bar % 4]; [put('harp', r + [0, 7, 12, 12 + th, 19, 24, 19, 12 + th][i], t + i * b / 2, v=.58, pan=-.3 + i * .08) for i in range(8)]; swell('cello', r - 12 if r > 47 else r, t, 4 * b, .5, -.3)
+            if bar >= 1: [swell('viola', r + 12 + q, t, 4 * b, .28, .35) for q in (th, 7)]
+            if bar >= 3: [swell('trem', r + 24 + q, t, 4 * b, .2, -.4) for q in (0, th, 7)]; put('cpizz', r, t, v=.6)
+            if bar >= 5: swell('horn', r + 12, t, 4 * b, .34, .2); put('tamb-0', None, t + 2 * b, v=.12, pan=.4)
+            bar += 1; t += 4 * b
+        for lap in range(int(d / (16 * b)) + 1):
+            for s, q, l in TUNE: put(['clar', 'horn', 'flute'][min(lap, 2)], q + (12 if lap >= 2 else -12 if lap == 1 else 0), (lap * 16 + s) * b, l * b, .58, .1); lap and put('glock', q + 12, (lap * 16 + s) * b, v=.16, pan=.5)
     elif mood in ('void', 'end'):
         swell('cello', 36, 0, d, .4, 0, 2.); mood == 'end' and swell('ctrem', 40, 0, d, .3, .3, 2.); b = 60 / 60
         for i, (s, q, l) in enumerate(TUNE[:5]): put('harp', minor(q), (1 + s * (1.6 if mood == 'end' else 2.2)) * b, v=.55, pan=.2); put('glock', minor(q) + 12, (1 + s * (1.6 if mood == 'end' else 2.2)) * b, v=.1, pan=-.4)
     elif mood != 'none': raise SystemExit(f'Unknown music "{mood}". Available: {", ".join(MOODS)}')
     return m
-MOODS = dict(town=1., bounce=1.05, sneak=.95, puzzle=.95, wonder=.9, tender=.85, dread=.95, reveal=1.15, void=.5, end=.7, none=0)
+MOODS = dict(town=1., bounce=1.05, sneak=.95, puzzle=.95, wonder=.9, tender=.85, dread=.95, reveal=1.15, rush=1., hope=1., void=.5, end=.7, none=0)
 def score(C, N):
     from scipy.signal import fftconvolve
     m = np.zeros((N, 2)); secs = []
