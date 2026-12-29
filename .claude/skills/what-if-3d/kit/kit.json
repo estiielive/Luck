@@ -139,6 +139,12 @@
 "title": "Bassoon - staccato - A3 (PSBassoon_A2_v1_rr1.wav)",
 "by": "Samulis"
 },
+"bus": {
+"kind": "fx",
+"id": 353178,
+"title": "bus pass.wav",
+"by": "allanh15"
+},
 "buzz": {
 "kind": "fx",
 "id": 341612,
@@ -192,6 +198,12 @@
 "id": 333404,
 "title": "Cheer 2.wav",
 "by": "jayfrosting"
+},
+"chicken": {
+"kind": "fx",
+"id": 118960,
+"title": "Chickens.wav",
+"by": "esperri"
 },
 "chimes": {
 "kind": "fx",
@@ -307,6 +319,12 @@
 "title": "Schlonk.aif",
 "by": "kougloff"
 },
+"coins": {
+"kind": "fx",
+"id": 268824,
+"title": "Coins.wav",
+"by": "Rainkiljoy"
+},
 "cork": {
 "kind": "fx",
 "id": 434143,
@@ -415,6 +433,12 @@
 "title": "Door creak 2.wav",
 "by": "Ryding"
 },
+"duck": {
+"kind": "fx",
+"id": 11567,
+"title": "squeak duck3.WAV",
+"by": "samplecat"
+},
 "flock": {
 "kind": "fx",
 "id": 164475,
@@ -494,6 +518,12 @@
 "note": 91.1,
 "title": "Glockenspiel - F#5 (glock_medium_G5.wav)",
 "by": "Samulis"
+},
+"hammer": {
+"kind": "fx",
+"id": 378684,
+"title": "hammering nail",
+"by": "13FPanská_Tolar_David"
 },
 "harp-0": {
 "kind": "note",
@@ -592,6 +622,12 @@
 "note": 74.0,
 "title": "F Horn - muted sustain - D5 (MOHorn_mute_D4_v1_1.wav)",
 "by": "Samulis"
+},
+"knock": {
+"kind": "fx",
+"id": 413270,
+"title": "Door Knock",
+"by": "Timmeh515"
 },
 "laugh": {
 "kind": "fx",
@@ -854,6 +890,12 @@
 "title": "wah wah sad trombone.wav",
 "by": "kirbydx"
 },
+"scissors": {
+"kind": "fx",
+"id": 360503,
+"title": "Scissors",
+"by": "chrillz3r"
+},
 "scratch": {
 "kind": "fx",
 "id": 431779,
@@ -883,6 +925,12 @@
 "id": 195826,
 "title": "Camera Shutter",
 "by": "animationIsaac"
+},
+"slap": {
+"kind": "fx",
+"id": 33941,
+"title": "Slap.wav",
+"by": "scarbelly25"
 },
 "smash": {
 "kind": "fx",
@@ -930,6 +978,12 @@
 "note": 72.0,
 "title": "Violin Section - spiccato - C5 (VlnEns_Spic_C4_v1_rr1.wav)",
 "by": "Samulis"
+},
+"splash": {
+"kind": "fx",
+"id": 398032,
+"title": "Splash",
+"by": "swordofkings128"
 },
 "spring": {
 "kind": "fx",
@@ -1107,6 +1161,12 @@
 "note": 71.9,
 "title": "Viola Section - vibrato sustain - C5 (ViolaEns_susvib_C4_v1_1.wav)",
 "by": "Samulis"
+},
+"water": {
+"kind": "fx",
+"id": 410989,
+"title": "Water.mp3",
+"by": "AFrocks"
 },
 "whip": {
 "kind": "fx",

@@ -26,6 +26,7 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | bsn-5 | Bassoon - staccato - E3 (PSBassoon_E2_v1_rr1.wav) | Samulis | 372623 |
 | bsn-6 | Bassoon - staccato - F#3 (PSBassoon_G2_v1_rr1.wav) | Samulis | 372626 |
 | bsn-7 | Bassoon - staccato - A3 (PSBassoon_A2_v1_rr1.wav) | Samulis | 372619 |
+| bus | bus pass.wav | allanh15 | 353178 |
 | buzz | Electricity 4 | PureAudioNinja | 341612 |
 | cello-0 | Cello Section - vibrato sustain - C2 (susvib_C1_v1_1.wav) | Samulis | 372817 |
 | cello-1 | Cello Section - vibrato sustain - E2 (susvib_E1_v1_2.wav) | Samulis | 372822 |
@@ -34,6 +35,7 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | cello-4 | Cello Section - vibrato sustain - E#3 (susvib_F2_v1_1.wav) | Samulis | 372824 |
 | cello-5 | Cello Section - vibrato sustain - D5 (susvib_D4_v1_1.wav) | Samulis | 372820 |
 | cheer | Cheer 2.wav | jayfrosting | 333404 |
+| chicken | Chickens.wav | esperri | 118960 |
 | chimes | chimes.wav | Mike888 | 246258 |
 | clar-0 | Clarinet - staccato - D3 (DCClar_stac_D2_v2_rr1_sum.wav) | Samulis | 372967 |
 | clar-1 | Clarinet - staccato - E#3 (DCClar_stac_F2_v2_rr1_sum.wav) | Samulis | 372971 |
@@ -51,6 +53,7 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | clatter2 | Clatter wood_10.wav | Adam_N | 349271 |
 | cloth | ClothingEquip.mp3 | SoundEffEcks | 396429 |
 | clunk | Schlonk.aif | kougloff | 117556 |
+| coins | Coins.wav | Rainkiljoy | 268824 |
 | cork | Cork pop.wav | mfearnley | 434143 |
 | cpizz-0 | Cello Section - tight pizzicato - C2 (pizzT_C1_v1_RR1.wav) | Samulis | 372713 |
 | cpizz-1 | Cello Section - tight pizzicato - E2 (pizzT_E1_v2_RR1.wav) | Samulis | 372730 |
@@ -67,6 +70,7 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | dog | Small Dog barks | hebrewsheol | 317538 |
 | doorclose | Door Close | Timmeh515 | 413272 |
 | dooropen | Door creak 2.wav | Ryding | 125956 |
+| duck | squeak duck3.WAV | samplecat | 11567 |
 | flock | Birds_flapping 3.wav | Adam_N | 164475 |
 | flute-0 | Flute - staccato - A4 (LDFlute_stac_A3_v3_rr2.wav) | Samulis | 373356 |
 | flute-1 | Flute - staccato - C5 (LDFlute_stac_C4_v1_rr1.wav) | Samulis | 373319 |
@@ -79,6 +83,7 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | glock-1 | Glockenspiel - C6 (glock_medium_C6.wav) | Samulis | 373365 |
 | glock-3 | Glockenspiel - F#4 (glock_medium_G4.wav) | Samulis | 373367 |
 | glock-4 | Glockenspiel - F#5 (glock_medium_G5.wav) | Samulis | 373368 |
+| hammer | hammering nail | 13FPanská_Tolar_David | 378684 |
 | harp-0 | Harp - C3 (KSHarp_C3_mf.wav) | Samulis | 373562 |
 | harp-1 | Harp - E#2 (KSHarp_F2_mf.wav) | Samulis | 373569 |
 | harp-2 | Harp - F#3 (KSHarp_G3_mf.wav) | Samulis | 373572 |
@@ -93,6 +98,7 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | horn-1 | F Horn - muted sustain - E#3 (MOHorn_mute_F2_v2_1.wav) | Samulis | 373184 |
 | horn-2 | F Horn - muted sustain - D#4 (MOHorn_mute_D#3_v1_1.wav) | Samulis | 373174 |
 | horn-3 | F Horn - muted sustain - D5 (MOHorn_mute_D4_v1_1.wav) | Samulis | 373175 |
+| knock | Door Knock | Timmeh515 | 413270 |
 | laugh | laughs | wrc4all | 403058 |
 | marim-0 | Marimba - C3 (Marimba_hit_Outrigger_C2_loud_01.wav) | Samulis | 373579 |
 | marim-1 | Marimba - F#5 (Marimba_hit_Outrigger_G4_loud_01.wav) | Samulis | 373586 |
@@ -132,11 +138,13 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | roll-2 | Timpani - rolls - E3 (Timpani4_Roll_v3_rr1_Sum.wav) | Samulis | 373940 |
 | rooster | Cockerel.aif | TicAshfield | 245668 |
 | sadtrombone | wah wah sad trombone.wav | kirbydx | 175409 |
+| scissors | Scissors | chrillz3r | 360503 |
 | scratch | Record Scratch #6 | musicvision31 | 431779 |
 | scratch2 | Record Scratch #1 | musicvision31 | 431774 |
 | shaker-0 | Egg Shaker 01.wav | totalcult | 388684 |
 | shaker-1 | Egg Shaker 05.wav | totalcult | 388688 |
 | shutter | Camera Shutter | animationIsaac | 195826 |
+| slap | Slap.wav | scarbelly25 | 33941 |
 | smash | shatter.wav | letssfx | 147867 |
 | snap | Canon Shutter | aldenroth2 | 272017 |
 | spic-0 | Violin Section - spiccato - A3 (VlnEns_Spic_A2_v2_rr1.wav) | Samulis | 374544 |
@@ -144,6 +152,7 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | spic-2 | Violin Section - spiccato - F4 (VlnEns_Spic_F#3_v1_rr1.wav) | Samulis | 374541 |
 | spic-3 | Violin Section - spiccato - A4 (VlnEns_Spic_A3_v1_rr1.wav) | Samulis | 374534 |
 | spic-4 | Violin Section - spiccato - C5 (VlnEns_Spic_C4_v1_rr1.wav) | Samulis | 374537 |
+| splash | Splash | swordofkings128 | 398032 |
 | spring | Spring loaded release | KieranKeegan | 418229 |
 | squeak | pathetic squeak.wav | Reitanna | 343937 |
 | step | concrete footstep 1 | Yoyodaman234 | 166509 |
@@ -171,6 +180,7 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | viola-0 | Viola Section - vibrato sustain - D3 (ViolaEns_susvib_D2_v1_1.wav) | Samulis | 374444 |
 | viola-1 | Viola Section - vibrato sustain - E#4 (ViolaEns_susvib_F3_v2_1.wav) | Samulis | 374462 |
 | viola-2 | Viola Section - vibrato sustain - C5 (ViolaEns_susvib_C4_v1_1.wav) | Samulis | 374443 |
+| water | Water.mp3 | AFrocks | 410989 |
 | whip | Swipe Whoosh | qubodup | 60007 |
 | whoosh | Whoosh | jsbarrett | 393943 |
 | zippo | Zippo Lighter  | DapperDaniel | 202748 |
