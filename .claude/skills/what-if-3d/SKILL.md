@@ -1,6 +1,6 @@
 ---
 name: what-if-3d
-description: Make long-form (16:9) or vertical "What if...?" explainer videos in a cel-shaded 3D cartoon style, with a customizable host character, voiceover, word-synced action, captions, sound effects and music, all rendered from code. Use when the user asks for a what-if video, a 3D explainer in this style, a new episode, or to change their host character. Also has a `saga` preset for dramatic story videos with anime-style fights (hit-freeze, impact frames): use it for any what-if that has a story, a villain, a twist or a fight.
+description: Make long-form (16:9) or vertical "What if...?" explainer videos in a cel-shaded 3D cartoon style, with a customizable host character, voiceover, word-synced action, captions, sound effects and music, all rendered from code. Use when the user asks for a what-if video, a 3D explainer in this style, a new episode, or to change their host character. Also has a `saga` preset for dramatic story videos with anime-style fights (hit-freeze, impact frames): use it for any what-if that has a story, a villain, a twist or a fight. And a `cutout` preset: funny, eerie storytelling with flat 2D inked puppets in painted sets, fast cutting and a moving camera. Can also measure an existing video or transcript (cuts, camera, pacing, voice, sound) and hold an episode to those numbers.
 ---
 
 # What-if 3D
@@ -25,13 +25,15 @@ Also ask, if not said: the question, the length, and whether they will record th
 | (none) | Bright explainer: "what if gravity doubled?" Levels, meters, jokes | `whatif new episodes/<name>` |
 | `saga` | Story, villains, fights, a twist. Letterbox, film grade, glow, dark orchestral score, several voices | `whatif new episodes/<name> --preset saga` |
 
-**Default to `saga` for this user's story videos**: they asked for every next project to follow its rules. Reference: `episodes/born-stolen` (112 shots, 10 minutes, 11 fight scenes).
+| `cutout` | A funny story that turns strange: flat inked puppets in painted streets, a cut or camera move every 2 seconds, real recorded effects, a dry storyteller. **Read `docs/cutout.md` first** | `whatif new episodes/<name> --preset cutout` |
+
+**Default to `saga` for this user's story videos**: they asked for every next project to follow its rules. Reference: `episodes/born-stolen` (112 shots, 10 minutes, 11 fight scenes). When the story is funny, odd or eerie rather than a fight, or they ask for the style of the "keep you calm" video, use `cutout`. Reference: `episodes/one-day-ahead`.
 
 ## 2. Setup (once)
 
 `bash setup.sh`. The first voice run downloads about 500 MB of free voice and word-timing models.
 
-For `saga`, also run `bash setup.sh voices`: the acting voices (Qwen3-TTS, free). Needs about 15 GB of disk and 10 GB of memory, and about 10 seconds of computer time per spoken sentence without a GPU. Run it in the background. Without it the simple voice is used and the emotions show only in the animation.
+For `saga` and `cutout`, also run `bash setup.sh voices`: the acting voices (Qwen3-TTS, free). Needs about 15 GB of disk and 10 GB of memory, and about 10 seconds of computer time per spoken sentence without a GPU. Run it in the background. Without it the simple voice is used and the emotions show only in the animation.
 
 ## 3. Write the script
 
@@ -58,10 +60,13 @@ node bin/whatif.mjs new     episodes/<name>
 node bin/whatif.mjs voice   episodes/<name>     # voice + time every word (cached per line)
 node bin/whatif.mjs check   episodes/<name>     # runs every shot, prints length and pace
 node bin/whatif.mjs sheet   episodes/<name>     # contact sheet: LOOK at it, fix, repeat
+node bin/whatif.mjs sheet   episodes/<name> --cuts   # cutout: one frame of every camera setup
 node bin/whatif.mjs still   episodes/<name> --shot id --t 1.2
 node bin/whatif.mjs preview episodes/<name>     # scrub it live in a browser
 node bin/whatif.mjs render  episodes/<name>     # out.mp4; only changed shots re-render
 ```
+
+`node bin/whatif.mjs analyze <video or transcript.txt>` measures how a finished video is made and writes a report, a shot list and `style.json`; put that file in an episode folder and `check` holds the episode to it. Offer it when the user points at a video they like and can give the file or paste its transcript.
 
 Always read the contact sheet before a full render: is the subject clear at thumbnail size, is anything cut off, is something moving in every shot? For long episodes, build and approve one level at a time. If the machine has a GPU, set `WHATIF_GPU=metal` (Mac), `d3d11` (Windows) or `gl` (Linux).
 
