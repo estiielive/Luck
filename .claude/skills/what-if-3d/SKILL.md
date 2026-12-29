@@ -27,7 +27,7 @@ Also ask, if not said: the question, the length, and whether they will record th
 
 | `cutout` | A funny story that turns strange: flat inked puppets in painted streets, a cut or camera move every 2 seconds, real recorded effects, a dry storyteller. **Read `docs/cutout.md` first** | `whatif new episodes/<name> --preset cutout` |
 
-**Default to `saga` for this user's story videos**: they asked for every next project to follow its rules. Reference: `episodes/born-stolen` (112 shots, 10 minutes, 11 fight scenes). When the story is funny, odd or eerie rather than a fight, or they ask for the style of the "keep you calm" video, use `cutout`. Reference: `episodes/one-day-ahead` (@@LINES@@ shots, @@LEN@@; the ten-minute plan is in `docs/cutout.md`).
+**Default to `saga` for this user's story videos**: they asked for every next project to follow its rules. Reference: `episodes/born-stolen` (112 shots, 10 minutes, 11 fight scenes). When the story is funny, odd or eerie rather than a fight, or they ask for the style of the "keep you calm" video, use `cutout`. Reference: `episodes/one-day-ahead` (114 shots, 10:13; the ten-minute plan is in `docs/cutout.md`).
 
 ## 2. Setup (once)
 

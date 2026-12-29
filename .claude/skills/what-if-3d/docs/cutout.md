@@ -1,6 +1,6 @@
 # The cutout preset
 
-Flat, thick-outlined paper puppets standing in a painted 3D town, filmed by a real camera with depth of field. A dry storyteller talks to "you" about one impossible thing, and follows it until it hurts. Start with `whatif new episodes/<name> --preset cutout`. The finished example is `episodes/one-day-ahead` (@@LINES@@ lines, @@PICS@@ pictures, @@LEN@@).
+Flat, thick-outlined paper puppets standing in a painted 3D town, filmed by a real camera with depth of field. A dry storyteller talks to "you" about one impossible thing, and follows it until it hurts. Start with `whatif new episodes/<name> --preset cutout`. The finished example is `episodes/one-day-ahead` (114 lines, 371 pictures, 10:13).
 
 **Where the rules come from.** The look was measured on ten public still frames from four videos of the reference channel, and the opening of one of them. Its motion, sound and full transcript could not be opened from here. The pacing, camera and sound numbers below are the working targets of this preset, not measurements of that channel. To replace them with real ones, see "Match a real video".
 
@@ -25,18 +25,20 @@ About 1,100 words in 110 to 120 lines, and six turns instead of one. A new quest
 
 | Minutes | What happens | In the example |
 |---|---|---|
-| 0:00 - 0:50 | Hook, town, everybody's routine. Every routine is set up here to be broken later | Burnt toast, Gus's flower, Wen's bus, the mayor's ribbon |
-| 0:50 - 2:20 | The rule, tested four times. Each test is bigger and goes wrong in a new way | Trip, chicken, flood, slap; then the attempt to cheat |
-| 2:20 - 3:20 | It works! Then everybody wants it, and nobody wants you | Umbrella, the rescue, the queue, the gift shop |
-| 3:20 - 4:50 | What it really is: a friend. The quiet heart of the film | One room, one lamp, two of you |
-| 4:50 - 6:10 | The turn and the goodbye | It points at three things, and it is gone |
-| 6:10 - 8:00 | The reveal, and a race against a clock | It was never about you. Eleven hours |
-| 8:00 - 10:00 | You do what you did not understand before. Dark. Then the answer, and one new question | Same wall, same three signs, from the other side |
+| 0:00 - 0:45 | Hook, town, everybody's routine. Every routine is set up here to be broken later | Burnt toast, Gus's flower, Wen's bus, the mayor's ribbon |
+| 0:45 - 2:15 | The rule, tested four times. Each test is bigger and goes wrong in a new way | Trip, chicken, flood, slap; then the attempt to cheat |
+| 2:15 - 3:30 | It works! Then everybody wants it, and nobody wants you | Umbrella, the rescue, the queue, the gift shop |
+| 3:30 - 4:45 | What it really is: a friend. The quiet heart of the film | One room, one lamp, two of you |
+| 4:45 - 6:15 | The turn and the goodbye | It points at three things, and it is gone |
+| 6:15 - 8:15 | The reveal, and a race against a clock | It was never about you. Eleven hours |
+| 8:15 - 10:15 | You do what you did not understand before. Dark. Then the answer, and one new question | Same wall, same three signs, from the other side |
 
 - **Film the same moment twice.** The strongest scene is one the viewer has already seen, from the other side: same wall, same poses, same camera, new meaning. Keep the poses in `kit.js`, so that they really are the same.
 - Running jokes come three times: planted, repeated, and then with a different feeling. The toast is a joke, a habit, and the first thing you want when the world does not end.
 - Change place, light or game every 40 to 60 seconds. After three fast scenes, one slow one.
 - Write the acts in separate files (`act1.js` ...), with what they share in `kit.js`. Changing one act then renders only the shots that changed.
+
+### Lines
 
 - Sentences of 3 to 10 words. A joke is a short sentence after a long one: "Tuesday. So do you."
 - The picture tells the joke before or after the voice, never the same thing at the same time.
@@ -110,7 +112,7 @@ Props: `loaf baguette basket pot umbrella cup ball paper matchstick notebook bin
 - **Every gesture that matters has a sound, and it peaks on the same frame.** Whooshes start early by themselves so that their loudest moment is on the cut. Whip and snap moves bring their own sound.
 - Three layers for a disaster: a slide up, a hit, a small thing that keeps rolling (`slideup`, `thud` + `clatter`, `meow2`).
 - Jokes get one dry instrument after the line: `button plink plonk ta wah ding`.
-- **Silence is an effect.** `hush: [['gone', 1.2]]` stops everything. Use it before the reveal and after the biggest hit.
+- **Silence is an effect.** `hush: [['gone', 1.2]]` stops everything. Use it before the reveal and after the biggest hit. The voice goes on: laid over a line, it leaves the voice alone in the world.
 - Rooms (`amb`): `town quiet crowd rain evening night dawn wind dead`.
 - Score (`mood`): `town bounce sneak puzzle wonder tender dread reveal rush hope void end none`. All share one tune: cheerful at first, racing in `rush`, slow and alone at the end.
 
