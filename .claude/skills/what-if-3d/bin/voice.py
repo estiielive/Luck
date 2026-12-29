@@ -50,15 +50,15 @@ def align(a, words, dur):
         else: i += 1
     return out
 T = {}
-for id, spoken, say, *who in D['lines']:
-    vn = (who[0] if who else None) or voice; vs = float((who[1] if len(who) > 1 else None) or speed)
-    own = next((f'{ep}/vo/{id}.{x}' for x in ('wav', 'mp3', 'm4a') if os.path.exists(f'{ep}/vo/{id}.{x}')), None); w = f'{B}/vo/{id}.wav'
-    key = hashlib.md5((f'{own}{os.path.getmtime(own)}' if own else f'{spoken}{vn}{vs}').encode() + say.encode()).hexdigest(); j = f'{B}/vo/{id}.json'
+for l in D['lines']:
+    id, spoken, say = l['id'], l['spoken'] if 'spoken' in l else l['say'], l['say']; vn = l.get('voice') or voice; vs = float(l.get('speed') or speed); acted = f'{B}/acted/{id}.wav' if l.get('beats') and os.path.exists(f'{B}/acted/{id}.wav') else None
+    own = next((f'{ep}/vo/{id}.{x}' for x in ('wav', 'mp3', 'm4a') if os.path.exists(f'{ep}/vo/{id}.{x}')), None) or acted; w = f'{B}/vo/{id}.wav'
+    key = hashlib.md5((hashlib.md5(open(own, 'rb').read()).hexdigest() if own else f'{spoken}{vn}{vs}').encode() + say.encode()).hexdigest(); j = f'{B}/vo/{id}.json'
     if os.path.exists(j) and os.path.exists(w) and json.load(open(j))['key'] == key: T[id] = json.load(open(j)); continue
     if own: a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', own, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
     else: a = tts(spoken, vn, vs)
     a = trim(np.array(a)); a = a / max(1e-6, np.abs(a).max()) * .85; sf.write(w, a, SR); dur = len(a) / SR; words = say.split(); al = align(a, words, dur)
     n = SR // 24; amp = [float(np.sqrt(np.mean(a[i:i + n] ** 2))) for i in range(0, len(a), n)]; mx = max(amp) or 1
     T[id] = dict(key=key, dur=dur, words=[dict(w=x, s=round(s, 3), e=round(e, 3)) for x, (s, e) in zip(words, al)], amp=[round(min(1, x / mx * 1.2), 2) for x in amp]); json.dump(T[id], open(j, 'w'))
-    print(f'{id:14s} {dur:5.2f}s  {"your recording" if own else vn}')
+    print(f'{id:14s} {dur:5.2f}s  {"acted" if own and own == acted else "your recording" if own else vn}')
 json.dump(T, open(f'{B}/timing.json', 'w')); print(f'Voice total {sum(x["dur"] for x in T.values()):.1f}s')

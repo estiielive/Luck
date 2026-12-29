@@ -15,6 +15,7 @@ export const REST = {
   // face
   open: 1, lookX: 0, lookY: 0, browT: 0, browY: 0, mouth: .12, wide: .5, smile: .25, teeth: 0, sweat: 0, blush: 0, dizzy: 0, dead: 0, tear: 0, glow: 0,
   aimL: 0, aimR: 0, aimLF: 0, aimRF: 0, fistL: 1, fistR: 1, footL: 1, footR: 1,
+  lid: 0, browA: 0, skew: 0, pupil: 1, wet: 0, quiver: 0, br: 0, energy: .5,
 };
 const P = o => ({ ...REST, ...o });
 

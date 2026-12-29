@@ -37,7 +37,9 @@ SFX = dict(boom=boom, thud=thud, debris=debris, crack=crack, heart=heart,
     drop=lambda: sw(1300 * (240 / 1300) ** (T(.55) / .55)) * .3 * np.minimum(1, (1 - T(.55) / .55) * 12), pop=lambda: sw(420 + 900 * T(.09) / .09) * E(T(.09), 26) * .6,
     riser=lambda: (sweepnoise(1.6, 300, 5000, lambda u: u ** 2.2)[:len(T(1.6))] * .8 + sw(110 * 2 ** (T(1.6) / 1.6 * 2)) * (T(1.6) / 1.6) ** 2 * .25), rumble=lambda: bp(ns(2.6), None, 110, 4) * np.sin(np.pi * np.linspace(0, 1, int(2.6 * SR))) ** .6 * 5,
     ding=lambda: sum(np.sin(2 * np.pi * f * T(1.1)) * E(T(1.1), k) * g for f, k, g in ((1318, 4, .3), (2637, 6, .15), (3951, 9, .08))), jump=lambda: sw(260 + 460 * T(.22) / .22) * .35 * (1 - T(.22) / .22), step=lambda: bp(ns(.12), 120, 900) * E(T(.12), 42) * .8,
-    creak=lambda: np.tanh(sw(95 + 40 * np.sin(T(.9) * 7) + 18 * np.sin(T(.9) * 61)) * 3) * bp(ns(.9), None, 60) * 1.4, wind=lambda: sweepnoise(2.4, 350, 700, lambda u: np.sin(np.pi * u)) * .5, tick=lambda: bp(ns(.03), 2500, 7000) * E(T(.03), 160) * .9, sting=lambda: np.tanh(sum(sw(np.full(len(T(1.6)), f)) for f in (55, 82.4, 110, 116.5)) * E(T(1.6), 1.8) * .5) * .7)
+    creak=lambda: np.tanh(sw(95 + 40 * np.sin(T(.9) * 7) + 18 * np.sin(T(.9) * 61)) * 3) * bp(ns(.9), None, 60) * 1.4, wind=lambda: sweepnoise(2.4, 350, 700, lambda u: np.sin(np.pi * u)) * .5, knock=lambda: np.concatenate([(sw(np.full(len(T(.2)), 118.)) * E(T(.2), 34) * 1.1 + bp(ns(.2), 300, 1500) * E(T(.2), 70) * .8) * a for a in (.8, 1.)]),
+    clap=lambda: sum(np.pad(bp(ns(.16), 700, 5200) * E(T(.16), 42), (d, 900 - d)) for d in (0, 330, 700)) * .7, clang=lambda: np.tanh(sum(sw(np.full(len(T(1.5)), f)) * E(T(1.5), k) for f, k in ((212, 3), (347, 4), (561, 5.5), (893, 7), (1410, 9))) * .4 + bp(ns(1.5), 1500, 7000) * E(T(1.5), 45)) * .8,
+    tick=lambda: bp(ns(.03), 2500, 7000) * E(T(.03), 160) * .9, sting=lambda: np.tanh(sum(sw(np.full(len(T(1.6)), f)) for f in (55, 82.4, 110, 116.5)) * E(T(1.6), 1.8) * .5) * .7)
 SAGA = C.get('score') == 'saga'
 if SAGA: import saga; SFX.update(saga.SFX)
 def load(p):
@@ -45,12 +47,13 @@ def load(p):
 ir = np.stack([bp(ns(.9), 250, 6000) * E(T(.9), 6.5) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0))
 def level(x):  # even out a voice clip: slow compressor, then a fixed loudness
     m = np.abs(x).max(1); h = SR // 100; e = np.repeat([m[i:i + h].max() for i in range(0, len(m), h)], h)[:len(m)]; e = fftconvolve(e, np.hanning(SR // 12) / (SR / 24), 'same').clip(1e-3)
-    x = bp(x.T, 85, None).T * (np.minimum(1, (.16 / e)) ** .6)[:, None]; loud = m > .05; r = np.sqrt((x[loud] ** 2).mean()) if loud.any() else 1
-    return np.tanh(x * .2 / max(r, 1e-4) * 1.0)
+    x = bp(x.T, 85, None).T * (np.minimum(1, (.16 / e)) ** .4)[:, None]; loud = m > .05; r = np.sqrt((x[loud] ** 2).mean()) if loud.any() else 1
+    return np.tanh(x * .2 * (max(r, 1e-4) / .1) ** .3 / max(r, 1e-4))
 def voicefx(x, kind):
     if kind == 'monster':  # how the lens makes people sound: lower, doubled, dirty. Same length as the real line
-        f = lambda k: (lambda r: np.frombuffer(r, np.float32).reshape(-1, 2))(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.4f}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout); a, b = f(.76), f(.6); n = min(len(a), len(b), len(x)); t = np.arange(n) / SR; y = a[:n] * .75 + b[:n] * .5 + x[:n] * .16; y = np.tanh(y * (1 + .22 * np.sin(2 * np.pi * 43 * t))[:, None] * 1.7) * .72; return bp(y.T, None, 6500).T
+        f = lambda k: (lambda r: np.frombuffer(r, np.float32).reshape(-1, 2))(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.4f}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout); a, b = f(.76), f(.6); n = min(len(a), len(b), len(x)); t = np.arange(n) / SR; y = a[:n] * .55 + b[:n] * .3 + x[:n] * .5; y = np.tanh(y * (1 + .12 * np.sin(2 * np.pi * 43 * t))[:, None] * 1.7) * .72; return bp(y.T, None, 8000).T
     if kind == 'radio': y = np.tanh(bp(x.T, 380, 3300).T * 2.2) * .62; return y + np.stack([bp(ns(len(x) / SR + .01), 1500, 4000)[:len(x)]] * 2, 1) * .012
+    if kind == 'wall': return bp(x.T, 180, 2300).T * 1.25  # through a wall
     if kind == 'far': d = np.zeros_like(x); [d.__setitem__(slice(k, None), d[k:] + x[:-k] * g) for k, g in ((4200, .5), (9100, .33), (15800, .2))]; return bp(x.T, None, 2600).T * .8 + d * .8
     return x
 vo = np.zeros((N, 2)); fx = np.zeros((N, 2)); cache = {}

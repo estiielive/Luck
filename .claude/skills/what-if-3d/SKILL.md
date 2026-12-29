@@ -25,11 +25,13 @@ Also ask, if not said: the question, the length, and whether they will record th
 | (none) | Bright explainer: "what if gravity doubled?" Levels, meters, jokes | `whatif new episodes/<name>` |
 | `saga` | Story, villains, fights, a twist. Letterbox, film grade, glow, dark orchestral score, several voices | `whatif new episodes/<name> --preset saga` |
 
-**Default to `saga` for this user's story videos**: they asked for every next project to follow its rules. Reference: `episodes/born-stolen` (53 shots, 5 fights).
+**Default to `saga` for this user's story videos**: they asked for every next project to follow its rules. Reference: `episodes/born-stolen` (112 shots, 10 minutes, 11 fight scenes).
 
 ## 2. Setup (once)
 
 `bash setup.sh`. The first voice run downloads about 500 MB of free voice and word-timing models.
+
+For `saga`, also run `bash setup.sh voices`: the acting voices (Qwen3-TTS, free). Needs about 15 GB of disk and 10 GB of memory, and about 10 seconds of computer time per spoken sentence without a GPU. Run it in the background. Without it the simple voice is used and the emotions show only in the animation.
 
 ## 3. Write the script
 
@@ -101,6 +103,26 @@ Always read the contact sheet before a full render: is the subject clear at thum
 - His face carries the joke. Change expression at least once per shot.
 - Three strong colours per frame at most: sky, ground, and the accent.
 
+## Saga preset: acting rules
+
+The user asked for these on every project:
+
+1. **Every line carries two different emotions that fit the moment**, usually a turn: hope then fear, rage then grief. `check` refuses a line with only one. Write them in `script.js`, one line per shot id:
+
+   `kai1: 'kai: {joy} There you are! {plead} You're coming with me.'`
+
+   From that one line come the recording (each part acted in its own emotion, best of several takes), the face, the hands, the breathing, the lips and the captions.
+2. **Nobody is ever a statue.** In `saga` each character breathes, blinks, glances around, shifts weight, and hair and headband tails swing. Characters who only listen need feelings too: `feel: [[0, 'hope'], ['gone', 'grief']]` on the shot for the host, `s.feel(rig, [0, 'hope'], ['gone', 'grief'])` for others. Times can be words of the line.
+3. **Backstory before the fights.** Show the childhood, the training in steps that get bigger, one friend, one loss. Give each a place of its own.
+4. **Long form is 10 to 11 minutes**: about 100 lines, 1,100 words, 110 shots. A silent shot (`dur: 4`) after every heavy moment.
+5. **Deep backgrounds.** Something near, something in the middle, something far, and at least one thing that moves.
+
+Emotions: `tender joy hope grief sad fear horror shock anger rage cold menace silky proud command doubt curious awe pain weary resolve plead playful mock guilt relief hollow suspense epic ache`.
+
+Speaking parts and their voices are in `engine/preset.js`: `narr you kid nine niner boss kai sis mum dad`. `s.cast(config, 'kai')` ties a body to a voice so that its lips move. For a new person add `cast: { name: { voice, color, role, design, line } }` to the episode: `design` describes the voice, and is made once into `voices/<name>.flac`, so they sound the same in every episode. After `voice`, read the "beats to check" list it prints. `mute: true` on a shot keeps a line silent.
+
+Big sets (all in `engine/sets2.js`, most have `.at(t)`): `nursery({open}) lab({tanks, scientists, sign}) cell({num, tally, sun, side}) shaft arena({sign}) post gravityRoom corridor({alarm, open}) bridge hospital dining control({text}) campfire drone smoke flame`. Worlds: `citynight canyon blizzard ash home dawn`. Reuse `episodes/born-stolen/kit.js` for the family, their dark versions, and `near()`, a portrait camera.
+
 ## Saga preset: the fight rules
 
 These live in `RULES` at the top of `engine/fight.js`. An episode that breaks one fails to load, and the message names the shot.
@@ -137,7 +159,7 @@ Moves: `jab cross hook upper kick spin slam drop`. Cameras: `side low over face 
 ## Saga preset: story tools
 
 - `dark(person)`: the same character as a red-eyed, red-rimmed shadow. Use the normal config for the reveal.
-- `grade`: `memory lab lens dusk storm evil truth villain warm`. Worlds: `citynight canyon blizzard ash home inside`.
+- `grade`: `memory lab lens dusk storm evil truth villain warm`. Worlds: `citynight canyon blizzard ash home dawn inside`.
 - Sets: `s.nursery s.lab s.steelDoor s.fortress s.house s.crib s.baby s.tank s.monitor s.photo`. Effects: `s.aura s.clash s.streaks s.rain s.embers s.bolt s.shards s.beamLight`.
 - `mood` (score): `mystery dread lab chase fight final hero hollow memory cradle truth none`. One lullaby runs through `cradle`, `memory`, `truth` and the `hum` sound, so a tune planted early pays off at the end.
 - `amb`: `rain wind lab fire night`. `voice`: a name from the episode's `cast`. `fx`: `monster radio far` treats that line only.

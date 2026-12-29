@@ -25,7 +25,7 @@ export function toon(color, o = {}) {
   return m;
 }
 
-export const inkUniforms = { uRes: { value: new THREE.Vector2(1920, 1080) }, uPx: { value: 1 } };
+export const inkUniforms = { uRes: { value: new THREE.Vector2(1920, 1080) }, uPx: { value: 1 }, uFog: { value: new THREE.Color('#000') }, uFogR: { value: new THREE.Vector2(1e8, 2e8) } };
 
 const inkCache = new Map();
 export function inkMaterial(color = '#15131c', px = 3.2) {
@@ -35,7 +35,7 @@ export function inkMaterial(color = '#15131c', px = 3.2) {
     side: THREE.BackSide,
     uniforms: { c: { value: col(color) }, px: { value: px }, ...inkUniforms },
     vertexShader: `
-      uniform vec2 uRes; uniform float px, uPx;
+      uniform vec2 uRes, uFogR; uniform float px, uPx; varying float vF;
       #ifdef USE_SMOOTH_INK
       attribute vec3 inkN;
       #endif
@@ -52,15 +52,16 @@ export function inkMaterial(color = '#15131c', px = 3.2) {
         vec3 vn = normalize(normalMatrix * n);
         vec2 d = (projectionMatrix * vec4(vn,0.)).xy; d.x *= uRes.x/uRes.y;
         float l = length(d); d = l > 1e-5 ? d/l : vec2(0.); d.x *= uRes.y/uRes.x;
+        vF = smoothstep(uFogR.x, uFogR.y, p.w);
         // constant pen width up close, thinner far away
         float w = px * uPx * clamp(9./p.w, .22, 1.35) * (uRes.y/1080.);
         p.xy += d * w * 2. / uRes.y * p.w * min(1., length(vn.xy)*2.5);
         p.z += .0004 * p.w;
         gl_Position = p;
       }`,
-    fragmentShader: `uniform vec3 c; 
+    fragmentShader: `uniform vec3 c, uFog; varying float vF;
       void main(){
-        gl_FragColor = vec4(c,1.);
+        gl_FragColor = vec4(mix(c,uFog,vF),1.);
         #include <colorspace_fragment>
       }`,
   });

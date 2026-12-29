@@ -1,4 +1,16 @@
-// Named looks. An episode picks one with `preset: 'saga'` and can override any field.
-export const PRESET = {
-  saga: { fps: 24, size: [1920, 1080], letterbox: 96, capStyle: 'cinema', grade: 'lens', accent: '#e3132b', score: 'saga', voice: { name: 'am_onyx', speed: .9 } },
-};
+// The rules of a style, in one place. An episode switches it on with  preset: 'saga'
+const say = 'natural film acting.';
+export const PRESET = { saga: { fps: 24, size: [1920, 1080], letterbox: 96, capStyle: 'cinema', grade: 'lens', accent: '#e3132b', score: 'saga', alive: true, rich: true, twoEmotions: true, voice: { name: 'narr', speed: .9 },
+  // who can speak. `design` creates a new voice once (voices/<name>.flac); after that the character always sounds the same. `voice`/`speed` = fallback if the acting voices are not installed
+  cast: {
+    narr: { voice: 'am_onyx', speed: .9, role: 'a cinematic storyteller', design: 'A man in his forties with a deep, rich, cinematic American voice. Intimate, close to the microphone, dramatic movie narrator.', line: 'I want to tell you a story. It begins on a quiet night, in a small house, with a family who loved each other very much.' },
+    you: { voice: 'am_michael', speed: 1, color: '#9fe8ff', role: 'a young man', design: 'A young man, eighteen years old, American. Clear tenor with a slight rasp, guarded and intense, ' + say, line: 'I have been down here my whole life. I do not know what the sky looks like, but I think about it every single day.' },
+    kid: { voice: 'af_sky', speed: 1.05, color: '#9fe8ff', role: 'a small boy', design: 'A little boy, six years old, American. Small, high, innocent, breathy child voice.', line: 'Is it morning yet? I had the dream again. The one with the song. Can you leave the light on, please?' },
+    nine: { voice: 'af_nova', speed: 1.1, color: '#ffc4e6', role: 'a little girl, whispering through a wall', design: 'A little girl, eight years old, American. Bright, whispery, curious and brave child voice.', line: 'Hey. Hey, are you awake? I found a crack in the wall. If you put your ear on it, you can hear me.' },
+    niner: { voice: 'af_nova', speed: 1, color: '#ffc4e6', role: 'a young woman', design: 'A young woman, nineteen years old, American. Bright, light, gentle voice, ' + say, line: 'I used to live underground. I had one friend, and I never saw his face. I still think about him every day.' },
+    boss: { voice: 'bm_george', speed: .98, color: '#a9e6ff', role: 'a refined British man in his sixties', design: 'A British man in his sixties. Refined, silky, precise baritone, quiet and controlled, elegant and unsettling.', line: 'Good morning, Seven. Did you sleep well? Today is a very important day, and I have prepared something special for you.' },
+    kai: { voice: 'am_puck', speed: 1, color: '#ffd45c', role: 'a warm young man', design: 'A friendly young man, nineteen years old, American. Warm, bright, slightly boyish voice, ' + say, line: 'Hey, wait up. I know this sounds crazy, but I have been looking for you for a really long time. Please, just hear me out.' },
+    sis: { voice: 'af_bella', speed: 1, color: '#8ff0dc', role: 'a confident young woman', design: 'A confident woman in her mid twenties, American. Low, smoky, energetic voice, ' + say, line: 'I checked every road, every town, every single door. People told me to stop. I never listened to people very much.' },
+    mum: { voice: 'af_heart', speed: .92, color: '#ffd9c2', role: 'a mother', design: 'A mother in her mid forties, American. Warm, soft, slightly husky alto, ' + say, line: 'Come here, my love. It is late and you should be asleep. Close your eyes, and I will sing you that song again.' },
+    dad: { voice: 'am_fenrir', speed: .9, color: '#ffb0a0', role: 'a huge, gentle father', design: 'A huge man in his fifties, American. Very deep, gravelly bass voice, slow, heavy and kind, ' + say, line: 'I built this house with my own two hands. Every nail, every board. I wanted my children to have a place to come home to.' },
+  } } };
