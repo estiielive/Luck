@@ -104,7 +104,7 @@ node bin/whatif.mjs analyze film.mp4          # every frame: cuts, camera, voice
 node bin/whatif.mjs analyze transcript.txt    # only the story: a transcript pasted from the video page
 ```
 
-It writes `film.analysis/`: `report.md`, `shots.csv` (each shot with its length, camera and words), contact sheets, `transcript.srt` and `style.json`. **Copy `style.json` into an episode folder** and `check` measures the episode against that video instead of the table above. Study a video for its rhythm and craft; write your own story, people and places.
+It takes about a third of the length of the video and writes `film.analysis/`: `report.md`, `shots.csv` (each shot with its length, camera and words), contact sheets, `transcript.srt` and `style.json`. **Copy `style.json` into an episode folder** and `check` measures the episode against that video instead of the table above. Study a video for its rhythm and craft; write your own story, people and places.
 
 ## Order of work
 
