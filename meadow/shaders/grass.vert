@@ -1,4 +1,5 @@
 #include "common.glsl"
+invariant gl_Position;
 layout(location = 0) in vec4 aRoot;   // place, height
 layout(location = 1) in vec4 aShape;  // turn, bend, hue, width
 uniform int uRows;

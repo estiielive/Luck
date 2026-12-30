@@ -22,21 +22,21 @@ public:
 
 private:
     enum Kind { MeshKind, GrassKind, LeafKind, FarKind };
-    enum Pass { Main, ShadowPass };
+    enum Pass { Main, ShadowPass };   // ShadowPass writes depth only
     struct Batch { Kind kind; int material; GLuint vao; int count, instances; int firstCascade, lastCascade; int fromStep; int rows; };
     struct Target { GLuint fbo = 0, color = 0, depth = 0; int w = 0, h = 0; };
     void addMesh(const Mesh& m, int material);
-    void drawBatches(Pass pass, const mat4& viewProj);
+    void drawBatches(Pass pass, const mat4& viewProj, bool shadowMap = false);
     void drawShadows();
     void fullscreen();
     void setCommon(const Program& p);
     Target makeTarget(int w, int h, GLenum format, bool depth, bool smooth = true);
 
-    std::vector<Batch> batches; std::map<int, Program> programs; Program sky, water, finish, copy;
+    std::vector<Batch> batches; std::map<int, Program> programs; Program ao, aoBlur, sky, water, finish, copy;
     Textures tex; GLuint empty = 0, waterVao = 0;
-    Target opaque, combined, last; GLuint msFbo = 0, msColor = 0, msDepth = 0; int samples = 1;
+    Target before, aoA, aoB, opaque, combined, last; GLuint msFbo = 0, msColor = 0, msDepth = 0; int samples = 1;
     static constexpr int shadowSize = 2048, cascades = 4; GLuint shadowTex = 0, shadowFbo[cascades] = {}, rawSampler = 0; mat4 cascade[cascades]; vec3 cascadeInfo[cascades]; int shadowLayer = 0;
     // of the frame being drawn
-    Camera cam; int step = 0, part = 0; float time = 0; mat4 viewProj, invViewProj; std::vector<vec3> lamps; vec3 heroPos; float heroTurn;
+    Camera cam; vec4 lens; int step = 0, part = 0; float time = 0; mat4 viewProj, invViewProj; std::vector<vec3> lamps; vec3 heroPos; float heroTurn;
 };
 extern const vec3 sunDir;

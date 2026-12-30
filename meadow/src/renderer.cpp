@@ -27,7 +27,7 @@ Renderer::Renderer(const World& w, int width_, int height_, int antialias) : sam
 
     const char* vert[] = {"mesh.vert", "grass.vert", "leaf.vert", "far.vert"};
     for (int k = 0; k < 4; k++) { programs[Main * 4 + k].load(vert[k], "scene.frag"); programs[ShadowPass * 4 + k].load(vert[k], "depth.frag"); }
-    sky.load("full.vert", "sky.frag"); water.load("water.vert", "water.frag"); finish.load("full.vert", "finish.frag"); copy.load("full.vert", "copy.frag");
+    ao.load("full.vert", "ao.frag"); aoBlur.load("full.vert", "ao_blur.frag"); sky.load("full.vert", "sky.frag"); water.load("water.vert", "water.frag"); finish.load("full.vert", "finish.frag"); copy.load("full.vert", "copy.frag");
     glGenTextures(1, &shadowTex); glBindTexture(GL_TEXTURE_2D_ARRAY, shadowTex); glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT32F, shadowSize, shadowSize, cascades, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
     for (GLenum q : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_LINEAR);
     for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_CLAMP_TO_EDGE);
@@ -47,7 +47,7 @@ void Renderer::drawShadows() {
         float x = dot(m, sx), y = dot(m, sy), z = dot(m, sunDir); if (snapShadows) { x = std::floor(x / px) * px; y = std::floor(y / px) * px; z = std::floor(z / 4) * 4; }
         mat4 s{}; vec3 ax[3] = {sx * (1 / wide), sy * (1 / wide), sunDir * (-1 / deep)}; float off[3] = {-x / wide + .5f, -y / wide + .5f, (z + near_) / deep}; for (int q = 0; q < 3; q++) { s.at(q, 0) = ax[q].x; s.at(q, 1) = ax[q].y; s.at(q, 2) = ax[q].z; s.at(q, 3) = off[q]; } s.at(3, 3) = 1;
         cascade[i] = s; cascadeInfo[i] = {px, wide, deep}; mat4 clip{}; for (int q = 0; q < 3; q++) { clip.at(q, q) = 2; clip.at(q, 3) = -1; } clip.at(3, 3) = 1;
-        glBindFramebuffer(GL_FRAMEBUFFER, shadowFbo[i]); glClear(GL_DEPTH_BUFFER_BIT); shadowLayer = i; drawBatches(ShadowPass, clip * s);
+        glBindFramebuffer(GL_FRAMEBUFFER, shadowFbo[i]); glClear(GL_DEPTH_BUFFER_BIT); shadowLayer = i; drawBatches(ShadowPass, clip * s, true);
     }
     glDisable(GL_DEPTH_CLAMP);
 }
@@ -68,10 +68,10 @@ Renderer::Target Renderer::makeTarget(int w, int h, GLenum format, bool depth, b
 
 void Renderer::resize(int w, int h) {
     if (w == width && h == height) return;
-    auto drop = [](Target& t) { if (!t.fbo) return; glDeleteFramebuffers(1, &t.fbo); glDeleteTextures(1, &t.color); if (t.depth) glDeleteTextures(1, &t.depth); t = {}; }; drop(opaque); drop(combined); drop(last); if (msFbo) { glDeleteFramebuffers(1, &msFbo); glDeleteRenderbuffers(1, &msColor); glDeleteRenderbuffers(1, &msDepth); }
+    auto drop = [](Target& t) { if (!t.fbo) return; glDeleteFramebuffers(1, &t.fbo); glDeleteTextures(1, &t.color); if (t.depth) glDeleteTextures(1, &t.depth); t = {}; }; drop(before); drop(aoA); drop(aoB); drop(opaque); drop(combined); drop(last); if (msFbo) { glDeleteFramebuffers(1, &msFbo); glDeleteRenderbuffers(1, &msColor); glDeleteRenderbuffers(1, &msDepth); }
     width = w; height = h; glGenFramebuffers(1, &msFbo); glBindFramebuffer(GL_FRAMEBUFFER, msFbo); int s = samples > 1 ? samples : 0;
     glGenRenderbuffers(1, &msColor); glBindRenderbuffer(GL_RENDERBUFFER, msColor); glRenderbufferStorageMultisample(GL_RENDERBUFFER, s, GL_RGBA16F, w, h); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, msColor); glGenRenderbuffers(1, &msDepth); glBindRenderbuffer(GL_RENDERBUFFER, msDepth); glRenderbufferStorageMultisample(GL_RENDERBUFFER, s, GL_DEPTH_COMPONENT32F, w, h); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, msDepth);
-    opaque = makeTarget(w, h, GL_RGBA16F, true); combined = makeTarget(w, h, GL_RGBA16F, true); last = makeTarget(w, h, GL_RGBA16F, false); finalTexture = last.color;
+    before = makeTarget(w, h, GL_R8, true); aoA = makeTarget(w, h, GL_R8, false); aoB = makeTarget(w, h, GL_R8, false); opaque = makeTarget(w, h, GL_RGBA16F, true); combined = makeTarget(w, h, GL_RGBA16F, true); last = makeTarget(w, h, GL_RGBA16F, false); finalTexture = last.color;
 }
 
 void Renderer::fullscreen() { glBindVertexArray(empty); glDrawArrays(GL_TRIANGLES, 0, 3); }
@@ -84,12 +84,12 @@ void Renderer::setCommon(const Program& p) {
     if (p.loc("uShadow") >= 0) { bindTexture(14, shadowTex, GL_TEXTURE_2D_ARRAY); bindTexture(15, shadowTex, GL_TEXTURE_2D_ARRAY); glBindSampler(15, rawSampler); p.set("uShadow", 14); p.set("uShadowRaw", 15); }
 }
 
-void Renderer::drawBatches(Pass pass, const mat4& vp) {
+void Renderer::drawBatches(Pass pass, const mat4& vp, bool shadowMap) {
     for (int kind = 0; kind < 4; kind++) {
         const Program& p = programs[pass * 4 + kind]; setCommon(p); p.set("uViewProj", vp);
-        const Surface* s[] = {&tex.paving, &tex.masonry, &tex.rock, &tex.bark}; const char* names[] = {"uPaving", "uMasonry", "uRock", "uBark"}; const char* normals[] = {"uPavingN", "uMasonryN", "uRockN", "uBarkN"}; for (int i = 0; i < 4; i++) { bindTexture(1 + i, s[i]->map); p.set(names[i], 1 + i); bindTexture(5 + i, s[i]->normal); p.set(normals[i], 5 + i); }
+        const Surface* s[] = {&tex.paving, &tex.masonry, &tex.rock, &tex.bark}; const char* names[] = {"uPaving", "uMasonry", "uRock", "uBark"}; const char* normals[] = {"uPavingN", "uMasonryN", "uRockN", "uBarkN"}; for (int i = 0; i < 4; i++) { bindTexture(1 + i, s[i]->map); p.set(names[i], 1 + i); bindTexture(5 + i, s[i]->normal); p.set(normals[i], 5 + i); } bindTexture(9, aoA.color); p.set("uAO", 9);
         for (auto& b : batches) {
-            if (b.kind != kind || step < b.fromStep || (pass == ShadowPass && (shadowLayer < b.firstCascade || shadowLayer > b.lastCascade))) continue;
+            if (b.kind != kind || step < b.fromStep || (shadowMap && (shadowLayer < b.firstCascade || shadowLayer > b.lastCascade))) continue;
             glBindVertexArray(b.vao); p.set("uMat", b.material); p.set("uRows", b.rows); bool hero = b.material == Hero; p.set("uMove", hero ? vec4{heroPos.x, heroPos.y, heroPos.z, heroTurn} : vec4{});
             if (kind == MeshKind) glDrawElements(GL_TRIANGLES, b.count, GL_UNSIGNED_INT, nullptr); else if (kind == GrassKind) glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, b.count, b.instances); else if (kind == LeafKind) glDrawArraysInstanced(GL_TRIANGLES, 0, b.count, b.instances); else glDrawElementsInstanced(GL_TRIANGLES, b.count, GL_UNSIGNED_INT, nullptr, b.instances);
         }
@@ -97,11 +97,16 @@ void Renderer::drawBatches(Pass pass, const mat4& vp) {
 }
 
 void Renderer::draw(const Camera& c, int step_, float time_, vec2 jitter, int part_) {
-    part = part_; cam = c; step = step_; time = time_; mat4 view = lookAt(cam.eye, cam.target, {0, 1, 0}), proj = perspective(cam.fovY * PI / 180, float(width) / height, .15f, 900); proj.at(0, 2) += jitter.x * 2 / width; proj.at(1, 2) += jitter.y * 2 / height; viewProj = proj * view; invViewProj = inverse(viewProj);
+    part = part_; cam = c; step = step_; time = time_; mat4 view = lookAt(cam.eye, cam.target, {0, 1, 0}), proj = perspective(cam.fovY * PI / 180, float(width) / height, .15f, 900); proj.at(0, 2) += jitter.x * 2 / width; proj.at(1, 2) += jitter.y * 2 / height; viewProj = proj * view; invViewProj = inverse(viewProj); float tall = std::tan(cam.fovY * PI / 360); lens = {tall * width / height, tall, .15f, 900};
     if (step >= 1 && !part) drawShadows();
-    // everything solid
-    glBindFramebuffer(GL_FRAMEBUFFER, msFbo); glViewport(0, 0, width, height); glClearColor(0, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); drawBatches(Main, viewProj);
-    setCommon(sky); glDepthMask(GL_FALSE); fullscreen(); glDepthMask(GL_TRUE);
+    // everything solid, first only its depth: then every pixel is lit just once, and step 2 knows the shape of the scene
+    glBindFramebuffer(GL_FRAMEBUFFER, msFbo); glViewport(0, 0, width, height); glClearColor(0, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE); drawBatches(ShadowPass, viewProj, false); glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    if (step >= 2) {
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, msFbo); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, before.fbo); glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_DEPTH_BUFFER_BIT, GL_NEAREST); glDisable(GL_DEPTH_TEST);
+        setCommon(ao); glBindFramebuffer(GL_FRAMEBUFFER, aoA.fbo); bindTexture(1, before.depth); ao.set("uDepth", 1); ao.set("uLens", lens); ao.set("uPart", part); fullscreen(); setCommon(aoBlur); aoBlur.set("uDepth", 1); aoBlur.set("uAO", 2); aoBlur.set("uLens", lens);
+        for (int i = 0; i < 2; i++) { glBindFramebuffer(GL_FRAMEBUFFER, (i ? aoA : aoB).fbo); bindTexture(2, (i ? aoB : aoA).color); aoBlur.set("uAxis", i ? vec2{0, 1} : vec2{1, 0}); fullscreen(); } glEnable(GL_DEPTH_TEST);
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER, msFbo); drawBatches(Main, viewProj); setCommon(sky); glDepthMask(GL_FALSE); fullscreen(); glDepthMask(GL_TRUE);
     auto resolve = [&](Target& t) { glBindFramebuffer(GL_READ_FRAMEBUFFER, msFbo); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, t.fbo); glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_COLOR_BUFFER_BIT, GL_NEAREST); glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_DEPTH_BUFFER_BIT, GL_NEAREST); };
     // the river sees the solid picture behind it
     resolve(opaque); glBindFramebuffer(GL_FRAMEBUFFER, msFbo); setCommon(water); bindTexture(1, opaque.color); water.set("uBehind", 1); bindTexture(2, opaque.depth); water.set("uBehindDepth", 2); glBindVertexArray(empty); glDrawArrays(GL_TRIANGLES, 0, 6); resolve(combined);

@@ -6,7 +6,7 @@
 struct Vertex { vec3 pos, normal; vec2 uv; uint8_t color[4]; vec2 extra; };  // extra: ground only. x = metres from the middle of the river, y = metres from the middle of the path (minus on the left)
 struct Mesh { std::vector<Vertex> v; std::vector<uint32_t> i; };
 struct Blade { vec3 root; float height, turn, bend, hue, width; };
-struct Leaf { vec3 pos; float size; vec3 dir; float hue; vec3 normal; float phase; };  // hue 0..1 = leaf green to yellow, 2 = white petal, 3 = red petal, 4 = yellow heart
+struct Leaf { vec3 pos; float size; vec3 dir; float hue; vec3 normal; float phase; };  // hue 0..1 = leaf green to yellow, 2 = white petal, 3 = red petal, 4 = yellow heart. phase: 0..1 for the wind, plus 0..8 for how open the leaf sits in the tree
 struct FarTree { vec3 pos; float size, hue; };
 
 struct World {
