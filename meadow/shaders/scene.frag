@@ -11,9 +11,18 @@ struct Material { vec3 color, glow; vec3 n; float open, rough, wet; };   // open
 
 vec4 triplanar(sampler2D t, vec3 p, vec3 n) { vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + w.y + w.z; return texture(t, p.zy) * w.x + texture(t, p.xz) * w.y + texture(t, p.xy) * w.z; }
 
+// Step 6. Normal maps: the surface stays flat, only the direction it seems to face changes, so bumps and cracks catch the light.
+vec3 bumped(sampler2D map, vec2 uv, vec3 n, float strength) {
+    vec2 b = (texture(map, uv).rg * 2.0 - 1.0) * strength; vec3 dx = dFdx(vPos), dy = dFdy(vPos), a = cross(dy, n), c = cross(n, dx); vec2 ux = dFdx(uv), uy = dFdy(uv);   // which way the picture lies on the surface
+    vec3 t = a * ux.x + c * uy.x, s = a * ux.y + c * uy.y; float k = inversesqrt(max(max(dot(t, t), dot(s, s)), 1e-20)); return normalize(n * sqrt(max(1.0 - dot(b, b), 0.05)) + (t * b.x + s * b.y) * k);
+}
+vec3 bumpedRock(vec3 p, vec3 n, float strength) {   // the same from three sides, for boulders that have no unwrapped skin
+    vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + w.y + w.z; vec2 x = texture(uRockN, p.zy).rg * 2.0 - 1.0, y = texture(uRockN, p.xz).rg * 2.0 - 1.0, z = texture(uRockN, p.xy).rg * 2.0 - 1.0; return normalize(n + (vec3(0, x.y, x.x) * w.x + vec3(y.x, 0, y.y) * w.y + vec3(z.x, z.y, 0) * w.z) * strength);
+}
 void pavingMaterial(inout Material m, vec2 uv) {
     vec4 t = texture(uPaving, uv / 5.12); m.color = mix(vec3(0.105, 0.085, 0.062), mix(vec3(0.25, 0.225, 0.195), vec3(0.47, 0.42, 0.35), t.r), t.b); m.open = mix(1.0, texture(uPavingN, uv / 5.12).b, 0.45);
     float worn = exp(-uv.x * uv.x * 2.2) * smoothstep(0.45, 0.85, t.g); m.rough = mix(0.98, mix(t.a * 0.92, t.a * 0.56, worn), t.b);   // feet have polished the stones in the middle of the path
+    if (uStep >= 6) m.n = bumped(uPavingN, uv / 5.12, m.n, 1.25);
 }
 // Step 3. Three sizes of noise. Patches (metres): moss, dry grass, bare earth. Bumps (hand size): clods that catch the light. Grains (millimetres): sand and crumbs.
 float bumps(vec2 p) { return texture(uNoise, p * 0.21).b * 0.6 + texture(uNoise, p * 0.57 + 0.3).a * 0.4; }
@@ -34,11 +43,11 @@ void groundMaterial(inout Material m) {
     float beach = 1.0 - smoothstep(0.13, 0.25, vPos.y + (b - 0.5) * 0.20 + (big2 - 0.5) * 0.12), pebble = smoothstep(0.60, 0.68, texture(uNoise, p * 0.93 + 0.13).a) * close; vec3 shore = sand * mix(0.72, 1.22, b) * (1.0 + (grain - 0.5) * 0.7 * close); shore = mix(shore, mix(vec3(0.17, 0.165, 0.155), vec3(0.36, 0.33, 0.29), fract(big * 17.0)), pebble); m.color = mix(land, shore, beach); m.open = mix(m.open, 1.0, beach); m.rough = mix(0.96, mix(0.90, 0.60, pebble), beach); m.wet = beach * smoothstep(0.10, 0.03, vPos.y + (b - 0.5) * 0.10);
     // the path: stones at its edge stick out or are missing, earth and moss creep in
     if (side < 1.65 && river > 0.4) {
-        Material s = m; pavingMaterial(s, vUV); vec4 q = texture(uPaving, vUV / 5.12); float ragged = 1.06 - side + (texture(uNoise, p * 0.16 + 0.2).b - 0.5) * 0.75 + (b - 0.5) * 0.35, over = ragged + (q.b - 0.75) * 0.22 + (q.g - 0.5) * 0.15;
+        Material s = m; s.n = normalize(vNormal); pavingMaterial(s, vUV); vec4 q = texture(uPaving, vUV / 5.12); float ragged = 1.06 - side + (texture(uNoise, p * 0.16 + 0.2).b - 0.5) * 0.75 + (b - 0.5) * 0.35, over = ragged + (q.b - 0.75) * 0.22 + (q.g - 0.5) * 0.15;
         vec3 gap = mix(earth * 0.72, moss * 0.95, smoothstep(0.42, 0.56, big2)) * (1.0 + (grain - 0.5) * 0.9 * close); s.color = mix(gap, s.color * mix(0.80, 1.16, big) * (1.0 + (grain - 0.5) * 0.42 * close), q.b);
         float dust = smoothstep(0.45, 0.0, ragged) * smoothstep(0.40, 0.62, b + (grain2 - 0.5) * 0.4); s.color = mix(s.color, earth * 1.15, dust * 0.72); s.color = mix(s.color, moss * 1.1, smoothstep(0.56, 0.66, big2 + (b - 0.5) * 0.3) * (1.0 - q.g) * 0.55);
         s.rough = mix(s.rough, 0.97, max(dust * 0.8, 1.0 - q.b)); float damp = smoothstep(0.57, 0.66, texture(uNoise, p * 0.052 + 0.63).a) * q.b; s.wet = damp * 0.8;
-        float on = smoothstep(-0.03, 0.04, over); m.rough = mix(m.rough, s.rough, on); m.wet = max(m.wet, s.wet * on); m.color = mix(m.color, s.color, on); m.open = mix(m.open, s.open, on); m.n = normalize(mix(m.n, normalize(vNormal), on * mix(1.0, q.b, 0.7) * (1.0 - dust * 0.6)));
+        float on = smoothstep(-0.03, 0.04, over); m.rough = mix(m.rough, s.rough, on); m.wet = max(m.wet, s.wet * on); m.color = mix(m.color, s.color, on); m.open = mix(m.open, s.open, on); m.n = normalize(mix(m.n, s.n, on * mix(1.0, q.b, 0.7) * (1.0 - dust * 0.6)));
     }
 }
 // the face is painted on: two eyes with lids, brows, a small smile
@@ -56,9 +65,9 @@ Material material() {
     Material m; m.n = normalize(vNormal); m.glow = vec3(0.0); m.color = vColor.rgb; m.open = 1.0; m.rough = 0.95; m.wet = 0.0;
     if (uMat == GROUND) groundMaterial(m);
     else if (uMat == PAVING) pavingMaterial(m, vUV);
-    else if (uMat == MASONRY) { vec4 t = texture(uMasonry, vUV / 2.4); m.color = mix(vec3(0.15, 0.13, 0.105), vColor.rgb * mix(0.62, 1.12, t.r), t.b); m.rough = mix(0.97, t.a, t.b); m.wet = smoothstep(0.24, 0.06, vPos.y + (t.r - 0.5) * 0.2); m.open = mix(1.0, texture(uMasonryN, vUV / 2.4).b, 0.5); }
-    else if (uMat == STONE) { vec4 t = triplanar(uRock, vPos * 0.9, m.n); m.color *= mix(0.72, 1.18, t.r); m.rough = t.a; m.wet = smoothstep(0.17, 0.05, vPos.y + (t.r - 0.5) * 0.16); m.open = mix(1.0, triplanar(uRockN, vPos * 0.9, m.n).b, 0.55); }
-    else if (uMat == BARK) m.color *= mix(0.45, 1.25, texture(uBark, vec2(vUV.x, vUV.y * 0.6)).r), m.open = texture(uBarkN, vec2(vUV.x, vUV.y * 0.6)).b, m.rough = mix(0.98, 0.78, texture(uBark, vec2(vUV.x, vUV.y * 0.6)).g);
+    else if (uMat == MASONRY) { vec4 t = texture(uMasonry, vUV / 2.4); m.color = mix(vec3(0.15, 0.13, 0.105), vColor.rgb * mix(0.62, 1.12, t.r), t.b); m.rough = mix(0.97, t.a, t.b); m.wet = smoothstep(0.24, 0.06, vPos.y + (t.r - 0.5) * 0.2); if (uStep >= 6) m.n = bumped(uMasonryN, vUV / 2.4, m.n, 1.2); m.open = mix(1.0, texture(uMasonryN, vUV / 2.4).b, 0.5); }
+    else if (uMat == STONE) { vec4 t = triplanar(uRock, vPos * 0.9, m.n); m.color *= mix(0.72, 1.18, t.r); m.rough = t.a; m.wet = smoothstep(0.17, 0.05, vPos.y + (t.r - 0.5) * 0.16); vec3 flat_ = m.n; if (uStep >= 6) m.n = bumpedRock(vPos * 0.9, m.n, 1.1); m.open = mix(1.0, triplanar(uRockN, vPos * 0.9, flat_).b, 0.55); }
+    else if (uMat == BARK) { if (uStep >= 6) m.n = bumped(uBarkN, vec2(vUV.x, vUV.y * 0.6), m.n, 1.1); m.color *= mix(0.45, 1.25, texture(uBark, vec2(vUV.x, vUV.y * 0.6)).r), m.open = texture(uBarkN, vec2(vUV.x, vUV.y * 0.6)).b, m.rough = mix(0.98, 0.78, texture(uBark, vec2(vUV.x, vUV.y * 0.6)).g); }
     else if (uMat == IRON) m.rough = 0.36 + 0.30 * triplanar(uNoise, vPos * 1.7, m.n).r;
     else if (uMat == GLASS) { m.rough = 0.08; m.color = vec3(0.9, 0.7, 0.4); m.glow = vec3(9.0, 4.9, 1.75) * (0.75 + 0.5 * vUV.y * (1.0 - vUV.y)); }
     else if (uMat == HERO) { m.color = vColor.rgb * vColor.rgb; float k = vColor.a; m.rough = k > 0.9 ? 0.52 : k > 0.8 ? 0.40 : k > 0.6 ? 0.78 : k > 0.5 ? 0.90 : k > 0.3 ? 0.27 : 0.62; if (k > 0.9) face(m, vec3(vUV, vExtra.x)); }
@@ -88,7 +97,7 @@ void main() {
     vec3 c = m.color * light + m.glow;
     if (uStep >= 5 && uMat != GLASS && uMat != FARTREE) {
         float rough = mix(m.rough, 0.13, m.wet * 0.9), f0 = uMat == IRON ? 0.10 : plant ? 0.025 : 0.04, sky = open * open * (uMat == GROUND || uMat == PAVING ? 0.85 : 0.75) * (plant ? 0.5 : 1.0);
-        c = m.color * (1.0 - 0.45 * m.wet) * light + m.glow + SUN_COLOR * sun * mix(0.5, 1.0, open) * (plant ? 0.45 : 1.0) * min(sunShine(m.n, eye, uSun, rough, f0), vec3(plant ? 0.9 : 5.0)) + skyShine(m.n, eye, rough, f0) * sky;
+        c = m.color * (1.0 - 0.45 * m.wet) * light + m.glow + SUN_COLOR * sun * mix(0.5, 1.0, open) * (plant ? 0.45 : 1.0) * min(sunShine(m.n, eye, uSun, rough, f0), vec3(plant ? 0.5 : 5.0)) + skyShine(m.n, eye, rough, f0) * sky;
         for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 36.0) c += open * vec3(1.0, 0.52, 0.20) * 1.7 * sunShine(m.n, eye, d / sqrt(r2), max(rough, 0.16), f0) / (0.35 + r2) * (1.0 - r2 / 36.0); }
     }
     oColor = vec4(c, 1.0);

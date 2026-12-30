@@ -39,9 +39,11 @@ Texel paving(float u, float v) {
     edge = mix(edge, -std::log(soft) / 22, .8f) * S / N; int a = ((bi % N) + N) % N, b = ((bj % N) + N) % N;  // metres to the nearest edge, with rounded corners
     float r1 = hash(a, b, 3), r2 = hash(a, b, 4), r3 = hash(a, b, 5), grain = fbm(u * 256, v * 256, 3, 21, 256), lump = fbm(u * 48, v * 48, 4, 33, 48), chip = fbm(u * 96, v * 96, 3, 41, 96);
     float stone = smoothstep(.008f, .022f, edge + (chip - .5f) * .022f), dome = 1 - std::pow(1 - clamp(edge / .075f, 0, 1), 2.6f); vec2 q = (p - c) * (S / N);
-    float crack = r3 > .55f ? crackLine(q.x * 3 + r1 * 70, q.y * 3 + r2 * 50, .012f, 60, 0) * smoothstep(.0f, .03f, edge) : 0, hair = crackLine(u * 26, v * 26, .008f, 77, 26) * smoothstep(.45f, .7f, lump);
-    Texel t; t.height = stone * (.014f + .022f * dome + (r1 - .5f) * .012f + q.x * (r2 - .5f) * .07f + q.y * (r3 - .5f) * .07f + (lump - .5f) * .016f + (grain - .5f) * .0028f) - .016f * crack * stone - .003f * hair * stone + (1 - stone) * (grain - .5f) * .010f;
-    t.tint = .5f + (r1 - .5f) * .75f + (lump - .5f) * .5f + (grain - .5f) * .25f - crack * .5f - hair * .2f; t.stone = stone * (1 - .75f * crack);
+    // a crack starts at one side of the stone, runs jagged across it, sends off a branch and dies out
+    auto split = [&](float angle, float shift, float from, float to, float wide) { vec2 d{std::cos(angle), std::sin(angle)}; float l = dot(q, d), w = d.x * q.y - d.y * q.x - shift, jag = (fbm(l * 11 + r1 * 40, r2 * 30, 4, 60) - .5f) * .11f + (noise(l * 70 + r2 * 50, r1 * 9, 61) - .5f) * .010f; wide *= (l > from ? 1.f : 0.f) * smoothstep(to, to - .16f, l) * (.7f + .6f * noise(l * 40, r3 * 20, 62)); return wide > 1e-5f ? 1 - smoothstep(wide * .45f, wide, std::fabs(w - jag)) : 0.f; };
+    float turn = r1 * 6.283f, crack = r3 > .52f ? std::max(split(turn, (r2 - .5f) * .10f, -.6f, .04f + r2 * .2f, .0066f), r2 > .45f ? split(turn + 1.0f + r2, 0, .0f, .16f, .0046f) : 0.f) * smoothstep(.0f, .02f, edge) : 0, pit = smoothstep(.63f, .72f, fbm(u * 160, v * 160, 3, 77, 160)) * smoothstep(.45f, .65f, lump);
+    Texel t; t.height = stone * (.014f + .022f * dome + (r1 - .5f) * .012f + q.x * (r2 - .5f) * .07f + q.y * (r3 - .5f) * .07f + (lump - .5f) * .016f + (grain - .5f) * .0028f) - .013f * crack * stone - .0035f * pit * stone + (1 - stone) * (grain - .5f) * .010f;
+    t.tint = .5f + (r1 - .5f) * .75f + (lump - .5f) * .5f + (grain - .5f) * .25f - crack * .5f - pit * .22f; t.stone = stone * (1 - .6f * crack);
     float worn = dome * smoothstep(.32f, .62f, lump + (r2 - .5f) * .4f); t.rough = mix(.96f, mix(.66f, .24f, worn) + (grain - .5f) * .22f, t.stone); return t;
 }
 // Cut blocks in courses, for the bridge.
