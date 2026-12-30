@@ -7,11 +7,11 @@ uniform vec2 uSize;
 uniform sampler2D uNoise;     // four soft clouds in r, g, b, a
 
 #ifdef FILM                   // the film can change the light, still the water and stop the wind
-uniform vec3 uSunColor, uSkyTint; uniform float uCalm, uWind, uLampPower; uniform int uFrame;
+uniform vec3 uSunColor, uSkyTint; uniform float uCalm, uWind, uLampPower, uFill; uniform int uFrame;   // uFill: a soft reflector next to the camera, for faces against the sun
 #define SUN_COLOR uSunColor
 float speckle(vec2 p, int n) { return fract(52.9829189 * fract(dot(p + float(n % 64) * 5.588238, vec2(0.06711056, 0.00583715)))); }   // even noise that differs from frame to frame; the frames are averaged later
 #else
-const vec3 SUN_COLOR = vec3(4.30, 2.80, 1.50), uSkyTint = vec3(1.0); const float uWind = 1.0, uLampPower = 1.0;
+const vec3 SUN_COLOR = vec3(4.30, 2.80, 1.50), uSkyTint = vec3(1.0); const float uWind = 1.0, uLampPower = 1.0, uFill = 0.0;
 #endif
 float saturate(float x) { return clamp(x, 0.0, 1.0); }
 

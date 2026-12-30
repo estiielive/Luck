@@ -70,7 +70,8 @@ void distances(const Shape& S, vec3 p, float (&d)[Parts], Sewn* sewn = nullptr) 
     vec3 q = p - head; float tilt = q.y - .095f - q.z * .07f, shell = skull - .013f; if (hoodie) { float cap = std::max(shell, -(tilt - .02f)), nape = std::max(std::max(shell, -(q.y + .115f + S.beard)), q.z + .055f - std::fabs(q.x) * .12f); d[Hair] = std::min(cap, nape); }
     else if (S.who == Figure::Abel) d[Hair] = std::max(std::max(skull - .016f, -(q.y + .11f)), std::max(q.z - .035f, q.y - .12f));
     else { float line = q.z > 0 ? .035f + .42f * q.z : .035f + .95f * q.z; d[Hair] = std::max(skull - .017f, (line - q.y) * .75f); if (S.who == Figure::Mum) d[Hair] = blend(d[Hair], ellipsoid(q, {0, .225f, -.215f}, {.105f, .092f, .100f}), .012f); }
-    if (S.beard > 0) { float down = std::max(0.f, -.10f - q.y), full = std::max(std::max(skull - .012f - std::min(down * .55f, .045f), q.y + .055f + .55f * std::max(0.f, q.z - .02f) - .30f * std::max(0.f, .02f - q.z)), -(q.z + .06f)); d[Hair] = blend(d[Hair], full * .85f, .01f); }
+    if (S.beard > 0) { float down = std::max(0.f, -.10f - q.y), rim = q.y + .055f + .55f * std::max(0.f, q.z - .02f) - .30f * std::max(0.f, .02f - q.z) + .010f * std::sin(std::atan2(q.x, q.z) * 23), full = std::max(std::max(skull + .004f - .020f * smoothstep(0, .055f, -rim) - std::min(down * .55f, .045f) - .006f * std::sin(std::atan2(q.x, q.z) * 31 + q.y * 20) * smoothstep(.02f, .09f, -rim), rim), -(q.z + .06f));   // thin at its upper edge, in locks below
+         d[Hair] = blend(d[Hair], full * .85f, .01f); }
     if (d[Hair] < .3f) for (auto& s : S.spikes) d[Hair] = blend(d[Hair], capsule(p, s.a, s.b, s.r, .004f), .016f);
     if (S.beard > 0) {
         d[Hair] = carve(d[Hair], ellipsoid(p, {.003f, .990f, .27f}, {.066f, .030f, .12f}), .010f); float side = std::fabs(p.x); vec3 l{side - .034f, p.y - 1.0245f + side * side * 5.5f, p.z - .262f + side * side * 1.6f};   // the mouth stays free, the moustache hangs over it

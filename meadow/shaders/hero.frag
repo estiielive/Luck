@@ -149,6 +149,7 @@ void main() {
         float w = dot(g, uSun), l = dot(n, uSun); vec3 far = vec3(0.15, 0.080, 0.045), soft = max(vec3(0.0), (vec3(mix(l, w, 0.7), mix(l, w, 0.35), l) + far) / (1.0 + far)); diffuse = SUN_COLOR * 0.80 * pow(soft, vec3(1.25, 1.12, 1.05)) * vec3(pow(sun, 0.80), pow(sun, 0.93), sun) * mix(0.70, 1.0, open);
     }
     vec3 light = diffuse + skylight(n) * open;
+    light += uFill * vec3(1.0, 0.84, 0.66) * open * saturate(dot(n, normalize(normalize(uEye - vPos) + vec3(0.0, 0.45, 0.0))) * 0.75 + 0.25);
     for (int i = 0; i < uLampCount; i++) { vec3 l = uLamps[i] - vPos; float r2 = dot(l, l); if (r2 < 64.0) light += open * vec3(1.0, 0.52, 0.20) * 1.7 * uLampPower * saturate(dot(n, l) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }
     if (uHero >= 8) light += waterLight(vPos, n) * mix(0.4, 1.0, open);
     vec3 color = m.color * light; float glow = 0.0; bool wet = vPos.y < 0.0;

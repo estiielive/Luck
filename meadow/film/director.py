@@ -25,7 +25,7 @@ def about(rot, p): p = np.asarray(p, float); return np.concatenate([rot, (p - ap
 class Person:
     def __init__(s, shot, who, at=(0, 0, 0), turn=0, scale=None, **look):
         s.shot, s.name = shot, who; w = WHO[who]; s.id = w['id']; s.look_ = {**w, **look}; T = shot.T; s.scale = (scale or w.get('scale', 1)) * np.ones(T); s.root = np.broadcast_to(np.asarray(at, float), (T, 3)).copy(); s.turn = np.radians(np.broadcast_to(np.asarray(turn, float), T)).copy(); s.ch = {k: np.full(T, float(v)) for k, v in STAND.items()}
-        s.f = {k: np.full(T, float(v)) for k, v in FACE.items()}; s.eyesTo = None; s.pins = {}; s.seen = np.ones(T); s.life = 1.; s.seed = zlib.crc32(who.encode()) % 1000; s.blink = True; s.bones = None; s.talk = np.zeros(T); shot.people.append(s)
+        s.f = {k: np.full(T, float(v)) for k, v in FACE.items()}; s.eyesTo = None; s.pins = {}; s.seen = np.ones(T); s.life = 1.; s.seed = zlib.crc32(who.encode()) % 1000; s.blink = True; s.bones = None; s.tilt = None; s.talk = np.zeros(T); shot.people.append(s)
     def on(s, ground=None):   # stand on the ground (or on a function of x and z)
         s.root[:, 1] = (ground or s.shot.ground)(s.root[:, 0], s.root[:, 2]); return s
     def poses(s, *keys, soft=True):   # (time, pose[, ease]) ...
@@ -93,7 +93,11 @@ class Person:
             at = pts[0][1].copy()
             for k, v in pts[1:]: at = mix(at, v, EASE['io'](np.clip((t - k) / .45, 0, 1))[:, None])
             lk = (np.broadcast_to(np.asarray(w, float), T), at)
-        s.bones, eyes, s.hand = solve(s.root, s.turn, s.scale, s.ch, lk, s.pins); f = dict(s.f)
+        if s.tilt is not None:   # the whole body turned about a point: (turn, point)
+            R, c = np.broadcast_to(s.tilt[0], (T, 3, 3)), np.broadcast_to(np.asarray(s.tilt[1], float), (T, 3)); Ri = np.swapaxes(R, 1, 2); back = lambda q: ap(Ri, np.broadcast_to(q, (T, 3)) - c) + c; lk = lk and (lk[0], back(lk[1])); s.pins = {k: (w, back(a), ap(Ri, np.broadcast_to(f_, (T, 3))), ap(Ri, np.broadcast_to(q, (T, 3)))) for k, (w, a, f_, q) in s.pins.items()}
+        s.bones, eyes, s.hand = solve(s.root, s.turn, s.scale, s.ch, lk, s.pins)
+        if s.tilt is not None: X = matrix(c - ap(R, c), R); s.bones = times(np.repeat(X[:, None], BONES, 1).reshape(-1, 3, 4), s.bones.reshape(-1, 3, 4)).reshape(T, BONES, 3, 4)
+        f = dict(s.f)
         if s.blink: b = blinks(T, s.seed); f['open'] = f['open'] * b
         s.rows = face_rows(f, T, s.look_); small = np.stack([wobble(np.floor(t * 1.7) / 1.7, .9, s.seed + 7), wobble(np.floor(t * 1.3) / 1.3, .9, s.seed + 8)], -1) * [.0012, .0008] * s.life; s.rows[:, 0:2] = np.clip((s.rows[:, 0:2] * (.4 if s.eyesTo else 1) + eyes + small), [-.0175, -.014], [.0175, .014]); return s.bones
     def eyes(s): return where(s.done(), HEAD, V(0, 1.10, .24)) if s.eyesTo is None or s.bones is not None else s.root + V(0, 1.12, 0) * s.scale[:, None]
@@ -131,7 +135,7 @@ class Duck(Thing):
         for i, d in ((2, 1), (3, -1)): s.m[:, i] = times(body, about(rz(d * a['wings']), V(d * .052, .140, .02)))
         for i, d, k in ((4, 1, 'lf'), (5, -1, 'rf')): s.m[:, i] = times(body, about(rx(np.radians(a[k])), V(d * .026, .060, 0)))
 
-FONT = ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']
+HERE = os.path.dirname(os.path.abspath(__file__)); FONT = [HERE + '/fonts/Rubik-Bold.ttf', HERE + '/fonts/Dela.ttf', HERE + '/fonts/Rubik-Medium.ttf']
 def letters(text, size, fill=(255, 255, 255, 255), edge=0, edgefill=(18, 12, 10, 255), font=None, shadow=0, space=0):   # a picture of a line of text
     f = ImageFont.truetype(font or FONT[0], size); w = sum(f.getlength(c) + space for c in text) if space else f.getlength(text); pad = edge + shadow * 3 + 8; im = Image.new('RGBA', (int(w) + pad * 2, int(size * 1.35) + pad * 2), (*edgefill[:3], 0)); d = ImageDraw.Draw(im)
     def put(dr, x, y, fl, st):
@@ -144,7 +148,12 @@ def letters(text, size, fill=(255, 255, 255, 255), edge=0, edgefill=(18, 12, 10,
 
 class Shot:
     floor = None
-    def __init__(s, film, dur, **light): s.film, s.ground, s.dur = film, film.ground, dur; s.T = max(1, int(round(dur * FPS))); s.t = np.arange(s.T) / FPS; s.people, s.things, s.ropes, s.leaves, s.signs, s.cards = [], [], [], [], [], []; s.m = {k: np.broadcast_to(np.asarray(v, float), (s.T,) + (() if np.ndim(v) == 0 else np.shape(v))).copy() for k, v in LIGHT.items()}; s.set(time=film.clock + s.t); s.set(**light); s.sound = []; s.eyeOf = None; s.near = None
+    def __init__(s, film, dur, **light): s.film, s.ground, s.dur = film, film.floor, dur; s.T = max(1, int(round(dur * FPS))); s.t = np.arange(s.T) / FPS; s.people, s.things, s.ropes, s.leaves, s.signs, s.cards = [], [], [], [], [], []; s.m = {k: np.broadcast_to(np.asarray(v, float), (s.T,) + (() if np.ndim(v) == 0 else np.shape(v))).copy() for k, v in LIGHT.items()}; s.set(time=film.clock + s.t); s.set(**light); s.sound = []; s.eyeOf = None; s.near = None; s.late = []; s.start = 0.
+    def at(s, line, beat=0): return s.film.reel.when(line, beat) - s.start   # when a line (or its second emotion) starts, in seconds of this shot
+    def end(s, line): return s.at(line) + s.film.timing[line]['dur']
+    def word(s, line, w, nth=0): return s.film.reel.word(line, w, nth) - s.start
+    def later(s, fn): s.late.append(fn); return s   # for things that depend on where hands and heads end up
+    def fx(s, name, t=0., gain=1.): s.sound.append((t, name, gain)); return s
     def set(s, **k):
         for q, v in k.items():
             v = np.asarray(v, float); need = () if FRAME[q] == 1 else (FRAME[q],); s.m[q] = np.broadcast_to(v if v.ndim > len(need) else v, (s.T,) + need).copy()
@@ -160,7 +169,7 @@ class Shot:
     def sign(s, im, corners, alpha=1, reveal=1, ground=True): s.signs.append((im.convert('RGBA'), np.asarray(corners, float).reshape(12), np.broadcast_to(np.asarray(alpha, float), s.T), np.broadcast_to(np.asarray(reveal, float), s.T), ground)); return s
     def card(s, im, x=960, y=540, scale=1, alpha=1): s.cards.append((im.convert('RGBA'), *[np.broadcast_to(np.asarray(v, float), s.T) for v in (x, y, scale, alpha)])); return s
     def write(s, file):
-        T = s.T; [p.done() for p in s.people]; [o.done() for o in s.things if hasattr(o, 'done')]; m = s.m; f = s.focus_
+        T = s.T; [fn() for fn in s.late]; [p.done() for p in s.people]; [o.done() for o in s.things if hasattr(o, 'done')]; m = s.m; f = s.focus_
         if s.eyeOf is not None: s.people.insert(0, s.people.pop(s.people.index(s.eyeOf)))   # the eyes of the first person mirror the world
         if f is None: d = np.linalg.norm(m['target'] - m['eye'], axis=1)
         elif isinstance(f, Person): d = np.linalg.norm(f.eyes() - m['eye'], axis=1)
@@ -192,13 +201,55 @@ class Shot:
     def project(s, p, i):   # a point in the world -> x, y in the 1920 x 1080 frame and its distance
         e, g = s.m['eye'][i], s.m['target'][i]; f = norm(g - e); r = norm(np.cross(f, V(0, 1, 0))); u = np.cross(r, f); d = np.asarray(p, float) - e; z = d @ f; k = 540 / np.tan(np.radians(s.m['fov'][i]) / 2); return np.stack([960 + d @ r / np.maximum(z, 1e-3) * k, 540 - d @ u / np.maximum(z, 1e-3) * k], -1), z
     def sees_water(s):
-        g = s.film.water; ok = False
+        g = s.film.water;  ok = False
         for i in range(0, s.T, max(1, s.T // 8)): q, z = s.project(g, i); near = np.linalg.norm(g - s.m['eye'][i], axis=1); ok |= bool(((z > .1) & (q[:, 0] > -60) & (q[:, 0] < 1980) & (q[:, 1] > -60) & (q[:, 1] < 1140) & (near < 45)).sum() > 2)
         return ok
 
 class Film:
     def __init__(s, folder, kit):
         s.folder, s.build = folder, folder + '/build'; s.ground = Ground(s.build + '/ground.bin'); s.emotions = emotions(kit); s.clock = 0.; j = json.load(open(s.build + '/lines.json')); s.lines = {l['id']: l for l in j['lines']}; f = s.build + '/timing.json'; s.timing = json.load(open(f)) if os.path.exists(f) else {}
+        s.floor = s.ground
         j, i = np.nonzero(s.ground.h[::3, ::3] < -.03); s.water = np.stack([s.ground.x + i * .3, 0 * i, s.ground.z + j * .3], -1)
         for k, l in s.lines.items():   # until a line is recorded: guess its length
             if k not in s.timing: w = l['say'].split(); s.timing[k] = dict(dur=len(w) * .36 + .3, words=[dict(w=x, s=i * .36, e=i * .36 + .3) for i, x in enumerate(w)], amp=[.2 + .15 * np.sin(i) for i in range(int((len(w) * .36 + .3) * 24))])
+
+# ---- the cut: which picture is on screen when
+CUT = []
+def shot(line, beat=None, word=None, off=None, nth=0, **opts):
+    """@shot('hook1') starts with that line, @shot('hook1', 1) with its second emotion, @shot('hook1', word='leaf') on that word. off: seconds earlier (-) or later (+)."""
+    def keep(fn): CUT.append(dict(line=line, beat=beat, word=word, nth=nth, off=off, fn=fn, name=line + (f'_{beat}' if beat else '') + (f'_{word}{nth or ""}' if word else '') + (opts.pop('tag', '')), **{'mood': None, 'amb': None, 'frozen': None, **opts})); return fn
+    return keep
+class Reel:
+    def __init__(s, film, gaps, gap=.5, tail=2., stop=None, go=None):
+        """gaps: seconds of silence before a line. Between the lines `stop` and `go` the clock of the world stands still."""
+        s.film, film.reel = film, s; t = 0; s.start = {}; clean = lambda w: ''.join(c for c in w.lower() if c.isalnum()); s.clean = clean
+        for k, l in film.lines.items(): t += gaps.get(k, gap); s.start[k] = t; t += film.timing[k]['dur']
+        s.dur = t + tail; s.cuts = []
+        for c in CUT:
+            a = s.word(c['line'], c['word'], c['nth']) if c['word'] else s.when(c['line'], c['beat'] or 0); o = c['off'] if c['off'] is not None else (-.08 if c['word'] or c['beat'] else -min(.30, gaps.get(c['line'], gap) * .6)); s.cuts.append({**c, 'start': max(0, round((a + o) * FPS) / FPS)})
+        s.cuts.sort(key=lambda c: c['start']); s.cuts[0]['start'] = 0.; names = [c['name'] for c in s.cuts]; assert len(set(names)) == len(names), [n for n in names if names.count(n) > 1]
+        for a, b in zip(s.cuts, s.cuts[1:] + [dict(start=round(s.dur * FPS) / FPS)]): a['dur'] = b['start'] - a['start']; assert a['dur'] > .2, (a['name'], 'is too short', a['dur'])
+        s.stop, s.go = (s.when(*stop) if stop else 1e9), (s.when(*go) if go else 1e9)
+    def when(s, line, beat=0): b = beat_times(s.film.lines[line], s.film.timing[line]); return s.start[line] + (b[beat][0] if beat else 0)
+    def word(s, line, w, nth=0): q = [x for x in s.film.timing[line]['words'] if s.clean(x['w']) == s.clean(w)]; assert len(q) > nth, (line, w, [x['w'] for x in s.film.timing[line]['words']]); return s.start[line] + q[nth]['s']
+    def clock(s, t): return np.where(t < s.stop, t, np.where(t < s.go, s.stop, s.stop + t - s.go))   # the time of the world
+    def subtitles(s, sh, colour):
+        for k, a in s.start.items():
+            tm, l = s.film.timing[k], s.film.lines[k]
+            if k in getattr(sh, 'mute', ()) or a > sh.start + sh.dur or a + tm['dur'] + .5 < sh.start: continue
+            said, W = l['say'].split(), tm['words']; n = len(said); idx = [min(int(i * len(W) / n), len(W) - 1) for i in range(n)]; parts, cur = [], [0]
+            for i in range(1, n):
+                if len(' '.join(said[j] for j in cur)) + len(said[i]) > 33 or said[i - 1][-1] in '.!?' or (said[i - 1][-1] == ',' and len(cur) > 2): parts.append(cur); cur = [i]
+                else: cur.append(i)
+            parts.append(cur)
+            for q, p in enumerate(parts):
+                b, e = a + W[idx[p[0]]]['s'] - .06, a + (W[idx[parts[q + 1][0]]]['s'] - .06 if q + 1 < len(parts) else W[idx[p[-1]]]['e'] + .40); e = min(e, a + W[idx[p[-1]]]['e'] + .9); t = sh.t + sh.start
+                if e < sh.start or b > sh.start + sh.dur: continue
+                txt = ' '.join(said[j] for j in p); al = np.clip((t - b) / .09, 0, 1) * np.clip((e - t) / .10, 0, 1) * (t < e); sh.card(letters(txt, 52, colour.get(l['who'], (255, 255, 255, 255)), 3, (24, 14, 10, 255), shadow=7), 960, 968 + 12 * (1 - EASE['out'](np.clip((t - b) / .2, 0, 1))), 1, al)
+    def make(s, c, colour):   # one shot, ready to be written
+        sh = Shot(s.film, c['dur']); sh.start = c['start']; t = sh.start + sh.t; sh.set(time=s.clock(t) + 20.); sh.frozen = s.stop <= sh.start + .05 < s.go if c['frozen'] is None else c['frozen']; sh.set(calm=.80 if sh.frozen else .30); c['fn'](sh); s.subtitles(sh, colour); return sh
+    def cues(s, shots, fx={}):   # for the sound mixer of the kit
+        out = [dict(id='-', start=c['start'], dur=c['dur'], pre=0, fx=None, mood=c['mood'], amb=c['amb'] or 'dead', hush=c.get('hush', []), music=c.get('music', 1)) for c in s.cuts]; mood = None
+        for o in out: mood = o['mood'] = o['mood'] or mood or 'none'
+        out += [dict(id=k, start=a, dur=.001, pre=0, fx=fx.get(k), mood=out[-1]['mood'], amb=None, hush=[], music=1) for k, a in s.start.items()]
+        return dict(dur=s.dur, score='cutout', shots=out, cues=sorted([c['start'] + t, n, g] for c, l in zip(s.cuts, shots) for t, n, g in l))
