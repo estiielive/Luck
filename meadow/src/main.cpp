@@ -22,6 +22,7 @@ static std::map<std::string, Camera> cameras = {
     {"close1", {{-.2f, 2.5f, 6.3f}, {-.62f, .72f, 2.75f}, 36}},
     {"close2", {{-2.0f, 1.15f, -4.6f}, {-3.9f, .72f, -7.6f}, 44}},
     {"close3", {{-.7f, 1.75f, 6.7f}, {-2.35f, .5f, 3.7f}, 42}},
+    {"close4", {{2.2f, 1.5f, 1.2f}, {2.35f, .55f, -7}, 50}},
 };
 
 // a name from the list above, or your own: x,y,z,lookX,lookY,lookZ,angle
