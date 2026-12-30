@@ -1,6 +1,7 @@
 // The meadow: a window you can walk through, or pictures written to disk.
 //   meadow                                  opens the window. Left/right arrows: previous/next step. W A S D and the mouse: move and look
 //   meadow --shot file.png [--step 12] [--cam main] [--size 1920x1080] [--samples 16] [--time 2]
+//   meadow --test-shadows                 measures how still the shadows stay while the camera moves
 //   meadow --list jobs.txt [...]            one picture per line:  file.png step camera [time]
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
@@ -18,7 +19,7 @@
 static std::map<std::string, Camera> cameras = {
     {"main", {{-.35f, 2.35f, 9.3f}, {.55f, .95f, -6.f}, 40}},
     {"close0", {{-2.6f, 1.45f, 5.6f}, {.3f, 1.05f, -3.f}, 44}},
-    {"close1", {{-1.0f, 2.1f, 5.6f}, {-1.05f, .75f, 2.2f}, 42}},
+    {"close1", {{-.2f, 2.5f, 6.3f}, {-.62f, .72f, 2.75f}, 36}},
 };
 
 // a name from the list above, or your own: x,y,z,lookX,lookY,lookZ,angle
@@ -36,7 +37,7 @@ static void takeShot(Renderer& r, const Shot& s, int samples) {
     if (fw != r.width || fh != r.height) { fw = r.width; fh = r.height; if (!fbo) { glGenFramebuffers(1, &fbo); glGenTextures(1, &tex); } glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32F, fw, fh, 0, GL_RGBA, GL_FLOAT, nullptr); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glBindFramebuffer(GL_FRAMEBUFFER, fbo); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0); }
     glBindFramebuffer(GL_FRAMEBUFFER, fbo); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT); Camera cam = findCamera(s.cam);
     for (int i = 0; i < samples; i++) {
-        r.draw(cam, s.step, s.time, {halton(i + 1, 2) - .5f, halton(i + 1, 3) - .5f});
+        r.draw(cam, s.step, s.time, {halton(i + 1, 2) - .5f, halton(i + 1, 3) - .5f}, i);
         glBindFramebuffer(GL_FRAMEBUFFER, fbo); glViewport(0, 0, fw, fh); glDisable(GL_DEPTH_TEST); glEnable(GL_BLEND); glBlendFunc(GL_ONE, GL_ONE); add.use(); bindTexture(0, r.finalTexture); add.set("uPicture", 0); add.set("uScale", 1.f / samples); glDrawArrays(GL_TRIANGLES, 0, 3); glDisable(GL_BLEND); glEnable(GL_DEPTH_TEST);
     }
     std::vector<float> f(size_t(fw) * fh * 4); std::vector<uint8_t> px(size_t(fw) * fh * 3); glReadPixels(0, 0, fw, fh, GL_RGBA, GL_FLOAT, f.data());
@@ -44,9 +45,21 @@ static void takeShot(Renderer& r, const Shot& s, int samples) {
     if (!stbi_write_png(s.file.c_str(), fw, fh, 3, px.data(), fw * 3)) { std::fprintf(stderr, "Could not write %s\n", s.file.c_str()); std::exit(1); }
 }
 
+// Does the shadow of a still world stay still while the camera walks and turns? The picture is always taken from the same place;
+// only the camera that the shadow maps follow moves. Every pixel that changes is a shadow that crawls.
+static void testShadows(Renderer& r) {
+    std::vector<uint8_t> a(size_t(r.width) * r.height * 4), b = a; Camera cam = findCamera("main"); cam.target = {0, .6f, 1}; auto grab = [&](std::vector<uint8_t>& to, const Camera& follow, bool snap) { r.snapShadows = snap; r.shadowCamera = &follow; r.draw(cam, 1, 0); r.shadowCamera = nullptr; r.read(to.data()); };
+    for (bool snap : {true, false}) {
+        double sum = 0, changed = 0; int n = 6; Camera c = cam; grab(a, c, snap);
+        for (int i = 0; i < n; i++) { vec3 step{.0137f, .0041f, -.0219f}; c.eye += step; c.target += step; vec3 d = rotate(c.target - c.eye, {0, 1, 0}, .004f); c.target = c.eye + d; grab(b, c, snap); size_t hit = 0; for (size_t k = 0; k < a.size(); k += 4) { int e = std::abs(int(a[k]) - int(b[k])); sum += e; hit += e > 8; } changed += double(hit) / (a.size() / 4); std::swap(a, b); }
+        std::printf("%s: average change %.3f of 255, pixels that visibly change %.2f %%\n", snap ? "Locked to the world" : "Not locked (for comparison)", sum / n / (a.size() / 4), changed / n * 100);
+    }
+}
+
 int main(int argc, char** argv) {
-    int w = 1920, h = 1080, samples = 16; Shot one; std::string list; bool window = true, sized = false;
+    int w = 1920, h = 1080, samples = 16; Shot one; std::string list; bool window = true, sized = false, test = false;
     for (int i = 1; i < argc; i++) {
+        if (!std::strcmp(argv[i], "--test-shadows")) { test = true; window = false; continue; }
         auto is = [&](const char* n) { return !std::strcmp(argv[i], n) && i + 1 < argc; };
         if (is("--shot")) { one.file = argv[++i]; window = false; } else if (is("--list")) { list = argv[++i]; window = false; } else if (is("--step")) one.step = std::atoi(argv[++i]); else if (is("--cam")) one.cam = argv[++i]; else if (is("--time")) one.time = float(std::atof(argv[++i]));
         else if (is("--samples")) samples = std::max(1, std::atoi(argv[++i])); else if (is("--size")) { if (std::sscanf(argv[++i], "%dx%d", &w, &h) != 2) { std::fprintf(stderr, "Use --size 1920x1080\n"); return 1; } sized = true; } else { std::fprintf(stderr, "Unknown option %s\n", argv[i]); return 1; }
@@ -57,6 +70,7 @@ int main(int argc, char** argv) {
     glfwMakeContextCurrent(win); loadGL([](const char* n) { return reinterpret_cast<void*>(glfwGetProcAddress(n)); }); auto now = [] { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }; double t0 = now();
     World world = makeWorld(); double t1 = now(); Renderer r(world, w, h, window ? 4 : 1); std::printf("World %.1f s, pictures and shaders %.1f s\n", t1 - t0, now() - t1); std::fflush(stdout);
 
+    if (test) { testShadows(r); glfwTerminate(); return 0; }
     if (!window) {
         std::vector<Shot> shots; if (!one.file.empty()) shots.push_back(one); if (!list.empty()) { std::ifstream f(list); std::string l; while (std::getline(f, l)) { std::istringstream in(l); Shot s; s.time = one.time; if (in >> s.file >> s.step >> s.cam) { in >> s.time; if (!in) s.time = one.time; shots.push_back(s); } } }
         for (auto& s : shots) { double t = now(); takeShot(r, s, samples); GLenum e = glGetError(); std::printf("%s  step %d  %s  %.1f s%s\n", s.file.c_str(), s.step, s.cam.c_str(), now() - t, e ? "  OpenGL error" : ""); std::fflush(stdout); if (e) return 1; }

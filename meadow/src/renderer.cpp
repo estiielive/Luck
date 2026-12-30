@@ -19,21 +19,43 @@ Renderer::Renderer(const World& w, int width_, int height_, int antialias) : sam
         GLuint vao, b[3]; glGenVertexArrays(1, &vao); glBindVertexArray(vao); glGenBuffers(3, b); int slot = 0;
         if (shape) { glBindBuffer(GL_ARRAY_BUFFER, b[1]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(shape->v.size() * sizeof(Vertex)), shape->v.data(), GL_STATIC_DRAW); for (size_t off : {offsetof(Vertex, pos), offsetof(Vertex, normal)}) { glEnableVertexAttribArray(slot); glVertexAttribPointer(slot++, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)off); } glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, b[2]); glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(shape->i.size() * 4), shape->i.data(), GL_STATIC_DRAW); count = int(shape->i.size()); }
         glBindBuffer(GL_ARRAY_BUFFER, b[0]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(n * stride), data, GL_STATIC_DRAW); size_t off = 0; for (int s : sizes) { glEnableVertexAttribArray(slot); glVertexAttribPointer(slot, s, GL_FLOAT, GL_FALSE, GLsizei(stride), (void*)off); glVertexAttribDivisor(slot++, 1); off += s * 4; }
-        batches.push_back({kind, material, vao, count, int(n), kind != FarKind, fromStep, rows});
+        batches.push_back({kind, material, vao, count, int(n), kind == FarKind ? 3 : 0, kind == GrassKind ? (rows > 2 ? 1 : 2) : 3, fromStep, rows});
     };
     instances(GrassKind, Grass, w.grassNear.data(), w.grassNear.size(), sizeof(Blade), {4, 4}, 11, 5, 0); instances(GrassKind, Grass, w.grassFar.data(), w.grassFar.size(), sizeof(Blade), {4, 4}, 5, 2, 0); instances(GrassKind, Grass, w.grassOverPath.data(), w.grassOverPath.size(), sizeof(Blade), {4, 4}, 9, 4, 3);
     instances(LeafKind, LeafMat, w.leaves.data(), w.leaves.size(), sizeof(Leaf), {4, 4, 4}, 12, 0, 0); instances(FarKind, FarTreeMat, w.roundTrees.data(), w.roundTrees.size(), sizeof(FarTree), {4, 1}, 0, 0, 0, &w.roundTree); instances(FarKind, FarTreeMat, w.pineTrees.data(), w.pineTrees.size(), sizeof(FarTree), {4, 1}, 0, 1, 0, &w.pineTree);
     size_t t = 0; for (auto& b : batches) t += size_t(b.kind == GrassKind ? b.count - 2 : b.count / 3) * std::max(1, b.instances); std::printf("%.1f million triangles, %zu blades of grass, %zu leaves and petals\n", t / 1e6, w.grassNear.size() + w.grassFar.size() + w.grassOverPath.size(), w.leaves.size());
 
     const char* vert[] = {"mesh.vert", "grass.vert", "leaf.vert", "far.vert"};
-    for (int k = 0; k < 4; k++) programs[Main * 4 + k].load(vert[k], "scene.frag");
-    sky.load("full.vert", "sky.frag"); water.load("water.vert", "water.frag"); finish.load("full.vert", "finish.frag"); copy.load("full.vert", "copy.frag"); resize(width_, height_);
+    for (int k = 0; k < 4; k++) { programs[Main * 4 + k].load(vert[k], "scene.frag"); programs[ShadowPass * 4 + k].load(vert[k], "depth.frag"); }
+    sky.load("full.vert", "sky.frag"); water.load("water.vert", "water.frag"); finish.load("full.vert", "finish.frag"); copy.load("full.vert", "copy.frag");
+    glGenTextures(1, &shadowTex); glBindTexture(GL_TEXTURE_2D_ARRAY, shadowTex); glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT32F, shadowSize, shadowSize, cascades, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+    for (GLenum q : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_LINEAR);
+    for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE); glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_COMPARE_FUNC, GL_LEQUAL);
+    glGenSamplers(1, &rawSampler); for (GLenum q : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glSamplerParameteri(rawSampler, q, GL_NEAREST); for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glSamplerParameteri(rawSampler, q, GL_CLAMP_TO_EDGE);
+    glGenFramebuffers(cascades, shadowFbo); for (int i = 0; i < cascades; i++) { glBindFramebuffer(GL_FRAMEBUFFER, shadowFbo[i]); glFramebufferTextureLayer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, shadowTex, 0, i); glDrawBuffer(GL_NONE); glReadBuffer(GL_NONE); }
+    resize(width_, height_);
+}
+
+// Step 1. Each shadow map covers a ball around one slice of the view. A ball keeps its size when the camera turns,
+// and its middle only ever moves by whole shadow pixels: the same spot in the world always gets the same shadow.
+void Renderer::drawShadows() {
+    const Camera& c = shadowCamera ? *shadowCamera : cam; const float ends[cascades + 1] = {.15f, 8.5f, 22, 62, 240}; vec3 look = normalize(c.target - c.eye), sx = sideways(sunDir), sy = cross(sunDir, sx); float t = std::tan(c.fovY * PI / 360), a = float(width) / height, k = t * t * (1 + a * a);
+    glEnable(GL_DEPTH_CLAMP); glViewport(0, 0, shadowSize, shadowSize);
+    for (int i = 0; i < cascades; i++) {
+        float n = ends[i], f = ends[i + 1], mid = std::min(f, (n + f) * .5f * (1 + k)), r = std::ceil(std::sqrt((f - mid) * (f - mid) + f * f * k) * 8) / 8, px = 2 * r / (shadowSize - 2), wide = px * shadowSize, near_ = r + 90, deep = near_ + r + 40; vec3 m = c.eye + look * mid;
+        float x = dot(m, sx), y = dot(m, sy), z = dot(m, sunDir); if (snapShadows) { x = std::floor(x / px) * px; y = std::floor(y / px) * px; z = std::floor(z / 4) * 4; }
+        mat4 s{}; vec3 ax[3] = {sx * (1 / wide), sy * (1 / wide), sunDir * (-1 / deep)}; float off[3] = {-x / wide + .5f, -y / wide + .5f, (z + near_) / deep}; for (int q = 0; q < 3; q++) { s.at(q, 0) = ax[q].x; s.at(q, 1) = ax[q].y; s.at(q, 2) = ax[q].z; s.at(q, 3) = off[q]; } s.at(3, 3) = 1;
+        cascade[i] = s; cascadeInfo[i] = {px, wide, deep}; mat4 clip{}; for (int q = 0; q < 3; q++) { clip.at(q, q) = 2; clip.at(q, 3) = -1; } clip.at(3, 3) = 1;
+        glBindFramebuffer(GL_FRAMEBUFFER, shadowFbo[i]); glClear(GL_DEPTH_BUFFER_BIT); shadowLayer = i; drawBatches(ShadowPass, clip * s);
+    }
+    glDisable(GL_DEPTH_CLAMP);
 }
 
 void Renderer::addMesh(const Mesh& m, int material) {
     GLuint vao, b[2]; glGenVertexArrays(1, &vao); glBindVertexArray(vao); glGenBuffers(2, b); glBindBuffer(GL_ARRAY_BUFFER, b[0]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(m.v.size() * sizeof(Vertex)), m.v.data(), GL_STATIC_DRAW); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, b[1]); glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(m.i.size() * 4), m.i.data(), GL_STATIC_DRAW);
     auto attr = [](int i, int n, GLenum type, size_t off) { glEnableVertexAttribArray(i); glVertexAttribPointer(i, n, type, type == GL_UNSIGNED_BYTE, sizeof(Vertex), (void*)off); };
-    attr(0, 3, GL_FLOAT, offsetof(Vertex, pos)); attr(1, 3, GL_FLOAT, offsetof(Vertex, normal)); attr(2, 2, GL_FLOAT, offsetof(Vertex, uv)); attr(3, 4, GL_UNSIGNED_BYTE, offsetof(Vertex, color)); attr(4, 2, GL_FLOAT, offsetof(Vertex, extra)); batches.push_back({MeshKind, material, vao, int(m.i.size()), 0, true, 0, 0});
+    attr(0, 3, GL_FLOAT, offsetof(Vertex, pos)); attr(1, 3, GL_FLOAT, offsetof(Vertex, normal)); attr(2, 2, GL_FLOAT, offsetof(Vertex, uv)); attr(3, 4, GL_UNSIGNED_BYTE, offsetof(Vertex, color)); attr(4, 2, GL_FLOAT, offsetof(Vertex, extra)); batches.push_back({MeshKind, material, vao, int(m.i.size()), 0, 0, material == Glass ? -1 : 3, 0, 0});
 }
 
 Renderer::Target Renderer::makeTarget(int w, int h, GLenum format, bool depth, bool smooth) {
@@ -57,6 +79,9 @@ void Renderer::fullscreen() { glBindVertexArray(empty); glDrawArrays(GL_TRIANGLE
 void Renderer::setCommon(const Program& p) {
     p.use(); p.set("uStep", step); p.set("uTime", time); p.set("uSun", sunDir); p.set("uEye", cam.eye); p.set("uViewProj", viewProj); p.set("uInvViewProj", invViewProj); p.set("uSize", vec2{float(width), float(height)});
     float l[32 * 3] = {}; int n = std::min<int>(int(lamps.size()), 32); for (int i = 0; i < n; i++) { l[i * 3] = lamps[i].x; l[i * 3 + 1] = lamps[i].y; l[i * 3 + 2] = lamps[i].z; } glUniform3fv(p.loc("uLamps"), n, l); p.set("uLampCount", n); p.set("uNoise", 0); bindTexture(0, tex.noise);
+    if (p.loc("uCascade") >= 0) { glUniformMatrix4fv(p.loc("uCascade"), cascades, GL_FALSE, &cascade[0].at(0, 0)); glUniform3fv(p.loc("uCascadeInfo"), cascades, &cascadeInfo[0].x); p.set("uSunX", sideways(sunDir)); p.set("uSunY", cross(sunDir, sideways(sunDir))); p.set("uSpin", part * 2.4f); }
+    // two shadow samplers on units of their own: they must never share a unit with an ordinary picture
+    if (p.loc("uShadow") >= 0) { bindTexture(14, shadowTex, GL_TEXTURE_2D_ARRAY); bindTexture(15, shadowTex, GL_TEXTURE_2D_ARRAY); glBindSampler(15, rawSampler); p.set("uShadow", 14); p.set("uShadowRaw", 15); }
 }
 
 void Renderer::drawBatches(Pass pass, const mat4& vp) {
@@ -64,15 +89,16 @@ void Renderer::drawBatches(Pass pass, const mat4& vp) {
         const Program& p = programs[pass * 4 + kind]; setCommon(p); p.set("uViewProj", vp);
         const Surface* s[] = {&tex.paving, &tex.masonry, &tex.rock, &tex.bark}; const char* names[] = {"uPaving", "uMasonry", "uRock", "uBark"}; const char* normals[] = {"uPavingN", "uMasonryN", "uRockN", "uBarkN"}; for (int i = 0; i < 4; i++) { bindTexture(1 + i, s[i]->map); p.set(names[i], 1 + i); bindTexture(5 + i, s[i]->normal); p.set(normals[i], 5 + i); }
         for (auto& b : batches) {
-            if (b.kind != kind || step < b.fromStep) continue;
+            if (b.kind != kind || step < b.fromStep || (pass == ShadowPass && (shadowLayer < b.firstCascade || shadowLayer > b.lastCascade))) continue;
             glBindVertexArray(b.vao); p.set("uMat", b.material); p.set("uRows", b.rows); bool hero = b.material == Hero; p.set("uMove", hero ? vec4{heroPos.x, heroPos.y, heroPos.z, heroTurn} : vec4{});
             if (kind == MeshKind) glDrawElements(GL_TRIANGLES, b.count, GL_UNSIGNED_INT, nullptr); else if (kind == GrassKind) glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, b.count, b.instances); else if (kind == LeafKind) glDrawArraysInstanced(GL_TRIANGLES, 0, b.count, b.instances); else glDrawElementsInstanced(GL_TRIANGLES, b.count, GL_UNSIGNED_INT, nullptr, b.instances);
         }
     }
 }
 
-void Renderer::draw(const Camera& c, int step_, float time_, vec2 jitter) {
-    cam = c; step = step_; time = time_; mat4 view = lookAt(cam.eye, cam.target, {0, 1, 0}), proj = perspective(cam.fovY * PI / 180, float(width) / height, .15f, 900); proj.at(0, 2) += jitter.x * 2 / width; proj.at(1, 2) += jitter.y * 2 / height; viewProj = proj * view; invViewProj = inverse(viewProj);
+void Renderer::draw(const Camera& c, int step_, float time_, vec2 jitter, int part_) {
+    part = part_; cam = c; step = step_; time = time_; mat4 view = lookAt(cam.eye, cam.target, {0, 1, 0}), proj = perspective(cam.fovY * PI / 180, float(width) / height, .15f, 900); proj.at(0, 2) += jitter.x * 2 / width; proj.at(1, 2) += jitter.y * 2 / height; viewProj = proj * view; invViewProj = inverse(viewProj);
+    if (step >= 1 && !part) drawShadows();
     // everything solid
     glBindFramebuffer(GL_FRAMEBUFFER, msFbo); glViewport(0, 0, width, height); glClearColor(0, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); drawBatches(Main, viewProj);
     setCommon(sky); glDepthMask(GL_FALSE); fullscreen(); glDepthMask(GL_TRUE);
@@ -84,3 +110,5 @@ void Renderer::draw(const Camera& c, int step_, float time_, vec2 jitter) {
 }
 
 void Renderer::show(GLuint fbo, int w, int h) { glBindFramebuffer(GL_FRAMEBUFFER, fbo); glViewport(0, 0, w, h); glDisable(GL_DEPTH_TEST); copy.use(); bindTexture(0, finalTexture); copy.set("uPicture", 0); copy.set("uScale", 1.f); fullscreen(); glEnable(GL_DEPTH_TEST); }
+
+void Renderer::read(uint8_t* rgba) { glBindFramebuffer(GL_FRAMEBUFFER, last.fbo); glReadPixels(0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, rgba); }

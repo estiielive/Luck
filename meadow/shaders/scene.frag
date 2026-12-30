@@ -1,5 +1,6 @@
 // Every solid thing in the meadow. First its material (colour), then the light that falls on it.
 #include "common.glsl"
+#include "shadow.glsl"
 in vec3 vPos, vNormal; in vec2 vUV, vExtra; in vec4 vColor; out vec4 oColor;
 uniform int uMat; uniform vec3 uLamps[32]; uniform int uLampCount;
 uniform sampler2D uPaving, uPavingN, uMasonry, uMasonryN, uRock, uRockN, uBark, uBarkN;
@@ -44,11 +45,12 @@ Material material() {
     return m;
 }
 
-vec3 skylight(vec3 n) { float side = dot(n, normalize(vec3(uSun.x, 0, uSun.z))) * 0.5 + 0.5; vec3 up = mix(vec3(0.30, 0.38, 0.56), vec3(0.50, 0.44, 0.44), side), down = vec3(0.150, 0.125, 0.075); return mix(down, up, n.y * 0.5 + 0.5) * 0.95; }
+vec3 skylight(vec3 n) { float side = dot(n, normalize(vec3(uSun.x, 0, uSun.z))) * 0.5 + 0.5; vec3 up = mix(vec3(0.30, 0.38, 0.56), vec3(0.50, 0.44, 0.44), side), down = vec3(0.150, 0.125, 0.075); return mix(down, up, n.y * 0.5 + 0.5) * 0.72; }
 
 void main() {
     Material m = material(); vec3 eye = normalize(uEye - vPos); bool plant = uMat == GRASS || uMat == LEAF; if (uMat != GROUND && dot(m.n, eye) < 0.0) m.n = -m.n; vec3 shade = plant ? normalize(m.n + vec3(0, 1.1, 0)) : m.n;
-    vec3 light = SUN_COLOR * saturate(dot(shade, uSun)) + skylight(shade);
+    float facing = saturate(dot(shade, uSun)), sun = facing > 0.0 ? sunShadow(vPos, plant ? shade : normalize(vNormal), plant) : 0.0;
+    vec3 light = SUN_COLOR * facing * sun + skylight(shade);
     for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 64.0) light += vec3(1.0, 0.52, 0.20) * 1.7 * saturate(dot(shade, d) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }
     oColor = vec4(m.color * light + m.glow, 1.0);
 }

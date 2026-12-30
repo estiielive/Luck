@@ -1,0 +1,27 @@
+// Step 1. Sun shadows: four maps, each covering a bigger area than the one before.
+// The blur is measured in metres on the ground and always uses the same pattern, so nothing swims when the camera moves.
+uniform sampler2DArrayShadow uShadow; uniform sampler2DArray uShadowRaw;
+uniform mat4 uCascade[4]; uniform vec3 uCascadeInfo[4];   // size of one shadow pixel, width of the map, depth of the map (metres)
+uniform vec3 uSunX, uSunY; uniform float uSpin;
+
+vec2 diskPoint(int i, int n) { float a = float(i) * 2.39996 + uSpin; return vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / float(n)); }
+
+float cascadeShadow(int c, vec3 p, vec3 n, bool thin) {
+    float px = uCascadeInfo[c].x, wide = uCascadeInfo[c].y, deep = uCascadeInfo[c].z; p += n * px * (thin ? 0.6 : 1.4) + uSun * (px * 1.2 + (thin ? 0.012 : 0.004));
+    vec3 q = (uCascade[c] * vec4(p, 1.0)).xyz; vec2 slope = vec2(0.0);                                   // how the surface tilts away from the sun, so a wide blur does not shade itself
+    if (!thin) { slope = vec2(dot(n, uSunX), dot(n, uSunY)) / max(dot(n, uSun), 0.08); slope *= min(1.0, 5.0 / max(length(slope), 1e-4)); }
+    float found = 0.0, depth = 0.0, search = max(0.16, px * 2.5);
+    for (int i = 0; i < 10; i++) { vec2 o = diskPoint(i, 10) * search; float z = texture(uShadowRaw, vec3(q.xy + o / wide, c)).r, ref = q.z + dot(o, slope) / deep; if (z < ref) { depth += z; found += 1.0; } }
+    if (found == 0.0) return 1.0;
+    float gap = max(q.z - depth / found, 0.0) * deep, blur = max(clamp(gap * 0.020, 0.010, 0.20), px * 1.3), lit = 0.0;   // far from what casts it, a shadow gets softer
+    for (int i = 0; i < 18; i++) { vec2 o = diskPoint(i, 18) * blur; lit += texture(uShadow, vec4(q.xy + o / wide, c, q.z + dot(o, slope) / deep)); }
+    return lit / 18.0;
+}
+float sunShadow(vec3 p, vec3 n, bool thin) {
+    if (uStep < 1) return 1.0;
+    for (int c = 0; c < 4; c++) {
+        vec2 q = abs((uCascade[c] * vec4(p, 1.0)).xy - 0.5) * 2.0; float edge = max(q.x, q.y); if (edge > 0.97) continue;
+        float s = cascadeShadow(c, p, n, thin), next = smoothstep(0.82, 0.97, edge); if (next > 0.0) s = mix(s, c < 3 ? cascadeShadow(c + 1, p, n, thin) : 1.0, next); return s;   // fade into the next map: no seam
+    }
+    return 1.0;
+}

@@ -19,12 +19,12 @@ def tag(img, text, x, y, size):
     d.rounded_rectangle((x, y, x + b[2] - b[0] + 2 * p, y + b[3] - b[1] + 2 * p), radius=size * .45, fill=(12, 14, 18, 205)); d.text((x + p - b[0], y + p - b[1]), text, font=f, fill=(255, 255, 255))
 
 def main():
-    n = int(sys.argv[1]); samples = sys.argv[2] if len(sys.argv) > 2 else "16"; cam = f"close{n}"
+    n = int(sys.argv[1]); samples = sys.argv[2] if len(sys.argv) > 2 else "12"; cam = f"close{n}"
     exe = os.path.join(HERE, "build", "meadow"); run = [exe] if os.environ.get("DISPLAY") or os.name == "nt" or sys.platform == "darwin" else ["xvfb-run", "-a", exe]
     with tempfile.TemporaryDirectory() as t:
-        def shots(jobs, size): open(f"{t}/jobs", "w").write("\n".join(f"{t}/{f} {s} {c}" for f, s, c in jobs)); subprocess.run(run + ["--list", f"{t}/jobs", "--size", size, "--samples", samples], check=True)
-        shots([("wide.png", n, "main")], "1920x1080")
-        if n: shots([("before.png", max(0, n - 1), cam), ("after.png", n, cam)], "954x660")
+        def shots(name, jobs, size): open(f"{t}/{name}", "w").write("\n".join(f"{t}/{f} {s} {c}" for f, s, c in jobs)); return subprocess.Popen(run + ["--list", f"{t}/{name}", "--size", size, "--samples", samples], stdout=subprocess.DEVNULL)
+        work = [shots("a", [("wide.png", n, "main")], "1920x1080")] + ([shots("b", [("before.png", n - 1, cam), ("after.png", n, cam)], "954x660")] if n else [])
+        if any([w.wait() for w in work]): sys.exit("The renderer stopped with an error")
         wide = Image.open(f"{t}/wide.png").convert("RGB"); tag(wide, f"Step {n} · {NAMES[n]}" if n else NAMES[0], 36, 34, 40); os.makedirs(f"{HERE}/frames", exist_ok=True)
         if n:
             page = Image.new("RGB", (1920, 1080 + 12 + 660), (12, 14, 18)); page.paste(wide, (0, 0))

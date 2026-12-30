@@ -6,7 +6,7 @@ uniform mat4 uViewProj, uInvViewProj;
 uniform vec2 uSize;
 uniform sampler2D uNoise;     // four soft clouds in r, g, b, a
 
-const vec3 SUN_COLOR = vec3(3.55, 2.28, 1.22);
+const vec3 SUN_COLOR = vec3(4.30, 2.80, 1.50);
 float saturate(float x) { return clamp(x, 0.0, 1.0); }
 
 // colour of the open sky in a direction, without clouds
