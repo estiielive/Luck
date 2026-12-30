@@ -203,5 +203,5 @@ RiverSpot riverNear(float x, float z) { auto r = river.nearest({x, z}); return {
 World makeWorld() {
     World w; buildGround(w); buildBridge(w); buildWallAndRocks(w); buildTrees(w); buildGrass(w);
     lampPost(w, -3.35f, -1.0f, 2.25f); lampPost(w, 7.0f, -7.2f, 2.25f); lampPost(w, -4.9f, -9.6f, 2.25f); lampPost(w, 9.0f, -16.6f, 2.25f); lampPost(w, 12.9f, -27, 2.25f);
-    w.heroPos = {-1.35f, ground(-1.35f, 2.3f).h, 2.3f}; w.heroTurn = .35f; w.hero = makeHero(); return w;
+    w.heroPos = {-1.35f, ground(-1.35f, 2.3f).h, 2.3f}; w.heroTurn = .35f; w.hero = makeFigure(Figure::Posed); return w;
 }

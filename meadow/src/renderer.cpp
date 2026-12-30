@@ -1,12 +1,18 @@
 #include "renderer.h"
+#include "person.h"
 #include <cstddef>
 #include <cstdio>
 #include <cstdlib>
+#include <ctime>
 
 // The sun stands low on the left, in front of the camera: long shadows, and light that shines through leaves and grass.
 const vec3 sunDir = normalize({-.66f, .345f, -.67f});
 
 namespace {
+// MEADOW_TIMES=1 prints how much computer time each part of a picture takes (all cores together)
+const bool timing = std::getenv("MEADOW_TIMES") != nullptr; double clockAt = 0;
+double cpu() { timespec t; clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t); return double(t.tv_sec) * 1e3 + double(t.tv_nsec) * 1e-6; }
+void lap(const char* name) { if (!timing) return; glFinish(); double n = cpu(); if (name) std::printf("%s %.0f  ", name, n - clockAt); clockAt = cpu(); }
 // must match the numbers in shaders/scene.frag
 enum { Ground, Paving, Masonry, Stone, Bark, Iron, Glass, Grass, LeafMat, FarTreeMat };
 }
@@ -17,7 +23,7 @@ Renderer::Renderer(const World& w, int width_, int height_, int antialias) : sam
     addMesh(w.ground, Ground); addMesh(w.paving, Paving); addMesh(w.masonry, Masonry); addMesh(w.stone, Stone); addMesh(w.bark, Bark); addMesh(w.iron, Iron); addMesh(w.glass, Glass);
     {   // the hero's corners carry more than those of other things
         GLuint vao, b[2]; glGenVertexArrays(1, &vao); glBindVertexArray(vao); glGenBuffers(2, b); glBindBuffer(GL_ARRAY_BUFFER, b[0]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(w.hero.v.size() * sizeof(HeroVertex)), w.hero.v.data(), GL_STATIC_DRAW); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, b[1]); glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(w.hero.i.size() * 4), w.hero.i.data(), GL_STATIC_DRAW);
-        int slot = 0; size_t off = 0; for (int n : {3, 3, 4, 4, 4, 4, 3}) { glEnableVertexAttribArray(slot); glVertexAttribPointer(slot++, n, GL_FLOAT, GL_FALSE, sizeof(HeroVertex), (void*)off); off += size_t(n) * 4; } batches.push_back({HeroKind, 0, vao, int(w.hero.i.size()), 0, 0, 3, 0, 0});
+        heroAttributes(); batches.push_back({HeroKind, 0, vao, int(w.hero.i.size()), 0, 0, 3, 0, 0});
     }
     // things that are drawn thousands of times: one small shape, a long list of places
     auto instances = [&](Kind kind, int material, const void* data, size_t n, size_t stride, std::vector<int> sizes, int count, int rows, int fromStep, const Mesh* shape = nullptr) {
@@ -127,7 +133,8 @@ void Renderer::drawEyes() {
 void Renderer::placeHero(vec3 pos, float turn) { heroPos = pos; heroTurn = turn; riverSpot = riverNear(pos.x, pos.z); eyesAge = 0; }
 
 void Renderer::setHero(const Program& p) {
-    p.set("uMove", vec4{heroPos.x, heroPos.y, heroPos.z, heroTurn}); p.set("uHero", heroStep); p.set("uRiver", vec4{riverSpot.mid.x, riverSpot.mid.y, riverSpot.dir.x, riverSpot.dir.y}); p.set("uRiverHalf", riverSpot.half); p.set("uEyesView", eyesView); bindTexture(10, eyes.color); p.set("uEyes", 10);
+    float c = std::cos(heroTurn), s = std::sin(heroTurn), rows[BoneCount * 12]; for (int b = 0; b < BoneCount; b++) { const float r[12] = {c, 0, s, heroPos.x, 0, 1, 0, heroPos.y, -s, 0, c, heroPos.z}; std::copy(r, r + 12, rows + b * 12); } setBones(p, rows); dressPerson(p, Figure::Posed, nullptr);
+    p.set("uHero", heroStep); p.set("uRiver", vec4{riverSpot.mid.x, riverSpot.mid.y, riverSpot.dir.x, riverSpot.dir.y}); p.set("uRiverHalf", riverSpot.half); p.set("uEyesView", eyesView); bindTexture(10, eyes.color); p.set("uEyes", 10);
 }
 
 // Step 11. Lays the fog over a finished picture (the river's mirror image gets the same fog).
@@ -144,24 +151,24 @@ void Renderer::drawBloom(const Target& picture) {
 
 void Renderer::draw(const Camera& c, int step_, int heroStep_, float time_, vec2 jitter, int part_) {
     heroStep = heroStep_; part = part_; cam = c; step = step_; time = time_; mat4 view = lookAt(cam.eye, cam.target, {0, 1, 0}), proj = perspective(cam.fovY * PI / 180, float(width) / height, .15f, 900); proj.at(0, 2) += jitter.x * 2 / width; proj.at(1, 2) += jitter.y * 2 / height; viewProj = proj * view; invViewProj = inverse(viewProj); float tall = std::tan(cam.fovY * PI / 360); lens = {tall * width / height, tall, .15f, 900};
-    if ((step >= 1 || heroStep >= 1) && !part) drawShadows();
+    lap(nullptr); if ((step >= 1 || heroStep >= 1) && !part) drawShadows(); lap("shadows");
     if (heroStep >= 4 && eyesAge++ % 60 == 0) drawEyes();   // what he sees changes slowly: once in a while is enough
-    if (step >= 4) drawMirror();
+    lap("eyes"); if (step >= 4) drawMirror(); lap("mirror");
     // everything solid, first only its depth: then every pixel is lit just once, and step 2 knows the shape of the scene
     glBindFramebuffer(GL_FRAMEBUFFER, msFbo); glViewport(0, 0, width, height); glClearColor(0, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE); drawBatches(ShadowPass, viewProj, false); glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-    if (step >= 2) {
+    lap("depth"); if (step >= 2) {
         glBindFramebuffer(GL_READ_FRAMEBUFFER, msFbo); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, before.fbo); glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_DEPTH_BUFFER_BIT, GL_NEAREST); glDisable(GL_DEPTH_TEST);
         setCommon(ao); glBindFramebuffer(GL_FRAMEBUFFER, aoA.fbo); bindTexture(1, before.depth); ao.set("uDepth", 1); ao.set("uLens", lens); ao.set("uPart", part); fullscreen(); setCommon(aoBlur); aoBlur.set("uDepth", 1); aoBlur.set("uAO", 2); aoBlur.set("uLens", lens);
         for (int i = 0; i < 2; i++) { glBindFramebuffer(GL_FRAMEBUFFER, (i ? aoA : aoB).fbo); bindTexture(2, (i ? aoB : aoA).color); aoBlur.set("uAxis", i ? vec2{0, 1} : vec2{1, 0}); fullscreen(); } glEnable(GL_DEPTH_TEST);
     }
-    glBindFramebuffer(GL_FRAMEBUFFER, msFbo); drawBatches(Main, viewProj); setCommon(sky); glDepthMask(GL_FALSE); fullscreen(); glDepthMask(GL_TRUE);
+    lap("ao"); glBindFramebuffer(GL_FRAMEBUFFER, msFbo); drawBatches(Main, viewProj); lap("scene"); setCommon(sky); glDepthMask(GL_FALSE); fullscreen(); glDepthMask(GL_TRUE);
     auto resolve = [&](Target& t) { glBindFramebuffer(GL_READ_FRAMEBUFFER, msFbo); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, t.fbo); glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_COLOR_BUFFER_BIT, GL_NEAREST); glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_DEPTH_BUFFER_BIT, GL_NEAREST); };
     // the river sees the solid picture behind it
     resolve(opaque); glBindFramebuffer(GL_FRAMEBUFFER, msFbo); setCommon(water); bindTexture(1, opaque.color); water.set("uBehind", 1); bindTexture(2, opaque.depth); water.set("uBehindDepth", 2); bindTexture(3, step >= 11 ? mirrorFog.color : mirror.color); water.set("uMirror", 3); glBindVertexArray(empty); glDrawArrays(GL_TRIANGLES, 0, 6); resolve(combined);
-    // finishing
+    lap("sky+water");   // finishing
     if (step >= 11) drawFog(combined, fogged);
-    const Target& picture = step >= 11 ? fogged : combined; glDisable(GL_DEPTH_TEST); if (step >= 7) drawBloom(picture);
-    glBindFramebuffer(GL_FRAMEBUFFER, last.fbo); setCommon(finish); finish.set("uHero", heroStep); bindTexture(2, bloom[0].color); finish.set("uBloom", 2); bindTexture(1, picture.color); finish.set("uPicture", 1); fullscreen(); glEnable(GL_DEPTH_TEST);
+    const Target& picture = step >= 11 ? fogged : combined; lap("fog"); glDisable(GL_DEPTH_TEST); if (step >= 7) drawBloom(picture); lap("bloom");
+    glBindFramebuffer(GL_FRAMEBUFFER, last.fbo); setCommon(finish); finish.set("uHero", heroStep); bindTexture(2, bloom[0].color); finish.set("uBloom", 2); bindTexture(1, picture.color); finish.set("uPicture", 1); fullscreen(); glEnable(GL_DEPTH_TEST); lap("finish"); if (timing) std::puts("");
 }
 
 void Renderer::show(GLuint fbo, int w, int h) { glBindFramebuffer(GL_FRAMEBUFFER, fbo); glViewport(0, 0, w, h); glDisable(GL_DEPTH_TEST); copy.use(); bindTexture(0, finalTexture); copy.set("uPicture", 0); copy.set("uScale", 1.f); fullscreen(); glEnable(GL_DEPTH_TEST); }

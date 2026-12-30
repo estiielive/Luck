@@ -2,7 +2,7 @@
 //   meadow                                  opens the window. Left/right arrows: previous/next step. Up/down: the same for the hero alone. W A S D and the mouse: move and look
 //   meadow --shot file.png [--step 12] [--hero 12] [--cam main] [--size 1920x1080] [--samples 16] [--time 2]
 //   meadow --test-shadows                 measures how still the shadows stay while the camera moves
-//   meadow --list jobs.txt [...]            one picture per line:  file.png step camera [time] [heroStep]
+//   meadow --list jobs.txt [...]            one picture per line:  file.png step camera [time] [heroStep] [at=x,z,turn]
 // --step: effects on everything. --hero: effects on the hero alone (without it he follows --step)
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
@@ -33,7 +33,7 @@ static std::map<std::string, Camera> cameras = {
     {"close11", {{.9f, 2.7f, 1.5f}, {.6f, 2.95f, -14}, 40}},
     // for the hero's own steps
     {"hero", {{-2.90f, 1.95f, 3.95f}, {-1.44f, 1.55f, 2.22f}, 32}},
-    {"heroclose1", {{-2.55f, 1.72f, 3.05f}, {-1.36f, 1.47f, 2.28f}, 36}},
+    {"heroclose1", {{-4.05f, 1.74f, 3.92f}, {-2.62f, 1.46f, 3.15f}, 37}},
     {"heroclose2", {{-1.55f, 1.42f, 3.55f}, {-1.36f, 1.33f, 2.30f}, 38}},
     {"heroclose3", {{-2.42f, 1.80f, 2.92f}, {-1.40f, 1.70f, 2.33f}, 30}},
     {"heroclose4", {{-2.02f, 1.82f, 2.70f}, {-1.45f, 1.765f, 2.38f}, 27}},
@@ -58,12 +58,12 @@ static Camera findCamera(const std::string& n) {
 }
 static float halton(int i, int base) { float f = 1, r = 0; while (i) { f /= base; r += f * (i % base); i /= base; } return r; }
 
-struct Shot { std::string file, cam = "main"; int step = 12, hero = -1; float time = 2; };   // hero -1: as many effects as the meadow
+struct Shot { std::string file, cam = "main", at; int step = 12, hero = -1; float time = 2; };   // hero -1: as many effects as the meadow
 
 // Some cameras come with a place for the hero: x, z, turn
 static std::map<std::string, vec3> heroPlaces = {
     {"hero8", {5.55f, 2.3f, -1.25f}}, {"heroclose8", {5.55f, 2.3f, -1.25f}}, {"hero11", {9.2f, -62, .1f}}, {"heroclose11", {9.2f, -62, .1f}},
-    {"hero", {-1.35f, 2.3f, -1.12f}}, {"heroclose1", {-1.35f, 2.3f, -1.12f}}, {"heroclose2", {-1.35f, 2.3f, -1.12f}}, {"heroclose3", {-1.35f, 2.3f, -1.12f}}, {"heroclose4", {-1.35f, 2.3f, -1.12f}}, {"heroclose5", {-1.35f, 2.3f, -1.12f}}, {"heroclose6", {-1.35f, 2.3f, -1.12f}}, {"heroclose7", {-1.35f, 2.3f, -1.12f}}, {"heroclose12", {-1.35f, 2.3f, -1.12f}},
+    {"hero", {-1.35f, 2.3f, -1.12f}}, {"heroclose1", {-2.62f, 3.15f, -1.30f}}, {"heroclose2", {-1.35f, 2.3f, -1.12f}}, {"heroclose3", {-1.35f, 2.3f, -1.12f}}, {"heroclose4", {-1.35f, 2.3f, -1.12f}}, {"heroclose5", {-1.35f, 2.3f, -1.12f}}, {"heroclose6", {-1.35f, 2.3f, -1.12f}}, {"heroclose7", {-1.35f, 2.3f, -1.12f}}, {"heroclose12", {-1.35f, 2.3f, -1.12f}},
 };
 static void setHeroPlace(Renderer& r, const World& w, const std::string& cam) { auto k = heroPlaces.find(cam); if (k == heroPlaces.end()) r.placeHero(w.heroPos, w.heroTurn); else r.placeHero({k->second.x, groundHeight(k->second.x, k->second.y), k->second.y}, k->second.z); }
 
@@ -72,7 +72,7 @@ static void takeShot(Renderer& r, const World& world, const Shot& s, int samples
     static GLuint fbo = 0, tex = 0; static Program add; static int fw = 0, fh = 0;
     if (!add.id) add.load("full.vert", "copy.frag");
     if (fw != r.width || fh != r.height) { fw = r.width; fh = r.height; if (!fbo) { glGenFramebuffers(1, &fbo); glGenTextures(1, &tex); } glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32F, fw, fh, 0, GL_RGBA, GL_FLOAT, nullptr); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glBindFramebuffer(GL_FRAMEBUFFER, fbo); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0); }
-    glBindFramebuffer(GL_FRAMEBUFFER, fbo); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT); Camera cam = findCamera(s.cam); setHeroPlace(r, world, s.cam);
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT); Camera cam = findCamera(s.cam); setHeroPlace(r, world, s.cam); if (vec3 k; !s.at.empty() && std::sscanf(s.at.c_str(), "%f,%f,%f", &k.x, &k.y, &k.z) == 3) r.placeHero({k.x, groundHeight(k.x, k.y), k.y}, k.z);
     for (int i = 0; i < samples; i++) {
         r.draw(cam, s.step, s.hero < 0 ? s.step : s.hero, s.time, {halton(i + 1, 2) - .5f, halton(i + 1, 3) - .5f}, i);
         glBindFramebuffer(GL_FRAMEBUFFER, fbo); glViewport(0, 0, fw, fh); glDisable(GL_DEPTH_TEST); glEnable(GL_BLEND); glBlendFunc(GL_ONE, GL_ONE); add.use(); bindTexture(0, r.finalTexture); add.set("uPicture", 0); add.set("uScale", 1.f / samples); glDrawArrays(GL_TRIANGLES, 0, 3); glDisable(GL_BLEND); glEnable(GL_DEPTH_TEST);
@@ -109,7 +109,7 @@ int main(int argc, char** argv) {
 
     if (test) { testShadows(r); glfwTerminate(); return 0; }
     if (!window) {
-        std::vector<Shot> shots; if (!one.file.empty()) shots.push_back(one); if (!list.empty()) { std::ifstream f(list); std::string l; while (std::getline(f, l)) { std::istringstream in(l); Shot s; s.time = one.time; if (in >> s.file >> s.step >> s.cam) { s.hero = one.hero; if (float q; in >> q) s.time = q; if (int q; in >> q) s.hero = q; shots.push_back(s); } } }
+        std::vector<Shot> shots; if (!one.file.empty()) shots.push_back(one); if (!list.empty()) { std::ifstream f(list); std::string l; while (std::getline(f, l)) { std::istringstream in(l); Shot s; s.time = one.time; if (in >> s.file >> s.step >> s.cam) { s.hero = one.hero; if (float q; in >> q) s.time = q; if (int q; in >> q) s.hero = q; in.clear(); if (std::string q; in >> q && q.rfind("at=", 0) == 0) s.at = q.substr(3); shots.push_back(s); } } }
         for (auto& s : shots) { double t = now(); takeShot(r, world, s, samples); GLenum e = glGetError(); std::printf("%s  step %d  %s  %.1f s%s\n", s.file.c_str(), s.step, s.cam.c_str(), now() - t, e ? "  OpenGL error" : ""); std::fflush(stdout); if (e) return 1; }
         glfwTerminate(); return 0;
     }
