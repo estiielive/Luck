@@ -135,7 +135,8 @@ void describe(const Shape& S, HeroVertex& v) {
 
 Shape shapeOf(Figure who) {
     Shape s{who, who == Figure::Posed, who == Figure::Posed ? standing : ready, {}, 0, 0, {}}; Rng r(50 + int(who)); const vec3 c{0, 1.13f, 0}; auto on = [](float a, float e, float k) { return vec3{0, 1.13f, 0} + vec3{std::sin(a) * std::cos(e), std::sin(e), std::cos(a) * std::cos(e)} * k; };
-    if (who <= Figure::YouOld) s.spikes = spikyHair(who == Figure::YouLater ? 1.40f : who == Figure::YouOld ? 1.75f : 1, who == Figure::YouLater ? .40f : who == Figure::YouOld ? .95f : 0);
+    if (who <= Figure::YouOld) s.spikes = spikyHair(who == Figure::YouLater ? 1.35f : who == Figure::YouOld ? 1.22f : 1, who == Figure::YouLater ? .30f : who == Figure::YouOld ? .42f : 0);
+    if (who == Figure::YouOld) for (int k = 0; k < 11; k++) { float a = PI + (k - 5) * .335f; vec3 d{std::sin(a), 0, std::cos(a)}, b = c + d * .262f + vec3{0, .03f + r(-.02f, .02f), 0}; s.spikes.push_back({b, b + d * r(.03f, .07f) + vec3{0, -r(.24f, .33f), 0}, r(.062f, .074f)}); }   // ten years without a hairdresser
     if (who == Figure::YouOld || who == Figure::Abel) { bool old = who == Figure::Abel; s.beard = old ? .055f : .085f; for (int k = 0; k < 13; k++) { float a = (k - 6) * .17f, e = -.72f + .30f * std::fabs(a); vec3 b = on(a, e, .262f); s.spikes.push_back({b, b + vec3{std::sin(a) * .035f, -s.beard * r(.85f, 1.35f) * (1.1f - .45f * std::fabs(a)), std::cos(a) * .025f}, .046f}); } }
     if (who == Figure::Mila) {
         s.coat = .085f; for (int k = 0; k < 6; k++) { float a = (k - 2.5f) * .235f, e = .82f + r(-.04f, .04f); s.spikes.push_back({on(a * .8f, e, .262f), on(a * 1.25f + .06f, .40f + r(-.04f, .06f), .292f), .050f}); }   // her fringe
@@ -155,7 +156,7 @@ Shape shapeOf(Figure who) {
 }  // namespace
 
 HeroMesh makeFigure(Figure who) {
-    const Shape S = shapeOf(who); constexpr float cell = .0046f; const float wide = S.posed ? .42f : .52f; const vec3 lo{-wide, -.02f, S.posed ? -.44f : -.47f}, hi{wide, 1.68f, .40f}; const int nx = int((hi.x - lo.x) / cell) + 1, ny = int((hi.y - lo.y) / cell) + 1, nz = int((hi.z - lo.z) / cell) + 1; auto at = [&](int x, int y, int z) { return vec3{lo.x + x * cell, lo.y + y * cell, lo.z + z * cell}; };
+    const Shape S = shapeOf(who); constexpr float cell = .0046f; const float wide = S.posed ? .42f : .54f; const vec3 lo{-wide, -.02f, S.posed ? -.44f : -.47f}, hi{wide, S.posed ? 1.68f : 1.74f, S.posed ? .40f : .44f}; const int nx = int((hi.x - lo.x) / cell) + 1, ny = int((hi.y - lo.y) / cell) + 1, nz = int((hi.z - lo.z) / cell) + 1; auto at = [&](int x, int y, int z) { return vec3{lo.x + x * cell, lo.y + y * cell, lo.z + z * cell}; };
     std::vector<float> f(size_t(nx) * ny * nz); auto id = [&](int x, int y, int z) { return (size_t(y) * nz + z) * nx + x; };
     parallelFor(ny, [&](int y) { for (int z = 0; z < nz; z++) for (int x = 0; x < nx;) { float d = body(S, at(x, y, z)); f[id(x, y, z)] = d; int skip = std::max(0, int((std::fabs(d) - cell * 3) / (cell * 1.6f))); for (int k = 1; k <= skip && x + k < nx; k++) f[id(x + k, y, z)] = d; x += skip + 1; } });
     // one point per cell that the surface runs through, joined into quads
@@ -180,3 +181,5 @@ HeroMesh makeFigure(Figure who) {
     }
     return m;
 }
+
+const char* figureStamp() { return __DATE__ __TIME__; }

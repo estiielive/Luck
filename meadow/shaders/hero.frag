@@ -58,7 +58,7 @@ void face(inout Look m, vec3 p) {
         vec2 d = vec2(p.x - sgn * 0.092, q.y) / 0.074; if (r < 0.036) d = mix(i / 0.060, d, smoothstep(0.028, 0.036, r)); m.n = normalize(vec3(d + m.n.xy * 0.45, sqrt(max(1.0 - dot(d, d), 0.1))));
     }
     float crease = max(abs(white) * 0.048 - 0.0032, -(q.y - 0.004)); m.color = mix(vec3(0.012), m.color, smoothstep(-px * 0.6, px * 0.6, crease)); if (white < 0.02) m.color = mix(vec3(0.012), m.color, smoothstep(0.0, px, abs(lidLine(q)) - 0.0026 - 0.0016 * uFace[4].w)); if (white < 0.02 && uFace[0].w > -0.050) m.color = mix(skin * 0.45, m.color, smoothstep(0.0, px, abs(lowLine(q)) - 0.0012));
-    if (uFace[4].w > 0.0) { float k = q.x - uFace[4].x * 0.72, ln = abs(lidLine(q) - k * 0.55 - 0.002) - 0.0042 * (1.0 - smoothstep(0.0, 0.026, k)), lash = max(ln, max(-k, k - 0.026)); m.color = mix(vec3(0.012), m.color, max(smoothstep(-px * 0.5, px * 0.5, lash), 1.0 - uFace[4].w)); }   // lashes, swept outwards
+    if (uFace[4].w > 0.0) { float k = q.x - uFace[4].x * 0.72, ln = abs(lidLine(q) + max(uFace[0].z - uFace[4].y * 0.62, 0.0) - k * 0.55 - 0.002) - 0.0042 * (1.0 - smoothstep(0.0, 0.026, k)), lash = max(ln, max(-k, k - 0.026)); m.color = mix(vec3(0.012), m.color, max(smoothstep(-px * 0.5, px * 0.5, lash), 1.0 - uFace[4].w)); }   // lashes, swept outwards
     vec2 b = vec2(abs(p.x) - 0.094, p.y - 1.176 - uFace[1].x - uFace[1].z * sgn); float hairs = uHero >= 3 ? (texture(uStrands, vec2(b.x * 9.0 + b.y * 14.0, b.y * 3.0)).r - 0.5) * 0.0060 * smoothstep(-0.01, 0.03, abs(b.x) - 0.01) : 0.0, brow = max(abs(b.y - 0.006 + b.x * b.x * uFace[1].w - b.x * uFace[1].y) - 0.0085 * (1.0 - smoothstep(0.02, 0.052, abs(b.x)) * 0.6), abs(b.x) - 0.050) + hairs;
     float inBrow = 1.0 - smoothstep(-px * 0.5, px * 0.5, brow); m.color = mix(m.color, uBrow, inBrow);
     vec2 s = vec2(p.x - 0.006, p.y - 0.994); float curve = s.y - s.x * s.x * uFace[2].x - s.x * uFace[2].w, hole = mouthShape(s, curve), smile = max(hole - 0.0036, abs(s.x) - uFace[2].z); vec2 gapes = lipLine(s); float lips = (1.0 - smoothstep(uFace[2].z * 0.65, uFace[2].z * 0.96, abs(s.x))) * (1.0 - smoothstep(0.010, 0.017, max(curve - gapes.x, gapes.y - curve) + 0.002));
@@ -90,7 +90,8 @@ Look dress(int part, vec3 p) {
         m.color *= mix(vec3(1.0), vec3(0.50, 0.40, 0.36), uFace[5].y * smoothstep(-0.012, 0.012, p.x + (bumps - 0.5) * 0.010));   // sun from one side only, for years
         face(m, p);
     } else if (part == HAIR) {
-        Cloth c = fabric(0.10); vec4 t = on(uStrands, c); if (uHero >= 3) m.color *= mix(0.35, 1.75, t.r) * mix(vec3(1.0), vec3(1.9, 1.35, 0.95), smoothstep(0.45, 1.0, rib) * 0.7) * mix(0.8, 1.2, patches); m.rough = t.a; if (uHero >= 6) { m.n = bumped(uStrandsN, c, n, 1.15); m.open *= mix(0.55, 1.0, t.b); } m.f0 = 0.045;
+        Cloth c = fabric(0.10); if (p.z > 0.0 && p.y < 1.06) { vec2 q = vec2(atan(p.x, p.z + 0.06) * 2.1 + (bumps - 0.5) * 0.10, p.y * 5.0 + abs(p.x) * 2.0); c = Cloth(q, dFdx(q), dFdy(q)); }   // a beard hangs down
+        vec4 t = on(uStrands, c); if (uHero >= 3) m.color *= mix(0.35, 1.75, t.r) * mix(vec3(1.0), vec3(1.9, 1.35, 0.95), smoothstep(0.45, 1.0, rib) * 0.7) * mix(0.8, 1.2, patches); m.rough = t.a; if (uHero >= 6) { m.n = bumped(uStrandsN, c, n, 1.15); m.open *= mix(0.55, 1.0, t.b); } m.f0 = 0.045;
     } else if (part == HOODIE && uOutfit == 1) {   // a rubber raincoat: smooth, a little shiny, creased
         float h = 0.0040 * cloud3(p * 1.7 + 0.2, n) + 0.0012 * bumps, seam = 1.0 - smoothstep(0.0, 0.0022, edge); if (uHero >= 3) m.color *= mix(0.80, 1.16, patches) * mix(0.94, 1.05, grains); m.rough = mix(0.26, 0.46, bumps); m.f0 = 0.045; m.open *= 1.0 - 0.45 * seam; if (uHero >= 6) { m.n = normalize(n + (slope(h - 0.0018 * seam, n) - n) * 1.0); m.color = mix(m.color, vec3(0.62, 0.70, 0.74), stitch(edge, 0.0046) * 0.7); }
     } else if (part == BAND && uOutfit == 1) { m.rough = 0.42; m.color *= mix(0.8, 1.15, patches);
@@ -103,7 +104,7 @@ Look dress(int part, vec3 p) {
         if (uHero >= 6) { m.n = bumped(uKnitN, c, n, band ? 0.85 : 1.0); m.open *= on(uKnitN, c).b; float h = -0.0022 * (1.0 - smoothstep(0.0, 0.0030, edge)) + rib * ribs * (band ? 0.0 : 0.00095); m.n = normalize(m.n + slope(h, n) - n); if (rib > 0.5 && !band) m.open *= 0.72 + 0.28 * ribs; float s = stitch(edge, 0.0042); m.color = mix(m.color, m.color * 2.6 + 0.012, s * (band ? 0.2 : 0.7)); }
         if (uOutfit == 2 && band) { float check = step(0.5, fract(p.x * 14.0)) * 0.5 + step(0.5, fract((p.z + p.y) * 14.0)) * 0.5; m.color *= mix(0.72, 1.35, check); }   // tweed
         if (uFace[5].x > 0.0 && !band) {   // years in the same hoodie: bleached, dusty, with holes and loose threads
-            float old = uFace[5].x, hole = cloud3(p * 2.3 + 0.61, n) + (grains - 0.5) * 0.10, at_ = mix(0.90, 0.69, old); m.color = mix(m.color, m.color * 1.5 + vec3(0.020, 0.016, 0.012), old * 0.7 * patches); m.color = mix(m.color, EARTH * 0.55, old * 0.45 * smoothstep(0.45, 0.75, bumps)); float in_ = smoothstep(at_, at_ + 0.012, hole); m.color = mix(m.color, vec3(0.15, 0.145, 0.14), smoothstep(at_ - 0.035, at_, hole) * 0.6); m.color = mix(m.color, uColors[SKIN] * 0.42, in_); m.open *= 1.0 - 0.35 * in_;
+            float old = uFace[5].x, hole = cloud3(p * 2.3 + 0.61, n) + (grains - 0.5) * 0.10, at_ = mix(0.92, 0.775, old); m.color = mix(m.color, m.color * 1.6 + vec3(0.016, 0.015, 0.014), old * smoothstep(0.25, 0.8, patches)); m.color = mix(m.color, EARTH * 0.45, old * 0.22 * smoothstep(0.50, 0.80, bumps)); float in_ = smoothstep(at_, at_ + 0.012, hole); m.color = mix(m.color, vec3(0.15, 0.145, 0.14), smoothstep(at_ - 0.035, at_, hole) * 0.6); m.color = mix(m.color, uColors[SKIN] * 0.16, in_); m.open *= 1.0 - 0.45 * in_;
         }
     } else if (part == PANTS) {
         Cloth c = fabric(0.024); vec4 t = on(uTwill, c); float knee = exp(-pow((p.y - 0.30) / 0.055, 2.0)) * smoothstep(0.0, 0.5, n.z);
@@ -148,7 +149,7 @@ void main() {
         float w = dot(g, uSun), l = dot(n, uSun); vec3 far = vec3(0.15, 0.080, 0.045), soft = max(vec3(0.0), (vec3(mix(l, w, 0.7), mix(l, w, 0.35), l) + far) / (1.0 + far)); diffuse = SUN_COLOR * 0.80 * pow(soft, vec3(1.25, 1.12, 1.05)) * vec3(pow(sun, 0.80), pow(sun, 0.93), sun) * mix(0.70, 1.0, open);
     }
     vec3 light = diffuse + skylight(n) * open;
-    for (int i = 0; i < uLampCount; i++) { vec3 l = uLamps[i] - vPos; float r2 = dot(l, l); if (r2 < 64.0) light += open * vec3(1.0, 0.52, 0.20) * 1.7 * saturate(dot(n, l) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }
+    for (int i = 0; i < uLampCount; i++) { vec3 l = uLamps[i] - vPos; float r2 = dot(l, l); if (r2 < 64.0) light += open * vec3(1.0, 0.52, 0.20) * 1.7 * uLampPower * saturate(dot(n, l) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }
     if (uHero >= 8) light += waterLight(vPos, n) * mix(0.4, 1.0, open);
     vec3 color = m.color * light; float glow = 0.0; bool wet = vPos.y < 0.0;
 
@@ -161,7 +162,7 @@ void main() {
             color += SUN_COLOR * sun * min(sunShine(n, eye, uSun, m.rough, m.f0), vec3(6.0)) * mix(0.5, 1.0, open); if (m.eye < 0.5) color += mirrored(reflect(-eye, n), m.rough) * mirrorShare(n, eye, m.rough, m.f0) * sky * (m.f0 > 0.3 ? 1.4 : 0.8);
             if (m.fuzz > 0.0) { float grazing = pow(1.0 - saturate(dot(n, eye)), 3.0); color += (skylight(n) * open * 0.055 + SUN_COLOR * sun * saturate(dot(n, uSun) + 0.25) * 0.030) * grazing * m.fuzz; }   // fine hairs on the fabric catch the light at its edge
         }
-        for (int i = 0; i < uLampCount; i++) { vec3 l = uLamps[i] - vPos; float r2 = dot(l, l); if (r2 < 36.0) color += open * vec3(1.0, 0.52, 0.20) * 1.7 * sunShine(n, eye, l / sqrt(r2), max(m.rough, 0.12), m.f0) / (0.35 + r2) * (1.0 - r2 / 36.0); }
+        for (int i = 0; i < uLampCount; i++) { vec3 l = uLamps[i] - vPos; float r2 = dot(l, l); if (r2 < 36.0) color += open * vec3(1.0, 0.52, 0.20) * 1.7 * uLampPower * sunShine(n, eye, l / sqrt(r2), max(m.rough, 0.12), m.f0) / (0.35 + r2) * (1.0 - r2 / 36.0); }
     }
     if (uHero >= 9) {   // the thin parts let the sun through: ears and fingers glow red, hair tips brown, the ends of the headband bright red
         float behind = saturate(dot(-g, uSun) * 0.75 + 0.25), towards = pow(saturate(dot(-eye, uSun)), 2.0), thick = vSpot.y; vec3 through = vec3(0.0);

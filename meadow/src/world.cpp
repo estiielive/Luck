@@ -35,6 +35,8 @@ float meadow(float x, float z) {  // the land without river and path
     float r = std::sqrt(x * x + z * z), h = .66f + (fbm(x * .07f, z * .07f, 4, 1) - .5f) * .75f + smoothstep(-7, -30, x) * 2.2f + smoothstep(12, 40, x) * 1.6f;
     h += smoothstep(45, 190, r) * (fbm(x * .012f + 9, z * .012f, 4, 2) * 30 - 5) + smoothstep(190, 460, r) * peaks(x, z) * mix(.30f, 1, smoothstep(.06f, .42f, std::fabs(x / (r + 1) + .02f))); return h;
 }
+bool forFilm = false;   // the film needs a gap in the parapet, rocks below it, and dense grass in more places
+constexpr float gapAt = .29375f;   // where the stone broke out (capstone number 8 on the front side)
 float bridgeDeck(float s) { return .64f + 1.02f * std::pow(std::max(0.f, std::cos(clamp(s / bridgeHalf, -1, 1) * PI / 2)), 1.3f); }
 float bridgeSide(vec2 q, float& s) { vec2 d = q - bridgeMid; s = dot(d, bridgeDir); return bridgeDir.x * d.y - bridgeDir.y * d.x; }
 struct Ground { float h, river, path, along; };
@@ -122,8 +124,10 @@ void buildBridge(World& w) {
     for (int i = 0; i < N; i++) {
         float a = bridgeHalf * (2.f * i / N - 1), b = bridgeHalf * (2.f * (i + 1) / N - 1), ya = bridgeDeck(a), yb = bridgeDeck(b), step = std::hypot(b - a, yb - ya);
         for (float sd : {-1.f, 1.f}) {  // the two faces, from the arch up to the top of the parapet
-            for (int j = 0; j < 8; j++) { auto y = [&](float s, float d, int q) { return mix(under(s), d + .42f, q / 8.f); }; vec3 p0 = onBridge(a, sd * bridgeWide, y(a, ya, j)), p1 = onBridge(b, sd * bridgeWide, y(b, yb, j)), p2 = onBridge(b, sd * bridgeWide, y(b, yb, j + 1)), p3 = onBridge(a, sd * bridgeWide, y(a, ya, j + 1)); if (sd > 0) quad(m, p0, p1, p2, p3, {a, p0.y}, {b, p1.y}, {b, p2.y}, {a, p3.y}, c); else quad(m, p1, p0, p3, p2, {-b, p1.y}, {-a, p0.y}, {-a, p3.y}, {-b, p2.y}, c); }
-            float in = sd * (bridgeWide - .26f); vec3 q0 = onBridge(a, in, ya), q1 = onBridge(b, in, yb), q2 = onBridge(b, in, yb + .42f), q3 = onBridge(a, in, ya + .42f); if (sd < 0) quad(m, q0, q1, q2, q3, {a, .1f}, {b, .1f}, {b, .52f}, {a, .52f}, c); else quad(m, q1, q0, q3, q2, {b, .1f}, {a, .1f}, {a, .52f}, {b, .52f}, c);  // inside of the parapet
+            for (int j = 0; j < 8; j++) { auto y = [&](float s, float d, int q) { bool gap = forFilm && sd > 0 && std::fabs(s - gapAt) < .30f; return mix(under(s), d + .42f - (gap ? .20f + .05f * hash(int(s * 40), 3) : 0.f), q / 8.f); }; vec3 p0 = onBridge(a, sd * bridgeWide, y(a, ya, j)), p1 = onBridge(b, sd * bridgeWide, y(b, yb, j)), p2 = onBridge(b, sd * bridgeWide, y(b, yb, j + 1)), p3 = onBridge(a, sd * bridgeWide, y(a, ya, j + 1)); if (sd > 0) quad(m, p0, p1, p2, p3, {a, p0.y}, {b, p1.y}, {b, p2.y}, {a, p3.y}, c); else quad(m, p1, p0, p3, p2, {-b, p1.y}, {-a, p0.y}, {-a, p3.y}, {-b, p2.y}, c); }
+            float in = sd * (bridgeWide - .26f); auto top = [&](float s) { return .42f - (forFilm && sd > 0 && std::fabs(s - gapAt) < .30f ? .20f + .05f * hash(int(s * 40), 3) : 0.f); }; vec3 q0 = onBridge(a, in, ya), q1 = onBridge(b, in, yb), q2 = onBridge(b, in, yb + top(b)), q3 = onBridge(a, in, ya + top(a));
+            if (forFilm && sd > 0 && std::fabs((a + b) / 2 - gapAt) < .34f) quad(m, onBridge(a, bridgeWide - .26f, ya + top(a)), onBridge(b, bridgeWide - .26f, yb + top(b)), onBridge(b, bridgeWide, yb + top(b)), onBridge(a, bridgeWide, ya + top(a)), {a, 1.2f}, {b, 1.2f}, {b, 1.46f}, {a, 1.46f}, c);   // the broken top
+            if (sd < 0) quad(m, q0, q1, q2, q3, {a, .1f}, {b, .1f}, {b, .52f}, {a, .52f}, c); else quad(m, q1, q0, q3, q2, {b, .1f}, {a, .1f}, {a, .52f}, {b, .52f}, c);  // inside of the parapet
         }
         vec3 d0 = onBridge(a, -bridgeWide + .2f, ya), d1 = onBridge(a, bridgeWide - .2f, ya), d2 = onBridge(b, bridgeWide - .2f, yb), d3 = onBridge(b, -bridgeWide + .2f, yb); float L = bridgeAlong; uint32_t base = uint32_t(w.paving.v.size());
         quad(w.paving, d0, d1, d2, d3, {-bridgeWide + .2f, L - bridgeHalf + run}, {bridgeWide - .2f, L - bridgeHalf + run}, {bridgeWide - .2f, L - bridgeHalf + run + step}, {-bridgeWide + .2f, L - bridgeHalf + run + step}, {1, 1, 1}); for (uint32_t k = base; k < w.paving.v.size(); k++) { auto& v = w.paving.v[k]; if (v.normal.y < 0) v.normal = -v.normal; v.extra = {5, 0}; } run += step;
@@ -135,6 +139,7 @@ void buildBridge(World& w) {
         stoneBlock(w.stone, onBridge(s, sd * (bridgeWide + .015f), y) + out * .06f, t, out, across, {.225f + .035f * std::fabs(std::cos(an)), .17f + (k == 9 ? .05f : 0), .06f + (k == 9 ? .02f : 0)}, .025f, .015f, k * 7 + 3, col);
     }
     for (float sd : {-1.f, 1.f}) for (int k = 0; k < 16; k++) {  // cap stones on the parapet
+        if (forFilm && sd > 0 && k == 8) continue;
         float s = bridgeHalf * (2 * (k + .5f) / 16 - 1), e = .02f, sl = (bridgeDeck(s + e) - bridgeDeck(s - e)) / (2 * e); vec3 t = normalize(along + up * sl), o = normalize(cross(across, t)); if (o.y < 0) o = -o; stoneBlock(w.stone, onBridge(s, sd * (bridgeWide - .13f), bridgeDeck(s) + .47f), t, o, across, {bridgeHalf / 16 * std::sqrt(1 + sl * sl) - .008f, .055f, .185f}, .022f, .014f, 100 + k + int(sd) * 40, c * (.9f + .3f * hash(k, int(sd), 6)));
     }
     for (float sd : {-1.f, 1.f}) for (float e : {-1.f, 1.f}) {  // four end posts with a lantern each
@@ -153,6 +158,7 @@ void buildWallAndRocks(World& w) {
         float a = r(18, 90), side = r() < .62f ? 1.f : -1.f; vec2 c = river.at(a), d = river.at(a + .5f) - river.at(a - .5f); d = d * (1 / length(d)); float off = riverWidth(a) + (r() < .5f ? r(-.7f, .5f) : r(-.1f, 1.1f)); vec2 p = c + vec2{d.y, -d.x} * (side * off); float s = .07f + .42f * std::pow(r(), 2.6f), bs; if (std::fabs(path.nearest(p).side) < pathHalf + .5f + s || (std::fabs(bridgeSide(p, bs)) < bridgeWide + .6f && std::fabs(bs) < bridgeHalf + .5f)) continue;
         boulder(w.stone, s > .22f ? fine : plain, {p.x, ground(p.x, p.y).h + s * .12f, p.y}, {s * r(.9f, 1.35f), s * r(.55f, .8f), s * r(.8f, 1.1f)}, r(0, 6.3f), k, vec3{.40f, .39f, .37f} * r(.75f, 1.2f));
     }
+    if (forFilm) for (auto [s, out, big] : {std::tuple{.05f, 2.05f, .34f}, {.62f, 2.30f, .30f}, {.38f, 1.72f, .24f}, {-.35f, 2.42f, .22f}, {.95f, 1.80f, .20f}}) { vec3 p = onBridge(s, out, 0); boulder(w.stone, fine, {p.x, -.02f, p.z}, {big * 1.2f, big * .78f, big}, s * 5, int(out * 90), {.40f, .385f, .36f}); }   // the rocks she would fall on
     for (auto [x, z, s] : {std::tuple{1.05f, 3.3f, .30f}, {1.55f, 2.55f, .19f}, {.75f, 1.3f, .16f}, {5.9f, 1.2f, .5f}, {6.5f, -1.6f, .38f}, {-4.4f, 1.6f, .34f}, {-4.9f, .9f, .2f}}) boulder(w.stone, fine, {x, ground(x, z).h + s * .15f, z}, {s * 1.2f, s * .72f, s}, x * 3 + z, int(x * 17 + z * 5) + 300, {.42f, .405f, .38f});
 }
 
@@ -180,7 +186,7 @@ void buildGrass(World& w) {
     parallelFor(2 * R, [&](int row) {
         Cell& c = cells[row]; Rng r(1000 + row); int cz = row - R - 4;
         for (int cx = -R; cx < R; cx++) {
-            float mx = cx + .5f, mz = cz + .5f, d = std::hypot(mx, mz - 6); if (d > R || cz > 16) continue; float dens = d < 9 ? 460 : d < 17 ? mix(460, 210, (d - 9) / 8) : d < 34 ? mix(210, 70, (d - 17) / 17) : d < 62 ? mix(70, 22, (d - 34) / 28) : 9; float wide = std::pow(460 / dens, .52f);
+            float mx = cx + .5f, mz = cz + .5f, d = std::hypot(mx, mz - 6); if (d > R || cz > 16) continue; if (forFilm) for (auto [x, z, less] : {std::tuple{1.4f, -13.5f, 2.f}, {-1.f, -6.f, 1.f}, {9.5f, -34.f, 4.f}, {-3.f, -10.f, 3.f}}) d = std::min(d, std::hypot(mx - x, mz - z) + less); float dens = d < 9 ? 460 : d < 17 ? mix(460, 210, (d - 9) / 8) : d < 34 ? mix(210, 70, (d - 17) / 17) : d < 62 ? mix(70, 22, (d - 34) / 28) : 9; float wide = std::pow(460 / dens, .52f);
             for (int k = 0; k < int(dens); k++) {
                 float x = cx + r(), z = cz + r(); Ground g = ground(x, z); float bs, side = std::fabs(bridgeSide({x, z}, bs)); if (g.h < .13f || (side < bridgeWide + .12f && std::fabs(bs) < bridgeHalf + .45f)) continue; float pd = std::fabs(g.path); bool overPath = pd < pathHalf + .06f; float cover = fbm(x * 1.1f, z * 1.1f, 3, 51);
                 if (overPath && (pd < pathHalf - .42f * smoothstep(.45f, .75f, cover) - r(0, .06f) - .02f || !inPavingGap(g.path, g.along))) continue;                                      // only at its ragged edge does grass grow into the path
@@ -200,8 +206,8 @@ void buildGrass(World& w) {
 float groundHeight(float x, float z) { return ground(x, z).h; }
 RiverSpot riverNear(float x, float z) { auto r = river.nearest({x, z}); return {river.at(r.along), r.dir, riverWidth(r.along)}; }
 
-World makeWorld() {
-    World w; buildGround(w); buildBridge(w); buildWallAndRocks(w); buildTrees(w); buildGrass(w);
+World makeWorld(bool film) {
+    forFilm = film; World w; buildGround(w); buildBridge(w); buildWallAndRocks(w); buildTrees(w); buildGrass(w);
     lampPost(w, -3.35f, -1.0f, 2.25f); lampPost(w, 7.0f, -7.2f, 2.25f); lampPost(w, -4.9f, -9.6f, 2.25f); lampPost(w, 9.0f, -16.6f, 2.25f); lampPost(w, 12.9f, -27, 2.25f);
     w.heroPos = {-1.35f, ground(-1.35f, 2.3f).h, 2.3f}; w.heroTurn = .35f; w.hero = makeFigure(Figure::Posed); return w;
 }

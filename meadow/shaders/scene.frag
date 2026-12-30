@@ -60,7 +60,7 @@ Material material() {
     else if (uMat == STONE) { vec4 t = triplanar(uRock, vPos * 0.9, m.n); m.color *= mix(0.72, 1.18, t.r); m.rough = t.a; m.wet = smoothstep(0.17, 0.05, vPos.y + (t.r - 0.5) * 0.16); vec3 flat_ = m.n; if (uStep >= 6) m.n = bumpedRock(vPos * 0.9, m.n, 1.1); m.open = mix(1.0, triplanar(uRockN, vPos * 0.9, flat_).b, 0.55); }
     else if (uMat == BARK) { if (uStep >= 6) m.n = bumped(uBarkN, vec2(vUV.x, vUV.y * 0.6), m.n, 1.1); m.color *= mix(0.45, 1.25, texture(uBark, vec2(vUV.x, vUV.y * 0.6)).r), m.open = texture(uBarkN, vec2(vUV.x, vUV.y * 0.6)).b, m.rough = mix(0.98, 0.78, texture(uBark, vec2(vUV.x, vUV.y * 0.6)).g); }
     else if (uMat == IRON) m.rough = 0.36 + 0.30 * triplanar(uNoise, vPos * 1.7, m.n).r;
-    else if (uMat == GLASS) { m.rough = 0.08; m.color = vec3(0.9, 0.7, 0.4); m.glow = vec3(9.0, 4.9, 1.75) * (0.75 + 0.5 * vUV.y * (1.0 - vUV.y)); }
+    else if (uMat == GLASS) { m.rough = 0.08; m.color = vec3(0.9, 0.7, 0.4); m.glow = uLampPower * vec3(9.0, 4.9, 1.75) * (0.75 + 0.5 * vUV.y * (1.0 - vUV.y)); }
     else if (uMat == GRASS) { float hue = vColor.r; m.color = mix(vec3(0.115, 0.215, 0.045), vec3(0.335, 0.365, 0.085), hue); m.open = mix(0.34, 1.0, smoothstep(0.0, 0.7, vUV.y)); m.rough = 0.50; }
     else if (uMat == LEAF) { float hue = vColor.r * 4.0; m.open = mix(0.42, 1.0, vColor.a * vColor.a); m.rough = 0.46; m.color = hue < 1.5 ? mix(vec3(0.085, 0.175, 0.030), vec3(0.260, 0.300, 0.055), hue) : hue < 2.5 ? vec3(0.80, 0.78, 0.72) : hue < 3.5 ? vec3(0.74, 0.075, 0.035) : vec3(0.80, 0.50, 0.06); }
     else if (uMat == FARTREE) { float s = texture(uNoise, vPos.xy * 0.06 + vPos.z * 0.041).g; m.color = mix(vec3(0.075, 0.130, 0.035), vec3(0.200, 0.215, 0.050), vColor.r * 0.7 + s * 0.5 - 0.1); if (vExtra.x > 0.5) m.color = mix(vec3(0.030, 0.065, 0.032), vec3(0.065, 0.100, 0.040), vColor.r); m.n = normalize(m.n + (vec3(s, texture(uNoise, vPos.zy * 0.11).r, texture(uNoise, vPos.xz * 0.09).b) - 0.5) * 1.4); }
@@ -78,13 +78,13 @@ void main() {
     float facing = saturate(dot(shade, uSun)), sun = facing > 0.0 || plant ? sunShadow(vPos, plant ? shade : normalize(vNormal), plant) : 0.0; if (vPos.y < 0.0) sun *= caustics(vPos);
     float open = uStep < 2 ? 1.0 : m.open * texture(uAO, gl_FragCoord.xy / uSize).r;   // step 2: less skylight in corners and gaps, and a little less sun
     vec3 light = SUN_COLOR * facing * sun * mix(0.72, 1.0, open) + skylight(shade) * open;
-    for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 64.0) light += open * vec3(1.0, 0.52, 0.20) * 1.7 * saturate(dot(shade, d) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }
+    for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 64.0) light += open * vec3(1.0, 0.52, 0.20) * 1.7 * uLampPower * saturate(dot(shade, d) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }
     vec3 c = m.color * light + m.glow;
     if (uStep >= 5 && vPos.y < 0.0) c *= 1.0 - 0.30 * m.wet;   // under water nothing shines
     else if (uStep >= 5 && uMat != GLASS && uMat != FARTREE) {
         float rough = mix(m.rough, 0.13, m.wet * 0.9), f0 = uMat == IRON ? 0.10 : plant ? 0.025 : 0.04, sky = open * open * (uMat == GROUND || uMat == PAVING ? 0.85 : 0.75) * (plant ? 0.5 : 1.0);
         c = m.color * (1.0 - 0.45 * m.wet) * light + m.glow + SUN_COLOR * sun * mix(0.5, 1.0, open) * (plant ? 0.45 : 1.0) * min(sunShine(m.n, eye, uSun, rough, f0), vec3(plant ? 0.5 : 5.0)) + skyShine(m.n, eye, rough, f0) * sky;
-        for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 36.0) c += open * vec3(1.0, 0.52, 0.20) * 1.7 * sunShine(m.n, eye, d / sqrt(r2), max(rough, 0.16), f0) / (0.35 + r2) * (1.0 - r2 / 36.0); }
+        for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 36.0) c += open * vec3(1.0, 0.52, 0.20) * 1.7 * uLampPower * sunShine(m.n, eye, d / sqrt(r2), max(rough, 0.16), f0) / (0.35 + r2) * (1.0 - r2 / 36.0); }
     }
     if (uStep >= 9 && plant) c += SUN_COLOR * sun * sunThrough(m, m.n, eye, uMat == GRASS ? smoothstep(0.05, 0.9, vUV.y) * 0.66 : 1.0) * mix(0.45, 1.0, open);
     if (uStep >= 9 && uMat == FARTREE) c += SUN_COLOR * sun * m.color * vec3(1.5, 1.4, 0.5) * pow(saturate(dot(-eye, uSun)), 2.0) * pow(1.0 - saturate(dot(m.n, eye)), 2.0);

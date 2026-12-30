@@ -1,0 +1,239 @@
+#include "stage.h"
+#include <algorithm>
+#include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+#include <fstream>
+#include <sstream>
+#include "person.h"
+
+namespace {
+enum { Ground, Paving, Masonry, Stone, Bark, Iron, Glass, Grass, LeafMat, FarTreeMat };   // must match shaders/scene.frag
+const bool timing = std::getenv("MEADOW_TIMES") != nullptr; double clockAt = 0;
+double cpu() { timespec t; clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t); return double(t.tv_sec) * 1e3 + double(t.tv_nsec) * 1e-6; }
+void lap(const char* name) { if (!timing) return; glFinish(); double n = cpu(); if (name) std::printf("%s %.0f  ", name, n - clockAt); clockAt = cpu(); }
+PFNGLCOPYIMAGESUBDATAPROC copyImage = nullptr;
+constexpr int momentSize = sizeof(Moment) / 4, personSize = 1 + BoneCount * 12 + 24;
+int thingSize(int bones) { return 1 + bones * 12 + 8; }
+float halton(int i, int b) { float f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i /= b; } return r; }
+struct Planes { vec4 p[6]; };
+Planes planesOf(const mat4& m) { Planes r; for (int k = 0; k < 6; k++) { int a = k / 2; float s = k & 1 ? -1.f : 1.f; vec4 v{m.at(3, 0) + s * m.at(a, 0), m.at(3, 1) + s * m.at(a, 1), m.at(3, 2) + s * m.at(a, 2), m.at(3, 3) + s * m.at(a, 3)}; float l = length(vec3{v.x, v.y, v.z}); r.p[k] = {v.x / l, v.y / l, v.z / l, v.w / l}; } return r; }
+bool sees(const Planes& f, vec3 c, float r, int count = 6) { for (int k = 0; k < count; k++) if (f.p[k].x * c.x + f.p[k].y * c.y + f.p[k].z * c.z + f.p[k].w < -r) return false; return true; }
+const char* FILM = "#define FILM\n";
+// Building the bodies takes twenty seconds, so they are kept in a file next to the program
+void figuresAndToys(std::vector<HeroMesh>& people, std::vector<ToyMesh>& toys) {
+    const char* file = "figures.cache"; const std::string stamp = std::string(figureStamp()) + toyStamp(); auto save = [](std::ofstream& f, const auto& v) { uint64_t n = v.size(); f.write(reinterpret_cast<const char*>(&n), 8); f.write(reinterpret_cast<const char*>(v.data()), std::streamsize(n * sizeof v[0])); }; auto load = [](std::ifstream& f, auto& v) { uint64_t n = 0; f.read(reinterpret_cast<char*>(&n), 8); if (!f || n > (1u << 28)) return; v.resize(n); f.read(reinterpret_cast<char*>(v.data()), std::streamsize(n * sizeof v[0])); };
+    if (std::ifstream f(file, std::ios::binary); f) { std::string s; load(f, s); if (s == stamp) { for (auto& p : people) { load(f, p.v); load(f, p.i); } uint64_t n = 0; f.read(reinterpret_cast<char*>(&n), 8); toys.resize(n); for (auto& t : toys) { load(f, t.name); f.read(reinterpret_cast<char*>(&t.bones), 4); load(f, t.v); load(f, t.i); } if (f) return; } }
+    for (int k = 1; k < int(Figure::Count); k++) people[size_t(k)] = makeFigure(Figure(k)); toys = makeToys(); std::string part = std::string(file) + std::to_string(std::clock()); { std::ofstream f(part, std::ios::binary); save(f, stamp); for (auto& p : people) { save(f, p.v); save(f, p.i); } uint64_t n = toys.size(); f.write(reinterpret_cast<char*>(&n), 8); for (auto& t : toys) { save(f, t.name); f.write(reinterpret_cast<char*>(&t.bones), 4); save(f, t.v); save(f, t.i); } } std::rename(part.c_str(), file);
+}
+}  // namespace
+
+Shot Shot::load(const std::string& file, const std::vector<ToyMesh>& toys) {
+    std::ifstream f(file, std::ios::binary); if (!f) { std::fprintf(stderr, "Cannot open %s\n", file.c_str()); std::exit(1); } Shot s; std::string line; std::vector<std::pair<char, int>> stills;
+    auto need = [&](bool ok, const char* what) { if (!ok) { std::fprintf(stderr, "%s: %s (%s)\n", file.c_str(), what, line.c_str()); std::exit(1); } };
+    while (std::getline(f, line) && line != "DATA") {
+        std::istringstream in(line); std::string k; in >> k;
+        if (k == "SHOT") { int m = 0; in >> s.frames >> m; need(m == momentSize, "the settings of a frame do not match this program"); }
+        else if (k == "person") { int q; in >> q; s.people.push_back(q); }
+        else if (k == "thing") { std::string n; int b; in >> n >> b; int q = -1; for (size_t i = 0; i < toys.size(); i++) if (toys[i].name == n) q = int(i); need(q >= 0 && toys[size_t(q)].bones == b, "unknown thing, or a wrong number of bones"); s.things.push_back({q, b}); }
+        else if (k == "rope") { Rope r{}; int mv; in >> r.points >> r.radius >> r.color.x >> r.color.y >> r.color.z >> mv; r.moves = mv; s.ropes.push_back(r); if (!r.moves) stills.push_back({'r', int(s.ropes.size()) - 1}); }
+        else if (k == "leaves") { Leaves l{}; int mv; in >> l.count >> mv; l.moves = mv; s.leaves.push_back(l); if (!l.moves) stills.push_back({'l', int(s.leaves.size()) - 1}); }
+        else if (k == "sign") { Sign g{}; int gr; in >> g.w >> g.h >> gr; g.ground = gr; for (float& c : g.corner) in >> c; s.signs.push_back(g); stills.push_back({'s', int(s.signs.size()) - 1}); }
+        else if (k == "card") { Card c{}; in >> c.w >> c.h; s.cards.push_back(c); stills.push_back({'c', int(s.cards.size()) - 1}); } else need(false, "unknown line");
+    }
+    for (auto [k, i] : stills) {
+        if (k == 'r' || k == 'l') { auto& to = k == 'r' ? s.ropes[size_t(i)].still : s.leaves[size_t(i)].still; to.resize(size_t(k == 'r' ? s.ropes[size_t(i)].points * 3 : s.leaves[size_t(i)].count * 12)); f.read(reinterpret_cast<char*>(to.data()), std::streamsize(to.size() * 4)); }
+        else { auto& to = k == 's' ? s.signs[size_t(i)].px : s.cards[size_t(i)].px; int w = k == 's' ? s.signs[size_t(i)].w : s.cards[size_t(i)].w, h = k == 's' ? s.signs[size_t(i)].h : s.cards[size_t(i)].h; to.resize(size_t(w) * h * 4); f.read(reinterpret_cast<char*>(to.data()), std::streamsize(to.size())); }
+    }
+    s.stride = momentSize + int(s.people.size()) * personSize; for (auto& t : s.things) s.stride += thingSize(t.bones); for (auto& r : s.ropes) if (r.moves) s.stride += r.points * 3; for (auto& l : s.leaves) if (l.moves) s.stride += l.count * 12; s.stride += int(s.signs.size()) * 2 + int(s.cards.size()) * 4;
+    s.data.resize(size_t(s.stride) * s.frames); f.read(reinterpret_cast<char*>(s.data.data()), std::streamsize(s.data.size() * 4)); line = std::to_string(f.gcount()); need(size_t(f.gcount()) == s.data.size() * 4, "the file is too short"); return s;
+}
+
+// ---- setting up
+Stage::Target Stage::makeTarget(int tw, int th, GLenum format, bool depth, bool smooth) {
+    Target t; t.w = tw; t.h = th; glGenFramebuffers(1, &t.fbo); glBindFramebuffer(GL_FRAMEBUFFER, t.fbo); auto params = [](bool linear) { for (GLenum q : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glTexParameteri(GL_TEXTURE_2D, q, linear ? GL_LINEAR : GL_NEAREST); for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D, q, GL_CLAMP_TO_EDGE); };
+    glGenTextures(1, &t.color); glBindTexture(GL_TEXTURE_2D, t.color); glTexImage2D(GL_TEXTURE_2D, 0, GLint(format), tw, th, 0, GL_RGBA, GL_FLOAT, nullptr); params(smooth); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, t.color, 0);
+    if (depth) { glGenTextures(1, &t.depth); glBindTexture(GL_TEXTURE_2D, t.depth); glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT32F, tw, th, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr); params(false); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, t.depth, 0); }
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) { std::fprintf(stderr, "Could not create a %dx%d picture buffer\n", tw, th); std::exit(1); } return t;
+}
+void Stage::full() { glBindVertexArray(empty); glDrawArrays(GL_TRIANGLES, 0, 3); }
+void Stage::addSolid(const Mesh& mesh, int material) {
+    Body b; GLuint v[2]; glGenVertexArrays(1, &b.vao); glBindVertexArray(b.vao); glGenBuffers(2, v); glBindBuffer(GL_ARRAY_BUFFER, v[0]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(mesh.v.size() * sizeof(Vertex)), mesh.v.data(), GL_STATIC_DRAW); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, v[1]); glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(mesh.i.size() * 4), mesh.i.data(), GL_STATIC_DRAW);
+    auto attr = [](GLuint i, int n, GLenum type, size_t off) { glEnableVertexAttribArray(i); glVertexAttribPointer(i, n, type, type == GL_UNSIGNED_BYTE, sizeof(Vertex), (void*)off); }; attr(0, 3, GL_FLOAT, offsetof(Vertex, pos)); attr(1, 3, GL_FLOAT, offsetof(Vertex, normal)); attr(2, 2, GL_FLOAT, offsetof(Vertex, uv)); attr(3, 4, GL_UNSIGNED_BYTE, offsetof(Vertex, color)); attr(4, 2, GL_FLOAT, offsetof(Vertex, extra));
+    b.count = int(mesh.i.size()); solids.push_back(b); solidMaterial.push_back(material);
+}
+void Stage::instance(const Flock& f, int first) { glBindBuffer(GL_ARRAY_BUFFER, f.vbo); size_t off = size_t(first) * f.stride; int s = f.slot; for (int n : f.sizes) { glVertexAttribPointer(GLuint(s++), n, GL_FLOAT, GL_FALSE, f.stride, (void*)off); off += size_t(n) * 4; } }
+void Stage::addFlock(Kind k, int material, const float* data, size_t n, std::vector<int> sizes, int vertices, int rows, float cell, const Mesh* shape) {
+    if (!n) return; Flock f{}; f.kind = k; f.material = material; f.sizes = sizes; f.vertices = vertices; f.rows = rows; int floats = 0; for (int s : sizes) floats += s; f.stride = floats * 4;
+    // sort by place, so whole patches can be left out; inside a patch the order is random, so any first part of it is an even selection
+    struct Key { int64_t cell; uint32_t mix, i; }; std::vector<Key> key(n); for (size_t i = 0; i < n; i++) { const float* p = data + i * floats; auto q = [&](float x) { return int64_t(std::floor(x / cell)) + 4096; }; key[i] = {(q(p[0]) << 40) | (q(p[2]) << 20) | (k == LeafKind ? q(p[1]) : 0), uint32_t(i * 2654435761u), uint32_t(i)}; }
+    std::sort(key.begin(), key.end(), [](const Key& a, const Key& b) { return a.cell != b.cell ? a.cell < b.cell : a.mix < b.mix; }); std::vector<float> sorted(n * size_t(floats)); for (size_t i = 0; i < n; i++) std::memcpy(&sorted[i * floats], data + size_t(key[i].i) * floats, size_t(floats) * 4);
+    for (size_t a = 0; a < n;) { size_t b = a; vec3 lo{1e9f, 1e9f, 1e9f}, hi = -lo; float big = 0; for (; b < n && key[b].cell == key[a].cell; b++) { const float* p = &sorted[b * floats]; lo = {std::min(lo.x, p[0]), std::min(lo.y, p[1]), std::min(lo.z, p[2])}; hi = {std::max(hi.x, p[0]), std::max(hi.y, p[1]), std::max(hi.z, p[2])}; big = std::max(big, p[3]); } f.chunks.push_back({(lo + hi) * .5f, length(hi - lo) * .5f + big, int(a), int(b - a)}); a = b; }
+    GLuint b[2]; glGenVertexArrays(1, &f.vao); glBindVertexArray(f.vao); glGenBuffers(1, &f.vbo);
+    if (shape) { glGenBuffers(2, b); glBindBuffer(GL_ARRAY_BUFFER, b[0]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(shape->v.size() * sizeof(Vertex)), shape->v.data(), GL_STATIC_DRAW); for (size_t off : {offsetof(Vertex, pos), offsetof(Vertex, normal)}) { glEnableVertexAttribArray(GLuint(f.slot)); glVertexAttribPointer(GLuint(f.slot++), 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)off); } glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, b[1]); glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(shape->i.size() * 4), shape->i.data(), GL_STATIC_DRAW); f.vertices = int(shape->i.size()); }
+    glBindBuffer(GL_ARRAY_BUFFER, f.vbo); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(sorted.size() * 4), sorted.data(), GL_STATIC_DRAW); for (size_t s = 0; s < sizes.size(); s++) { glEnableVertexAttribArray(GLuint(f.slot + int(s))); glVertexAttribDivisor(GLuint(f.slot + int(s)), 1); } instance(f, 0); flocks.push_back(std::move(f));
+}
+
+Stage::Stage(const World& wo, int ow, int oh, int iw, int ih) : outW(ow), outH(oh), w(iw), h(ih), lamps(wo.lamps) {
+    glEnable(GL_DEPTH_TEST); glDepthFunc(GL_LEQUAL); glGenVertexArrays(1, &empty); tex = makeTextures(); const uint8_t one[4] = {255, 255, 255, 255}; glGenTextures(1, &white); glBindTexture(GL_TEXTURE_2D, white); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, one); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    addSolid(wo.ground, Ground); addSolid(wo.paving, Paving); addSolid(wo.masonry, Masonry); addSolid(wo.stone, Stone); addSolid(wo.bark, Bark); addSolid(wo.iron, Iron); addSolid(wo.glass, Glass);
+    addFlock(GrassKind, Grass, &wo.grassNear[0].root.x, wo.grassNear.size(), {4, 4}, 11, 5, 3); addFlock(GrassKind, Grass, &wo.grassFar[0].root.x, wo.grassFar.size(), {4, 4}, 5, 2, 9); addFlock(GrassKind, Grass, &wo.grassOverPath[0].root.x, wo.grassOverPath.size(), {4, 4}, 9, 4, 3);
+    addFlock(LeafKind, LeafMat, &wo.leaves[0].pos.x, wo.leaves.size(), {4, 4, 4}, 12, 0, 4); addFlock(FarKind, FarTreeMat, &wo.roundTrees[0].pos.x, wo.roundTrees.size(), {4, 1}, 0, 0, 50, &wo.roundTree); addFlock(FarKind, FarTreeMat, &wo.pineTrees[0].pos.x, wo.pineTrees.size(), {4, 1}, 0, 1, 50, &wo.pineTree);
+    std::vector<HeroMesh> made(size_t(Figure::Count)); figuresAndToys(made, toyMeshes);
+    for (int k = 1; k < int(Figure::Count); k++) { Body& b = figures[k]; GLuint v[2]; glGenVertexArrays(1, &b.vao); glBindVertexArray(b.vao); glGenBuffers(2, v); glBindBuffer(GL_ARRAY_BUFFER, v[0]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(made[size_t(k)].v.size() * sizeof(HeroVertex)), made[size_t(k)].v.data(), GL_STATIC_DRAW); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, v[1]); glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(made[size_t(k)].i.size() * 4), made[size_t(k)].i.data(), GL_STATIC_DRAW); heroAttributes(); b.count = int(made[size_t(k)].i.size()); }
+    auto toyLayout = [] { auto attr = [](GLuint i, int n, GLenum type, size_t off) { glEnableVertexAttribArray(i); glVertexAttribPointer(i, n, type, GL_FALSE, sizeof(ToyVertex), (void*)off); }; attr(0, 3, GL_FLOAT, offsetof(ToyVertex, pos)); attr(1, 3, GL_FLOAT, offsetof(ToyVertex, normal)); attr(2, 3, GL_FLOAT, offsetof(ToyVertex, color)); attr(3, 3, GL_FLOAT, offsetof(ToyVertex, material)); attr(4, 4, GL_UNSIGNED_BYTE, offsetof(ToyVertex, bone)); attr(5, 4, GL_UNSIGNED_BYTE, offsetof(ToyVertex, weight)); };
+    for (auto& t : toyMeshes) { Body b; GLuint v[2]; glGenVertexArrays(1, &b.vao); glBindVertexArray(b.vao); glGenBuffers(2, v); glBindBuffer(GL_ARRAY_BUFFER, v[0]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(t.v.size() * sizeof(ToyVertex)), t.v.data(), GL_STATIC_DRAW); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, v[1]); glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(t.i.size() * 4), t.i.data(), GL_STATIC_DRAW); toyLayout(); b.count = int(t.i.size()); toyBody.push_back(b); }
+    glGenVertexArrays(1, &ropeVao); glBindVertexArray(ropeVao); glGenBuffers(2, ropeVbo); glBindBuffer(GL_ARRAY_BUFFER, ropeVbo[0]); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ropeVbo[1]); toyLayout();
+    glGenVertexArrays(1, &looseVao); glBindVertexArray(looseVao); glGenBuffers(1, &looseVbo); glBindBuffer(GL_ARRAY_BUFFER, looseVbo); for (GLuint s = 0; s < 3; s++) { glEnableVertexAttribArray(s); glVertexAttribDivisor(s, 1); glVertexAttribPointer(s, 4, GL_FLOAT, GL_FALSE, 48, (void*)(size_t(s) * 16)); }
+    glGenVertexArrays(1, &signVao); glBindVertexArray(signVao); glGenBuffers(1, &signVbo); glBindBuffer(GL_ARRAY_BUFFER, signVbo); glEnableVertexAttribArray(0); glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 20, nullptr); glEnableVertexAttribArray(1); glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 20, (void*)12);
+
+    const char* vert[] = {"mesh.vert", "grass.vert", "leaf.vert", "far.vert", "hero.vert", "film/toy.vert"}; const char* frag[] = {"scene.frag", "scene.frag", "scene.frag", "scene.frag", "hero.frag", "film/toy.frag"};
+    for (int k = 0; k < Kinds; k++) { programs[Main * Kinds + k].load(vert[k], frag[k], FILM); programs[DepthOnly * Kinds + k].load(vert[k], "depth.frag", FILM); } motion[0].load("film/motion_person.vert", "film/motion.frag", FILM); motion[1].load("film/motion_toy.vert", "film/motion.frag", FILM);
+    fog.load("full.vert", "fog.frag", FILM); down.load("full.vert", "bloom_down.frag", FILM); up.load("full.vert", "bloom_up.frag", FILM); ao.load("full.vert", "ao.frag", FILM); aoBlur.load("full.vert", "ao_blur.frag", FILM); sky.load("full.vert", "sky.frag", FILM); water.load("water.vert", "water.frag", FILM); blurP.load("full.vert", "film/blur.frag", FILM); grow.load("full.vert", "film/grow.frag", FILM); finishP.load("full.vert", "film/finish.frag", FILM); sign.load("film/sign.vert", "film/sign.frag", FILM); card.load("film/card.vert", "film/card.frag", FILM);
+    copyImage = reinterpret_cast<PFNGLCOPYIMAGESUBDATAPROC>(extraGL("glCopyImageSubData"));
+    for (GLuint* t : {&shadowStill, &shadowTex}) {
+        glGenTextures(1, t); glBindTexture(GL_TEXTURE_2D_ARRAY, *t); glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT32F, shadowSize, shadowSize, layers, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr); for (GLenum q : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_LINEAR); for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE); glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_COMPARE_FUNC, GL_LEQUAL);
+        GLuint* fb = t == &shadowStill ? fboStill : fboShadow; glGenFramebuffers(layers, fb); for (int i = 0; i < layers; i++) { glBindFramebuffer(GL_FRAMEBUFFER, fb[i]); glFramebufferTextureLayer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, *t, 0, i); glDrawBuffer(GL_NONE); glReadBuffer(GL_NONE); }
+    }
+    glGenSamplers(1, &rawSampler); for (GLenum q : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glSamplerParameteri(rawSampler, q, GL_NEAREST); for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glSamplerParameteri(rawSampler, q, GL_CLAMP_TO_EDGE);
+    sceneT = makeTarget(w, h, GL_RGBA16F, true); behind = makeTarget(w, h, GL_RGBA16F, true); mirror = makeTarget(w / 2, h / 2, GL_RGBA16F, true); mirrorFog = makeTarget(w / 2, h / 2, GL_RGBA16F, false); fogged = makeTarget(w, h, GL_RGBA16F, false); blurred = makeTarget(w, h, GL_RGBA16F, false); aoA = makeTarget(w, h, GL_R8, false); aoB = makeTarget(w, h, GL_R8, false);
+    move = makeTarget(w, h, GL_RGBA16F, false, false); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, behind.depth, 0); for (auto& p : past) p = makeTarget(outW, outH, GL_RGBA16F, false); for (int i = 0; i < 6; i++) bloom[i] = makeTarget(std::max(2, outW >> (i + 1)), std::max(2, outH >> (i + 1)), GL_RGBA16F, false); last = makeTarget(outW, outH, GL_RGBA8, false);
+    eyes = makeTarget(512, 512, GL_RGBA16F, true); glBindTexture(GL_TEXTURE_2D, eyes.color); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR); glGenerateMipmap(GL_TEXTURE_2D);
+}
+
+// ---- a new shot: what does not change is handed over once
+void Stage::begin(const Shot& s) {
+    shot = &s; eyesAge = 0; for (bool& k : kept) k = false; if (!signTex.empty()) glDeleteTextures(int(signTex.size()), signTex.data()); if (!cardTex.empty()) glDeleteTextures(int(cardTex.size()), cardTex.data()); signTex.clear(); cardTex.clear();
+    auto picture = [](int pw, int ph, const uint8_t* px, bool mip) { GLuint t; glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, pw, ph, 0, GL_RGBA, GL_UNSIGNED_BYTE, px); if (mip) glGenerateMipmap(GL_TEXTURE_2D); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, mip ? GL_LINEAR_MIPMAP_LINEAR : GL_LINEAR); for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D, q, GL_CLAMP_TO_EDGE); return t; };
+    for (auto& c : s.cards) cardTex.push_back(picture(c.w, c.h, c.px.data(), false)); std::vector<float> v; signFirst.clear();
+    for (auto& g : s.signs) {
+        signTex.push_back(picture(g.w, g.h, g.px.data(), true)); signFirst.push_back(int(v.size() / 5)); constexpr int n = 24; const float* c = g.corner;   // corners: top left, top right, bottom left, bottom right
+        auto at = [&](int i, int j) { float a = float(i) / n, b = float(j) / n; vec3 p{}; for (int k = 0; k < 4; k++) p += vec3{c[k * 3], c[k * 3 + 1], c[k * 3 + 2]} * ((k & 1 ? a : 1 - a) * (k & 2 ? b : 1 - b)); if (g.ground) p.y = std::max(groundHeight(p.x, p.z), p.y) + .012f; for (float q : {p.x, p.y, p.z, a, b}) v.push_back(q); };
+        for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) { at(i, j); at(i + 1, j); at(i + 1, j + 1); at(i, j); at(i + 1, j + 1); at(i, j + 1); }
+    }
+    if (!v.empty()) { glBindBuffer(GL_ARRAY_BUFFER, signVbo); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(v.size() * 4), v.data(), GL_STATIC_DRAW); } signCount = int(v.size() / 5 / std::max<size_t>(s.signs.size(), 1));
+}
+const float* Stage::person(int f, int i) const { return &shot->data[size_t(f) * shot->stride + size_t(momentSize + i * personSize)]; }
+const float* Stage::thing(int f, int i) const { size_t o = size_t(f) * shot->stride + size_t(momentSize) + shot->people.size() * personSize; for (int k = 0; k < i; k++) o += size_t(thingSize(shot->things[size_t(k)].bones)); return &shot->data[o]; }
+const float* Stage::loose(int f) const { return thing(f, int(shot->things.size())); }
+
+void Stage::common(const Program& p) {
+    p.use(); p.set("uStep", 12); p.set("uTime", m.time); p.set("uSun", m.sun); p.set("uSunColor", m.sunColor); p.set("uSkyTint", m.skyTint); p.set("uCalm", m.calm); p.set("uWind", m.wind); p.set("uEye", m.eye); p.set("uViewProj", viewProj); p.set("uInvViewProj", invViewProj); p.set("uSize", vec2{float(w), float(h)}); p.set("uFrame", drawn); p.set("uLampPower", m.lamp);
+    float l[32 * 3] = {}; int n = std::min<int>(int(lamps.size()), 32); for (int i = 0; i < n; i++) { l[i * 3] = lamps[size_t(i)].x; l[i * 3 + 1] = lamps[size_t(i)].y; l[i * 3 + 2] = lamps[size_t(i)].z; } glUniform3fv(p.loc("uLamps"), n, l); p.set("uLampCount", n); p.set("uNoise", 0); bindTexture(0, tex.noise);
+    if (p.loc("uCascade") >= 0) { glUniformMatrix4fv(p.loc("uCascade"), layers, GL_FALSE, &cascade[0].at(0, 0)); glUniform3fv(p.loc("uCascadeInfo"), layers, &cascadeInfo[0].x); p.set("uSunX", sideways(m.sun)); p.set("uSunY", cross(m.sun, sideways(m.sun))); p.set("uSpin", float(drawn % 64) * 2.4f); }
+    if (p.loc("uShadow") >= 0) { bindTexture(14, shadowTex, GL_TEXTURE_2D_ARRAY); bindTexture(15, shadowTex, GL_TEXTURE_2D_ARRAY); glBindSampler(15, rawSampler); p.set("uShadow", 14); p.set("uShadowRaw", 15); }
+}
+void Stage::surfaces(const Program& p, bool person_) {
+    const Surface* s[] = {&tex.paving, &tex.masonry, &tex.rock, &tex.bark, &tex.knit, &tex.twill, &tex.skin, &tex.strands}; const char* names[] = {"uPaving", "uMasonry", "uRock", "uBark", "uKnit", "uTwill", "uSkin", "uStrands"}; const char* normals[] = {"uPavingN", "uMasonryN", "uRockN", "uBarkN", "uKnitN", "uTwillN", "uSkinN", "uStrandsN"};
+    for (int i = 0; i < 4; i++) { int q = person_ ? i + 4 : i; bindTexture(1 + i, s[q]->map); p.set(names[q], 1 + i); bindTexture(5 + i, s[q]->normal); p.set(normals[q], 5 + i); } bindTexture(9, inMirror || inEyes ? white : aoA.color); p.set("uAO", 9);
+}
+
+// ---- drawing
+void Stage::world(Pass pass, const View& v) {
+    Planes f = planesOf(v.vp); const int faces = v.cascade >= 0 ? 4 : 6; const float pixel = 2 * lens.y / h;   // metres per pixel at one metre
+    for (int kind = 0; kind <= FarKind; kind++) {
+        if (kind == FarKind && v.cascade >= 0 && v.cascade != 3) continue;
+        const Program& p = programs[pass * Kinds + kind]; common(p); p.set("uViewProj", v.vp); p.set("uAboveOnly", inMirror ? 1.f : 0.f); p.set("uBare", m.bare); surfaces(p, false);
+        if (kind == Solid) { for (size_t i = 0; i < solids.size(); i++) { if (v.cascade >= 0 && solidMaterial[i] == Glass) continue; p.set("uMat", solidMaterial[i]); glBindVertexArray(solids[i].vao); glDrawElements(GL_TRIANGLES, solids[i].count, GL_UNSIGNED_INT, nullptr); } continue; }
+        for (auto& k : flocks) {
+            if (int(k.kind) != kind || (kind == LeafKind && !v.leaves)) continue; glBindVertexArray(k.vao); p.set("uMat", k.material); p.set("uRows", k.rows);
+            for (auto& c : k.chunks) {
+                if (!sees(f, c.mid, c.r, faces)) continue; float d = std::max(length(c.mid - v.eye) - c.r, .3f); int n = c.count, verts = k.vertices, rows = k.rows; if (d > v.reach) continue;
+                if (kind == GrassKind) {
+                    float share = v.grass, blade = k.rows > 2 ? .012f : .030f; if (v.cascade >= 0) { if (v.cascade > 2) continue; share = v.cascade < 2 ? .75f : .35f; } else share *= clamp(blade * 1.15f / (pixel * d), .10f, 1); n = std::max(1, int(c.count * share)); if (rows > 3 && d > 5) rows = 3; if (rows > 2 && d > 11) rows = 2; verts = rows * 2 + 1; p.set("uRows", rows); p.set("uWide", std::pow(1 / share, .62f));
+                    instance(k, c.first); glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, verts, n);
+                } else if (kind == LeafKind) { float share = v.cascade >= 0 ? 1 : clamp(.16f * v.grass / (pixel * d) * .5f, .3f, 1); n = std::max(1, int(c.count * share)); p.set("uWide", std::pow(1 / share, .5f)); instance(k, c.first); glDrawArraysInstanced(GL_TRIANGLES, 0, verts, n); }
+                else { instance(k, c.first); glDrawElementsInstanced(GL_TRIANGLES, k.vertices, GL_UNSIGNED_INT, nullptr, n); }
+            }
+        }
+    }
+}
+void Stage::actors(Pass pass, const View& v) {
+    if (!shot->people.empty()) {
+        const Program& p = programs[pass * Kinds + PersonKind]; common(p); p.set("uViewProj", v.vp); p.set("uAboveOnly", inMirror ? 1.f : 0.f); p.set("uHero", 12); surfaces(p, true); p.set("uEyesView", eyesView); bindTexture(10, eyes.color); p.set("uEyes", 10);
+        for (int i = 0; i < int(shot->people.size()); i++) { const float* d = person(frame, i); if (d[0] < .5f || (inEyes && i == 0)) continue; vec3 at{d[1 + 3], d[1 + 7], d[1 + 11]}; RiverSpot r = riverNear(at.x, at.z); p.set("uRiver", vec4{r.mid.x, r.mid.y, r.dir.x, r.dir.y}); p.set("uRiverHalf", r.half); setBones(p, d + 1); dressPerson(p, Figure(shot->people[size_t(i)]), d + 1 + BoneCount * 12); const Body& b = figures[shot->people[size_t(i)]]; glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, b.count, GL_UNSIGNED_INT, nullptr); }
+    }
+    const Program& t = programs[pass * Kinds + ToyKind]; common(t); t.set("uViewProj", v.vp); t.set("uAboveOnly", inMirror ? 1.f : 0.f); surfaces(t, true); bindTexture(3, tex.rock.map); t.set("uRock", 3); bindTexture(4, tex.bark.map); t.set("uBark", 4);
+    for (int i = 0; i < int(shot->things.size()); i++) { const float* d = thing(frame, i); if (d[0] < .5f) continue; auto& th = shot->things[size_t(i)]; glUniform4fv(t.loc("uBones"), th.bones * 3, d + 1); glUniform4fv(t.loc("uTint"), 2, d + 1 + th.bones * 12); glBindVertexArray(toyBody[size_t(th.mesh)].vao); glDrawElements(GL_TRIANGLES, toyBody[size_t(th.mesh)].count, GL_UNSIGNED_INT, nullptr); }
+    if (ropeCount) { const float still[12] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0}, plain[8] = {1, 1, 1, 0, 0, 0, 0, 0}; glUniform4fv(t.loc("uBones"), 3, still); glUniform4fv(t.loc("uTint"), 2, plain); glBindVertexArray(ropeVao); glDrawElements(GL_TRIANGLES, ropeCount, GL_UNSIGNED_INT, nullptr); }
+    int leaves = 0; for (auto& l : shot->leaves) leaves += l.count; if (leaves) { const Program& p = programs[pass * Kinds + LeafKind]; common(p); p.set("uViewProj", v.vp); p.set("uAboveOnly", inMirror ? 1.f : 0.f); p.set("uBare", 0.f); p.set("uWide", 1.f); p.set("uWind", 0.f); p.set("uMat", int(LeafMat)); surfaces(p, false); glBindVertexArray(looseVao); glDrawArraysInstanced(GL_TRIANGLES, 0, 12, leaves); }
+}
+
+// Step 1. What stands still is drawn into its shadow maps once and kept while the view stays inside; people and things are added for every frame.
+void Stage::shadows() {
+    const float ends[5] = {.15f, 6.5f, 19, 60, 240}; vec3 look = normalize(m.target - m.eye), sx = sideways(m.sun), sy = cross(m.sun, sx); float t = std::tan(m.fov * PI / 360), a = float(outW) / outH, k = t * t * (1 + a * a); glEnable(GL_DEPTH_CLAMP); glViewport(0, 0, shadowSize, shadowSize);
+    for (int i = 0; i < layers; i++) {
+        float r, room, deepTo; vec3 mid; if (i == 4) { r = m.nearSize; mid = m.near_; room = r * 1.25f; deepTo = 60; } else { float n = ends[i], f = ends[i + 1], c = std::min(f, (n + f) * .5f * (1 + k)); r = std::sqrt((f - c) * (f - c) + f * f * k); mid = m.eye + look * c; room = r * 1.14f; deepTo = 90; }
+        bool keep = kept[i] && length(mid - keptMid[i]) + r <= keptR[i] * 1.001f && keptR[i] <= room * 1.35f;
+        if (!keep) {
+            kept[i] = true; keptMid[i] = mid; keptR[i] = room; float px = 2 * room / (shadowSize - 2), wide = px * shadowSize, near_ = room + deepTo, deep = near_ + room + (i == 4 ? 5 : 40), x = std::floor(dot(mid, sx) / px) * px, y = std::floor(dot(mid, sy) / px) * px, z = dot(mid, m.sun);
+            mat4 s{}; vec3 ax[3] = {sx * (1 / wide), sy * (1 / wide), m.sun * (-1 / deep)}; float off[3] = {-x / wide + .5f, -y / wide + .5f, (z + near_) / deep}; for (int q = 0; q < 3; q++) { s.at(q, 0) = ax[q].x; s.at(q, 1) = ax[q].y; s.at(q, 2) = ax[q].z; s.at(q, 3) = off[q]; } s.at(3, 3) = 1; cascade[i] = s; cascadeInfo[i] = {px, wide, deep};
+        }
+        mat4 clip{}; for (int q = 0; q < 3; q++) { clip.at(q, q) = 2; clip.at(q, 3) = -1; } clip.at(3, 3) = 1; View v{clip * cascade[i], keptMid[i]}; v.cascade = i == 4 ? 0 : i;
+        if (!keep) { glBindFramebuffer(GL_FRAMEBUFFER, fboStill[i]); glClear(GL_DEPTH_BUFFER_BIT); world(DepthOnly, v); }
+        if (i == 3 && keep) continue;   // far away nobody sees the shadow of a person
+        if (copyImage) copyImage(shadowStill, GL_TEXTURE_2D_ARRAY, 0, 0, 0, i, shadowTex, GL_TEXTURE_2D_ARRAY, 0, 0, 0, i, shadowSize, shadowSize, 1); else { glBindFramebuffer(GL_READ_FRAMEBUFFER, fboStill[i]); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fboShadow[i]); glBlitFramebuffer(0, 0, shadowSize, shadowSize, 0, 0, shadowSize, shadowSize, GL_DEPTH_BUFFER_BIT, GL_NEAREST); }
+        if (i < 3 || i == 4) { glBindFramebuffer(GL_FRAMEBUFFER, fboShadow[i]); actors(DepthOnly, v); }
+    }
+    glDisable(GL_DEPTH_CLAMP);
+}
+
+// Step 4, for the river: the scene upside down at half size
+void Stage::mirrorPass() {
+    mat4 keepVP = viewProj, keepInv = invViewProj, flip{}; vec3 keepEye = m.eye; for (int i = 0; i < 4; i++) flip.at(i, i) = i == 1 ? -1.f : 1.f; viewProj = viewProj * flip; invViewProj = inverse(viewProj); m.eye.y = -m.eye.y; inMirror = true;
+    glBindFramebuffer(GL_FRAMEBUFFER, mirror.fbo); glViewport(0, 0, mirror.w, mirror.h); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); glEnable(GL_CLIP_DISTANCE0); View v{viewProj, m.eye}; v.grass = .40f; world(Main, v); actors(Main, v); glDisable(GL_CLIP_DISTANCE0); common(sky); glDepthMask(GL_FALSE); full(); glDepthMask(GL_TRUE); fogPass(mirror, mirrorFog); inMirror = false; m.eye = keepEye; viewProj = keepVP; invViewProj = keepInv; glViewport(0, 0, w, h);
+}
+// Step 4, for the eyes of the first person: what they look at
+void Stage::eyesPass() {
+    if (shot->people.empty()) return; const float* head = person(frame, 0) + 1 + Head * 12; auto at = [&](vec3 q) { return vec3{head[0] * q.x + head[1] * q.y + head[2] * q.z + head[3], head[4] * q.x + head[5] * q.y + head[6] * q.z + head[7], head[8] * q.x + head[9] * q.y + head[10] * q.z + head[11]}; };
+    mat4 keepVP = viewProj, keepInv = invViewProj; vec3 keepEye = m.eye, from = at({0, 1.10f, .36f}), ahead = normalize(at({0, 1.10f, 1.36f}) - from); if (std::fabs(ahead.y) > .9f) ahead = normalize({ahead.x, ahead.y * .5f, ahead.z + .3f}); m.eye = from; viewProj = perspective(2.45f, 1, .1f, 900) * lookAt(from, from + ahead, {0, 1, 0}); invViewProj = inverse(viewProj); eyesView = perspective(2.45f, 1, .1f, 900) * lookAt({}, ahead, {0, 1, 0}); inEyes = true;
+    glBindFramebuffer(GL_FRAMEBUFFER, eyes.fbo); glViewport(0, 0, eyes.w, eyes.h); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); View v{viewProj, m.eye}; v.grass = .25f; world(Main, v); actors(Main, v); common(sky); glDepthMask(GL_FALSE); full(); glDepthMask(GL_TRUE); glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, eyes.color); glGenerateMipmap(GL_TEXTURE_2D); inEyes = false; m.eye = keepEye; viewProj = keepVP; invViewProj = keepInv; glViewport(0, 0, w, h);
+}
+void Stage::fogPass(const Target& from, const Target& to) {
+    glDisable(GL_DEPTH_TEST); glBindFramebuffer(GL_FRAMEBUFFER, to.fbo); common(fog); fog.set("uHero", 12); fog.set("uFogAmount", m.fog); fog.set("uFogFrom", m.fogFrom); bindTexture(1, from.color); fog.set("uPicture", 1); bindTexture(2, from.depth); fog.set("uDepth", 2); fog.set("uPart", drawn % 32); full(); glEnable(GL_DEPTH_TEST);
+}
+void Stage::signsPass() {   // chalk, scratches, writing: laid over the ground or a wall, lit like it
+    if (shot->signs.empty()) return; const float* d = loose(frame); for (auto& r : shot->ropes) if (r.moves) d += r.points * 3; for (auto& l : shot->leaves) if (l.moves) d += l.count * 12;
+    common(sign); sign.set("uPicture", 1); glEnable(GL_BLEND); glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE); glDepthMask(GL_FALSE); glEnable(GL_POLYGON_OFFSET_FILL); glPolygonOffset(-2, -8); glBindVertexArray(signVao); for (size_t i = 0; i < shot->signs.size(); i++) { if (d[i * 2] < .004f) continue; bindTexture(1, signTex[i]); sign.set("uAlpha", d[i * 2]); sign.set("uReveal", d[i * 2 + 1]); glDrawArrays(GL_TRIANGLES, signFirst[i], signCount); } glDisable(GL_POLYGON_OFFSET_FILL); glDepthMask(GL_TRUE); glDisable(GL_BLEND);
+}
+void Stage::motionPass() {   // how far people and things have moved on the picture since the last frame
+    glBindFramebuffer(GL_FRAMEBUFFER, move.fbo); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT); glDepthMask(GL_FALSE); glEnable(GL_POLYGON_OFFSET_FILL); glPolygonOffset(-1, -2); int before = restart || frame == 0 ? frame : frame - 1;
+    motion[0].use(); motion[0].set("uViewProj", viewProj); motion[0].set("uNow", plainViewProj); motion[0].set("uPast", pastViewProj); for (int i = 0; i < int(shot->people.size()); i++) { const float *d = person(frame, i), *e = person(before, i); if (d[0] < .5f) continue; glUniform4fv(motion[0].loc("uBones"), 63, d + 1); glUniform4fv(motion[0].loc("uBefore"), 63, (e[0] < .5f ? d : e) + 1); const Body& b = figures[shot->people[size_t(i)]]; glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, b.count, GL_UNSIGNED_INT, nullptr); }
+    motion[1].use(); motion[1].set("uViewProj", viewProj); motion[1].set("uNow", plainViewProj); motion[1].set("uPast", pastViewProj); for (int i = 0; i < int(shot->things.size()); i++) { const float *d = thing(frame, i), *e = thing(before, i); if (d[0] < .5f) continue; auto& th = shot->things[size_t(i)]; glUniform4fv(motion[1].loc("uBones"), th.bones * 3, d + 1); glUniform4fv(motion[1].loc("uBefore"), th.bones * 3, (e[0] < .5f ? d : e) + 1); glBindVertexArray(toyBody[size_t(th.mesh)].vao); glDrawElements(GL_TRIANGLES, toyBody[size_t(th.mesh)].count, GL_UNSIGNED_INT, nullptr); }
+    glDisable(GL_POLYGON_OFFSET_FILL); glDepthMask(GL_TRUE);
+}
+
+// One drawing at half size, then grown together with the pictures before it
+void Stage::scene() {
+    glViewport(0, 0, w, h); if (m.river > .5f) mirrorPass(); lap("mirror"); View v{viewProj, m.eye};
+    glBindFramebuffer(GL_FRAMEBUFFER, sceneT.fbo); glClearColor(0, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE); world(DepthOnly, v); actors(DepthOnly, v); glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE); lap("depth");
+    glDisable(GL_DEPTH_TEST); common(ao); glBindFramebuffer(GL_FRAMEBUFFER, aoA.fbo); bindTexture(1, sceneT.depth); ao.set("uDepth", 1); ao.set("uLens", lens); ao.set("uPart", drawn % 32); full(); common(aoBlur); aoBlur.set("uDepth", 1); aoBlur.set("uAO", 2); aoBlur.set("uLens", lens); for (int i = 0; i < 2; i++) { glBindFramebuffer(GL_FRAMEBUFFER, (i ? aoA : aoB).fbo); bindTexture(2, (i ? aoB : aoA).color); aoBlur.set("uAxis", i ? vec2{0, 1} : vec2{1, 0}); full(); } glEnable(GL_DEPTH_TEST); lap("ao");
+    glBindFramebuffer(GL_FRAMEBUFFER, sceneT.fbo); world(Main, v); actors(Main, v); signsPass(); common(sky); glDepthMask(GL_FALSE); full(); glDepthMask(GL_TRUE); lap("scene");
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, sceneT.fbo); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, behind.fbo); glBlitFramebuffer(0, 0, w, h, 0, 0, w, h, GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT, GL_NEAREST);
+    if (m.river > .5f) { glBindFramebuffer(GL_FRAMEBUFFER, sceneT.fbo); common(water); bindTexture(1, behind.color); water.set("uBehind", 1); bindTexture(2, behind.depth); water.set("uBehindDepth", 2); bindTexture(3, mirrorFog.color); water.set("uMirror", 3); glBindVertexArray(empty); glDrawArrays(GL_TRIANGLES, 0, 6); } lap("water");
+    motionPass(); fogPass(sceneT, fogged); lap("fog"); glDisable(GL_DEPTH_TEST); const Target* pic = &fogged;
+    if (m.blur > .02f) { glBindFramebuffer(GL_FRAMEBUFFER, blurred.fbo); common(blurP); bindTexture(1, fogged.color); blurP.set("uPicture", 1); bindTexture(2, sceneT.depth); blurP.set("uDepth", 2); blurP.set("uLens", lens); blurP.set("uFocus", vec3{m.focus, m.blur * .01f * h, m.focusWide}); full(); pic = &blurred; } lap("blur");
+    // half size to full size
+    Target &to = past[now ^ 1], &from = past[now]; now ^= 1; glBindFramebuffer(GL_FRAMEBUFFER, to.fbo); glViewport(0, 0, outW, outH); grow.use(); bindTexture(1, pic->color); grow.set("uPicture", 1); bindTexture(2, sceneT.depth); grow.set("uDepth", 2); bindTexture(3, move.color); grow.set("uMove", 3); bindTexture(4, from.color); grow.set("uPast", 4); grow.set("uJitter", jitter); grow.set("uIn", vec2{float(w), float(h)}); grow.set("uOut", vec2{float(outW), float(outH)}); grow.set("uInvNow", invPlain); grow.set("uPastViewProj", pastViewProj); grow.set("uRestart", restart ? 1 : 0); grow.set("uBlur", m.blur); full(); glEnable(GL_DEPTH_TEST); lap("grow");
+}
+void Stage::finish() {
+    const Target& pic = past[now]; glDisable(GL_DEPTH_TEST);
+    down.use(); down.set("uPicture", 1); for (int i = 0; i < 6; i++) { const Target& from = i ? bloom[i - 1] : pic; glBindFramebuffer(GL_FRAMEBUFFER, bloom[i].fbo); glViewport(0, 0, bloom[i].w, bloom[i].h); bindTexture(1, from.color); down.set("uTexel", vec2{1.f / from.w, 1.f / from.h}); down.set("uFirst", i == 0 ? 1 : 0); full(); }
+    glEnable(GL_BLEND); glBlendFunc(GL_ONE, GL_ONE); up.use(); up.set("uPicture", 1); up.set("uShare", .85f); for (int i = 5; i > 0; i--) { glBindFramebuffer(GL_FRAMEBUFFER, bloom[i - 1].fbo); glViewport(0, 0, bloom[i - 1].w, bloom[i - 1].h); bindTexture(1, bloom[i].color); up.set("uTexel", vec2{1.f / bloom[i].w, 1.f / bloom[i].h}); full(); } glDisable(GL_BLEND);
+    glBindFramebuffer(GL_FRAMEBUFFER, last.fbo); glViewport(0, 0, outW, outH); finishP.use(); bindTexture(1, pic.color); finishP.set("uPicture", 1); bindTexture(2, bloom[0].color); finishP.set("uBloom", 2); finishP.set("uTexel", vec2{1.f / outW, 1.f / outH}); finishP.set("uGrade", vec4{m.exposure, m.colour, m.warmth, m.contrast}); finishP.set("uEdge", vec4{m.vignette, m.black, m.white, m.grain}); finishP.set("uFrame", drawn); full();
+    if (!shot->cards.empty()) { const float* d = &shot->data[size_t(frame + 1) * shot->stride - shot->cards.size() * 4]; card.use(); card.set("uPicture", 1); glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); glBindVertexArray(empty); for (size_t i = 0; i < shot->cards.size(); i++) { const float* q = d + i * 4; if (q[3] < .004f) continue; float cw = shot->cards[i].w * q[2] / 1920, ch = shot->cards[i].h * q[2] / 1080; bindTexture(1, cardTex[i]); card.set("uPlace", vec4{q[0] / 1920, q[1] / 1080, cw, ch}); card.set("uAlpha", q[3]); glDrawArrays(GL_TRIANGLES, 0, 6); } glDisable(GL_BLEND); }   // places are given for a 1920 x 1080 frame
+    glEnable(GL_DEPTH_TEST); lap("finish");
+}
+void Stage::draw(int f, bool first) {
+    lap(nullptr); frame = f; restart = first; std::memcpy(static_cast<void*>(&m), &shot->data[size_t(f) * shot->stride], sizeof m); jitter = {halton(drawn % 32 + 1, 2) - .5f, halton(drawn % 32 + 1, 3) - .5f}; drawn++; vec3 look = normalize(m.target - m.eye), upv = rotate({0, 1, 0}, look, m.roll); mat4 view = lookAt(m.eye, m.target, upv), proj = perspective(m.fov * PI / 180, float(outW) / outH, .05f, 900); if (std::fabs(look.y) > .985f) view = lookAt(m.eye, m.target, rotate({0, 0, -1}, look, m.roll));
+    plainViewProj = proj * view; invPlain = inverse(plainViewProj); if (first) pastViewProj = plainViewProj; proj.at(0, 2) += jitter.x * 2 / w; proj.at(1, 2) += jitter.y * 2 / h; viewProj = proj * view; invViewProj = inverse(viewProj); float tall = std::tan(m.fov * PI / 360); lens = {tall * outW / outH, tall, .05f, 900};
+    // ropes and flying leaves
+    const float* d = loose(f); std::vector<ToyVertex> rv; std::vector<uint32_t> ri; for (auto& r : shot->ropes) { const float* q = r.moves ? d : r.still.data(); if (r.moves) d += r.points * 3; auto at = [&](int i) { return vec3{q[i * 3], q[i * 3 + 1], q[i * 3 + 2]}; }; uint32_t base = uint32_t(rv.size()); for (int i = 0; i < r.points; i++) { vec3 dir = normalize(at(std::min(i + 1, r.points - 1)) - at(std::max(i - 1, 0))), s = sideways(dir), u = cross(dir, s); for (int k = 0; k < 5; k++) { float an = k * 2 * PI / 5; ToyVertex v{}; v.normal = s * std::cos(an) + u * std::sin(an); v.pos = at(i) + v.normal * r.radius; v.color = r.color; v.open = 1; v.thick = r.radius; v.weight[0] = 255; rv.push_back(v); } } for (uint32_t i = 0; i + 1 < uint32_t(r.points); i++) for (uint32_t k = 0; k < 5; k++) { uint32_t a = base + i * 5 + k, b = base + i * 5 + (k + 1) % 5; for (uint32_t z : {a, b, b + 5, a, b + 5, a + 5}) ri.push_back(z); } }
+    ropeCount = int(ri.size()); if (ropeCount) { glBindVertexArray(ropeVao); glBindBuffer(GL_ARRAY_BUFFER, ropeVbo[0]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(rv.size() * sizeof(ToyVertex)), rv.data(), GL_DYNAMIC_DRAW); glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(ri.size() * 4), ri.data(), GL_DYNAMIC_DRAW); }
+    bool moving = first; for (auto& l : shot->leaves) moving = moving || l.moves; if (moving && !shot->leaves.empty()) { std::vector<float> all; for (auto& l : shot->leaves) { const float* q = l.moves ? d : l.still.data(); all.insert(all.end(), q, q + l.count * 12); if (l.moves) d += l.count * 12; } glBindBuffer(GL_ARRAY_BUFFER, looseVbo); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(all.size() * 4), all.data(), GL_DYNAMIC_DRAW); }
+    shadows(); lap("shadows"); if (first || eyesAge++ >= 40) { eyesPass(); eyesAge = 0; } lap("eyes"); scene(); finish(); pastViewProj = plainViewProj; if (timing) std::puts("");
+}
+void Stage::warm(int f, int n) { for (int i = 0; i < n; i++) { frame = f; restart = false; jitter = {halton(drawn % 32 + 1, 2) - .5f, halton(drawn % 32 + 1, 3) - .5f}; drawn++; viewProj = plainViewProj; mat4 shift{}; for (int q = 0; q < 4; q++) shift.at(q, q) = 1; shift.at(0, 3) = -jitter.x * 2 / w; shift.at(1, 3) = -jitter.y * 2 / h; viewProj = shift * plainViewProj; invViewProj = inverse(viewProj); scene(); } if (n) finish(); }
+void Stage::read(uint8_t* px) { glBindFramebuffer(GL_FRAMEBUFFER, last.fbo); glPixelStorei(GL_PACK_ALIGNMENT, 1); glReadPixels(0, 0, outW, outH, GL_RGBA, GL_UNSIGNED_BYTE, px); }

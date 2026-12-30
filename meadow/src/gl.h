@@ -6,7 +6,7 @@
 
 #define GL_FUNCTIONS(X) \
     X(ACTIVETEXTURE, ActiveTexture) X(ATTACHSHADER, AttachShader) X(BINDBUFFER, BindBuffer) X(BINDFRAMEBUFFER, BindFramebuffer) X(BINDSAMPLER, BindSampler) X(BINDRENDERBUFFER, BindRenderbuffer) X(BLENDEQUATION, BlendEquation) \
-    X(BINDTEXTURE, BindTexture) X(BINDVERTEXARRAY, BindVertexArray) X(BLENDFUNC, BlendFunc) X(BLITFRAMEBUFFER, BlitFramebuffer) X(BUFFERDATA, BufferData) \
+    X(BINDTEXTURE, BindTexture) X(BINDVERTEXARRAY, BindVertexArray) X(BLENDFUNC, BlendFunc) X(BLENDFUNCSEPARATE, BlendFuncSeparate) X(BLITFRAMEBUFFER, BlitFramebuffer) X(BUFFERDATA, BufferData) \
     X(CHECKFRAMEBUFFERSTATUS, CheckFramebufferStatus) X(CLEAR, Clear) X(CLEARCOLOR, ClearColor) X(COLORMASK, ColorMask) X(COMPILESHADER, CompileShader) \
     X(CREATEPROGRAM, CreateProgram) X(CREATESHADER, CreateShader) X(DELETEPROGRAM, DeleteProgram) X(DELETESHADER, DeleteShader) X(DELETETEXTURES, DeleteTextures) \
     X(DELETEFRAMEBUFFERS, DeleteFramebuffers) X(DELETERENDERBUFFERS, DeleteRenderbuffers) X(DEPTHFUNC, DepthFunc) X(DEPTHMASK, DepthMask) X(DISABLE, Disable) \
@@ -26,6 +26,7 @@ GL_FUNCTIONS(X)
 #undef X
 
 void loadGL(void* (*getProc)(const char*));
+void* extraGL(const char* name);   // a function that not every driver has, or null
 
 // A shader program. set() looks a name up by its text, which is quick enough for the few hundred calls of a frame.
 struct Program {

@@ -11,7 +11,10 @@
 GL_FUNCTIONS(X)
 #undef X
 
+static void* (*lookUp)(const char*) = nullptr;
+void* extraGL(const char* name) { return lookUp ? lookUp(name) : nullptr; }
 void loadGL(void* (*getProc)(const char*)) {
+    lookUp = getProc;
 #define X(T, N) gl##N = reinterpret_cast<PFNGL##T##PROC>(getProc("gl" #N)); if (!gl##N) { std::fprintf(stderr, "This computer's graphics driver has no gl" #N " (OpenGL 3.3 is needed)\n"); std::exit(1); }
     GL_FUNCTIONS(X)
 #undef X

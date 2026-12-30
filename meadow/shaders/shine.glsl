@@ -1,6 +1,6 @@
 // The light that falls on things and bounces off them. Shared by the meadow and the hero.
 uniform vec3 uLamps[32]; uniform int uLampCount;
-vec3 skylight(vec3 n) { float side = dot(n, normalize(vec3(uSun.x, 0, uSun.z))) * 0.5 + 0.5; vec3 up = mix(vec3(0.30, 0.38, 0.56), vec3(0.50, 0.44, 0.44), side), down = vec3(0.150, 0.125, 0.075); return mix(down, up, n.y * 0.5 + 0.5) * 0.72; }
+vec3 skylight(vec3 n) { float side = dot(n, normalize(vec3(uSun.x, 0, uSun.z))) * 0.5 + 0.5; vec3 up = mix(vec3(0.30, 0.38, 0.56), vec3(0.50, 0.44, 0.44), side), down = vec3(0.150, 0.125, 0.075); return mix(down, up, n.y * 0.5 + 0.5) * 0.72 * uSkyTint; }
 // Step 5. Shine: a smooth surface throws the sun and the sky back in one direction, a rough one spreads it until nothing is left.
 vec3 sunShine(vec3 n, vec3 v, vec3 l, float rough, float f0) {
     vec3 h = normalize(v + l); float a = max(rough * rough, 0.012), a2 = a * a, nh = saturate(dot(n, h)), nl = saturate(dot(n, l)), nv = max(dot(n, v), 0.04), d = nh * nh * (a2 - 1.0) + 1.0;

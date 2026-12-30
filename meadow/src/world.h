@@ -17,11 +17,11 @@ struct World {
     std::vector<Leaf> leaves; std::vector<FarTree> roundTrees, pineTrees; std::vector<vec3> lamps;
     vec3 heroPos; float heroTurn = 0;
 };
-World makeWorld();
+World makeWorld(bool film = false);
 // The people. Posed: the host as he stands in the pictures. You...: the same host, ready to move, young, after three years, after ten
 enum class Figure { Posed, You, YouLater, YouOld, Mila, Abel, Mum, Count };
 enum Bone { Hips, Chest, Head, ArmL, ForeL, HandL, FingersL, IndexL, ThumbL, ArmR, ForeR, HandR, FingersR, IndexR, ThumbR, LegL, ShinL, FootL, LegR, ShinR, FootR, BoneCount };
-HeroMesh makeFigure(Figure who);
+HeroMesh makeFigure(Figure who); const char* figureStamp();   // the stamp changes when the shapes may have changed
 struct RiverSpot { vec2 mid, dir; float half; };   // the river near a place: a point in its middle, its direction, half its width
 RiverSpot riverNear(float x, float z);
 float groundHeight(float x, float z);

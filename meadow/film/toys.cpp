@@ -114,3 +114,5 @@ std::vector<ToyMesh> makeToys() {
     { Recipe& s = add("stick", .0030f); s.rough = .002f; s.paint({.15f, .095f, .055f}, Wood).stick({0, 0, -.14f}, {.012f, .006f, .02f}, .0062f, .0055f).stick({.012f, .006f, .02f}, {0, 0, .15f}, .0055f, .0034f).stick({.010f, .005f, .0f}, {.036f, .016f, .05f}, .0036f, .0022f); }
     std::vector<ToyMesh> out; for (auto& k : r) out.push_back(cook(k)); for (auto& k : thin()) out.push_back(std::move(k)); return out;
 }
+
+const char* toyStamp() { return __DATE__ __TIME__; }
