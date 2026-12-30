@@ -27,7 +27,7 @@ Renderer::Renderer(const World& w, int width_, int height_, int antialias) : sam
 
     const char* vert[] = {"mesh.vert", "grass.vert", "leaf.vert", "far.vert"};
     for (int k = 0; k < 4; k++) { programs[Main * 4 + k].load(vert[k], "scene.frag"); programs[ShadowPass * 4 + k].load(vert[k], "depth.frag"); }
-    bloomDown.load("full.vert", "bloom_down.frag"); bloomUp.load("full.vert", "bloom_up.frag"); ao.load("full.vert", "ao.frag"); aoBlur.load("full.vert", "ao_blur.frag"); sky.load("full.vert", "sky.frag"); water.load("water.vert", "water.frag"); finish.load("full.vert", "finish.frag"); copy.load("full.vert", "copy.frag");
+    fog.load("full.vert", "fog.frag"); bloomDown.load("full.vert", "bloom_down.frag"); bloomUp.load("full.vert", "bloom_up.frag"); ao.load("full.vert", "ao.frag"); aoBlur.load("full.vert", "ao_blur.frag"); sky.load("full.vert", "sky.frag"); water.load("water.vert", "water.frag"); finish.load("full.vert", "finish.frag"); copy.load("full.vert", "copy.frag");
     glGenTextures(1, &shadowTex); glBindTexture(GL_TEXTURE_2D_ARRAY, shadowTex); glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT32F, shadowSize, shadowSize, cascades, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
     for (GLenum q : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_LINEAR);
     for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_CLAMP_TO_EDGE);
@@ -68,10 +68,11 @@ Renderer::Target Renderer::makeTarget(int w, int h, GLenum format, bool depth, b
 
 void Renderer::resize(int w, int h) {
     if (w == width && h == height) return;
-    auto drop = [](Target& t) { if (!t.fbo) return; glDeleteFramebuffers(1, &t.fbo); glDeleteTextures(1, &t.color); if (t.depth) glDeleteTextures(1, &t.depth); t = {}; }; drop(mirror); for (auto& b : bloom) drop(b); drop(before); drop(aoA); drop(aoB); drop(opaque); drop(combined); drop(last); if (msFbo) { glDeleteFramebuffers(1, &msFbo); glDeleteRenderbuffers(1, &msColor); glDeleteRenderbuffers(1, &msDepth); }
+    auto drop = [](Target& t) { if (!t.fbo) return; glDeleteFramebuffers(1, &t.fbo); glDeleteTextures(1, &t.color); if (t.depth) glDeleteTextures(1, &t.depth); t = {}; }; drop(mirror); drop(mirrorFog); drop(fogged); for (auto& b : bloom) drop(b); drop(before); drop(aoA); drop(aoB); drop(opaque); drop(combined); drop(last); if (msFbo) { glDeleteFramebuffers(1, &msFbo); glDeleteRenderbuffers(1, &msColor); glDeleteRenderbuffers(1, &msDepth); }
     width = w; height = h; glGenFramebuffers(1, &msFbo); glBindFramebuffer(GL_FRAMEBUFFER, msFbo); int s = samples > 1 ? samples : 0;
     glGenRenderbuffers(1, &msColor); glBindRenderbuffer(GL_RENDERBUFFER, msColor); glRenderbufferStorageMultisample(GL_RENDERBUFFER, s, GL_RGBA16F, w, h); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, msColor); glGenRenderbuffers(1, &msDepth); glBindRenderbuffer(GL_RENDERBUFFER, msDepth); glRenderbufferStorageMultisample(GL_RENDERBUFFER, s, GL_DEPTH_COMPONENT32F, w, h); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, msDepth);
     for (int i = 0; i < 6; i++) { bloom[i] = makeTarget(std::max(2, w >> (i + 1)), std::max(2, h >> (i + 1)), GL_RGBA16F, false); }
+    mirrorFog = makeTarget(std::max(1, w / 2), std::max(1, h / 2), GL_RGBA16F, false); fogged = makeTarget(w, h, GL_RGBA16F, false);
     mirror = makeTarget(std::max(1, w / 2), std::max(1, h / 2), GL_RGBA16F, true); before = makeTarget(w, h, GL_R8, true); aoA = makeTarget(w, h, GL_R8, false); aoB = makeTarget(w, h, GL_R8, false); opaque = makeTarget(w, h, GL_RGBA16F, true); combined = makeTarget(w, h, GL_RGBA16F, true); last = makeTarget(w, h, GL_RGBA16F, false); finalTexture = last.color;
 }
 
@@ -102,12 +103,18 @@ void Renderer::drawMirror() {
     mat4 keepVP = viewProj, keepInv = invViewProj, flip{}; vec3 keepEye = cam.eye; for (int i = 0; i < 4; i++) flip.at(i, i) = i == 1 ? -1.f : 1.f; viewProj = viewProj * flip; invViewProj = inverse(viewProj); cam.eye.y = -cam.eye.y; inMirror = true;
     glBindFramebuffer(GL_FRAMEBUFFER, mirror.fbo); glViewport(0, 0, mirror.w, mirror.h); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); glEnable(GL_CLIP_DISTANCE0);
     glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE); drawBatches(ShadowPass, viewProj); glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE); drawBatches(Main, viewProj); glDisable(GL_CLIP_DISTANCE0); setCommon(sky); glDepthMask(GL_FALSE); fullscreen(); glDepthMask(GL_TRUE);
+    if (step >= 11) drawFog(mirror, mirrorFog);
     inMirror = false; cam.eye = keepEye; viewProj = keepVP; invViewProj = keepInv; glViewport(0, 0, width, height);
 }
 
+// Step 11. Lays the fog over a finished picture (the river's mirror image gets the same fog).
+void Renderer::drawFog(const Target& from, const Target& to) {
+    glDisable(GL_DEPTH_TEST); glBindFramebuffer(GL_FRAMEBUFFER, to.fbo); setCommon(fog); bindTexture(1, from.color); fog.set("uPicture", 1); bindTexture(2, from.depth); fog.set("uDepth", 2); fog.set("uPart", part); fullscreen(); glEnable(GL_DEPTH_TEST);
+}
+
 // Step 7. Bright spots are shrunk six times, then grown back and added together.
-void Renderer::drawBloom() {
-    bloomDown.use(); bloomDown.set("uPicture", 1); for (int i = 0; i < 6; i++) { const Target& from = i ? bloom[i - 1] : combined; glBindFramebuffer(GL_FRAMEBUFFER, bloom[i].fbo); glViewport(0, 0, bloom[i].w, bloom[i].h); bindTexture(1, from.color); bloomDown.set("uTexel", vec2{1.f / from.w, 1.f / from.h}); bloomDown.set("uFirst", i == 0 ? 1 : 0); fullscreen(); }
+void Renderer::drawBloom(const Target& picture) {
+    bloomDown.use(); bloomDown.set("uPicture", 1); for (int i = 0; i < 6; i++) { const Target& from = i ? bloom[i - 1] : picture; glBindFramebuffer(GL_FRAMEBUFFER, bloom[i].fbo); glViewport(0, 0, bloom[i].w, bloom[i].h); bindTexture(1, from.color); bloomDown.set("uTexel", vec2{1.f / from.w, 1.f / from.h}); bloomDown.set("uFirst", i == 0 ? 1 : 0); fullscreen(); }
     glEnable(GL_BLEND); glBlendFunc(GL_ONE, GL_ONE); bloomUp.use(); bloomUp.set("uPicture", 1); bloomUp.set("uShare", .85f); for (int i = 5; i > 0; i--) { glBindFramebuffer(GL_FRAMEBUFFER, bloom[i - 1].fbo); glViewport(0, 0, bloom[i - 1].w, bloom[i - 1].h); bindTexture(1, bloom[i].color); bloomUp.set("uTexel", vec2{1.f / bloom[i].w, 1.f / bloom[i].h}); fullscreen(); }
     glDisable(GL_BLEND); glViewport(0, 0, width, height);
 }
@@ -126,10 +133,11 @@ void Renderer::draw(const Camera& c, int step_, float time_, vec2 jitter, int pa
     glBindFramebuffer(GL_FRAMEBUFFER, msFbo); drawBatches(Main, viewProj); setCommon(sky); glDepthMask(GL_FALSE); fullscreen(); glDepthMask(GL_TRUE);
     auto resolve = [&](Target& t) { glBindFramebuffer(GL_READ_FRAMEBUFFER, msFbo); glBindFramebuffer(GL_DRAW_FRAMEBUFFER, t.fbo); glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_COLOR_BUFFER_BIT, GL_NEAREST); glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL_DEPTH_BUFFER_BIT, GL_NEAREST); };
     // the river sees the solid picture behind it
-    resolve(opaque); glBindFramebuffer(GL_FRAMEBUFFER, msFbo); setCommon(water); bindTexture(1, opaque.color); water.set("uBehind", 1); bindTexture(2, opaque.depth); water.set("uBehindDepth", 2); bindTexture(3, mirror.color); water.set("uMirror", 3); glBindVertexArray(empty); glDrawArrays(GL_TRIANGLES, 0, 6); resolve(combined);
+    resolve(opaque); glBindFramebuffer(GL_FRAMEBUFFER, msFbo); setCommon(water); bindTexture(1, opaque.color); water.set("uBehind", 1); bindTexture(2, opaque.depth); water.set("uBehindDepth", 2); bindTexture(3, step >= 11 ? mirrorFog.color : mirror.color); water.set("uMirror", 3); glBindVertexArray(empty); glDrawArrays(GL_TRIANGLES, 0, 6); resolve(combined);
     // finishing
-    glDisable(GL_DEPTH_TEST); if (step >= 7) drawBloom();
-    glBindFramebuffer(GL_FRAMEBUFFER, last.fbo); setCommon(finish); bindTexture(2, bloom[0].color); finish.set("uBloom", 2); bindTexture(1, combined.color); finish.set("uPicture", 1); fullscreen(); glEnable(GL_DEPTH_TEST);
+    if (step >= 11) drawFog(combined, fogged);
+    const Target& picture = step >= 11 ? fogged : combined; glDisable(GL_DEPTH_TEST); if (step >= 7) drawBloom(picture);
+    glBindFramebuffer(GL_FRAMEBUFFER, last.fbo); setCommon(finish); bindTexture(2, bloom[0].color); finish.set("uBloom", 2); bindTexture(1, picture.color); finish.set("uPicture", 1); fullscreen(); glEnable(GL_DEPTH_TEST);
 }
 
 void Renderer::show(GLuint fbo, int w, int h) { glBindFramebuffer(GL_FRAMEBUFFER, fbo); glViewport(0, 0, w, h); glDisable(GL_DEPTH_TEST); copy.use(); bindTexture(0, finalTexture); copy.set("uPicture", 0); copy.set("uScale", 1.f); fullscreen(); glEnable(GL_DEPTH_TEST); }
