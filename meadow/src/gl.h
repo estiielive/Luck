@@ -16,7 +16,7 @@
     X(GENFRAMEBUFFERS, GenFramebuffers) X(GENRENDERBUFFERS, GenRenderbuffers) X(GENSAMPLERS, GenSamplers) X(GENTEXTURES, GenTextures) X(GENVERTEXARRAYS, GenVertexArrays) \
     X(GETERROR, GetError) X(GETFLOATV, GetFloatv) X(GETPROGRAMINFOLOG, GetProgramInfoLog) X(GETPROGRAMIV, GetProgramiv) X(GETSHADERINFOLOG, GetShaderInfoLog) X(GETSHADERIV, GetShaderiv) \
     X(GETSTRING, GetString) X(GETTEXIMAGE, GetTexImage) X(GETUNIFORMLOCATION, GetUniformLocation) X(LINKPROGRAM, LinkProgram) X(PIXELSTOREI, PixelStorei) X(POLYGONOFFSET, PolygonOffset) \
-    X(READBUFFER, ReadBuffer) X(READPIXELS, ReadPixels) X(RENDERBUFFERSTORAGEMULTISAMPLE, RenderbufferStorageMultisample) X(SAMPLERPARAMETERI, SamplerParameteri) X(SAMPLERPARAMETERFV, SamplerParameterfv) \
+    X(READBUFFER, ReadBuffer) X(SCISSOR, Scissor) X(READPIXELS, ReadPixels) X(RENDERBUFFERSTORAGEMULTISAMPLE, RenderbufferStorageMultisample) X(SAMPLERPARAMETERI, SamplerParameteri) X(SAMPLERPARAMETERFV, SamplerParameterfv) \
     X(SHADERSOURCE, ShaderSource) X(TEXIMAGE2D, TexImage2D) X(TEXIMAGE3D, TexImage3D) X(TEXPARAMETERF, TexParameterf) X(TEXPARAMETERI, TexParameteri) X(TEXPARAMETERFV, TexParameterfv) \
     X(UNIFORM1F, Uniform1f) X(UNIFORM1FV, Uniform1fv) X(UNIFORM1I, Uniform1i) X(UNIFORM2F, Uniform2f) X(UNIFORM3F, Uniform3f) X(UNIFORM3FV, Uniform3fv) X(UNIFORM4F, Uniform4f) X(UNIFORM4FV, Uniform4fv) \
     X(UNIFORMMATRIX4FV, UniformMatrix4fv) X(USEPROGRAM, UseProgram) X(VERTEXATTRIBDIVISOR, VertexAttribDivisor) X(VERTEXATTRIBPOINTER, VertexAttribPointer) X(VIEWPORT, Viewport)

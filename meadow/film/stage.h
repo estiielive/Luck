@@ -23,6 +23,8 @@ struct Shot {
     static Shot load(const std::string& file, const std::vector<ToyMesh>& toys);
 };
 
+struct Planes { vec4 p[6]; };
+
 class Stage {
 public:
     Stage(const World& w, int outWidth, int outHeight, int width, int height);
@@ -33,14 +35,16 @@ public:
 
 private:
     enum Kind { Solid, GrassKind, LeafKind, FarKind, PersonKind, ToyKind, Kinds }; enum Pass { Main, DepthOnly };
+    vec4 waterBox; std::vector<float> depths;   // the part of the picture where the river can be seen: left, bottom, right, top, 0 to 1
+    static constexpr int Levels = 4, SolidLevels = 6;
     struct Chunk { vec3 mid; float r; int first, count; };
     struct Flock { Kind kind; int material; GLuint vao, vbo; int stride; std::vector<int> sizes; int slot; int vertices, rows; std::vector<Chunk> chunks; };
-    struct Body { GLuint vao = 0; int count = 0; };
+    struct Body { GLuint vao = 0; int count = 0; std::vector<Chunk> chunks; int first[Levels] = {}, size[Levels] = {}; vec3 mid; float r = 0; std::vector<Chunk> simple[SolidLevels]; };   // chunks: patches of a big mesh. first, size: the same figure with fewer and fewer triangles
     struct Target { GLuint fbo = 0, color = 0, depth = 0; int w = 0, h = 0; };
-    struct View { mat4 vp; vec3 eye; float reach = 1e9f, grass = 1; int cascade = -1; bool leaves = true; };   // grass: share of the blades that is drawn
+    struct View { mat4 vp; vec3 eye; float reach = 1e9f, grass = 1; int cascade = -1, texel = 0; bool leaves = true, part = false; };   // grass: share of the blades that is drawn
     Target makeTarget(int w, int h, GLenum format, bool depth, bool smooth = true); void full(); void common(const Program& p); void surfaces(const Program& p, bool person);
     void addSolid(const Mesh& m, int material); void addFlock(Kind k, int material, const float* data, size_t n, std::vector<int> sizes, int vertices, int rows, float cell, const Mesh* shape = nullptr);
-    void world(Pass pass, const View& v); void actors(Pass pass, const View& v); void instance(const Flock& f, int first); void shadows(); void mirrorPass(); void eyesPass(); void fogPass(const Target& from, const Target& to); void signsPass(); void motionPass(); void scene(); void finish();
+    void world(Pass pass, const View& v); void actors(Pass pass, const View& v); void drawFigure(int figure, const float* bones, const View& v); void drawToy(int mesh, const float* bones, const View& v, const Planes& seen); float finest(vec3 mid, float r, const View& v) const; bool findWater(); void instance(const Flock& f, int first); void shadows(); void mirrorPass(); void eyesPass(); void fogPass(const Target& from, const Target& to); void signsPass(); void motionPass(); void scene(); void finish();
     const float* person(int frame, int i) const; const float* thing(int frame, int i) const; const float* loose(int frame) const;
 
     std::vector<Body> solids; std::vector<int> solidMaterial; std::vector<vec4> solidBall; std::vector<Flock> flocks; Body figures[int(Figure::Count)]; std::vector<Body> toyBody; std::vector<ToyMesh> toyMeshes; std::map<int, Program> programs; Program motion[2], fog, down, up, ao, aoBlur, sky, water, blurP, grow, finishP, sign, card;

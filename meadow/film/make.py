@@ -5,6 +5,9 @@ import argparse, glob, hashlib, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); KIT = os.path.join(os.path.dirname(ROOT), '.claude/skills/what-if-3d')
 ap = argparse.ArgumentParser(); ap.add_argument('film'); ap.add_argument('steps', nargs='*'); ap.add_argument('--only', nargs='*', default=[]); ap.add_argument('--procs', type=int, default=4); ap.add_argument('--minutes', type=float, default=1e9); ap.add_argument('--crf', default='16'); a = ap.parse_args()
 steps = a.steps or ['shots', 'render', 'sound', 'join']; film = os.path.abspath(a.film); B = film + '/build'; os.makedirs(B + '/clips', exist_ok=True); PY = KIT + '/.venv/bin/python'
+if os.path.isdir(film + '/voices') and not os.path.exists(B + '/timing.json'):   # a fresh copy of the project: unpack the recorded voices
+    import shutil; os.makedirs(B + '/vo', exist_ok=True); [shutil.copy(film + f'/voices/{n}.json', B) for n in ('timing', 'lines')]
+    for f in glob.glob(film + '/voices/*.flac'): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, f"{B}/vo/{os.path.basename(f)[:-5]}.wav"], check=True)
 wanted = lambda n: not a.only or any(n == w or (w.endswith('*') and n.startswith(w[:-1])) for w in a.only)
 if 'shots' in steps: subprocess.run([sys.executable, film + '/shots.py', KIT, *a.only], check=True)
 cut = json.load(open(B + '/cut.json')); sha = lambda f: hashlib.sha1(open(f, 'rb').read()).hexdigest(); key = lambda n: B + f'/clips/{n}.key'

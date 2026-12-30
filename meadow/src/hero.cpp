@@ -183,4 +183,4 @@ HeroMesh makeFigure(Figure who) {
     return m;
 }
 
-const char* figureStamp() { return __DATE__ __TIME__; }
+const char* figureStamp() { return SHAPES_HASH; }

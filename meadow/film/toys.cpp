@@ -118,4 +118,4 @@ std::vector<ToyMesh> makeToys() {
     std::vector<ToyMesh> out; for (auto& k : r) out.push_back(cook(k)); for (auto& k : thin()) out.push_back(std::move(k)); return out;
 }
 
-const char* toyStamp() { return __DATE__ __TIME__; }
+const char* toyStamp() { return SHAPES_HASH; }
