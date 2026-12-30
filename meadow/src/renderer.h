@@ -29,13 +29,14 @@ private:
     void drawBatches(Pass pass, const mat4& viewProj, bool shadowMap = false);
     void drawShadows();
     void drawMirror();
+    void drawBloom();
     void fullscreen();
     void setCommon(const Program& p);
     Target makeTarget(int w, int h, GLenum format, bool depth, bool smooth = true);
 
-    std::vector<Batch> batches; std::map<int, Program> programs; Program ao, aoBlur, sky, water, finish, copy;
+    std::vector<Batch> batches; std::map<int, Program> programs; Program bloomDown, bloomUp, ao, aoBlur, sky, water, finish, copy;
     Textures tex; GLuint white = 0, empty = 0, waterVao = 0;
-    Target before, aoA, aoB, mirror, opaque, combined, last; GLuint msFbo = 0, msColor = 0, msDepth = 0; int samples = 1;
+    Target before, aoA, aoB, mirror, bloom[6], opaque, combined, last; GLuint msFbo = 0, msColor = 0, msDepth = 0; int samples = 1;
     static constexpr int shadowSize = 2048, cascades = 4; GLuint shadowTex = 0, shadowFbo[cascades] = {}, rawSampler = 0; mat4 cascade[cascades]; vec3 cascadeInfo[cascades]; int shadowLayer = 0; bool inMirror = false;
     // of the frame being drawn
     Camera cam; vec4 lens; int step = 0, part = 0; float time = 0; mat4 viewProj, invViewProj; std::vector<vec3> lamps; vec3 heroPos; float heroTurn;
