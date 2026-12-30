@@ -1,0 +1,75 @@
+// The meadow: a window you can walk through, or pictures written to disk.
+//   meadow                                  opens the window. Left/right arrows: previous/next step. W A S D and the mouse: move and look
+//   meadow --shot file.png [--step 12] [--cam main] [--size 1920x1080] [--samples 16] [--time 2]
+//   meadow --list jobs.txt [...]            one picture per line:  file.png step camera [time]
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <map>
+#include <sstream>
+#include "renderer.h"
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
+
+static std::map<std::string, Camera> cameras = {
+    {"main", {{-.35f, 2.35f, 9.3f}, {.55f, .95f, -6.f}, 40}},
+    {"close0", {{-2.6f, 1.45f, 5.6f}, {.3f, 1.05f, -3.f}, 44}},
+    {"close1", {{-1.0f, 2.1f, 5.6f}, {-1.05f, .75f, 2.2f}, 42}},
+};
+
+// a name from the list above, or your own: x,y,z,lookX,lookY,lookZ,angle
+static Camera findCamera(const std::string& n) {
+    auto c = cameras.find(n); if (c != cameras.end()) return c->second; Camera k; if (std::sscanf(n.c_str(), "%f,%f,%f,%f,%f,%f,%f", &k.eye.x, &k.eye.y, &k.eye.z, &k.target.x, &k.target.y, &k.target.z, &k.fovY) == 7) return k; std::fprintf(stderr, "No camera called %s\n", n.c_str()); std::exit(1);
+}
+static float halton(int i, int base) { float f = 1, r = 0; while (i) { f /= base; r += f * (i % base); i /= base; } return r; }
+
+struct Shot { std::string file, cam = "main"; int step = 12; float time = 2; };
+
+// Draws the frame `samples` times, each shifted by a fraction of a pixel, and keeps the average: very smooth edges.
+static void takeShot(Renderer& r, const Shot& s, int samples) {
+    static GLuint fbo = 0, tex = 0; static Program add; static int fw = 0, fh = 0;
+    if (!add.id) add.load("full.vert", "copy.frag");
+    if (fw != r.width || fh != r.height) { fw = r.width; fh = r.height; if (!fbo) { glGenFramebuffers(1, &fbo); glGenTextures(1, &tex); } glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32F, fw, fh, 0, GL_RGBA, GL_FLOAT, nullptr); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glBindFramebuffer(GL_FRAMEBUFFER, fbo); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0); }
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT); Camera cam = findCamera(s.cam);
+    for (int i = 0; i < samples; i++) {
+        r.draw(cam, s.step, s.time, {halton(i + 1, 2) - .5f, halton(i + 1, 3) - .5f});
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo); glViewport(0, 0, fw, fh); glDisable(GL_DEPTH_TEST); glEnable(GL_BLEND); glBlendFunc(GL_ONE, GL_ONE); add.use(); bindTexture(0, r.finalTexture); add.set("uPicture", 0); add.set("uScale", 1.f / samples); glDrawArrays(GL_TRIANGLES, 0, 3); glDisable(GL_BLEND); glEnable(GL_DEPTH_TEST);
+    }
+    std::vector<float> f(size_t(fw) * fh * 4); std::vector<uint8_t> px(size_t(fw) * fh * 3); glReadPixels(0, 0, fw, fh, GL_RGBA, GL_FLOAT, f.data());
+    for (int y = 0; y < fh; y++) for (int x = 0; x < fw; x++) for (int c = 0; c < 3; c++) px[(size_t(fh - 1 - y) * fw + x) * 3 + c] = uint8_t(clamp(f[(size_t(y) * fw + x) * 4 + c] * 255 + .5f + (hash(x, y, c) - .5f) * .8f, 0, 255));
+    if (!stbi_write_png(s.file.c_str(), fw, fh, 3, px.data(), fw * 3)) { std::fprintf(stderr, "Could not write %s\n", s.file.c_str()); std::exit(1); }
+}
+
+int main(int argc, char** argv) {
+    int w = 1920, h = 1080, samples = 16; Shot one; std::string list; bool window = true, sized = false;
+    for (int i = 1; i < argc; i++) {
+        auto is = [&](const char* n) { return !std::strcmp(argv[i], n) && i + 1 < argc; };
+        if (is("--shot")) { one.file = argv[++i]; window = false; } else if (is("--list")) { list = argv[++i]; window = false; } else if (is("--step")) one.step = std::atoi(argv[++i]); else if (is("--cam")) one.cam = argv[++i]; else if (is("--time")) one.time = float(std::atof(argv[++i]));
+        else if (is("--samples")) samples = std::max(1, std::atoi(argv[++i])); else if (is("--size")) { if (std::sscanf(argv[++i], "%dx%d", &w, &h) != 2) { std::fprintf(stderr, "Use --size 1920x1080\n"); return 1; } sized = true; } else { std::fprintf(stderr, "Unknown option %s\n", argv[i]); return 1; }
+    }
+    if (window && !sized) { w = 1280; h = 720; }
+    glfwSetErrorCallback([](int, const char* m) { std::fprintf(stderr, "Window: %s\n", m); }); if (!glfwInit()) return 1;
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3); glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3); glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE); glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE); glfwWindowHint(GLFW_VISIBLE, window); GLFWwindow* win = glfwCreateWindow(window ? w : 64, window ? h : 64, "Meadow", nullptr, nullptr); if (!win) return 1;
+    glfwMakeContextCurrent(win); loadGL([](const char* n) { return reinterpret_cast<void*>(glfwGetProcAddress(n)); }); auto now = [] { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }; double t0 = now();
+    World world = makeWorld(); double t1 = now(); Renderer r(world, w, h, window ? 4 : 1); std::printf("World %.1f s, pictures and shaders %.1f s\n", t1 - t0, now() - t1); std::fflush(stdout);
+
+    if (!window) {
+        std::vector<Shot> shots; if (!one.file.empty()) shots.push_back(one); if (!list.empty()) { std::ifstream f(list); std::string l; while (std::getline(f, l)) { std::istringstream in(l); Shot s; s.time = one.time; if (in >> s.file >> s.step >> s.cam) { in >> s.time; if (!in) s.time = one.time; shots.push_back(s); } } }
+        for (auto& s : shots) { double t = now(); takeShot(r, s, samples); GLenum e = glGetError(); std::printf("%s  step %d  %s  %.1f s%s\n", s.file.c_str(), s.step, s.cam.c_str(), now() - t, e ? "  OpenGL error" : ""); std::fflush(stdout); if (e) return 1; }
+        glfwTerminate(); return 0;
+    }
+
+    Camera cam = findCamera(one.cam); vec3 look = normalize(cam.target - cam.eye); float yaw = std::atan2(look.x, -look.z), pitch = std::asin(look.y); double mx = 0, my = 0, last = now(), start = last; int step = one.step; bool held[2] = {}, dragging = false;
+    while (!glfwWindowShouldClose(win)) {
+        glfwPollEvents(); double t = now(); float dt = float(std::min(.1, t - last)); last = t; auto down = [&](int k) { return glfwGetKey(win, k) == GLFW_PRESS; }; if (down(GLFW_KEY_ESCAPE)) break;
+        bool keys[2] = {down(GLFW_KEY_LEFT), down(GLFW_KEY_RIGHT)}; for (int i = 0; i < 2; i++) { if (keys[i] && !held[i]) step = std::min(12, std::max(0, step + (i ? 1 : -1))); held[i] = keys[i]; }
+        double x, y; glfwGetCursorPos(win, &x, &y); if (glfwGetMouseButton(win, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) { if (dragging) { yaw += float(x - mx) * .003f; pitch = clamp(pitch - float(y - my) * .003f, -1.4f, 1.4f); } dragging = true; } else dragging = false; mx = x; my = y;
+        look = {std::sin(yaw) * std::cos(pitch), std::sin(pitch), -std::cos(yaw) * std::cos(pitch)}; vec3 right{std::cos(yaw), 0, std::sin(yaw)}; float v = dt * (down(GLFW_KEY_LEFT_SHIFT) ? 8.f : 2.5f); cam.eye += look * (v * (down(GLFW_KEY_W) - down(GLFW_KEY_S))) + right * (v * (down(GLFW_KEY_D) - down(GLFW_KEY_A))); cam.eye.y = std::max(cam.eye.y, std::max(.12f, groundHeight(cam.eye.x, cam.eye.z)) + .35f); cam.target = cam.eye + look;
+        int fw, fh; glfwGetFramebufferSize(win, &fw, &fh); if (fw < 1 || fh < 1) continue; r.resize(fw, fh); r.draw(cam, step, float(t - start)); r.show(0, fw, fh); glfwSwapBuffers(win); char title[96]; std::snprintf(title, sizeof title, "Meadow - step %d of 12 - %.0f pictures a second", step, dt > 0 ? 1 / dt : 0.f); glfwSetWindowTitle(win, title);
+    }
+    glfwTerminate(); return 0;
+}

@@ -1,0 +1,72 @@
+#include "textures.h"
+#include "parallel.h"
+
+namespace {
+struct Texel { float tint = .5f, height = 0, stone = 1, rough = .8f; };  // height in metres
+
+GLuint upload(int n, const std::vector<uint8_t>& px) {
+    GLuint t; glGenTextures(1, &t); glBindTexture(GL_TEXTURE_2D, t); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, n, n, 0, GL_RGBA, GL_UNSIGNED_BYTE, px.data()); glGenerateMipmap(GL_TEXTURE_2D);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    float most = 1; glGetFloatv(0x84FF, &most); if (!glGetError()) glTexParameterf(GL_TEXTURE_2D, 0x84FE, std::min(most, 8.f));  // sharper at shallow angles, where the driver can
+    return t;
+}
+uint8_t byte(float x) { return uint8_t(clamp(x, 0, 1) * 255.f + .5f); }
+
+// Evaluates `at(u, v)` for every texel, then derives the normal map from the heights.
+template <class F> Surface bake(int n, float size, float heightRange, F at) {
+    std::vector<Texel> t(size_t(n) * n); parallelFor(n, [&](int y) { for (int x = 0; x < n; x++) t[size_t(y) * n + x] = at((x + .5f) / n, (y + .5f) / n); });
+    std::vector<uint8_t> a(size_t(n) * n * 4), b(size_t(n) * n * 4); float d = size / n; auto h = [&](int x, int y) { return t[size_t((y + n) % n) * n + (x + n) % n].height; };
+    parallelFor(n, [&](int y) {
+        for (int x = 0; x < n; x++) {
+            const Texel& q = t[size_t(y) * n + x]; size_t i = (size_t(y) * n + x) * 4; vec3 nn = normalize({(h(x - 1, y) - h(x + 1, y)) / (2 * d), (h(x, y - 1) - h(x, y + 1)) / (2 * d), 1});
+            float open = 0; for (int k = 0; k < 8; k++) { float an = k * PI / 4; int r = int(.018f / d) + 1; open += std::max(0.f, h(x + int(std::cos(an) * r), y + int(std::sin(an) * r)) - q.height); }
+            a[i] = byte(q.tint); a[i + 1] = byte(q.height / heightRange); a[i + 2] = byte(q.stone); a[i + 3] = byte(q.rough);
+            b[i] = byte(nn.x * .5f + .5f); b[i + 1] = byte(nn.y * .5f + .5f); b[i + 2] = byte(1 - open * 16); b[i + 3] = 255;
+        }
+    });
+    Surface s; s.map = upload(n, a); s.normal = upload(n, b); s.size = size; return s;
+}
+// thin wandering lines: 1 on the line, 0 away from it
+float crackLine(float x, float y, float width, int seed, int wrap) { float n = fbm(x, y, 4, seed, wrap); return 1 - smoothstep(0, width, std::fabs(n - .5f)); }
+
+// Flagstones: each stone is the area nearest to one scattered point.
+Texel paving(float u, float v) {
+    constexpr int N = 12; constexpr float S = 5.12f; float wx = (fbm(u * 24, v * 24, 3, 5, 24) - .5f) * .14f, wy = (fbm(u * 24, v * 24, 3, 9, 24) - .5f) * .14f, x = u * N + wx, y = v * N + wy; int cx = int(std::floor(x)), cy = int(std::floor(y));
+    auto point = [&](int i, int j) { int a = ((i % N) + N) % N, b = ((j % N) + N) % N; return vec2{i + .5f + (hash(a, b, 1) - .5f) * .82f, j + .5f + (hash(a, b, 2) - .5f) * .82f}; };
+    float best = 1e9f; int bi = 0, bj = 0; vec2 p{x, y}, c{};
+    for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) { vec2 q = point(cx + i, cy + j); float d = dot(q - p, q - p); if (d < best) { best = d; bi = cx + i; bj = cy + j; c = q; } }
+    float edge = 1e9f, soft = 0; for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) if (i || j) { vec2 q = point(bi + i, bj + j), d = q - c; float e = dot((c + q) * .5f - p, d * (1 / length(d))); edge = std::min(edge, e); soft += std::exp(-e * 22); }
+    edge = mix(edge, -std::log(soft) / 22, .8f) * S / N; int a = ((bi % N) + N) % N, b = ((bj % N) + N) % N;  // metres to the nearest edge, with rounded corners
+    float r1 = hash(a, b, 3), r2 = hash(a, b, 4), r3 = hash(a, b, 5), grain = fbm(u * 256, v * 256, 3, 21, 256), lump = fbm(u * 48, v * 48, 4, 33, 48), chip = fbm(u * 96, v * 96, 3, 41, 96);
+    float stone = smoothstep(.008f, .022f, edge + (chip - .5f) * .022f), dome = 1 - std::pow(1 - clamp(edge / .075f, 0, 1), 2.6f); vec2 q = (p - c) * (S / N);
+    float crack = r3 > .55f ? crackLine(q.x * 3 + r1 * 70, q.y * 3 + r2 * 50, .012f, 60, 0) * smoothstep(.0f, .03f, edge) : 0, hair = crackLine(u * 26, v * 26, .008f, 77, 26) * smoothstep(.45f, .7f, lump);
+    Texel t; t.height = stone * (.014f + .022f * dome + (r1 - .5f) * .012f + q.x * (r2 - .5f) * .07f + q.y * (r3 - .5f) * .07f + (lump - .5f) * .016f + (grain - .5f) * .0028f) - .016f * crack * stone - .003f * hair * stone + (1 - stone) * (grain - .5f) * .010f;
+    t.tint = .5f + (r1 - .5f) * .75f + (lump - .5f) * .5f + (grain - .5f) * .25f - crack * .5f - hair * .2f; t.stone = stone * (1 - .75f * crack);
+    float worn = dome * smoothstep(.32f, .62f, lump + (r2 - .5f) * .4f); t.rough = mix(.96f, mix(.66f, .24f, worn) + (grain - .5f) * .22f, t.stone); return t;
+}
+// Cut blocks in courses, for the bridge.
+Texel masonry(float u, float v) {
+    constexpr int rows = 10; constexpr float S = 2.4f; float w = (fbm(u * 20, v * 20, 3, 13, 20) - .5f) * .012f, y = v * rows + w * 14; int r = int(std::floor(y)); int rr = ((r % rows) + rows) % rows; float x = fract(u + w * .8f + hash(rr, 0, 7)), cuts[8] = {}; int n = 5 + int(hash(rr, 1, 7) * 2.99f); float sum = 0;
+    for (int i = 0; i < n; i++) sum += (cuts[i] = .7f + hash(rr, i, 8) * .9f);
+    float a = 0; int k = 0; for (; k < n - 1; k++) { if (x < a + cuts[k] / sum) break; a += cuts[k] / sum; }
+    float b = a + cuts[k] / sum, ex = std::min(x - a, b - x) * S, ey = std::min(y - r, r + 1 - y) * S / rows, soft = -std::log(std::exp(-ex * 90) + std::exp(-ey * 90)) / 90;
+    float r1 = hash(rr, k, 3), r2 = hash(rr, k, 4), grain = fbm(u * 256, v * 256, 3, 22, 256), lump = fbm(u * 32, v * 32, 5, 34, 32), stone = smoothstep(.006f, .016f, soft + (lump - .5f) * .012f), dome = 1 - std::pow(1 - clamp(soft / .035f, 0, 1), 2.f), crack = r2 > .7f ? crackLine(u * 9, v * 9, .010f, 61, 9) : 0;
+    Texel t; t.height = stone * (.006f + .014f * dome + (r1 - .5f) * .010f + (lump - .5f) * .020f + (grain - .5f) * .004f) - .010f * crack * stone + (1 - stone) * (grain - .5f) * .004f; t.tint = .5f + (r1 - .5f) * .7f + (lump - .5f) * .7f + (grain - .5f) * .25f - crack * .4f; t.stone = stone * (1 - .7f * crack);
+    t.rough = mix(.97f, mix(.82f, .50f, dome * smoothstep(.45f, .75f, lump)) + (grain - .5f) * .2f, t.stone); return t;
+}
+Texel rock(float u, float v) {
+    float a = fbm(u * 6, v * 6, 7, 71, 6), b = fbm(u * 14, v * 14, 6, 72, 14), g = fbm(u * 128, v * 128, 3, 73, 128), crack = crackLine(u * 5, v * 5, .014f, 74, 5) * smoothstep(.4f, .6f, a), facet = std::fabs(b - .5f) * 2;
+    Texel t; t.height = a * .05f + facet * .022f + (g - .5f) * .004f - crack * .014f; t.tint = .5f + (a - .5f) * 1.5f + (g - .5f) * .35f - crack * .45f; t.stone = 1 - crack; t.rough = clamp(mix(.86f, .46f, smoothstep(.4f, .72f, b)) + (g - .5f) * .25f + crack * .3f, .2f, 1); return t;
+}
+Texel bark(float u, float v) {
+    float warp = (fbm(u * 6, v * 6, 4, 81, 6) - .5f) * .16f, r = fbm((u + warp) * 14, v * 3, 5, 82, 14, 3), ridge = 1 - std::fabs(noise((u + warp) * 16, v * 3.f, 83, 16, 3) - .5f) * 2, g = fbm(u * 64, v * 64, 4, 84, 64);
+    Texel t; t.height = ridge * .018f + r * .014f + (g - .5f) * .005f; t.tint = clamp(ridge * .6f + r * .5f + (g - .5f) * .5f, 0, 1); t.stone = smoothstep(.2f, .6f, ridge); t.rough = .95f - .2f * t.stone; return t;
+}
+}  // namespace
+
+Textures makeTextures() {
+    Textures t; t.paving = bake(2048, 5.12f, .06f, paving); t.masonry = bake(1024, 2.4f, .04f, masonry); t.rock = bake(1024, 2.f, .08f, rock); t.bark = bake(512, 1.f, .04f, bark);
+    constexpr int n = 512; std::vector<uint8_t> px(n * n * 4);  // four independent clouds, each with detail from large to tiny
+    parallelFor(n, [&](int y) { for (int x = 0; x < n; x++) for (int c = 0; c < 4; c++) px[(size_t(y) * n + x) * 4 + c] = byte((fbm(x * 8.f / n, y * 8.f / n, 6, 100 + c * 31, 8) - .5f) * 1.7f + .5f); });
+    t.noise = upload(n, px); return t;
+}
