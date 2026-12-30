@@ -54,7 +54,7 @@ void tri(Mesh& m, uint32_t a, uint32_t b, uint32_t c) { m.i.insert(m.i.end(), {a
 void quad(Mesh& m, vec3 a, vec3 b, vec3 c, vec3 d, vec2 ua, vec2 ub, vec2 uc, vec2 ud, vec3 col, float al = 1) { vec3 n = normalize(cross(b - a, d - a)); uint32_t i = add(m, a, n, ua, col, al); add(m, b, n, ub, col, al); add(m, c, n, uc, col, al); add(m, d, n, ud, col, al); tri(m, i, i + 1, i + 2); tri(m, i, i + 2, i + 3); }
 // a box with softly worn corners: each face is a small grid, pushed towards a rounded shape and roughened
 void stoneBlock(Mesh& m, vec3 c, vec3 ax, vec3 ay, vec3 az, vec3 half, float round, float rough, int seed, vec3 col, int n = 5) {
-    vec3 A[3] = {ax, ay, az}; float H[3] = {half.x, half.y, half.z};
+    float H[3] = {half.x, half.y, half.z};
     for (int f = 0; f < 6; f++) {
         int k = f / 2, u = (k + 1) % 3, v = (k + 2) % 3; float sg = f % 2 ? 1.f : -1.f; uint32_t base = uint32_t(m.v.size());
         for (int j = 0; j <= n; j++) for (int i = 0; i <= n; i++) {
@@ -62,7 +62,7 @@ void stoneBlock(Mesh& m, vec3 c, vec3 ax, vec3 ay, vec3 az, vec3 half, float rou
             float l = std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]); for (int e = 0; e < 3; e++) { d[e] = l > 1e-6f ? d[e] / l : 0; q[e] = in[e] + d[e] * round; }
             vec3 nn = ax * d[0] + ay * d[1] + az * d[2], p = c + ax * q[0] + ay * q[1] + az * q[2]; float bump = (fbm(p.x * 5 + seed, p.y * 5 + p.z * 5, 3, seed) - .5f) * rough; add(m, p + nn * bump, nn, {q[u], q[v]}, col);
         }
-        (void)A; for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) { uint32_t a = base + j * (n + 1) + i; tri(m, a, a + 1, a + n + 2); tri(m, a, a + n + 2, a + n + 1); }
+        for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) { uint32_t a = base + j * (n + 1) + i; tri(m, a, a + 1, a + n + 2); tri(m, a, a + n + 2, a + n + 1); }
     }
 }
 Mesh ball(int level) {  // a sphere made of even triangles
@@ -96,7 +96,7 @@ void buildGround(World& w) {
     parallelFor(N + 1, [&](int j) {
         for (int i = 0; i <= N; i++) {
             size_t q = size_t(j) * (N + 1) + i; float x = warp(i), z = warp(j) - 4; int a = std::max(i - 1, 0), b = std::min(i + 1, N), e = std::max(j - 1, 0), f = std::min(j + 1, N); vec3 n = normalize({-(g[size_t(j) * (N + 1) + b].h - g[size_t(j) * (N + 1) + a].h) / (warp(b) - warp(a)), 1, -(g[size_t(f) * (N + 1) + i].h - g[size_t(e) * (N + 1) + i].h) / (warp(f) - warp(e))});
-            float s, side = std::fabs(bridgeSide({x, z}, s)); (void)side; Vertex v{}; v.pos = {x, g[q].h, z}; v.normal = n; v.uv = {g[q].path, g[q].along}; v.color[0] = v.color[1] = v.color[2] = v.color[3] = 255; v.extra = {g[q].river, g[q].path}; w.ground.v[q] = v;
+            Vertex v{}; v.pos = {x, g[q].h, z}; v.normal = n; v.uv = {g[q].path, g[q].along}; v.color[0] = v.color[1] = v.color[2] = v.color[3] = 255; v.extra = {g[q].river, g[q].path}; w.ground.v[q] = v;
         }
     });
     for (uint32_t j = 0; j < N; j++) for (uint32_t i = 0; i < N; i++) { uint32_t a = j * (N + 1) + i; tri(w.ground, a, a + N + 1, a + 1); tri(w.ground, a + 1, a + N + 1, a + N + 2); }
@@ -106,7 +106,7 @@ vec3 onBridge(float s, float side, float y) { return {bridgeMid.x + bridgeDir.x 
 void lantern(World& w, vec3 p, float size) {  // four thin bars, a roof, a floor and the glass with the light in it
     vec3 iron{.045f, .05f, .055f}; float a = .085f * size, b = .125f * size, h = .30f * size;
     for (int k = 0; k < 4; k++) { float sx = k & 1 ? 1.f : -1.f, sz = k & 2 ? 1.f : -1.f; tube(w.iron, {p + vec3{sx * a, 0, sz * a}, p + vec3{sx * b, h, sz * b}}, {.011f * size, .011f * size}, 5, iron); }
-    stoneBlock(w.iron, p + vec3{0, -.01f, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, vec3{a + .02f, .014f, a + .02f} * size * (1 / size), .008f, 0, 1, iron, 3);
+    stoneBlock(w.iron, p + vec3{0, -.01f, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, 1}, vec3{a + .02f, .014f, a + .02f}, .008f, 0, 1, iron, 3);
     for (int k = 0; k < 4; k++) { float t0 = k * PI / 2 + PI / 4, t1 = t0 + PI / 2, r = b * 1.62f; vec3 q0 = p + vec3{std::cos(t0) * r, h, std::sin(t0) * r}, q1 = p + vec3{std::cos(t1) * r, h, std::sin(t1) * r}, top = p + vec3{0, h * 1.42f, 0}; vec3 n = normalize(cross(q1 - q0, top - q0)); if (n.y < 0) n = -n; uint32_t i = add(w.iron, q0, n, {}, iron); add(w.iron, q1, n, {}, iron); add(w.iron, top, n, {}, iron); tri(w.iron, i, i + 1, i + 2); vec3 m = p + vec3{0, h, 0}; i = add(w.iron, q0, {0, -1, 0}, {}, iron); add(w.iron, q1, {0, -1, 0}, {}, iron); add(w.iron, m, {0, -1, 0}, {}, iron); tri(w.iron, i, i + 1, i + 2); }
     tube(w.iron, {p + vec3{0, h * 1.38f, 0}, p + vec3{0, h * 1.6f, 0}}, {.018f * size, .008f * size}, 6, iron);
     for (int k = 0; k < 4; k++) { float t0 = k * PI / 2 + PI / 4, t1 = t0 + PI / 2, q = 1.32f; vec3 b0{std::cos(t0) * a * q, .012f, std::sin(t0) * a * q}, b1{std::cos(t1) * a * q, .012f, std::sin(t1) * a * q}, u0{std::cos(t0) * b * q, h - .01f, std::sin(t0) * b * q}, u1{std::cos(t1) * b * q, h - .01f, std::sin(t1) * b * q}; quad(w.glass, p + b0, p + b1, p + u1, p + u0, {0, 0}, {1, 0}, {1, 1}, {0, 1}, {1, .72f, .34f}); }
@@ -131,7 +131,7 @@ void buildBridge(World& w) {
     }
     vec3 along{bridgeDir.x, 0, bridgeDir.y}, across{-bridgeDir.y, 0, bridgeDir.x}, up{0, 1, 0};
     for (int k = 0; k < 19; k++) for (float sd : {-1.f, 1.f}) {  // the ring of wedge stones around the arch
-        float an = PI * (k + .5f) / 19, s = -std::cos(an) * 2.86f, y = -.35f + 1.73f * std::sin(an); vec3 out = normalize(along * (-std::cos(an) / 2.75f) + up * (std::sin(an) / 1.62f)), t = cross(across, out); float gs = .13f + .10f * std::sin(an) * .0f; (void)gs; vec3 col = c * (.86f + .3f * hash(k, int(sd), 5));
+        float an = PI * (k + .5f) / 19, s = -std::cos(an) * 2.86f, y = -.35f + 1.73f * std::sin(an); vec3 out = normalize(along * (-std::cos(an) / 2.75f) + up * (std::sin(an) / 1.62f)), t = cross(across, out); vec3 col = c * (.86f + .3f * hash(k, int(sd), 5));
         stoneBlock(w.stone, onBridge(s, sd * (bridgeWide + .015f), y) + out * .06f, t, out, across, {.225f + .035f * std::fabs(std::cos(an)), .17f + (k == 9 ? .05f : 0), .06f + (k == 9 ? .02f : 0)}, .025f, .015f, k * 7 + 3, col);
     }
     for (float sd : {-1.f, 1.f}) for (int k = 0; k < 16; k++) {  // cap stones on the parapet

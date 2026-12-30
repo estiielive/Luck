@@ -88,13 +88,14 @@ int main(int argc, char** argv) {
         glfwTerminate(); return 0;
     }
 
-    Camera cam = findCamera(one.cam); vec3 look = normalize(cam.target - cam.eye); float yaw = std::atan2(look.x, -look.z), pitch = std::asin(look.y); double mx = 0, my = 0, last = now(), start = last; int step = one.step; bool held[2] = {}, dragging = false;
+    Camera cam = findCamera(one.cam); vec3 look = normalize(cam.target - cam.eye); float yaw = std::atan2(look.x, -look.z), pitch = std::asin(look.y); double mx = 0, my = 0, last = now(), start = last;
+    bool dragging = false; static int step; step = one.step;
+    glfwSetKeyCallback(win, [](GLFWwindow*, int key, int, int action, int) { if (action == GLFW_PRESS && (key == GLFW_KEY_LEFT || key == GLFW_KEY_RIGHT)) step = std::min(12, std::max(0, step + (key == GLFW_KEY_RIGHT ? 1 : -1))); });   // called for every press, however slow the pictures come
     while (!glfwWindowShouldClose(win)) {
-        glfwPollEvents(); double t = now(); float dt = float(std::min(.1, t - last)); last = t; auto down = [&](int k) { return glfwGetKey(win, k) == GLFW_PRESS; }; if (down(GLFW_KEY_ESCAPE)) break;
-        bool keys[2] = {down(GLFW_KEY_LEFT), down(GLFW_KEY_RIGHT)}; for (int i = 0; i < 2; i++) { if (keys[i] && !held[i]) step = std::min(12, std::max(0, step + (i ? 1 : -1))); held[i] = keys[i]; }
+        glfwPollEvents(); double t = now(); double took = t - last; float dt = float(std::min(.1, took)); last = t; auto down = [&](int k) { return glfwGetKey(win, k) == GLFW_PRESS; }; if (down(GLFW_KEY_ESCAPE)) break;
         double x, y; glfwGetCursorPos(win, &x, &y); if (glfwGetMouseButton(win, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS) { if (dragging) { yaw += float(x - mx) * .003f; pitch = clamp(pitch - float(y - my) * .003f, -1.4f, 1.4f); } dragging = true; } else dragging = false; mx = x; my = y;
         look = {std::sin(yaw) * std::cos(pitch), std::sin(pitch), -std::cos(yaw) * std::cos(pitch)}; vec3 right{std::cos(yaw), 0, std::sin(yaw)}; float v = dt * (down(GLFW_KEY_LEFT_SHIFT) ? 8.f : 2.5f); cam.eye += look * (v * (down(GLFW_KEY_W) - down(GLFW_KEY_S))) + right * (v * (down(GLFW_KEY_D) - down(GLFW_KEY_A))); cam.eye.y = std::max(cam.eye.y, std::max(.12f, groundHeight(cam.eye.x, cam.eye.z)) + .35f); cam.target = cam.eye + look;
-        int fw, fh; glfwGetFramebufferSize(win, &fw, &fh); if (fw < 1 || fh < 1) continue; r.resize(fw, fh); r.draw(cam, step, float(t - start)); r.show(0, fw, fh); glfwSwapBuffers(win); char title[96]; std::snprintf(title, sizeof title, "Meadow - step %d of 12 - %.0f pictures a second", step, dt > 0 ? 1 / dt : 0.f); glfwSetWindowTitle(win, title);
+        int fw, fh; glfwGetFramebufferSize(win, &fw, &fh); if (fw < 1 || fh < 1) continue; r.resize(fw, fh); r.draw(cam, step, float(t - start)); r.show(0, fw, fh); glfwSwapBuffers(win); char title[96]; std::snprintf(title, sizeof title, "Meadow - step %d of 12 - %.0f pictures a second", step, 1 / std::max(took, .001)); glfwSetWindowTitle(win, title);
     }
     glfwTerminate(); return 0;
 }
