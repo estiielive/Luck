@@ -13,15 +13,15 @@ GLuint upload(int n, const std::vector<uint8_t>& px) {
 uint8_t byte(float x) { return uint8_t(clamp(x, 0, 1) * 255.f + .5f); }
 
 // Evaluates `at(u, v)` for every texel, then derives the normal map from the heights.
-template <class F> Surface bake(int n, float size, float heightRange, F at) {
+template <class F> Surface bake(int n, float size, float heightRange, F at, float reach = .018f, float deep = 16) {
     std::vector<Texel> t(size_t(n) * n); parallelFor(n, [&](int y) { for (int x = 0; x < n; x++) t[size_t(y) * n + x] = at((x + .5f) / n, (y + .5f) / n); });
     std::vector<uint8_t> a(size_t(n) * n * 4), b(size_t(n) * n * 4); float d = size / n; auto h = [&](int x, int y) { return t[size_t((y + n) % n) * n + (x + n) % n].height; };
     parallelFor(n, [&](int y) {
         for (int x = 0; x < n; x++) {
             const Texel& q = t[size_t(y) * n + x]; size_t i = (size_t(y) * n + x) * 4; vec3 nn = normalize({(h(x - 1, y) - h(x + 1, y)) / (2 * d), (h(x, y - 1) - h(x, y + 1)) / (2 * d), 1});
-            float open = 0; for (int k = 0; k < 8; k++) { float an = k * PI / 4; int r = int(.018f / d) + 1; open += std::max(0.f, h(x + int(std::cos(an) * r), y + int(std::sin(an) * r)) - q.height); }
+            float open = 0; for (int k = 0; k < 8; k++) { float an = k * PI / 4; int r = int(reach / d) + 1; open += std::max(0.f, h(x + int(std::cos(an) * r), y + int(std::sin(an) * r)) - q.height); }
             a[i] = byte(q.tint); a[i + 1] = byte(q.height / heightRange); a[i + 2] = byte(q.stone); a[i + 3] = byte(q.rough);
-            b[i] = byte(nn.x * .5f + .5f); b[i + 1] = byte(nn.y * .5f + .5f); b[i + 2] = byte(1 - open * 16); b[i + 3] = 255;
+            b[i] = byte(nn.x * .5f + .5f); b[i + 1] = byte(nn.y * .5f + .5f); b[i + 2] = byte(1 - open * deep); b[i + 3] = 255;
         }
     });
     Surface s; s.map = upload(n, a); s.normal = upload(n, b); s.size = size; return s;
@@ -64,12 +64,36 @@ Texel bark(float u, float v) {
     float warp = (fbm(u * 6, v * 6, 4, 81, 6) - .5f) * .16f, r = fbm((u + warp) * 14, v * 3, 5, 82, 14, 3), ridge = 1 - std::fabs(noise((u + warp) * 16, v * 3.f, 83, 16, 3) - .5f) * 2, g = fbm(u * 64, v * 64, 4, 84, 64);
     Texel t; t.height = ridge * .018f + r * .014f + (g - .5f) * .005f; t.tint = clamp(ridge * .6f + r * .5f + (g - .5f) * .5f, 0, 1); t.stone = smoothstep(.2f, .6f, ridge); t.rough = .95f - .2f * t.stone; return t;
 }
+// Knitted fabric: columns of little V-shaped loops. 8 columns and 10 rows on 3.4 cm
+Texel knit(float u, float v) {
+    float fuzz = fbm(u * 64, v * 64, 4, 91, 64), x = u * 8 + (fuzz - .5f) * .10f, y = v * 10 + (fuzz - .5f) * .12f, side = std::fabs(fract(x) - .5f) * 2, along = y + side * .85f, k = fract(along) * 2 - 1; int col = int(std::floor(x)) & 7, row = ((int(std::floor(along)) % 10) + 10) % 10;
+    float yarn = std::sqrt(std::max(0.f, 1 - k * k)), leg = std::sqrt(std::max(0.f, 1 - std::pow(std::fabs(side - .52f) * 2.05f, 2.f))), twist = std::sin((along * 3 + side * 5) * 6.283f) * .5f + .5f, r = hash(col, row, 92);
+    Texel t; t.height = (yarn * leg * (1 + (r - .5f) * .25f) + twist * .10f * leg + (fuzz - .5f) * .25f) * .00085f; t.tint = clamp(.30f + yarn * leg * .45f + (fuzz - .5f) * .8f + (r - .5f) * .25f, 0, 1); t.stone = yarn * leg; t.rough = .92f - .14f * yarn * leg; return t;
+}
+// Woven twill: fine slanting ribs. 2.4 cm
+Texel twill(float u, float v) {
+    float fuzz = fbm(u * 64, v * 64, 4, 95, 64), line = fract(u * 12 + v * 12 + (fuzz - .5f) * .25f), rib = std::sin(line * PI), cross = std::sin(fract(v * 36 - u * 12) * PI); int id = int(std::floor(u * 12 + v * 12)) % 12;
+    Texel t; t.height = (rib * .7f + rib * cross * .3f + (fuzz - .5f) * .3f) * .00042f; t.tint = clamp(.35f + rib * .30f + (fuzz - .5f) * .9f + (hash(id, 3, 96) - .5f) * .15f, 0, 1); t.stone = rib; t.rough = .90f - .12f * rib; return t;
+}
+// Skin: pores, and a net of the finest lines between them. 6 cm
+Texel skin(float u, float v) {
+    constexpr int N = 30; float x = u * N, y = v * N, a = 9, b = 9; int cx = int(std::floor(x)), cy = int(std::floor(y)); float r = 0;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { int p = ((cx + i) % N + N) % N, q = ((cy + j) % N + N) % N; float dx = cx + i + hash(p, q, 1) - x, dy = cy + j + hash(p, q, 2) - y, d = std::sqrt(dx * dx + dy * dy); if (d < a) { b = a; a = d; r = hash(p, q, 3); } else b = std::min(b, d); }
+    float pore = smoothstep(.30f * (.5f + r), 0, a), line = 1 - smoothstep(0, .14f, b - a), soft = fbm(u * 12, v * 12, 4, 97, 12);
+    Texel t; t.height = (-pore * .55f - line * .28f + (soft - .5f) * .9f) * .00030f; t.tint = clamp(.5f + (soft - .5f) * 1.2f - pore * .30f - line * .08f, 0, 1); t.stone = 1 - pore; t.rough = clamp(.5f + (soft - .5f) * .7f + pore * .25f + line * .1f, 0, 1); return t;
+}
+// Hair: many fine strands side by side, in locks. Across: u, along: v
+Texel strands(float u, float v) {
+    float sway = (fbm(u * 4, v * 2, 3, 98, 4, 2) - .5f) * .05f, w = u + sway, fine = fbm(w * 128, v * 2, 3, 99, 128, 2), lock = fbm(w * 18, v * 2, 3, 94, 18, 2), ridge = 1 - std::fabs(noise(w * 64, v * 2, 93, 64, 2) - .5f) * 2;
+    Texel t; t.height = (ridge * .5f + (fine - .5f) * .7f + (lock - .5f) * 1.9f) * .0011f; t.tint = clamp(.5f + (fine - .5f) * 1.1f + (lock - .5f) * .9f, 0, 1); t.stone = smoothstep(.36f, .52f, lock); t.rough = .42f + (fine - .5f) * .35f; return t;
+}
 }  // namespace
 
 bool inPavingGap(float across, float along) { auto wrap = [](float x) { return x - std::floor(x); }; return paving(wrap(across / 5.12f), wrap(along / 5.12f)).stone < .5f; }
 
 Textures makeTextures() {
     Textures t; t.paving = bake(2048, 5.12f, .06f, paving); t.masonry = bake(1024, 2.4f, .04f, masonry); t.rock = bake(1024, 2.f, .08f, rock); t.bark = bake(512, 1.f, .04f, bark);
+    t.knit = bake(512, .0336f, .0010f, knit, .0011f, 260); t.twill = bake(512, .024f, .0006f, twill, .0006f, 400); t.skin = bake(512, .06f, .0006f, skin, .0009f, 700); t.strands = bake(512, .10f, .0024f, strands, .0016f, 90);
     constexpr int n = 512; std::vector<uint8_t> px(n * n * 4);  // four independent clouds, each with detail from large to tiny
     parallelFor(n, [&](int y) { for (int x = 0; x < n; x++) for (int c = 0; c < 4; c++) px[(size_t(y) * n + x) * 4 + c] = byte((fbm(x * 8.f / n, y * 8.f / n, 6, 100 + c * 31, 8) - .5f) * 1.7f + .5f); });
     t.noise = upload(n, px); return t;

@@ -1,11 +1,12 @@
-// Every solid thing in the meadow. First its material (colour), then the light that falls on it.
+// Every solid thing in the meadow except the hero (he has hero.frag). First its material (colour), then the light that falls on it.
 #include "common.glsl"
 #include "shadow.glsl"
 #include "caustics.glsl"
+#include "shine.glsl"
 in vec3 vPos, vNormal; in vec2 vUV, vExtra; in vec4 vColor; out vec4 oColor;
-uniform int uMat; uniform vec3 uLamps[32]; uniform int uLampCount;
+uniform int uMat;
 uniform sampler2D uPaving, uPavingN, uMasonry, uMasonryN, uRock, uRockN, uBark, uBarkN;
-const int GROUND = 0, PAVING = 1, MASONRY = 2, STONE = 3, BARK = 4, IRON = 5, GLASS = 6, HERO = 7, GRASS = 8, LEAF = 9, FARTREE = 10;
+const int GROUND = 0, PAVING = 1, MASONRY = 2, STONE = 3, BARK = 4, IRON = 5, GLASS = 6, GRASS = 7, LEAF = 8, FARTREE = 9;
 
 uniform sampler2D uAO;
 struct Material { vec3 color, glow; vec3 n; float open, rough, wet; };   // open: 1 = free, 0 = deep in a gap. rough: 0 = mirror, 1 = dull
@@ -51,17 +52,6 @@ void groundMaterial(inout Material m) {
         float on = smoothstep(-0.03, 0.04, over); m.rough = mix(m.rough, s.rough, on); m.wet = max(m.wet, s.wet * on); m.color = mix(m.color, s.color, on); m.open = mix(m.open, s.open, on); m.n = normalize(mix(m.n, s.n, on * mix(1.0, q.b, 0.7) * (1.0 - dust * 0.6)));
     }
 }
-// the face is painted on: two eyes with lids, brows, a small smile
-void face(inout Material m, vec3 p) {
-    if (p.z < 0.12 || p.y < 0.9 || p.y > 1.25) return;
-    float px = 0.0022; vec2 q = vec2(abs(p.x) - 0.092, p.y - 1.098); float white = length(q / vec2(0.046, 0.052)) - 1.0, look = 0.010; vec2 i = vec2(p.x - sign(p.x) * 0.092 - look, p.y - 1.094); float iris = length(i) - 0.0315, pupil = length(i) - 0.0175, spark = length(i - vec2(-0.011, 0.013)) - 0.0078, lid = q.y - 0.026 + q.x * 0.10;
-    vec3 eye = vec3(0.86, 0.85, 0.82); eye = mix(vec3(0.085, 0.040, 0.020), eye, smoothstep(-px, px, iris)); eye = mix(vec3(0.008), eye, smoothstep(-px, px, pupil)); eye = mix(vec3(1.0), eye, smoothstep(-px, px, spark)); eye = mix(eye, m.color * 0.80, smoothstep(-px, px, lid));
-    float in_ = 1.0 - smoothstep(-0.03, 0.03, white); vec3 base = m.color; m.color = mix(m.color, eye, in_); if (lid < 0.0) m.rough = mix(m.rough, 0.10, in_); float line_ = max(abs(white) * 0.048 - 0.0036, -(q.y - 0.004)); m.color = mix(vec3(0.012), m.color, smoothstep(-px * 0.6, px * 0.6, line_)); if (white < 0.02) m.color = mix(vec3(0.012), m.color, smoothstep(0.0, px, abs(lid) - 0.0030));
-    vec2 b = vec2(abs(p.x) - 0.094, p.y - 1.176); float brow = max(abs(b.y - 0.006 + b.x * b.x * 5.0 - b.x * 0.10) - 0.0085 * (1.0 - smoothstep(0.02, 0.052, abs(b.x)) * 0.6), abs(b.x) - 0.050); m.color = mix(vec3(0.014, 0.011, 0.014), m.color, smoothstep(-px * 0.5, px * 0.5, brow));
-    vec2 s = vec2(p.x - 0.006, p.y - 0.994); float smile = max(abs(s.y - s.x * s.x * 5.2 - s.x * 0.10) - 0.0040, abs(s.x) - 0.052); m.color = mix(vec3(0.090, 0.022, 0.016), m.color, smoothstep(-px * 0.5, px * 0.5, smile));
-    float nose = length(vec2(p.x * 0.9, p.y - 1.044) / vec2(0.013, 0.007)) - 1.0; m.color = mix(base * 0.72, m.color, smoothstep(-0.5, 0.4, nose)); float blush = exp(-dot(vec2(abs(p.x) - 0.150, p.y - 1.030), vec2(abs(p.x) - 0.150, p.y - 1.030)) * 900.0); m.color = mix(m.color, vec3(0.74, 0.22, 0.12), blush * 0.28);
-}
-
 Material material() {
     Material m; m.n = normalize(vNormal); m.glow = vec3(0.0); m.color = vColor.rgb; m.open = 1.0; m.rough = 0.95; m.wet = 0.0;
     if (uMat == GROUND) groundMaterial(m);
@@ -71,28 +61,17 @@ Material material() {
     else if (uMat == BARK) { if (uStep >= 6) m.n = bumped(uBarkN, vec2(vUV.x, vUV.y * 0.6), m.n, 1.1); m.color *= mix(0.45, 1.25, texture(uBark, vec2(vUV.x, vUV.y * 0.6)).r), m.open = texture(uBarkN, vec2(vUV.x, vUV.y * 0.6)).b, m.rough = mix(0.98, 0.78, texture(uBark, vec2(vUV.x, vUV.y * 0.6)).g); }
     else if (uMat == IRON) m.rough = 0.36 + 0.30 * triplanar(uNoise, vPos * 1.7, m.n).r;
     else if (uMat == GLASS) { m.rough = 0.08; m.color = vec3(0.9, 0.7, 0.4); m.glow = vec3(9.0, 4.9, 1.75) * (0.75 + 0.5 * vUV.y * (1.0 - vUV.y)); }
-    else if (uMat == HERO) { m.color = vColor.rgb * vColor.rgb; float k = vColor.a; m.rough = k > 0.9 ? 0.52 : k > 0.8 ? 0.40 : k > 0.6 ? 0.78 : k > 0.5 ? 0.90 : k > 0.3 ? 0.27 : 0.62; if (k > 0.9) face(m, vec3(vUV, vExtra.x)); }
     else if (uMat == GRASS) { float hue = vColor.r; m.color = mix(vec3(0.115, 0.215, 0.045), vec3(0.335, 0.365, 0.085), hue); m.open = mix(0.34, 1.0, smoothstep(0.0, 0.7, vUV.y)); m.rough = 0.50; }
     else if (uMat == LEAF) { float hue = vColor.r * 4.0; m.open = mix(0.42, 1.0, vColor.a * vColor.a); m.rough = 0.46; m.color = hue < 1.5 ? mix(vec3(0.085, 0.175, 0.030), vec3(0.260, 0.300, 0.055), hue) : hue < 2.5 ? vec3(0.80, 0.78, 0.72) : hue < 3.5 ? vec3(0.74, 0.075, 0.035) : vec3(0.80, 0.50, 0.06); }
     else if (uMat == FARTREE) { float s = texture(uNoise, vPos.xy * 0.06 + vPos.z * 0.041).g; m.color = mix(vec3(0.075, 0.130, 0.035), vec3(0.200, 0.215, 0.050), vColor.r * 0.7 + s * 0.5 - 0.1); if (vExtra.x > 0.5) m.color = mix(vec3(0.030, 0.065, 0.032), vec3(0.065, 0.100, 0.040), vColor.r); m.n = normalize(m.n + (vec3(s, texture(uNoise, vPos.zy * 0.11).r, texture(uNoise, vPos.xz * 0.09).b) - 0.5) * 1.4); }
     return m;
 }
 
-// Step 5. Shine: a smooth surface throws the sun and the sky back in one direction, a rough one spreads it until nothing is left.
-vec3 sunShine(vec3 n, vec3 v, vec3 l, float rough, float f0) {
-    vec3 h = normalize(v + l); float a = max(rough * rough, 0.012), a2 = a * a, nh = saturate(dot(n, h)), nl = saturate(dot(n, l)), nv = max(dot(n, v), 0.04), d = nh * nh * (a2 - 1.0) + 1.0;
-    return vec3(min(a2 / (d * d) * 0.5 / mix(2.0 * nl * nv, nl + nv, a) * (f0 + (1.0 - f0) * pow(1.0 - saturate(dot(v, h)), 5.0)) * nl, 14.0));
-}
-vec3 skyShine(vec3 n, vec3 v, float rough, float f0) {
-    vec3 r = reflect(-v, n); vec3 around = mix(vec3(0.075, 0.090, 0.050), skyColor(vec3(r.x, max(r.y, 0.02), r.z)), smoothstep(mix(0.10, -0.25, rough), mix(0.42, 0.85, rough), r.y));   // low down it is trees that are mirrored, not sky
-    vec4 k = rough * vec4(-1.0, -0.0275, -0.572, 0.022) + vec4(1.0, 0.0425, 1.04, -0.04); float s = min(k.x * k.x, exp2(-9.28 * saturate(dot(n, v)))) * k.x + k.y; vec2 ab = vec2(-1.04, 1.04) * s + k.zw; return around * max(f0 * ab.x + ab.y, 0.0);
-}
 // Step 9. Subsurface scattering: a leaf or a blade of grass is thin. Sunlight goes in at the back, turns yellow-green inside and comes out towards you.
 vec3 sunThrough(Material m, vec3 n, vec3 eye, float thin) {
     float behind = saturate(dot(-n, uSun)), towards = pow(saturate(dot(-eye, normalize(uSun + n * 0.25))), 3.0);   // most when you look towards the sun
     vec3 inside = pow(m.color, vec3(0.72)) * (m.color.r > m.color.g * 1.25 ? vec3(1.15, 0.75, 0.55) : vec3(1.02, 1.08, 0.40)); return inside * thin * (behind * 0.34 + towards * (0.30 + 0.70 * behind) * 0.95);
 }
-vec3 skylight(vec3 n) { float side = dot(n, normalize(vec3(uSun.x, 0, uSun.z))) * 0.5 + 0.5; vec3 up = mix(vec3(0.30, 0.38, 0.56), vec3(0.50, 0.44, 0.44), side), down = vec3(0.150, 0.125, 0.075); return mix(down, up, n.y * 0.5 + 0.5) * 0.72; }
 
 void main() {
     Material m = material(); vec3 eye = normalize(uEye - vPos); bool plant = uMat == GRASS || uMat == LEAF; if (uMat != GROUND && dot(m.n, eye) < 0.0) m.n = -m.n; vec3 shade = plant ? normalize(m.n + vec3(0, 1.1, 0)) : m.n;
@@ -108,10 +87,6 @@ void main() {
         for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 36.0) c += open * vec3(1.0, 0.52, 0.20) * 1.7 * sunShine(m.n, eye, d / sqrt(r2), max(rough, 0.16), f0) / (0.35 + r2) * (1.0 - r2 / 36.0); }
     }
     if (uStep >= 9 && plant) c += SUN_COLOR * sun * sunThrough(m, m.n, eye, uMat == GRASS ? smoothstep(0.05, 0.9, vUV.y) * 0.66 : 1.0) * mix(0.45, 1.0, open);
-    if (uStep >= 10 && uMat == HERO) {   // step 10. Fresnel rim: where the hero's surface turns away from you, a thin warm edge lights up, strongest towards the sun
-        vec3 rn = normalize(vNormal); float edge = 1.0 - saturate(dot(rn, eye)), thin = pow(smoothstep(0.30, 0.88, edge), 2.0), side = smoothstep(-0.32, 0.48, dot(rn, normalize(uSun + vec3(0, 0.15, 0))));
-        c += SUN_COLOR * vec3(1.0, 0.80, 0.58) * thin * mix(0.04, 1.75, side) * smoothstep(-0.8, 0.0, rn.y) * mix(0.55, 1.0, m.open) * (0.45 + 0.9 * sqrt(max(m.color.r, 0.05)));
-    }
     if (uStep >= 9 && uMat == FARTREE) c += SUN_COLOR * sun * m.color * vec3(1.5, 1.4, 0.5) * pow(saturate(dot(-eye, uSun)), 2.0) * pow(1.0 - saturate(dot(m.n, eye)), 2.0);
     oColor = vec4(c, uMat == GLASS ? 1.0 : 0.0);   // alpha: does this give light by itself? (step 7)
 }

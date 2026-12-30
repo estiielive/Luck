@@ -198,6 +198,7 @@ void buildGrass(World& w) {
 }  // namespace
 
 float groundHeight(float x, float z) { return ground(x, z).h; }
+RiverSpot riverNear(float x, float z) { auto r = river.nearest({x, z}); return {river.at(r.along), r.dir, riverWidth(r.along)}; }
 
 World makeWorld() {
     World w; buildGround(w); buildBridge(w); buildWallAndRocks(w); buildTrees(w); buildGrass(w);

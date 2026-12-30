@@ -2,14 +2,15 @@
 // The first metres stay clear. The haze lies low, drifts, takes the colour of the sky behind it, and glows where the sun reaches it between the trees.
 #include "common.glsl"
 #include "shadow.glsl"
-in vec2 vScreen; out vec4 oColor; uniform sampler2D uPicture, uDepth; uniform int uPart;
+in vec2 vScreen; out vec4 oColor; uniform sampler2D uPicture, uDepth; uniform int uPart, uHero;
 float sunAt(vec3 p) { for (int c = 1; c < 4; c++) { vec3 q = (uCascade[c] * vec4(p, 1.0)).xyz; if (max(abs(q.x - 0.5), abs(q.y - 0.5)) < 0.485) return texture(uShadow, vec4(q.xy, c, q.z - 0.002)); } return 1.0; }
 float thickness(vec3 p, float away) {
     float drift = texture(uNoise, p.xz * 0.011 + uTime * vec2(0.0016, 0.0009)).r * 0.7 + texture(uNoise, vec2(p.x + p.z, p.y * 2.0) * 0.027 - uTime * 0.0012).g * 0.3;
     return (0.0135 * exp(-max(p.y - 1.0, 0.0) / 9.0) * smoothstep(0.30, 0.70, drift) * 1.5 + 0.0042 * exp(-max(p.y, 0.0) / 60.0)) * smoothstep(16.0, 60.0, away);
 }
 void main() {
-    vec4 picture = texture(uPicture, vScreen), w = uInvViewProj * vec4(vec3(vScreen, texture(uDepth, vScreen).r) * 2.0 - 1.0, 1.0); vec3 line = w.xyz / w.w - uEye; float far = min(length(line), 520.0); vec3 dir = normalize(line);
+    vec4 picture = texture(uPicture, vScreen); if (picture.a < -0.5 && uHero < 11) { oColor = picture; return; }   // the hero before his step 11
+    vec4 w = uInvViewProj * vec4(vec3(vScreen, texture(uDepth, vScreen).r) * 2.0 - 1.0, 1.0); vec3 line = w.xyz / w.w - uEye; float far = min(length(line), 520.0); vec3 dir = normalize(line);
     vec3 sky = skyColor(normalize(vec3(dir.x, max(dir.y, 0.05), dir.z))); float glow = pow(saturate(dot(dir, uSun)), 5.0), clear = 1.0; vec3 haze = vec3(0.0);
     if (far > 16.0) {
         const int N = 20; float shift = fract(52.9829 * fract(dot(gl_FragCoord.xy + float(uPart) * 5.588, vec2(0.06711, 0.00584)))), before = 16.0;
@@ -18,5 +19,5 @@ void main() {
             haze += clear * (1.0 - pass) * (sky * mix(0.62, 0.98, lit) + SUN_COLOR * lit * glow * 0.16); clear *= pass;
         }
     }
-    oColor = vec4(picture.rgb * clear + haze, picture.a * clear);
+    oColor = vec4(picture.rgb * clear + haze, picture.a < 0.0 ? picture.a : picture.a * clear);
 }
