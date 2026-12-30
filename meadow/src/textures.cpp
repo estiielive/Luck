@@ -64,6 +64,8 @@ Texel bark(float u, float v) {
 }
 }  // namespace
 
+bool inPavingGap(float across, float along) { auto wrap = [](float x) { return x - std::floor(x); }; return paving(wrap(across / 5.12f), wrap(along / 5.12f)).stone < .5f; }
+
 Textures makeTextures() {
     Textures t; t.paving = bake(2048, 5.12f, .06f, paving); t.masonry = bake(1024, 2.4f, .04f, masonry); t.rock = bake(1024, 2.f, .08f, rock); t.bark = bake(512, 1.f, .04f, bark);
     constexpr int n = 512; std::vector<uint8_t> px(n * n * 4);  // four independent clouds, each with detail from large to tiny

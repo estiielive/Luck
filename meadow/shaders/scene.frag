@@ -14,12 +14,30 @@ vec4 triplanar(sampler2D t, vec3 p, vec3 n) { vec3 w = pow(abs(n), vec3(4.0)); w
 void pavingMaterial(inout Material m, vec2 uv) {
     vec4 t = texture(uPaving, uv / 5.12); m.color = mix(vec3(0.105, 0.085, 0.062), mix(vec3(0.25, 0.225, 0.195), vec3(0.47, 0.42, 0.35), t.r), t.b); m.open = mix(1.0, texture(uPavingN, uv / 5.12).b, 0.45);
 }
+// Step 3. Three sizes of noise. Patches (metres): moss, dry grass, bare earth. Bumps (hand size): clods that catch the light. Grains (millimetres): sand and crumbs.
+float bumps(vec2 p) { return texture(uNoise, p * 0.21).b * 0.6 + texture(uNoise, p * 0.57 + 0.3).a * 0.4; }
+vec3 tilt(vec3 n, vec2 slope) { return normalize(n - vec3(slope.x, 0, slope.y)); }
 void groundMaterial(inout Material m) {
-    float river = vExtra.x, side = abs(vUV.x), far = smoothstep(14.0, 55.0, distance(vPos, uEye));
-    vec3 soil = vec3(0.105, 0.115, 0.040), field = vec3(0.225, 0.265, 0.075), sand = vec3(0.270, 0.235, 0.165); m.color = mix(soil, field, far); { float r = length(vPos.xz), s = texture(uNoise, vPos.xz * 0.006).r, u = texture(uNoise, vPos.xz * 0.031).g; vec3 hill = mix(vec3(0.075, 0.110, 0.035), vec3(0.150, 0.165, 0.050), s), rock = mix(vec3(0.20, 0.18, 0.165), vec3(0.33, 0.30, 0.27), u); m.color = mix(m.color, mix(rock, hill, smoothstep(0.66, 0.86, m.n.y + (u - 0.5) * 0.3)), smoothstep(90.0, 190.0, r)); }
-    m.color = mix(sand, m.color, smoothstep(0.16, 0.24, vPos.y));
+    float river = vExtra.x, side = abs(vUV.x), away = distance(vPos, uEye), far = smoothstep(14.0, 55.0, away), r = length(vPos.xz); vec2 p = vPos.xz;
+    vec3 soil = vec3(0.105, 0.115, 0.040), field = vec3(0.225, 0.265, 0.075), sand = vec3(0.270, 0.235, 0.165); m.color = mix(soil, field, far);
+    if (r > 90.0) { float s = texture(uNoise, p * 0.006).r, u = texture(uNoise, p * 0.031).g; vec3 hill = mix(vec3(0.075, 0.110, 0.035), vec3(0.150, 0.165, 0.050), s), rock = mix(vec3(0.20, 0.18, 0.165), vec3(0.33, 0.30, 0.27), u); m.color = mix(m.color, mix(rock, hill, smoothstep(0.66, 0.86, m.n.y + (u - 0.5) * 0.3)), smoothstep(90.0, 190.0, r)); }
     m.open = mix(1.0, 0.58, smoothstep(1.12, 1.55, side) * smoothstep(0.15, 0.4, vPos.y) * (1.0 - far));   // grass stands on it and takes its light
-    if (side < 1.1 && river > 0.4) pavingMaterial(m, vUV);
+    if (uStep < 3) { m.color = mix(sand, m.color, smoothstep(0.16, 0.24, vPos.y)); if (side < 1.1 && river > 0.4) pavingMaterial(m, vUV); return; }
+
+    float big = texture(uNoise, p * 0.035).r, big2 = texture(uNoise, p * 0.081 + 0.4).g, grain = texture(uNoise, p * 3.1).r, grain2 = texture(uNoise, p * 1.27 + 0.7).g, close = 1.0 - smoothstep(12.0, 40.0, away), e = 0.03, b = bumps(p);
+    vec2 slope = vec2(bumps(p + vec2(e, 0)) - b, bumps(p + vec2(0, e)) - b) / e;
+    vec3 earth = mix(vec3(0.120, 0.085, 0.050), vec3(0.205, 0.150, 0.092), smoothstep(0.35, 0.70, b)), moss = mix(vec3(0.060, 0.090, 0.022), vec3(0.120, 0.150, 0.036), b), dry = vec3(0.265, 0.215, 0.098);
+    vec3 land = mix(earth, moss, smoothstep(0.40, 0.58, big + (b - 0.5) * 0.35)); land = mix(land, dry, smoothstep(0.54, 0.68, big2 + (b - 0.5) * 0.2) * 0.75); land = mix(land, m.color * mix(0.72, 1.28, big2) * mix(vec3(1.0), vec3(1.10, 0.98, 0.72), smoothstep(0.4, 0.7, big)), max(far, smoothstep(90.0, 120.0, r)));
+    land *= 1.0 + ((grain - 0.5) * 0.95 + (grain2 - 0.5) * 0.55) * close; m.n = tilt(m.n, slope * 0.16 * close * (r < 90.0 ? 1.0 : 0.0));
+    // the beach: its edge wanders, with small pebbles
+    float beach = 1.0 - smoothstep(0.13, 0.25, vPos.y + (b - 0.5) * 0.20 + (big2 - 0.5) * 0.12), pebble = smoothstep(0.60, 0.68, texture(uNoise, p * 0.93 + 0.13).a) * close; vec3 shore = sand * mix(0.72, 1.22, b) * (1.0 + (grain - 0.5) * 0.7 * close); shore = mix(shore, mix(vec3(0.17, 0.165, 0.155), vec3(0.36, 0.33, 0.29), fract(big * 17.0)), pebble); m.color = mix(land, shore, beach); m.open = mix(m.open, 1.0, beach);
+    // the path: stones at its edge stick out or are missing, earth and moss creep in
+    if (side < 1.65 && river > 0.4) {
+        Material s = m; pavingMaterial(s, vUV); vec4 q = texture(uPaving, vUV / 5.12); float ragged = 1.06 - side + (texture(uNoise, p * 0.16 + 0.2).b - 0.5) * 0.75 + (b - 0.5) * 0.35, over = ragged + (q.b - 0.75) * 0.22 + (q.g - 0.5) * 0.15;
+        vec3 gap = mix(earth * 0.72, moss * 0.95, smoothstep(0.42, 0.56, big2)) * (1.0 + (grain - 0.5) * 0.9 * close); s.color = mix(gap, s.color * mix(0.80, 1.16, big) * (1.0 + (grain - 0.5) * 0.42 * close), q.b);
+        float dust = smoothstep(0.45, 0.0, ragged) * smoothstep(0.40, 0.62, b + (grain2 - 0.5) * 0.4); s.color = mix(s.color, earth * 1.15, dust * 0.72); s.color = mix(s.color, moss * 1.1, smoothstep(0.56, 0.66, big2 + (b - 0.5) * 0.3) * (1.0 - q.g) * 0.55);
+        float on = smoothstep(-0.03, 0.04, over); m.color = mix(m.color, s.color, on); m.open = mix(m.open, s.open, on); m.n = normalize(mix(m.n, normalize(vNormal), on * mix(1.0, q.b, 0.7) * (1.0 - dust * 0.6)));
+    }
 }
 // the face is painted on: two eyes with lids, brows, a small smile
 void face(inout Material m, vec3 p) {

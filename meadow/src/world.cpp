@@ -1,6 +1,7 @@
 #include "world.h"
 #include <tuple>
 #include "parallel.h"
+#include "textures.h"
 
 namespace {
 // ---- lines on the map: the river and the path are smooth curves through a few points
@@ -182,7 +183,7 @@ void buildGrass(World& w) {
             float mx = cx + .5f, mz = cz + .5f, d = std::hypot(mx, mz - 6); if (d > R || cz > 16) continue; float dens = d < 9 ? 460 : d < 17 ? mix(460, 210, (d - 9) / 8) : d < 34 ? mix(210, 70, (d - 17) / 17) : d < 62 ? mix(70, 22, (d - 34) / 28) : 9; float wide = std::pow(460 / dens, .52f);
             for (int k = 0; k < int(dens); k++) {
                 float x = cx + r(), z = cz + r(); Ground g = ground(x, z); float bs, side = std::fabs(bridgeSide({x, z}, bs)); if (g.h < .13f || (side < bridgeWide + .12f && std::fabs(bs) < bridgeHalf + .45f)) continue; float pd = std::fabs(g.path); bool overPath = pd < pathHalf + .06f; float cover = fbm(x * 1.1f, z * 1.1f, 3, 51);
-                if (overPath && (pd < pathHalf - .42f * smoothstep(.45f, .75f, cover) - r(0, .06f) - .02f)) continue;                                      // only at its ragged edge does grass grow into the path
+                if (overPath && (pd < pathHalf - .42f * smoothstep(.45f, .75f, cover) - r(0, .06f) - .02f || !inPavingGap(g.path, g.along))) continue;                                      // only at its ragged edge does grass grow into the path
                 if (pd < pathHalf + .3f && !overPath && r() < .3f) continue;
                 float clump = fbm(x * .55f, z * .55f, 3, 52), shore = smoothstep(.45f, .13f, g.h), tall = mix(.19f, .46f, smoothstep(.3f, .75f, clump)) * mix(.5f, 1, smoothstep(pathHalf, pathHalf + 1.5f, pd)) * r(.65f, 1.2f); if (overPath) tall *= .75f; if (shore > .3f && cover > .55f) tall = r(.45f, .95f);  // reeds in the wet spots
                 Blade b{{x, g.h - .01f, z}, tall * (d > 34 ? 1.25f : 1), r(0, 2 * PI), r(.15f, .75f), clamp(.45f + (fbm(x * .23f, z * .23f, 3, 53) - .5f) * 1.8f + r(-.22f, .22f), 0, 1), r(.0045f, .0075f) * wide}; (overPath ? c.over : d < 15 ? c.near_ : c.far_).push_back(b);

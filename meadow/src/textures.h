@@ -8,3 +8,4 @@
 struct Surface { GLuint map = 0, normal = 0; float size = 1; };  // size: metres covered by one tile
 struct Textures { Surface paving, masonry, rock, bark; GLuint noise = 0; };
 Textures makeTextures();
+bool inPavingGap(float across, float along);   // metres on the path: is there earth between the stones here?
