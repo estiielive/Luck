@@ -1,6 +1,7 @@
 // Every solid thing in the meadow. First its material (colour), then the light that falls on it.
 #include "common.glsl"
 #include "shadow.glsl"
+#include "caustics.glsl"
 in vec3 vPos, vNormal; in vec2 vUV, vExtra; in vec4 vColor; out vec4 oColor;
 uniform int uMat; uniform vec3 uLamps[32]; uniform int uLampCount;
 uniform sampler2D uPaving, uPavingN, uMasonry, uMasonryN, uRock, uRockN, uBark, uBarkN;
@@ -38,7 +39,7 @@ void groundMaterial(inout Material m) {
     vec2 slope = vec2(bumps(p + vec2(e, 0)) - b, bumps(p + vec2(0, e)) - b) / e;
     vec3 earth = mix(vec3(0.120, 0.085, 0.050), vec3(0.205, 0.150, 0.092), smoothstep(0.35, 0.70, b)), moss = mix(vec3(0.060, 0.090, 0.022), vec3(0.120, 0.150, 0.036), b), dry = vec3(0.265, 0.215, 0.098);
     vec3 land = mix(earth, moss, smoothstep(0.40, 0.58, big + (b - 0.5) * 0.35)); land = mix(land, dry, smoothstep(0.54, 0.68, big2 + (b - 0.5) * 0.2) * 0.75); land = mix(land, m.color * mix(0.72, 1.28, big2) * mix(vec3(1.0), vec3(1.10, 0.98, 0.72), smoothstep(0.4, 0.7, big)), max(far, smoothstep(90.0, 120.0, r)));
-    land *= 1.0 + ((grain - 0.5) * 0.95 + (grain2 - 0.5) * 0.55) * close; m.n = tilt(m.n, slope * 0.16 * close * (r < 90.0 ? 1.0 : 0.0));
+    land *= 1.0 + ((grain - 0.5) * 0.95 + (grain2 - 0.5) * 0.55) * close; m.n = tilt(m.n, slope * (vPos.y < 0.0 ? 0.07 : 0.16) * close * (r < 90.0 ? 1.0 : 0.0));
     // the beach: its edge wanders, with small pebbles
     float beach = 1.0 - smoothstep(0.13, 0.25, vPos.y + (b - 0.5) * 0.20 + (big2 - 0.5) * 0.12), pebble = smoothstep(0.60, 0.68, texture(uNoise, p * 0.93 + 0.13).a) * close; vec3 shore = sand * mix(0.72, 1.22, b) * (1.0 + (grain - 0.5) * 0.7 * close); shore = mix(shore, mix(vec3(0.17, 0.165, 0.155), vec3(0.36, 0.33, 0.29), fract(big * 17.0)), pebble); m.color = mix(land, shore, beach); m.open = mix(m.open, 1.0, beach); m.rough = mix(0.96, mix(0.90, 0.60, pebble), beach); m.wet = beach * smoothstep(0.10, 0.03, vPos.y + (b - 0.5) * 0.10);
     // the path: stones at its edge stick out or are missing, earth and moss creep in
@@ -90,12 +91,13 @@ vec3 skylight(vec3 n) { float side = dot(n, normalize(vec3(uSun.x, 0, uSun.z))) 
 
 void main() {
     Material m = material(); vec3 eye = normalize(uEye - vPos); bool plant = uMat == GRASS || uMat == LEAF; if (uMat != GROUND && dot(m.n, eye) < 0.0) m.n = -m.n; vec3 shade = plant ? normalize(m.n + vec3(0, 1.1, 0)) : m.n;
-    float facing = saturate(dot(shade, uSun)), sun = facing > 0.0 ? sunShadow(vPos, plant ? shade : normalize(vNormal), plant) : 0.0;
+    float facing = saturate(dot(shade, uSun)), sun = facing > 0.0 ? sunShadow(vPos, plant ? shade : normalize(vNormal), plant) : 0.0; if (vPos.y < 0.0) sun *= caustics(vPos);
     float open = uStep < 2 ? 1.0 : m.open * texture(uAO, gl_FragCoord.xy / uSize).r;   // step 2: less skylight in corners and gaps, and a little less sun
     vec3 light = SUN_COLOR * facing * sun * mix(0.72, 1.0, open) + skylight(shade) * open;
     for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 64.0) light += open * vec3(1.0, 0.52, 0.20) * 1.7 * saturate(dot(shade, d) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }
     vec3 c = m.color * light + m.glow;
-    if (uStep >= 5 && uMat != GLASS && uMat != FARTREE) {
+    if (uStep >= 5 && vPos.y < 0.0) c *= 1.0 - 0.30 * m.wet;   // under water nothing shines
+    else if (uStep >= 5 && uMat != GLASS && uMat != FARTREE) {
         float rough = mix(m.rough, 0.13, m.wet * 0.9), f0 = uMat == IRON ? 0.10 : plant ? 0.025 : 0.04, sky = open * open * (uMat == GROUND || uMat == PAVING ? 0.85 : 0.75) * (plant ? 0.5 : 1.0);
         c = m.color * (1.0 - 0.45 * m.wet) * light + m.glow + SUN_COLOR * sun * mix(0.5, 1.0, open) * (plant ? 0.45 : 1.0) * min(sunShine(m.n, eye, uSun, rough, f0), vec3(plant ? 0.5 : 5.0)) + skyShine(m.n, eye, rough, f0) * sky;
         for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 36.0) c += open * vec3(1.0, 0.52, 0.20) * 1.7 * sunShine(m.n, eye, d / sqrt(r2), max(rough, 0.16), f0) / (0.35 + r2) * (1.0 - r2 / 36.0); }

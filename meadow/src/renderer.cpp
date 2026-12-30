@@ -87,7 +87,7 @@ void Renderer::setCommon(const Program& p) {
 
 void Renderer::drawBatches(Pass pass, const mat4& vp, bool shadowMap) {
     for (int kind = 0; kind < 4; kind++) {
-        const Program& p = programs[pass * 4 + kind]; setCommon(p); p.set("uViewProj", vp);
+        const Program& p = programs[pass * 4 + kind]; setCommon(p); p.set("uViewProj", vp); p.set("uAboveOnly", inMirror ? 1.f : 0.f);
         const Surface* s[] = {&tex.paving, &tex.masonry, &tex.rock, &tex.bark}; const char* names[] = {"uPaving", "uMasonry", "uRock", "uBark"}; const char* normals[] = {"uPavingN", "uMasonryN", "uRockN", "uBarkN"}; for (int i = 0; i < 4; i++) { bindTexture(1 + i, s[i]->map); p.set(names[i], 1 + i); bindTexture(5 + i, s[i]->normal); p.set(normals[i], 5 + i); } bindTexture(9, inMirror ? white : aoA.color); p.set("uAO", 9);
         for (auto& b : batches) {
             if (b.kind != kind || step < b.fromStep || (shadowMap && (shadowLayer < b.firstCascade || shadowLayer > b.lastCascade))) continue;

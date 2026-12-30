@@ -1,5 +1,6 @@
 #include "common.glsl"
 invariant gl_Position;
+uniform float uAboveOnly;     // 1 while the river's mirror image is drawn: nothing under water
 layout(location = 0) in vec4 aPlace;  // place, size
 layout(location = 1) in vec4 aDir;    // where the tip points, hue
 layout(location = 2) in vec4 aFace;   // which way it faces, phase (0..1) + how open it sits in the tree (0..8)
@@ -8,5 +9,5 @@ const vec3 V[5] = vec3[5](vec3(0, 0, 0), vec3(-0.33, 0.10, 0.44), vec3(0.33, 0.1
 void main() {
     vec3 v = V[I[gl_VertexID]]; bool petal = aDir.w > 1.5; if (petal) v.x *= 1.35; vec2 w = windAt(aPlace.xz * 0.6 + aFace.w * 0.7); float flutter = petal ? 0.0 : sin(uTime * 4.0 + aFace.w * 40.0) * 0.12;
     vec3 dir = normalize(aDir.xyz + vec3(0, flutter, 0)), side = normalize(cross(dir, aFace.xyz + vec3(0.001, 0, 0))), n = cross(side, dir); vPos = aPlace.xyz + (side * v.x + n * v.y + dir * v.z) * aPlace.w + vec3(w.x, 0, w.y) * (petal ? 0.03 : 0.035);
-    vNormal = petal ? n : normalize(n * 0.45 + aFace.xyz + side * v.x * -0.7); vUV = vec2(v.x, v.z); vExtra = vec2(0); vColor = vec4(aDir.w / 4.0, 0, 0, petal ? 1.0 : floor(aFace.w) / 8.0); gl_ClipDistance[0] = vPos.y + 0.02; gl_Position = uViewProj * vec4(vPos, 1.0);
+    vNormal = petal ? n : normalize(n * 0.45 + aFace.xyz + side * v.x * -0.7); vUV = vec2(v.x, v.z); vExtra = vec2(0); vColor = vec4(aDir.w / 4.0, 0, 0, petal ? 1.0 : floor(aFace.w) / 8.0); gl_ClipDistance[0] = uAboveOnly > 0.5 ? vPos.y + 0.02 : 1.0; gl_Position = uViewProj * vec4(vPos, 1.0);
 }
