@@ -108,6 +108,10 @@ void main() {
         for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 36.0) c += open * vec3(1.0, 0.52, 0.20) * 1.7 * sunShine(m.n, eye, d / sqrt(r2), max(rough, 0.16), f0) / (0.35 + r2) * (1.0 - r2 / 36.0); }
     }
     if (uStep >= 9 && plant) c += SUN_COLOR * sun * sunThrough(m, m.n, eye, uMat == GRASS ? smoothstep(0.05, 0.9, vUV.y) * 0.66 : 1.0) * mix(0.45, 1.0, open);
+    if (uStep >= 10 && uMat == HERO) {   // step 10. Fresnel rim: where the hero's surface turns away from you, a thin warm edge lights up, strongest towards the sun
+        vec3 rn = normalize(vNormal); float edge = 1.0 - saturate(dot(rn, eye)), thin = pow(smoothstep(0.30, 0.88, edge), 2.0), side = smoothstep(-0.32, 0.48, dot(rn, normalize(uSun + vec3(0, 0.15, 0))));
+        c += SUN_COLOR * vec3(1.0, 0.80, 0.58) * thin * mix(0.04, 1.75, side) * smoothstep(-0.8, 0.0, rn.y) * mix(0.55, 1.0, m.open) * (0.45 + 0.9 * sqrt(max(m.color.r, 0.05)));
+    }
     if (uStep >= 9 && uMat == FARTREE) c += SUN_COLOR * sun * m.color * vec3(1.5, 1.4, 0.5) * pow(saturate(dot(-eye, uSun)), 2.0) * pow(1.0 - saturate(dot(m.n, eye)), 2.0);
     oColor = vec4(c, uMat == GLASS ? 1.0 : 0.0);   // alpha: does this give light by itself? (step 7)
 }
