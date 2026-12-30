@@ -84,11 +84,11 @@ Recipe bench() {
     r.paint({.050f, .055f, .060f}, Metal); for (float s : {-1.f, 1.f}) { float x = s * .54f; r.on(0, .02f).stick({x, .375f, .150f}, {x, .012f, .185f}, .017f, .017f).stick({x, .375f, -.180f}, {x, .012f, -.250f}, .017f, .017f).stick({x, .372f, .150f}, {x, .372f, -.180f}, .015f, .015f).stick({x, .372f, -.190f}, {x, .770f, -.268f}, .015f, .013f).stick({x, .375f, .150f}, {x, .570f, .125f}, .014f, .013f).stick({x, .570f, .125f}, {x, .580f, -.225f}, .016f, .016f); } return r;
 }
 std::vector<ToyMesh> thin() {   // things made of cloth and paper
-    std::vector<ToyMesh> out; const vec3 red{.70f, .030f, .022f}, yellow{.80f, .44f, .045f};
+    std::vector<ToyMesh> out; const vec3 red{.62f, .007f, .012f}, deep{.36f, .004f, .010f}, yellow{.80f, .44f, .045f};
     {   // the kite hangs in the x-y plane, its nose at the top; the cloth bulges a little
         Recipe f; f.name = "kite"; f.cell = .0045f; f.paint({.30f, .18f, .09f}, Wood).stick({0, .42f, -.004f}, {0, -.48f, -.004f}, .0065f, .0065f).stick({-.34f, .13f, .0f}, {.34f, .13f, .0f}, .0060f, .0060f); ToyMesh m = cook(f);
         auto part = [&](float sx, vec2 top, vec2 side, vec2 mid, vec3 c) { sheet(m, 10, 10, c, Cloth, 0, [=](float u, float v) { vec2 a = top + (mid - top) * u, b = side + (mid - side) * u, p = a + (b - a) * v; float bulge = .05f * std::sin(PI * clamp(u, 0, 1)) * std::sin(PI * clamp(v, 0, 1)); return vec3{p.x * sx, p.y, .006f + bulge}; }); };
-        for (float s : {-1.f, 1.f}) { part(s, {0, .42f}, {.34f, .13f}, {0, .13f}, s > 0 ? red : yellow); part(s, {.34f, .13f}, {0, -.48f}, {0, .13f}, s > 0 ? yellow : red); } out.push_back(std::move(m)); }
+        for (float s : {-1.f, 1.f}) { part(s, {0, .42f}, {.34f, .13f}, {0, .13f}, s > 0 ? red : deep); part(s, {.34f, .13f}, {0, -.48f}, {0, .13f}, s > 0 ? deep : red); } out.push_back(std::move(m)); }
     {   // a leaf for close-ups: long axis y, 1 metre long before scaling, bent along the middle rib, with a stem
         ToyMesh m; auto half = [](float u) { return .30f * std::pow(std::sin(PI * std::pow(clamp(u, .001f, .999f), .78f)), .85f) * (1 + .055f * std::sin(u * 88)); }; sheet(m, 26, 48, {.34f, .40f, .035f}, Leafy, 0, [=](float u, float v) { float x = (u * 2 - 1) * half(v), y = v - .5f; return vec3{x, y, .22f * std::fabs(x) + .10f * y * y - .055f * std::sin(v * 5) + .012f * std::sin(v * 30) * std::fabs(x) * 4}; });
         Recipe b; b.cell = .010f; b.paint({.22f, .22f, .05f}, Plain).stick({.02f, -.74f, .06f}, {0, -.49f, .035f}, .013f, .010f); join(m, cook(b)); m.name = "leaf"; m.bones = 1; out.push_back(std::move(m)); }

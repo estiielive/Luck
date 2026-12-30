@@ -1,3 +1,4 @@
+#include <string_view>
 #include <unordered_map>
 #include "stage.h"
 #include <algorithm>
@@ -68,7 +69,14 @@ Stage::Target Stage::makeTarget(int tw, int th, GLenum format, bool depth, bool 
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) { std::fprintf(stderr, "Could not create a %dx%d picture buffer\n", tw, th); std::exit(1); } return t;
 }
 void Stage::full() { glBindVertexArray(empty); glDrawArrays(GL_TRIANGLES, 0, 3); }
-void Stage::addSolid(const Mesh& mesh, int material) {
+// Many meshes store the same corner once per triangle. Shared corners are worked out only once
+Mesh share(const Mesh& m) {
+    Mesh r; r.i.reserve(m.i.size()); std::unordered_map<std::string_view, uint32_t> seen; seen.reserve(m.v.size()); std::vector<uint32_t> to(m.v.size());
+    for (size_t k = 0; k < m.v.size(); k++) { auto [at, fresh] = seen.emplace(std::string_view(reinterpret_cast<const char*>(&m.v[k]), sizeof(Vertex)), uint32_t(r.v.size())); if (fresh) r.v.push_back(m.v[k]); to[k] = at->second; }
+    for (uint32_t k : m.i) r.i.push_back(to[k]); return r;
+}
+void Stage::addSolid(const Mesh& whole, int material) {
+    const Mesh mesh = share(whole);
     // sort the triangles by place (their order inside a patch stays), so patches out of sight can be left out
     Body b; size_t n = mesh.i.size() / 3; struct Key { int64_t cell; uint32_t i; }; std::vector<Key> key(n); auto q = [](float x) { return int64_t(std::floor(x / 7.f)) + 4096; };
     for (size_t i = 0; i < n; i++) { vec3 p = (mesh.v[mesh.i[i * 3]].pos + mesh.v[mesh.i[i * 3 + 1]].pos + mesh.v[mesh.i[i * 3 + 2]].pos) * (1 / 3.f); key[i] = {(q(p.x) << 20) | q(p.z), uint32_t(i)}; }
@@ -78,10 +86,11 @@ void Stage::addSolid(const Mesh& mesh, int material) {
     order.insert(order.end(), more.begin(), more.end());
     GLuint v[2]; glGenVertexArrays(1, &b.vao); glBindVertexArray(b.vao); glGenBuffers(2, v); glBindBuffer(GL_ARRAY_BUFFER, v[0]); glBufferData(GL_ARRAY_BUFFER, GLsizeiptr(mesh.v.size() * sizeof(Vertex)), mesh.v.data(), GL_STATIC_DRAW); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, v[1]); glBufferData(GL_ELEMENT_ARRAY_BUFFER, GLsizeiptr(order.size() * 4), order.data(), GL_STATIC_DRAW);
     auto attr = [](GLuint i, int c, GLenum type, size_t off) { glEnableVertexAttribArray(i); glVertexAttribPointer(i, c, type, type == GL_UNSIGNED_BYTE, sizeof(Vertex), (void*)off); }; attr(0, 3, GL_FLOAT, offsetof(Vertex, pos)); attr(1, 3, GL_FLOAT, offsetof(Vertex, normal)); attr(2, 2, GL_FLOAT, offsetof(Vertex, uv)); attr(3, 4, GL_UNSIGNED_BYTE, offsetof(Vertex, color)); attr(4, 2, GL_FLOAT, offsetof(Vertex, extra));
-    b.count = int(order.size()); if (timing) std::printf("solid %d: %zu triangles, %zu patches\n", material, n, b.chunks.size()); solids.push_back(std::move(b)); solidMaterial.push_back(material);
+    b.count = int(order.size()); if (timing) std::printf("solid %d: %zu triangles, %zu patches, corners %zu of %zu\n", material, n, b.chunks.size(), mesh.v.size(), whole.v.size()); solids.push_back(std::move(b)); solidMaterial.push_back(material);
 }
 void Stage::instance(const Flock& f, int first) { glBindBuffer(GL_ARRAY_BUFFER, f.vbo); size_t off = size_t(first) * f.stride; int s = f.slot; for (int n : f.sizes) { glVertexAttribPointer(GLuint(s++), n, GL_FLOAT, GL_FALSE, f.stride, (void*)off); off += size_t(n) * 4; } }
-void Stage::addFlock(Kind k, int material, const float* data, size_t n, std::vector<int> sizes, int vertices, int rows, float cell, const Mesh* shape) {
+void Stage::addFlock(Kind k, int material, const float* data, size_t n, std::vector<int> sizes, int vertices, int rows, float cell, const Mesh* given) {
+    Mesh shared; const Mesh* shape = given; if (given) { shared = share(*given); shape = &shared; if (timing) std::printf("tree: corners %zu of %zu\n", shared.v.size(), given->v.size()); }
     if (!n) return; Flock f{}; f.kind = k; f.material = material; f.sizes = sizes; f.vertices = vertices; f.rows = rows; int floats = 0; for (int s : sizes) floats += s; f.stride = floats * 4;
     // sort by place, so whole patches can be left out; inside a patch the order is random, so any first part of it is an even selection
     struct Key { int64_t cell; uint32_t mix, i; }; std::vector<Key> key(n); for (size_t i = 0; i < n; i++) { const float* p = data + i * floats; auto q = [&](float x) { return int64_t(std::floor(x / cell)) + 4096; }; key[i] = {(q(p[0]) << 40) | (q(p[2]) << 20) | (k == LeafKind ? q(p[1]) : 0), uint32_t(i * 2654435761u), uint32_t(i)}; }
