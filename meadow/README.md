@@ -15,11 +15,15 @@ The picture is built up in 12 steps. You can switch them on one by one.
 | 7 | Bloom on lamps and other very bright spots | `shaders/bloom_down.frag`, `bloom_up.frag` |
 | 8 | Caustics on the river bed | `shaders/caustics.glsl` |
 | 9 | Sunlight through leaves and grass | `sunThrough` in `scene.frag` |
-| 10 | Warm rim light on the hero | end of `scene.frag` |
+| 10 | Warm rim light on the hero | `shaders/hero.frag` |
 | 11 | Volumetric fog in the distance | `shaders/fog.frag` |
 | 12 | ACES filmic tone mapping | `shaders/finish.frag` |
 
 The folder `frames/` has a picture of every step, with a close-up before and after.
+
+## The same 12 steps on the hero
+
+The hero has their own shader (`shaders/hero.frag`) and the same 12 steps, one by one: own soft shadows, dark folds, cloth and skin noise, the meadow mirrored in the eyes, roughness, stitches and pores, glints that bloom, moving water light, sun through ears and hair, warm rim, fog, ACES. `--hero 0` to `--hero 12` shows each step; pictures are in `frames/hero_*`.
 
 ## Build and run
 
@@ -32,7 +36,8 @@ Then start `build/meadow` (on Windows with Visual Studio: `build\Release\meadow.
 
 | Key | What it does |
 |---|---|
-| Left / right arrow | previous / next step |
+| Left / right arrow | previous / next step, for the place and the hero together |
+| Up / down arrow | next / previous step of the hero alone |
 | W A S D | walk |
 | Mouse with the left button held | look around |
 | Shift | walk faster |
@@ -49,8 +54,31 @@ Then start `build/meadow` (on Windows with Visual Studio: `build\Release\meadow.
 ## Change it
 
 - **Sun:** `sunDir` in `src/renderer.cpp`, `SUN_COLOR` in `shaders/common.glsl`.
-- **Hero:** shape and colours in `src/hero.cpp`, the face in `face()` in `scene.frag`.
+- **Hero:** shape and colours in `src/hero.cpp`, skin, cloth, hair and face in `shaders/hero.frag`.
 - **Places:** river, path, trees and lamps are short lists at the top of each part of `src/world.cpp`.
 - Shaders are read when the program starts, so a change there needs no new build.
+
+## Films
+
+`meadow_film` draws whole films with the same shaders. A film is a folder with a script, voices and shots written in Python; every shot says who stands where, how they move, what they feel, and what the camera does.
+
+    python3 film/make.py film/one-second                      # everything: write the shots, draw, mix, join
+    python3 film/make.py film/one-second --only end4* mila5   # only some shots
+    python3 film/make.py film/one-second --minutes 60         # stop after an hour, the next run goes on from there
+
+The result is `film/one-second/build/one-second.mp4`. Only shots that changed are drawn again. On four processor cores without a graphics card one minute of film takes about 15 minutes.
+
+| File | What is in it |
+|---|---|
+| `film/one-second/script.py`, `gaps.py` | all lines, who says them, the pause before each line |
+| `film/one-second/act1.py` … `act5.py` | the shots |
+| `film/one-second/place.py` | the frozen world: who hangs where in the air |
+| `film/one-second/voices/` | the recorded voices and the time of every word |
+| `film/director.py` | shots, camera, people, dog, duck, things, sounds |
+| `film/rig.py` | poses, walking, hands that reach a point |
+| `film/toys.cpp` | dog, duck, bench, kite, phone, leaf and the other things |
+| `film/stage.cpp` | the film renderer: small picture grown to 1920x1080 over time, focus blur, less detail far away |
+
+To make a new film, copy the folder `film/one-second`, write a new `script.py`, record the voices with the what-if kit in `.claude/skills/what-if-3d`, and write new shots.
 
 Made with GLFW (window), the Khronos OpenGL headers and stb_image_write (PNG). The tone mapping curve is Stephen Hill's fit of ACES.
