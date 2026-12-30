@@ -87,11 +87,16 @@ vec3 skyShine(vec3 n, vec3 v, float rough, float f0) {
     vec3 r = reflect(-v, n); vec3 around = mix(vec3(0.075, 0.090, 0.050), skyColor(vec3(r.x, max(r.y, 0.02), r.z)), smoothstep(mix(0.10, -0.25, rough), mix(0.42, 0.85, rough), r.y));   // low down it is trees that are mirrored, not sky
     vec4 k = rough * vec4(-1.0, -0.0275, -0.572, 0.022) + vec4(1.0, 0.0425, 1.04, -0.04); float s = min(k.x * k.x, exp2(-9.28 * saturate(dot(n, v)))) * k.x + k.y; vec2 ab = vec2(-1.04, 1.04) * s + k.zw; return around * max(f0 * ab.x + ab.y, 0.0);
 }
+// Step 9. Subsurface scattering: a leaf or a blade of grass is thin. Sunlight goes in at the back, turns yellow-green inside and comes out towards you.
+vec3 sunThrough(Material m, vec3 n, vec3 eye, float thin) {
+    float behind = saturate(dot(-n, uSun)), towards = pow(saturate(dot(-eye, normalize(uSun + n * 0.25))), 3.0);   // most when you look towards the sun
+    vec3 inside = pow(m.color, vec3(0.72)) * (m.color.r > m.color.g * 1.25 ? vec3(1.15, 0.75, 0.55) : vec3(1.02, 1.08, 0.40)); return inside * thin * (behind * 0.34 + towards * (0.30 + 0.70 * behind) * 0.95);
+}
 vec3 skylight(vec3 n) { float side = dot(n, normalize(vec3(uSun.x, 0, uSun.z))) * 0.5 + 0.5; vec3 up = mix(vec3(0.30, 0.38, 0.56), vec3(0.50, 0.44, 0.44), side), down = vec3(0.150, 0.125, 0.075); return mix(down, up, n.y * 0.5 + 0.5) * 0.72; }
 
 void main() {
     Material m = material(); vec3 eye = normalize(uEye - vPos); bool plant = uMat == GRASS || uMat == LEAF; if (uMat != GROUND && dot(m.n, eye) < 0.0) m.n = -m.n; vec3 shade = plant ? normalize(m.n + vec3(0, 1.1, 0)) : m.n;
-    float facing = saturate(dot(shade, uSun)), sun = facing > 0.0 ? sunShadow(vPos, plant ? shade : normalize(vNormal), plant) : 0.0; if (vPos.y < 0.0) sun *= caustics(vPos);
+    float facing = saturate(dot(shade, uSun)), sun = facing > 0.0 || plant ? sunShadow(vPos, plant ? shade : normalize(vNormal), plant) : 0.0; if (vPos.y < 0.0) sun *= caustics(vPos);
     float open = uStep < 2 ? 1.0 : m.open * texture(uAO, gl_FragCoord.xy / uSize).r;   // step 2: less skylight in corners and gaps, and a little less sun
     vec3 light = SUN_COLOR * facing * sun * mix(0.72, 1.0, open) + skylight(shade) * open;
     for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 64.0) light += open * vec3(1.0, 0.52, 0.20) * 1.7 * saturate(dot(shade, d) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }
@@ -102,5 +107,7 @@ void main() {
         c = m.color * (1.0 - 0.45 * m.wet) * light + m.glow + SUN_COLOR * sun * mix(0.5, 1.0, open) * (plant ? 0.45 : 1.0) * min(sunShine(m.n, eye, uSun, rough, f0), vec3(plant ? 0.5 : 5.0)) + skyShine(m.n, eye, rough, f0) * sky;
         for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 36.0) c += open * vec3(1.0, 0.52, 0.20) * 1.7 * sunShine(m.n, eye, d / sqrt(r2), max(rough, 0.16), f0) / (0.35 + r2) * (1.0 - r2 / 36.0); }
     }
+    if (uStep >= 9 && plant) c += SUN_COLOR * sun * sunThrough(m, m.n, eye, uMat == GRASS ? smoothstep(0.05, 0.9, vUV.y) * 0.66 : 1.0) * mix(0.45, 1.0, open);
+    if (uStep >= 9 && uMat == FARTREE) c += SUN_COLOR * sun * m.color * vec3(1.5, 1.4, 0.5) * pow(saturate(dot(-eye, uSun)), 2.0) * pow(1.0 - saturate(dot(m.n, eye)), 2.0);
     oColor = vec4(c, uMat == GLASS ? 1.0 : 0.0);   // alpha: does this give light by itself? (step 7)
 }
