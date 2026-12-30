@@ -1,2 +1,3 @@
 build/
 figures.cache
+__pycache__/

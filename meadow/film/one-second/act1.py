@@ -9,7 +9,7 @@ def leaf(s):
 @shot('hook1', 1, frozen=True)
 def leaf_face(s):
     star(s, 3); y = s.person('later', (-2.42, 0, 2.62), turn=26, worn=.45, tan=.7).on(); y.poses((0, pose(P['low'], cp=2, np=2, hx=.10)), (.9, pose(P['crouch'], hy=-.07, hz=-.02, cp=18, np=-14, _f=.10, _u=.40))); y.look((0, V(-1.5, 1.9, 6)), (.5, LEAF)); y.feel((0, 'curious'), (1.5, 'awe'))
-    s.camera((0, V(-1.42, 1.72, 4.25), V(-2.08, 1.74, 3.1)), (s.dur, V(-1.52, 1.74, 4.05), V(-2.10, 1.73, 3.1)), fov=30, focus=[(0, LEAF), (.8, V(-2.3, 1.75, 2.75))]); light(s, 1.1, blur=1.6); s.fx('cloth', .3, .6); s.fx('plink', 1.4, .5)
+    s.camera((0, V(-1.42, 1.72, 4.25), V(-2.08, 1.74, 3.1)), (s.dur, V(-2.02, 1.74, 4.30), V(-2.16, 1.73, 3.1)), fov=31, focus=[(0, LEAF), (.8, V(-2.3, 1.75, 2.75))]); light(s, 1.1, blur=1.6); s.fx('cloth', .3, .6); s.fx('plink', 1.4, .5)
 @shot('hook2', frozen=True)
 def dog_air(s):
     frozen(s, 3, ('dog', 'ball', 'air', 'birds')); s.camera((0, V(-1.55, 1.02, 7.0), V(.02, 1.22, 4.75)), (s.dur, V(-1.15, .92, 7.05), V(.02, 1.24, 4.75)), fov=30, focus=V(-.2, 1.1, 4.8)); light(s, .8, blur=.9); s.fx('plonk', .1, .5)
@@ -46,8 +46,8 @@ def walk_home(s):
     t = s.t; tag(s, '7:42 PM · TUESDAY', .7, x=960, y=150, size=58); y = s.person('you'); y.walk([(-3.2, -9), (-2.7, -6), (-1.9, -2.5), (-1.55, 1), (-1.45, 6)], start=-6, speed=.70); y.look((0, V(-1, 1.6, 9)), w=.5); y.feel((0, 'weary', .5)); air(s, 0, moving=True); birds(s, t=t + 1); mila_wall(s); kite(s, 0)
     s.camera((0, V(-.7, 2.5, 7.4), V(-1.2, 1.45, -3)), (s.dur, V(-.8, 1.7, 5.9), V(-1.4, 1.40, -3)), fov=40, focus=y); light(s, .5, blur=.35, black=1 - smooth(0, .5, t)); s.fx('townbell', .1, .5)
 def mila_wall(s, feel=('joy', 1.), wave=0, **kw):   # Mila on the wall while the world still moves
-    m = s.person('mila', B(BROKE, 1.22, CAP), turn=yaw(OUT) - 6, **kw); t = s.t; sway = wobble(t, .5, 3); up = pose(P['easy'], Ro=.15, Ru=1.12, Rf=.16, Re=.4, Rfo=.1, Rfu=1, Rff=.3, Rpo=0, Rpu=-.3, Rpf=1, Rc=.9, Ri=.9, Rt=.7, np=-8); m.poses((0, up)); m.feel((0, *feel)); m.add(hr=2.5 * sway, Lu=.03 * sway, Lo=.05 + .02 * sway); stones(s, whole=True)
-    if wave: m.poses((0, up), (wave, up), (wave + .3, side(up, 'L', o=.38, u=1.02, f=.12, e=.8, fo=.15, fu=1, ff=0, po=0, pu=0, pf=1, c=.05, i=.03, t=0))); m.add(Lfo=.55 * np.sin(2 * np.pi * 2.2 * (t - wave)) * smooth(wave + .2, wave + .5, t), Lo=.05 * np.sin(2 * np.pi * 2.2 * (t - wave) - .5) * smooth(wave + .2, wave + .5, t))
+    m = s.person('mila', B(BROKE, 1.22, CAP), turn=yaw(OUT) - 6, **kw); t = s.t; sway = wobble(t, .5, 3); up = pose(P['easy'], Ro=.36, Ru=1.12, Rf=.12, Re=1, Rfo=.1, Rfu=1, Rff=.3, Rpo=0, Rpu=-.3, Rpf=1, Rc=.9, Ri=.9, Rt=.7, np=-8); m.poses((0, up)); m.feel((0, *feel)); m.add(hr=2.5 * sway, Lu=.03 * sway, Lo=.05 + .02 * sway); stones(s, whole=True)
+    if wave: m.poses((0, up), (wave, up), (wave + .3, side(up, 'L', o=.47, u=1.00, f=.20, e=.8, fo=.15, fu=1, ff=0, po=0, pu=0, pf=1, c=.05, i=.03, t=0))); m.add(Lfo=.55 * np.sin(2 * np.pi * 2.2 * (t - wave)) * smooth(wave + .2, wave + .5, t), Lo=.05 * np.sin(2 * np.pi * 2.2 * (t - wave) - .5) * smooth(wave + .2, wave + .5, t))
     return m
 @shot('even1', 1)
 def feet(s):
@@ -70,8 +70,8 @@ def ducks_live(s):
     return o
 @shot('even2', 1)
 def abel_names(s):
-    t = s.t; a = abel_lives(s, slice_=False, feel=('playful', 1)); lean = pose(P['sit'], hp=6, cp=20, np=4, Ro=.02, Ru=.86, Rf=.36, Re=.5, Rfo=-.9, Rfu=.5, Rff=.1, Rpo=0, Rpu=0, Rpf=1, Rc=.1); a.poses((0, P['sit']), (.8, lean)); k = Duck(s, V(.52, floor_(.52, -2.62), -2.62), turn=-88); k.set(headp=track(t, [(0, 10.), (.9, -22.), (2.2, -22.), (2.4, -6.)]), headr=track(t, [(1.2, 0.), (1.6, 16.)])); a.look((0, V(.52, .95, -2.6)), (2.3, V(2.2, 1.1, -1.0)), (3.2, V(.52, .95, -2.6))); a.f['gape'] = .012 * (np.sin(t * 22) > 0) * (t > .7) * (t < 2.2)
-    s.camera((0, V(1.75, 1.02, -1.35), V(.22, 1.12, -2.62)), (s.dur, V(1.62, 1.02, -1.48), V(.24, 1.14, -2.62)), fov=36, focus=a); light(s, 1.1, blur=.9); s.fx('duck', 2.35, .7); s.fx('plink', 1.2, .4)
+    t = s.t; a = abel_lives(s, slice_=False, loaf=False, feel=('playful', 1)); lean = pose(P['sit'], hp=3, cp=9, np=2, cr=9, nr=6, Ro=.02, Ru=.86, Rf=.36, Re=.5, Rfo=-.9, Rfu=.5, Rff=.1, Rpo=0, Rpu=0, Rpf=1, Rc=.1); a.poses((0, P['sit']), (.8, lean)); k = Duck(s, BENCH + V(.10, .425, -.40), turn=12, size=1.1); k.set(headp=track(t, [(0, 10.), (.9, -22.), (2.2, -22.), (2.4, -6.)]), headr=track(t, [(1.2, 0.), (1.6, 16.)])); a.look((0, BENCH + V(.14, .70, -.40)), (2.3, V(2.2, 1.3, -1.0)), (3.2, BENCH + V(.14, .70, -.40))); a.f['gape'] = .012 * (np.sin(t * 22) > 0) * (t > .7) * (t < 2.2)
+    s.camera((0, V(1.72, 1.38, -2.20), V(-.10, 1.27, -2.70)), (s.dur, V(1.55, 1.36, -2.28), V(-.10, 1.27, -2.70)), fov=36, focus=a); light(s, 1.1, blur=.9); s.fx('duck', 2.35, .7); s.fx('plink', 1.2, .4)
 @shot('abel1')
 def abel_hello(s):
     a = abel_lives(s, slice_=False); a.poses((0, P['sit'])); a.say('abel1', s.at('abel1'), hands=False); a.poses((0, P['sit']), (.25, P['sit']), (.6, side(P['sit'], 'L', o=.34, u=1.02, f=.16, e=.8, fo=.2, fu=1, ff=.1, po=0, pu=0, pf=1, c=.08, i=.04, t=0))); a.look((0, V(-1.6, 1.6, .6)))
@@ -79,12 +79,12 @@ def abel_hello(s):
 @shot('abel1', 1)
 def late_again(s):
     a = abel_lives(s, slice_=False); a.poses((0, P['sit'])); a.say('abel1', s.at('abel1'), hands=False); a.look((0, V(-1.6, 1.6, 2))); y = s.person('you'); y.poses((0, P['phone']), (.6, side(P['phone'], 'L', o=.34, u=.92, f=.02, e=.8, fo=.2, fu=1, ff=-.2, pf=-1, po=0, pu=0, c=.1)), (1.5, P['phone'])); y.walk([(-1.95, -2.6), (-1.6, 0), (-1.5, 5)], start=-2, speed=.72, arms=dict(R=0, L=0)); y.feel((0, 'weary')); held_phone(s, y)
-    s.camera((0, V(1.1, 1.55, -3.9), V(-.75, 1.30, -1.2)), (s.dur, V(1.05, 1.55, -3.7), V(-.9, 1.32, -.6)), fov=40, focus=y); light(s, .9, blur=.7)
+    s.camera((0, V(-1.95, 1.48, 2.7), V(-1.15, 1.35, -1.4)), (s.dur, V(-1.95, 1.48, 2.9), V(-1.05, 1.35, -1.2)), fov=34, focus=y); light(s, .9, blur=.7)
 @shot('even3')
 def biscuit(s):
     t = s.t; k = s.word('even3', 'chase'); p = track(t, [(0, (-.75, 0, 5.1)), (k, (-.75, 0, 5.1)), (k + 1.1, (.62, 0, 4.5), 'into')]); d = Dog(s, p, turn=track(t, [(0, 60.), (k, 75.), (k + .3, 100.)])); hop = np.abs(np.sin(9 * t)) * .05 * (t < k) + np.abs(np.sin(11 * (t - k))) * .13 * (t >= k); d.pos[:, 1] = floor_(p[:, 0], p[:, 2]) + hop; run = np.sin(22 * (t - k)) * smooth(k, k + .15, t); d.set(tail=38 * np.sin(24 * t), fl=run * 38 - 10 * hop * 5, fr=run * 34, bl=-run * 38, br=-run * 34, pitch=-60 * hop * (t >= k) + 6 * np.sin(18 * t) * (t < k), ear=-120 * hop, headp=-14 * (t < k), headr=8 * np.sin(3 * t))
     q = np.clip(t - k + .25, 0, None); b = np.stack([-.2 + 1.35 * q, .60 + np.abs(np.cos(q * 5.2)) * .62 * np.exp(-q * .9) + .05, 5.0 - .45 * q], -1); b[q <= 0] = V(-.3, .60, 5.6) + np.outer(t[q <= 0], V(.1, 0, 0)) + V(0, .8, 0); s.thing('ball', b, euler(500 * q, 100 * q, 0 * q), 1.3); air(s, 0, moving=True)
-    s.camera((0, V(1.9, 1.0, 7.0), V(-.45, .90, 4.95)), (s.dur, V(2.1, 1.0, 6.7), V(.0, .86, 4.8)), fov=36, focus=V(-.3, .9, 4.9)); light(s, .8, blur=.7); s.fx('dog', .5, .8); s.fx('jump', k, .5)
+    s.camera((0, V(.55, 1.22, 7.3), V(-.45, .98, 4.95)), (s.dur, V(.75, 1.18, 7.1), V(-.10, .92, 4.8)), fov=36, focus=V(-.3, .9, 4.9)); light(s, .8, blur=.7); s.fx('dog', .5, .8); s.fx('jump', k, .5)
 @shot('even3', 1)
 def biscuit_keeps(s):
     t = s.t; k = s.word('even3', 'back') - .15; d = Dog(s, V(-.55, floor_(-.55, 4.5), 4.5), turn=track(t, [(0, 25.), (k, 25.), (k + .35, 172.)])); d.set(sit=track(t, [(0, 1.), (k, 1.), (k + .15, 0.)]), heady=track(t, [(0, -20.), (.7, -20.), (1.0, 14.), (1.9, 14.), (2.2, -4.)]), headr=track(t, [(1., 0.), (1.4, 15.)]), tail=30 * np.sin(20 * t)); go = np.clip(t - k - .25, 0, None); d.pos = d.pos + np.stack([.35 * go, np.abs(np.sin(go * 12)) * .14, -2.6 * go], -1); r = np.sin(24 * go) * (go > 0); d.set(fl=r * 40, fr=r * 36, bl=-r * 40, br=-r * 36); b = s.thing('ball', (0, 0, 0), None, 1.25); s.later(lambda: (d.done(), b.at(times(d.m[:, 1], matrix(V(0, .372, .318)))[:, :, 3], None, 1.25)))
@@ -114,7 +114,7 @@ def you_phone(s):
     y = s.person('you'); y.poses((0, P['phone'])); y.walk([(-1.62, -.8), (-1.5, 2), (-1.45, 7)], start=-2, speed=.62, arms=dict(R=0)); held_phone(s, y); y.feel((0, 'weary')); y.look((0, y.root + V(.2, 1.35, 3))); r = y.root; s.camera((0, r[0] + V(.55, 1.32, 2.5), r[0] + V(0, 1.15, 0)), fov=33, focus=y); s.m['eye'] = s.m['eye'] - s.m['eye'][0] + r[0] + V(.55, 1.28, 2.5) + (r - r[0]) * .85; s.m['target'] = r + V(.02, 1.13, 0); light(s, 1.1, blur=1.)
 @shot('even5', 1)
 def the_phone(s):
-    y = s.person('you'); y.poses((0, P['phone'])); y.walk([(-1.6, 0), (-1.5, 2), (-1.45, 7)], start=-2, speed=.62, arms=dict(R=0)); held_phone(s, y, on=1.); y.feel((0, 'weary')); r = y.root; s.camera((0, V(0, 0, 0), V(0, 0, 1)), fov=30, focus=y); s.m['eye'] = r + V(-1.25, 1.22, .62); s.m['target'] = r + V(-.12, 1.10, .06); light(s, 1.1, blur=1.2); s.fx('buzz', .1, .3)
+    y = s.person('you'); y.poses((0, P['phone'])); y.walk([(-1.6, 0), (-1.5, 2), (-1.45, 7)], start=-2, speed=.62, arms=dict(R=0)); held_phone(s, y, on=1.); y.feel((0, 'weary')); r = y.root; s.camera((0, V(0, 0, 0), V(0, 0, 1)), fov=30, focus=y); s.m['eye'] = r + V(-1.30, 1.22, .95); s.m['target'] = r + V(-.10, 1.08, .06); light(s, 1.1, blur=1.2); s.fx('buzz', .1, .3)
 def on_phone(s, line, cam, look, fov=33, z0=.6, **k):
     y = s.person('you'); y.poses((0, P['phone'])); y.walk([(-1.6, z0), (-1.5, 2.4), (-1.45, 7)], start=-2, speed=.50, arms=dict(R=0)); held_phone(s, y); r = y.root; s.camera((0, V(0, 0, 0), V(0, 0, 1)), fov=fov, focus=y); s.m['eye'], s.m['target'] = r + cam, r + look; light(s, 1.1, blur=1.); return y
 @shot('mum1')

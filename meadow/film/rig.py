@@ -93,7 +93,7 @@ def solve(root, turn, scale, ch, look=None, pins=None):
     ny, npt, eyes = c['nw'], c['np'], np.zeros((T, 2))
     if look is not None:
         w, at = look; eye = nat + ap(chest, V(0, .24, .05)); d = ap(np.swapaxes(chest, 1, 2), pin(np.broadcast_to(at, (T, 3))) - eye); wy = np.degrees(np.arctan2(d[:, 0], d[:, 2])); wy = np.where(wy < -150, 150 * np.sign(np.median(wy) + 1e-9), wy); wp = -np.degrees(np.arctan2(d[:, 1], np.hypot(d[:, 0], d[:, 2])))
-        ty, tp = np.clip(wy, -78, 78), np.clip(wp, -48, 42); part = .84; ny = ny + w * ty * part; npt = npt + w * tp * part; eyes = np.stack([np.clip((wy - ty * part) * .00075, -.0145, .0145), np.clip(-(wp - tp * part) * .0010, -.012, .012)], -1) * w[:, None]
+        ty, tp = np.clip(wy, -78, 78), np.clip(wp, -48, 42); part = .84; ny = ny + w * ty * part; npt = npt + w * tp * part; low = .85 * np.clip(c['hp'] + c['cp'] + npt - 21, 0, None); npt = npt - low; eyes = np.stack([np.clip((wy - ty * part) * .00075, -.0145, .0145), np.clip(-(wp - tp * part + low) * .0010, -.013, .012)], -1) * w[:, None]   # with this much hair a bowed head has no face: the eyes do the rest
     head = chest @ euler(npt, ny, c['nr']); put(HEAD, head, nat, PIV['head']); hands = {}
     for s, m, b in (('L', V(1, 1, 1), ARML), ('R', MIR, ARMR)):
         g = {k: c[s + k] for k in SIDE}; a, w0 = A * m, PALM * m; sh = cat + ap(chest, SH * m - PIV['chest'] + V(0, 0, 0)) + c['shrug'][:, None] * V(0, 1, 0)

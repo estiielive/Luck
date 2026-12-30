@@ -226,7 +226,8 @@ class Reel:
         for k, l in film.lines.items(): t += gaps.get(k, gap); s.start[k] = t; t += film.timing[k]['dur']
         s.dur = t + tail; s.cuts = []
         for c in CUT:
-            a = s.word(c['line'], c['word'], c['nth']) if c['word'] else s.when(c['line'], c['beat'] or 0); o = c['off'] if c['off'] is not None else (-.08 if c['word'] or c['beat'] else -min(.30, gaps.get(c['line'], gap) * .6)); s.cuts.append({**c, 'start': max(0, round((a + o) * FPS) / FPS)})
+            a = s.word(c['line'], c['word'], c['nth']) if c['word'] else s.when(c['line'], c['beat'] or 0); o = c['off'] if c['off'] is not None else (-.08 if c['word'] or c['beat'] else -min(max(.30, gaps.get(c['line'], gap) * .55), gaps.get(c['line'], gap) * .6))
+            s.cuts.append({**c, 'start': max(0, round((a + o) * FPS) / FPS)})
         s.cuts.sort(key=lambda c: c['start']); s.cuts[0]['start'] = 0.; names = [c['name'] for c in s.cuts]; assert len(set(names)) == len(names), [n for n in names if names.count(n) > 1]
         for a, b in zip(s.cuts, s.cuts[1:] + [dict(start=round(s.dur * FPS) / FPS)]): a['dur'] = b['start'] - a['start']; assert a['dur'] > .2, (a['name'], 'is too short', a['dur'])
         s.stop, s.go = (s.when(*stop) if stop else 1e9), (s.when(*go) if go else 1e9)

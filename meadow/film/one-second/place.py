@@ -15,12 +15,12 @@ def floor(ground):   # the ground, and the bridge where there is one
     return f
 def water(x, z): return 0 * np.asarray(x, float) + .0
 
-P['fall'] = pose(hp=16, cp=-6, np=-20, Ro=.17, Ru=1.10, Rf=.17, Re=.5, Rfo=.10, Rfu=1, Rff=.35, Rpo=0, Rpu=-.3, Rpf=1, Rc=.18, Ri=.05, Rt=0, Lo=.40, Lu=.86, Lf=.02, Le=.5, Lfo=.95, Lfu=.42, Lff=.05, Lpo=0, Lpu=-.3, Lpf=-1, Lc=.08, Li=.02, Lt=0, lo=.10, lf=.17, lu=.12, lp=18, ro=.09, rf=-.20, ru=.05, rp=52)
+P['fall'] = pose(hp=16, cp=-6, np=-20, Ro=.36, Ru=1.12, Rf=.12, Re=1, Rfo=.10, Rfu=1, Rff=.35, Rpo=0, Rpu=-.3, Rpf=1, Rc=.18, Ri=.05, Rt=0, Lo=.40, Lu=.86, Lf=.02, Le=.5, Lfo=.95, Lfu=.42, Lff=.05, Lpo=0, Lpu=-.3, Lpf=-1, Lc=.08, Li=.02, Lt=0, lo=.10, lf=.17, lu=.12, lp=18, ro=.09, rf=-.20, ru=.05, rp=52)
 P['throw'] = pose(P['sit'], Ro=.20, Ru=.74, Rf=.30, Re=.4, Rfo=.05, Rfu=.25, Rff=1, Rpo=-.2, Rpu=1, Rpf=.1, Rc=.2, Lo=.09, Lu=.56, Lf=.20, Le=.4, Lfo=-.45, Lfu=.10, Lff=1, Lpo=-.5, Lpu=.9, Lpf=0, Lc=.30, Li=.25, cp=6)
 P['hug'] = pose(_o=.050, _u=.72, _f=.285, _e=.75, _fo=-1, _fu=.05, _ff=.10, _po=0, _pu=0, _pf=-1, _c=.25, _i=.2, _t=.2, cp=5)   # arms around something in front
 P['cradle'] = pose(_o=.040, _u=.625, _f=.215, _e=.55, _fo=-1, _fu=-.05, _ff=.25, _po=0, _pu=.8, _pf=-.7, _c=.35, _i=.3)   # carrying a duck
-P['ear'] = pose(P['phone'])
-P['show'] = side(pose(P['easy']), 'R', o=.055, u=.90, f=.275, e=.1, fo=-.10, fu=1, ff=.15, po=-.05, pu=.2, pf=-1, c=.55, i=.5, t=.3)   # holding the phone in front of the face
+P['phone'] = pose(P['phone'], Ro=.325, Rf=.15, Ru=.98, Rfo=0, Rff=-.1, Rpo=-.9, Rpf=-.45, Rc=.4, Ri=.35); PHK = 1.25; P['ear'] = pose(P['phone'])   # the phone stands clear of the hair
+P['show'] = side(pose(P['easy']), 'R', o=.10, u=.80, f=.36, e=.15, fo=-.10, fu=1, ff=.30, po=-.35, pu=.3, pf=-1, c=.55, i=.5, t=.3)   # holding the phone in front of the face
 P['wait'] = side(pose(P['phone']), 'L', o=.20, u=.99, f=.24, e=.5, fo=0, fu=1, ff=.10, po=-.1, pu=0, pf=1, c=1, i=0, t=.85)   # one finger up: one second!
 P['tug'] = pose(P['push'], cp=-16, hp=-12, hz=-.20, hy=-.08, _f=.33, _u=.66, _o=.055, _fo=-.15, _fu=.1, _ff=1, _pu=-.4, _po=-1, _pf=0, _c=.8, _i=.8, lf=.18, rf=.02, rp=0, lp=-12, np=10)
 P['liedown'] = pose(P['stand'], _o=.30, _u=.62, _f=-.02, _c=.2)
@@ -91,13 +91,13 @@ def star(s, w=3., size=.15, at=None):   # the one leaf the film opens with
 def phone_y(w): return .04 + 1.02 * max(0., 1 - (w / 5.) ** 1.25)
 PHROT = euler(np.r_[-14.], np.r_[-28.], np.r_[7.])
 def phone(s, w=0., on=1.):
-    p = PHONE + V(0, phone_y(w), 0); flat = min(1., max(0., (w - 4.2) / .8)); o = s.thing('phone', p, PHROT if flat == 0 else euler(np.r_[-14. - 76 * flat], np.r_[-28.], np.r_[7. * (1 - flat)])); o.param[:, 2] = on; return o
+    p = PHONE + V(0, phone_y(w), 0); flat = min(1., max(0., (w - 4.2) / .8)); o = s.thing('phone', p, PHROT if flat == 0 else euler(np.r_[-14. - 76 * flat], np.r_[-28.], np.r_[7. * (1 - flat)]), PHK); o.param[:, 2] = on; return o
 def held_phone(s, who, hand='R', on=.25, until=None, last=None):   # its back in the palm, the glass towards the ear. until: second in which it is let go
     o = Thing(s, 'phone'); o.param[:, 2] = on
     def put():
-        p, r = who.hold(hand, .066, .026); f, q = r[:, :, 0], r[:, :, 1]; rot = np.stack([np.cross(f, q), f, q], -1)
+        p, r = who.hold(hand, .085, .030); f, q = r[:, :, 0], r[:, :, 1]; rot = np.stack([np.cross(f, q), f, q], -1)
         if until is not None: k = min(s.T - 1, int(until * FPS)); p, rot = p.copy(), rot.copy(); p[k:], rot[k:] = p[k], rot[k]
-        o.m[:, 0] = matrix(p, rot)
+        o.m[:, 0] = matrix(p, rot, PHK)
     s.later(put); return o
 def frozen(s, w=0., only=None, second=None):
     """Everything that hangs in the frozen second. only: names of what is needed in this picture (drawing the rest costs time)."""
@@ -118,11 +118,16 @@ def light(s, front=0., **kw):   # faces against the sun need a little help
 def tag(s, text, t0=.25, t1=None, x=960, y=150, size=64, fill=WHITE, font=1):   # a title in the picture: YEAR 1
     t = s.t; t1 = s.dur - .2 if t1 is None else t1; im = letters(text, size, fill, 0, font=FONT[font], shadow=9, space=5); a = np.clip((t - t0) / .22, 0, 1) * np.clip((t1 - t) / .25, 0, 1); return s.card(im, x, y, 1 + .12 * (1 - EASE['back'](np.clip((t - t0) / .3, 0, 1))), a)
 def mound(s, k, at=None):   # the hill of leaves under her. k: 0..1
-    c = B(.42, 1.98, -.30) if at is None else at; r = V(1.75 * k ** .45, 1.24 * k + .06, 1.55 * k ** .45); m = s.thing('mound', c, ry(np.radians(np.r_[yaw(OUT)])), r[None]); g = np.random.default_rng(31); n = int(900 + 6500 * k); u = g.random((n, 2)); a = u[:, 0] * 6.283; e = np.arccos(1 - u[:, 1]); d = np.stack([np.cos(a) * np.sin(e), np.cos(e), np.sin(a) * np.sin(e)], -1); R = ry(np.radians(yaw(OUT))); p = c + (d * r * g.uniform(.985, 1.05, (n, 1))) @ R.T; nn = norm(d / r) @ R.T + g.normal(size=(n, 3)) * .30; ok = p[:, 1] > .0; t, nn = ortho(g.normal(size=(n, 3)), nn); return s.fly(p[ok], g.uniform(.085, .135, n)[ok], t[ok], nn[ok], np.clip(g.normal(.88, .20, n), 0, 1)[ok])
+    c = B(.42, 1.98, -.30) if at is None else at; r = V(1.75 * k ** .45, 1.24 * k + .06, 1.55 * k ** .45); m = s.thing('mound', c, ry(np.radians(np.r_[yaw(OUT)])), r[None]); g = np.random.default_rng(31); n = int(900 + 6500 * k); u = g.random((n, 2)); a = u[:, 0] * 6.283; e = np.arccos(1 - u[:, 1]); d = np.stack([np.cos(a) * np.sin(e), np.cos(e), np.sin(a) * np.sin(e)], -1); R = ry(np.radians(yaw(OUT))); p = c + (d * r * g.uniform(.985, 1.05, (n, 1))) @ R.T; nn = norm(d / r) @ R.T + g.normal(size=(n, 3)) * .30; ok = p[:, 1] > .0; t, nn = ortho(g.normal(size=(n, 3)), nn); return s.fly(p[ok], g.uniform(.085, .135, n)[ok], t[ok], nn[ok], np.clip(g.normal(1.24, .20, n), .5, 1.49)[ok])
 def hill_top(k): return -.30 + 1.24 * k + .06
 def clasp(s, you, m, w, hand='R', his=None):   # his hand holds hers
     at = np.broadcast_to(np.broadcast_to(mila_at(w), (s.T, 3)) + ALONG * .335 + V(0, .50, 0) - OUT * .13, (s.T, 3)); f1 = norm(ALONG * .85 + V(0, .10, 0) - OUT * .50); f2 = norm(-ALONG * .55 + V(0, -.15, 0) + OUT * .75) if his is None else norm(np.asarray(his, float)); m.pin('L', at - V(0, .020, 0) - f1 * .052, f1, V(0, 1, 0) - OUT * .2); you.pin(hand, at + V(0, .020, 0) - f2 * .052, f2, V(0, -1, 0) - ALONG * .1); return at
 floor_ = None
 def start(folder, kit):
     global floor_
-    f = Film(folder, kit); f.floor = floor_ = floor(f.ground); return f
+    f = Film(folder, kit); f.floor = floor_ = floor(f.ground)
+    from gaps import WORDS
+    for k, at in WORDS.items():
+        w = f.timing[k]['words']; assert len(w) == len(at), k
+        for x, a, b in zip(w, at, at[1:] + [at[-1] + .4]): x['s'], x['e'] = a, b
+    return f
