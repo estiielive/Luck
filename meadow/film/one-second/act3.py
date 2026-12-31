@@ -174,7 +174,7 @@ def on_nothing(s): r = frozen(s, 3, ('mila', 'stones')); f = mila_at(3); s.camer
 @shot('fall3', mood='void', amb='dead')
 def stone_broke(s): frozen(s, 3, ('mila', 'stones')); s.camera((0, V(*B(1.25, 3.3, 1.55)), V(*B(.24, 1.38, 1.72))), (s.dur, V(*B(1.05, 3.0, 1.60)), V(*B(.24, 1.38, 1.74))), fov=33, focus=V(*B(.24, 1.38, 1.75))); s.near = (B(.28, 1.4, 1.8), 1.2); light(s, .5, blur=.8); s.fx('crack', .1, .6)
 @shot('fall3', word='string', off=-.2)
-def string_snapped(s): r = frozen(s, 3, ('mila',)); s.camera((0, V(*B(-.55, 3.05, 3.70)), V(*B(.12, 1.62, 3.78))), (s.dur, V(*B(-.45, 2.85, 3.72)), V(*B(.12, 1.62, 3.80))), fov=31, focus=V(*B(.12, 1.62, 3.75))); light(s, .8, blur=.9); s.fx('snap', .15, .8)
+def string_snapped(s): r = frozen(s, 3, ('mila',)); s.camera((0, V(*B(-.62, 3.40, 3.55)), V(*B(.18, 1.62, 3.58))), (s.dur, V(*B(-.52, 3.15, 3.58)), V(*B(.17, 1.62, 3.60))), fov=31, focus=V(*B(.12, 1.62, 3.75))); light(s, .8, blur=.9); s.fx('snap', .15, .8)
 @shot('fall3', 1)
 def is_falling(s):   # around her; her face does not know it yet
     r = frozen(s, 3, ('mila', 'stones')); k = np.linspace(0, 1, 6); keys = [(float(q * s.dur), V(*B(.29 + 2.7 * np.sin(-.55 + 1.05 * q), 1.55 + 2.7 * np.cos(-.55 + 1.05 * q), 3.25 - .25 * q)), V(*B(.29, 1.55, 3.18))) for q in k]; s.camera(*keys, fov=33, focus=r['mila'], ease='lin'); light(s, 1.1, blur=.8); s.fx('subdrop', s.at('fall3', 1) + 1.4, .9)
