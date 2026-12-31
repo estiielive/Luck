@@ -3,7 +3,7 @@ Your own files win: <episode>/sfx/<name>.wav replaces an effect, <episode>/music
 import sys, os, json, subprocess
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
-ep = sys.argv[1]; B = f'{ep}/build'; SR = 48000; C = json.load(open(f'{B}/cues.json')); N = int((C['dur'] + .5) * SR); R = np.random.default_rng(3)
+ep = sys.argv[1]; B = f"{ep}/{os.environ.get('FILM_BUILD', 'build')}"; SR = 48000; C = json.load(open(f'{B}/cues.json')); N = int((C['dur'] + .5) * SR); R = np.random.default_rng(3)
 T = lambda d: np.arange(int(d * SR)) / SR
 def bp(x, lo, hi, o=2):
     if lo and hi: s = butter(o, [lo, hi], 'band', fs=SR, output='sos')
