@@ -187,14 +187,18 @@ const int16_t* Develop::smear(const int16_t* from, const Field& f, float k) {
             }
             continue;
         }
-        const float R = std::min(t.most, longest), dx = t.x * k / t.most * R, dy = t.y * k / t.most * R; const int m = std::min(8, std::max(2, int(std::ceil(R / 1.3f))));
+        const float R = std::min(t.most, longest), dx = t.x * k / t.most * R, dy = t.y * k / t.most * R; const int m = std::min(12, std::max(2, int(std::ceil(R / 1.3f))));
         for (int y = y0; y < y1; y++) { const size_t row = size_t((y + .5f) * iy) * w; for (int x = x0; x < x1; x++) {
-            size_t c = row + size_t((x + .5f) * ix); float r = std::min(std::sqrt(f.x[c] * f.x[c] + f.y[c] * f.y[c]) * k, longest); int16_t* o = &work[(size_t(y) * W + x) * 4]; const float z = f.z[c], room = 1 / (.02f + .03f * z), thin = 1 / std::max(r, .01f), shift = m == 8 ? fract(52.9829189f * fract(x * .06711056f + y * .00583715f)) : .5f; float total = 2.f * m / (1 + 2 * r); __m128 s = _mm_mul_ps(load(from + (size_t(y) * W + x) * 4), _mm_set1_ps(total));
+            // What does this point see while the shutter is open? At every moment either something nearer that passes by, or whatever lies on its own way. All moments count the same, so an edge fades evenly on both sides
+            size_t c = row + size_t((x + .5f) * ix); float vx = f.x[c] * k, vy = f.y[c] * k, r = std::sqrt(vx * vx + vy * vy); if (r > longest) { vx *= longest / r; vy *= longest / r; r = longest; } int16_t* o = &work[(size_t(y) * W + x) * 4]; const float z = f.z[c], room = 1 / (.02f + .03f * z), shift = m == 12 ? fract(52.9829189f * fract(x * .06711056f + y * .00583715f)) : .5f, step = R / m; float mine = 0; __m128 s = _mm_setzero_ps();
+            auto cell = [&](float px, float py) { return size_t((py + .5f) * iy) * w + size_t((px + .5f) * ix); }; auto inside = [&](float px, float py) { return px >= 0 && py >= 0 && px <= W - 1 && py <= H - 1; };
             for (int q = -m; q < m; q++) {
-                float a = (q + shift) / m, px = x + dx * a, py = y + dy * a; if (px < 0 || py < 0 || px > W - 1 || py > H - 1) continue; size_t e = size_t((py + .5f) * iy) * w + size_t((px + .5f) * ix); float gone = std::fabs(a) * R, zs = f.z[e], rs = std::sqrt(f.x[e] * f.x[e] + f.y[e] * f.y[e]) * k; if (gone >= rs && gone >= r) continue;
-                float front = clamp(1 - (zs - z) * room, 0, 1), behind = clamp(1 - (z - zs) * room, 0, 1), weight = front * std::max(1 - gone / std::max(rs, .01f), 0.f) + behind * std::max(1 - gone * thin, 0.f) + (gone < rs && gone < r ? 1.f : 0.f); if (weight <= 0) continue; s = _mm_fmadd_ps(S.soft(px, py), _mm_set1_ps(weight), s); total += weight;
+                const float a = (q + shift) / m; float px = x + dx * a, py = y + dy * a, passing = 0;
+                if (inside(px, py)) { size_t e = cell(px, py); float near_ = clamp((z - f.z[e]) * room, 0, 1); if (near_ > 0) { passing = near_ * clamp((std::sqrt(f.x[e] * f.x[e] + f.y[e] * f.y[e]) * k - std::fabs(a) * R) / step + .5f, 0, 1); if (passing > 0) s = _mm_fmadd_ps(S.soft(px, py), _mm_set1_ps(passing), s); } }
+                const float rest = 1 - passing; if (rest <= 0) continue; px = x + vx * a; py = y + vy * a; if (r < .4f || !inside(px, py)) { mine += rest; continue; }
+                const float open = clamp(2 - (z - f.z[cell(px, py)]) * room, 0, 1) * rest; if (open > 0) s = _mm_fmadd_ps(S.soft(px, py), _mm_set1_ps(open), s); mine += rest - open;
             }
-            store(o, _mm_mul_ps(s, _mm_set1_ps(1 / total)));
+            s = _mm_fmadd_ps(load(from + (size_t(y) * W + x) * 4), _mm_set1_ps(mine), s); store(o, _mm_mul_ps(s, _mm_set1_ps(.5f / m)));
         } }
     }
     return work.data();
