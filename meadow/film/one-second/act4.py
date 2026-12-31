@@ -10,7 +10,7 @@ def bill(s, duck, name, scale=1., rot=None, off=(0, .0, .03)):   # something in 
 LEAFROT = euler(np.r_[0.], np.r_[0.], np.r_[90.])
 
 # ---- the price
-def sum7(): im = chalk(1300, 620); write(im, '7 YEARS', 120, 170, 235, 0, 1); return chalked(im)
+def sum7(): im = chalk(1500, 620); write(im, '7 YEARS', 110, 170, 235, 0, 1); return chalked(im)
 @shot('price1', mood='puzzle', amb='wind')
 def again(s):
     t = s.t; y = later(s, SUM + V(-.10, 0, -.86), 6, worn=.65, tan=.8).on(); y.poses((0, KNEEL_WRITE)); y.add(Ro=.10 * np.sin(5.2 * t), Rf=.03 * np.cos(23 * t)); in_hand(s, y, 'stick', 'R', .06, .02, rot=euler(np.r_[35.], np.r_[10.], np.r_[0.])); y.feel((0, 'resolve')); y.look((0, SUM)); frozen(s, 3, ('mila', 'kite', 'stones')); s.camera((0, V(-.95, 1.02, 6.35), V(-1.30, 1.30, 3.2)), (s.dur, V(-1.05, 1.0, 6.05), V(-1.28, 1.32, 3.2)), fov=36, focus=y); light(s, 1.1, blur=.7); [s.fx('scratch' if i % 2 else 'scratch2', .2 + i * .5, .5) for i in range(4)]
@@ -28,9 +28,9 @@ def a_girl(s):
     t = s.t; s.sign(table(), on_path(TAB + V(.14, 0, 0), 1.75, 1.21), 1, track(t, [(0, .60), (.9, .85), (1.15, .86), (1.5, 1.)], 'lin')); s.camera((0, V(-1.32, 1.95, 5.75), TAB + V(-.05, .58, .28)), (s.dur, V(-1.32, 1.72, 5.45), TAB + V(-.05, .58, .28)), fov=33, focus=TAB + V(0, .6, .2)); s.near = (TAB + V(0, .6, 0), 1.2); light(s, .2, blur=.4); s.fx('scratch', .1, .7); s.fx('scratch2', .6, .6); s.fx('scratch', 1.2, .7); s.fx('heart', 1.7, .7)
 @shot('price3', mood='dread')
 def twice(s):   # counts on his fingers, tears at his hair
-    t = s.t; k = s.word('price3', 'twice') - .4; y = later(s, SUM + V(-.10, 0, -.86), 6, worn=.65, tan=.8).on(); y.poses((0, KNEEL_WRITE), (k - .5, KNEEL_WRITE), (k, pose(P['kneel'], _o=.14, _u=1.04, _f=.13, _e=1, _fo=-.4, _fu=.9, _ff=-.1, _po=-1, _pu=0, _pf=-.2, _c=.3, cp=14, np=8))); y.add(Ro=.08 * np.sin(5.2 * t) * (t < k - .4)); y.feel((0, 'hollow'), (k, 'fear')); y.look((0, SUM + V(.1, 0, .1))); s.sign(sum7(), on_path(SUM + V(.02, 0, .02), 1.3, .62), 1, track(t, [(0, 0.), (1.4, 1.)], 'lin')); s.camera((0, V(-.92, 1.12, 5.75), V(-1.46, 1.15, 3.25)), (s.dur, V(-1.0, 1.10, 5.45), V(-1.48, 1.16, 3.25)), fov=34, focus=y); light(s, 1.15, blur=.8); s.fx('scratch', .1, .6); s.fx('scratch2', .7, .6)
+    t = s.t; k = s.word('price3', 'twice') - .4; y = later(s, SUM + V(-.10, 0, -.86), 6, worn=.65, tan=.8).on(); y.poses((0, KNEEL_WRITE), (k - .5, KNEEL_WRITE), (k, pose(P['kneel'], _o=.14, _u=1.04, _f=.13, _e=1, _fo=-.4, _fu=.9, _ff=-.1, _po=-1, _pu=0, _pf=-.2, _c=.3, cp=14, np=8))); y.add(Ro=.08 * np.sin(5.2 * t) * (t < k - .4)); y.feel((0, 'hollow'), (k, 'fear')); y.look((0, SUM + V(.1, 0, .1))); s.sign(sum7(), on_path(SUM + V(.02, 0, .02), 1.5, .62), 1, track(t, [(0, 0.), (1.4, 1.)], 'lin')); s.camera((0, V(-.92, 1.12, 5.75), V(-1.46, 1.15, 3.25)), (s.dur, V(-1.0, 1.10, 5.45), V(-1.48, 1.16, 3.25)), fov=34, focus=y); light(s, 1.15, blur=.8); s.fx('scratch', .1, .6); s.fx('scratch2', .7, .6)
 @shot('price3', 1)
-def seven(s): y = later(s, SUM + V(-.10, 0, -.86), 6, worn=.65, tan=.8).on(); y.poses((0, pose(P['kneel'], cp=16, np=10))); y.look((0, SUM)); s.sign(sum7(), on_path(SUM + V(.02, 0, .02), 1.3, .62)); s.camera((0, V(-1.32, 2.9, 5.0), V(-1.38, .6, 3.85)), (s.dur, V(-1.32, 4.3, 5.35), V(-1.38, .6, 3.75)), fov=38, focus=SUM + V(0, .6, 0)); light(s, .3, blur=.15); s.fx('boom', .15, .8)
+def seven(s): y = later(s, SUM + V(-.10, 0, -.86), 6, worn=.65, tan=.8).on(); y.poses((0, pose(P['kneel'], cp=16, np=10))); y.look((0, SUM)); s.sign(sum7(), on_path(SUM + V(.02, 0, .02), 1.5, .62)); s.camera((0, V(-1.32, 2.9, 5.0), V(-1.38, .6, 3.85)), (s.dur, V(-1.32, 4.3, 5.35), V(-1.38, .6, 3.75)), fov=38, focus=SUM + V(0, .6, 0)); light(s, .3, blur=.15); s.fx('boom', .15, .8)
 @shot('price4', mood='tender', amb='wind')
 def her_hand(s):   # an open hand against the sky
     r = frozen(s, 3, ('mila',)); h = V(*(mila_at(3) + ALONG * .30 + V(0, .52, 0) - OUT * .05)); s.camera((0, h + V(*(ALONG * .75 + OUT * .85)) + V(0, -.12, 0), h - V(*ALONG) * .05), (s.dur, h + V(*(ALONG * .62 + OUT * .75)) + V(0, -.10, 0), h - V(*ALONG) * .05), fov=34, focus=h); s.near = (h, .6); light(s, .9, blur=1.0); s.fx('chimes', .2, .4)
