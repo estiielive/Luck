@@ -1,22 +1,22 @@
 {
- "mark": "f3da94a3aa6e9dc758a70ecb",
+ "mark": "b477629a97548802d64e32c8",
  "tool": "0ee2619a3a13",
  "points": {
   "format": 3.0,
   "words": 4.0,
-  "letters": 3.911,
+  "letters": 4.0,
   "head": 4.0,
   "corner": 4.0,
   "cutout": 3.0,
   "small": 3.0
  },
  "found": {
-  "format": "1920 x 1080, 0.70 MB",
+  "format": "1920 x 1080, 0.63 MB",
   "words": "3 words",
   "letters": "9% of the height, contrast 13.4",
-  "head": "48% of the height",
+  "head": "50% of the height",
   "corner": "free",
-  "cutout": "difference 61",
-  "small": "contrast 0.26 at 168 pixels"
+  "cutout": "difference 59",
+  "small": "contrast 0.25 at 168 pixels"
  }
 }

@@ -6,7 +6,7 @@ A recipe is JSON; paths are relative to it, places go from 0 to 1 (left to right
   out        thumbnail.jpg        size  [1920, 1080]
   pictures   [{"file": "young.png", "hero": [1.5, 3.4], "crop": [x, y, width], "back": {...}, "front": {...}}]     hero: what lies between these distances (metres) is cut out
              back / front: {"light": 1, "colour": 1, "warm": 0, "blur": 0, "contrast": 1} for what is behind, and for the hero
-             "not": [[x, y, w, h, .2]]   these places are not him: the background goes on there (a fifth number: only what is darker than this)
+             "not": [[x, y, w, h, .2]]   these places are not him: the background goes on there (a fifth number: only what is darker than this). Or the corners of any shape: [[x, y], [x, y], [x, y], ...]
              "patches": [{"box": [x, y, w, h], "soft": .01, "keep_red": true, "light": .7, "colour": .4}]   other colours for a part of the hero (keep_red: not for a red headband or green leaves)
   drops      [{"at": [.4, .5], "size": .02, "from": [.4, .45], "clear": .6}]    a tear: water that bends what is behind it, with a wet line from where it came
   split      {"x": .4, "lean": .03, "width": .004, "colour": "#fff3c4"}    two pictures: the second one begins right of this line
@@ -37,7 +37,8 @@ def pictures(q, here, size, cut=True):
     if cut and 'hero' in q and os.path.exists(d):
         z = np.fromfile(d, '<f4'); n = int(round((len(z) * 16 / 9) ** .5)); z = z.reshape(-1, n); near, far = q['hero']; k_ = n / w; m = np.asarray(Image.fromarray(((z > near) & (z < far)).astype('float32'), 'F').resize((W, H), Image.BILINEAR, box=[v * k_ for v in part]))
         gone = np.zeros_like(m)
-        for x_, y_, w_, h_, *dark in q.get('not', []): p = np.s_[int(y_ * H):int((y_ + h_) * H), int(x_ * W):int((x_ + w_) * W)]; gone[p] = 1 if not dark else a[p] @ np.array([.2, .7, .1], 'float32') < dark[0]
+        for shape in [n_ for n_ in q.get('not', []) if isinstance(n_[0], list)]: im_ = Image.new('L', (W, H), 0); ImageDraw.Draw(im_).polygon([(x_ * W, y_ * H) for x_, y_ in shape], fill=1); gone = np.maximum(gone, np.asarray(im_, 'float32'))
+        for x_, y_, w_, h_, *dark in [n_ for n_ in q.get('not', []) if not isinstance(n_[0], list)]: p = np.s_[int(y_ * H):int((y_ + h_) * H), int(x_ * W):int((x_ + w_) * W)]; gone[p] = 1 if not dark else a[p] @ np.array([.2, .7, .1], 'float32') < dark[0]
         g = a @ [.3, .6, .1]; edge = follow(g, m, max(2, W // 640)); m = np.where(blur(m, 2) > .995, 1, np.where(blur(m, 2) < .005, 0, np.clip((edge - .08) / .84, 0, 1))).astype('float32')
         return a, m * (1 - np.clip(blur(gone, 1.6) * 2.6, 0, 1)), m
     return a, m, m

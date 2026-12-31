@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "336 px, first look, before the title: one face cut by a white line, left young with a phone, right with a grey beard, a wide eye and a tear; beside it '1 SECOND LATER'. I understood 'a boy got old in one second' and wanted to know how. The picture alone is an ordinary before/after; the impossible part comes only from the words. The beard sits on a face with the same smooth skin, the same black spikes and black brow, so for a moment it can be a stuck-on beard.",
+   "fix": "Let the picture itself say 'the same second': behind BOTH halves the same golden evening with the same lamp, bridge and leaf standing in exactly the same place across the line, and only he is different. Give the old half more than a beard: the long hair clearly visible at the side, the torn hoodie, tired skin under the eye."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "The split head (x 0.10-0.56) is the largest thing and the white line leads into it. The yellow '1' (27% of the height, thick black outline, on empty blue) is a rival of nearly the same strength: at 168 px my eye jumped between the head and the '1'. Phone, raised finger and tear are three further small things around the face.",
+   "fix": "Make the head the clear winner: enlarge the hero about 10% and move him about 4% to the right, set the '1' about 20% smaller so that '1 SECOND' and 'LATER' are one block of two lines, and leave no other bright spot (lamp glows at x 0.89 and 0.98, y 0.80) on the right."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "168 px: the left eye is half closed under a slanting brow (annoyed), the right eye is wide open with a raised inner brow and a drop under it (shaken). Readable. But both halves share one and the same open mouth, so at 168 px the two feelings differ only by an eyelid and a 4-pixel drop. In the film the old one is soft and moved (10:04-10:09), here he looks startled.",
+   "fix": "Give the halves two different mouths: left the snapping, downward 'One second!' mouth of 1:20, right a closed, trembling or half smiling mouth in the beard as at 10:06, with the wet lower lid. Then the difference can be read from the mouth line alone at 168 px."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Black spikes and red headband are recognised at once, also at 168 px. The skin is not his: measured #FCD681 on the left cheek and #FFB65A on the right, but host.json says #d99a6c and style.md 'warm brown skin'; at 1:20 in the film he is clearly brown. The dark hoodie (#1f2430) has become grey-brown (about #756558) on the left chest.",
+   "fix": "Take the exposure and the warm grade off the hero layer until the lit cheek is near #d99a6c (no channel at 250 or more) and the hoodie near #1f2430; keep the strong colour only for the background layers."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Full size, cut into pieces. (1) Phone x 118-235, y 570-805: no finger lies on it, it seems to stand on the cuff; only a pale sliver of palm at the left edge (x 118, y 720-800) and a red-brown scrap at x 212, y 805. The screen faces us, so he is not phoning. Visible at 336 px too. (2) Lock of hair at the right, x 920-968: a straight plank with a hard horizontal texture seam at y 697, and a single cone sticking out of it at x 970-1020, y 600-655. (3) Beard: wood grain with round pinch marks at the tips (x 640 and 695, y 945). (4) Black stub with a flat cut end below the young ear, x 245-270, y 745-795. (5) The drop, x 670-735, y 715-810, is a flat grey-blue icon with no wet track and no shadow, lying over the beard. (6) Sharp orange wedge between mouth corner and beard, x 655-670, y 790-830. (7) Left cheek edge #FFE17D against background #FFE48C: the outline of the face nearly melts at x 290, y 800. (8) Skin shows through the cuff of the raised hand as a dotted pattern, y 840-860. Letters are clean; the four corners hold only soft background, nothing cut or broken there.",
+   "fix": "First the phone: turn it as at 1:20 in the film (edge to us, screen to the ear) with four fingers visibly round it. Then render the old half again with 2-3 tapered locks in place of the plank, without the lone cone and the texture seam, and remove the black stub under the young ear. Replace the drop by the film's own wet track (10:06), a little stronger."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "sheet-row.jpg, opened first: I saw 'DONE.' with the red jacket first, then the red dragon with 'MOM, STOP!', then 'YES, LORD!', and only then ours at the bottom left. Made small and blurred, the red and white shapes stay and ours becomes pale cream next to pale blue; its headband is the only strong spot. It is the only split face and the only 3D picture in the row, which helps at the second look, not at the first.",
+   "fix": "More difference between light and dark: a deeper amber (not cream, now about #FFE48C) behind the young half so that the face is lighter or darker than it, a darker and quieter background on the right behind the letters, the hero larger, and his true brown skin and dark hoodie as the dark mass in the middle."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Title: ten years pass and only you get older. Picture: '1 SECOND LATER'. Together they make a contradiction (10 years / 1 second) that neither has alone, and it is the film's own rule (4:58 'Ten years for you is one second for them'). Phone and raised finger with 'One second!' are at 1:20, the beard from 8:06, tears with the beard at 10:06. Two things differ from the film: his beard is dark brown in every picture I pulled (8:04, 8:17, 8:35, 9:44, 10:04, 10:06, 10:09), never grey, and the light is the same golden evening from first to last ('Three years. One sunset'), never a cold blue day. The young/old face also repeats 'Only You Got Older' a little.",
+   "fix": "Make it the film's own old face: dark brown beard, at most a few grey hairs, longer and wilder instead of greyer. And keep the golden evening on the right half too: the unchanged light is the proof that only one second has passed."
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. The hero really comes out of one second ten years older, with a beard and in tears (9:44, 10:06), and he really says 'One second!' with phone and raised finger (1:20). The grey beard and the blue day are exaggerations that are not in the film; they are named under with_title and should be corrected, but the meaning is true."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. Our own hero (spikes, red headband, dark hoodie), our own park and bridge from meadow/. The phone shows only an invented neutral call screen, no logo. Letters are under an open licence according to rights.json."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. A tear and a beard; no blood, no injury, no child in the picture."
   }
  }
 }
