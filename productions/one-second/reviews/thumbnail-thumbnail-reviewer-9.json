@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Row sheet, before the full-size file: I first saw 'BORN LIKE THIS', then 'DONE.', then ours. What I thought happens in ours: a boy with spiky hair is cut in two by a white line, smooth chin on orange, big brown beard and a tear on blue: he got old in one second. That is clear at 336 px. The impossible part comes only from the three words; without them it is an ordinary before/after. SECOND is the smallest word on the picture (98 px high of 1080), LATER is 120 px, the lone 1 is 210 px. At 336 px the phone is a violet card, and the raised finger at the right is not at once 'one second': for a moment it looks like a rude finger.",
+   "fix": "Make '1 SECOND' the biggest thing on the right and LATER the smallest: the 1 about 280 px high, SECOND at least 130 px high in a narrower heavy letter at the same 725 px width (x 1155-1880), LATER about 90 px. The surprise is 'one second', and now it is the smallest word."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "The split head is the largest shape (face x 215-945, y 440-990; with the hair about 85% of the height) and my eye lands on it first, helped by the white line at x 565-612. The yellow 1 at x 1435-1607 is the second stop. The orange-lit hand with the finger at x 1025-1173, y 753-901 stands alone on empty blue and pulls the eye down to the right, away from the face and the words.",
+   "fix": "Quiet the finger hand: bring it about 60 px closer to the head (thumb tip from x 1030 to about 970, clear of the hair lock that ends at x 990) and give all of it one even skin tone, so that it belongs to the figure and is no separate spot between face and words."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "168 px: frown on the left, wide eye with a blue dot under it on the right; I read 'grumpy, then sad'. Full size: left half-closed eye and brow down to the nose = annoyed, right brow falling outwards, open mouth, tear = grief. At 168 px that difference is only the blue dot: the right brow is a thin line half under the headband (x 635-775, y 545-620), and the open mouth (x 585-660, y 795-870) melts into the dark beard.",
+   "fix": "Old half only: bring the brow down about 25 px so that it is free of the headband, make it about 45 px thick (now about 25) with the inner end clearly higher than the outer end; and lighten the lower lip and tongue at x 585-660, y 840-870, so the open mouth is still seen at 168 px."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Known at once at 168 px: spiky hair, red headband, round head, dark sleeves. Off the film and style.md: the skin is light orange (cheek #F6AC54, in the film at 1:18 #BD733C, style: warm brown); the beard is red-brown (#451606, in the film at 8:05 nearly black, #281916). Of the clothes only black sleeves and shoulders are left: no hood strings, no light shirt to recognise (only a cream scrap at x 540-560, y 1055-1080), red shoes outside the picture.",
+   "fix": "Bring the skin back towards the film (cheek about #D08C52, as at 10:06) and take the red out of the beard until it is as dark as the hair (about #2A1A16). In thumbs/a-split.json that is less 'light' and 'warm' in 'front' for both halves."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Full size, several mistakes, one of them already visible in the 1280 sheet. (1) Finger hand x 1025-1175, y 753-901: finger and thumb are dark red-brown (#963F21), the curled fingers right next to them light orange (#FCB05F), with a hard upright seam at x 1107, y 830-890: two hands glued together. The left edge of the finger has a step at x 1073-1085, y 808-845, there is a dark slit along its right edge at x 1112, y 790-828, a black splinter between thumb and cuff at x 1063-1100, y 865-890, and a black sliver inside the white outline at x 1170-1178, y 890-913. (2) Beard: stripes like wood grain, and fan-shaped folds of stretched texture at x 615-710, y 965-1010. (3) The tear at x 688-736, y 745-818 is a flat blue sticker with an even dark edge, no shadow and no wet trail, lying over the hairs of the beard. (4) Teeth at x 585-657, y 805-835 have a knitted grid. Clean: iris and reflections, hair outline, headband, phone screen, all four corners, the letters (only the black outlines of L and A touch at x 1280, y 625).",
+   "fix": "Render the raised hand of the old half again with one light on the whole hand and paint out the step, the slit and the two black splinters. If it cannot be rendered: in 'patches' of a-split.json let the box follow the shape of finger and thumb up to the seam at x 1107 and lift it until it is about #E89A55, like the curled fingers. After that the fans in the beard at x 615-710, y 965-1010, and a soft shadow under the tear."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Row sheet: third, after 'BORN LIKE THIS' and 'DONE.'. I also cut the row up and put ours in the middle: third again, after 'DONE.' and the dark red picture with the water. With the row blurred, ours keeps a clear head and the only orange/blue split, but its right half becomes a pale blue field (#6DAFF5 at x 1300-1600, y 750-950) with grey-yellow words. The neighbours fill that place with words two to three times as high (DONE. is about 22% of the height, SECOND 9%) and with strong colour.",
+   "fix": "Use the right half: let the words fill x 1150-1885, y 60-760 (now they end at y 635) and make the lower blue strong instead of pale: 'fade' bottom of the old half from #7fc8ff to about #2f7bff. Then white and yellow stand on deep blue, and the orange/blue cut hits harder."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 10,
+   "seen": "The title says 10 years, the picture says 1 second: together they are the riddle, and neither says it alone. Checked in the film: phone and raised finger with 'One second!' at 1:20-1:22; 'Ten years for you is one second for them' at 4:58; beard at 8:05 'Year five'; bearded, with the phone at his ear and tears under both eyes, at 10:03-10:06. No word is used twice; 'got older' is shown, not written. The old hero does not raise the finger in any picture I took; it is the pose of 1:21, and the meaning is true. I looked for a contradiction and found none.",
+   "fix": "None. Keep the three words and the title exactly as they are."
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. He says 'One second!' on the phone with a raised finger (1:20-1:22), ten years for him are one second for the world (4:58), he has the beard (8:05) and cries on the phone (10:06)."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. Our own hero from meadow/ (hair, headband, dark hoodie as in the film), a neutral call screen without a logo, letters under an open licence (rights.json)."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. A face, a beard and one tear; no blood, no harm. The raised finger is the index finger with the thumb out, no rude gesture; when very small it can be misread for a moment, see 'question'."
   }
  }
 }

@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "First look at the row, before the title: one face cut in two, left a smooth boy annoyed on a phone, right the same boy with a beard and a tear, and '1 SECOND LATER'. I asked at once what happened to him in that second. But the picture alone is a normal young/old split; it only becomes impossible when the three words are read. Ten years are carried by the beard and one strand of long hair: skin, spikes, headband and hoodie are the same on both sides, so at 336 px it can also be read as 'a beard grew in one second'. In the film the old hero's hoodie is full of brown torn patches (9:05 sleeve, 10:06 chest); here his sleeve (x 850-1175, y 880-1080) is as new.",
+   "fix": "Show the years on the right half without the words: render the old hero with the torn, patched hoodie he wears at 9:05 and 10:06, with one hole at least 60 px wide on the upper sleeve around x 1000, y 990, and let the long hair behind the ear (x 945-985, y 540-985) hang about twice as wide so it still shows at 336 px."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "The eye lands on the face first: it fills x 215-950, the red band and the light line at x 565-610 lead into it. One small rival: the raised hand at x 1030-1175, y 755-890 stands alone between face and letters with its own white outline, as bright as the face, and pulls the eye out of the picture before the words. The phone on the other side is quieter because it touches the head.",
+   "fix": "Tie the hand to the face: move the right hand about 60 px left and 50 px up, so that the fingertip is at about x 1040, y 700, close to the cheek as in the film at 1:20, and make its white outline half as wide as the one around the head."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px the left half reads: half-closed lid, slanted brow, mouth corner down = annoyed. On the right the wide eye reads and the tear is a pale blue dot about 4 px wide. The right half of the mouth (x 585-660, y 795-870) disappears: dark red in dark brown between moustache and beard. So the old half says 'startled' first and 'sad' only second, while the film at 10:06 shows a softer, clearly moved face with wet cheeks.",
+   "fix": "Make the mouth on the right half readable at 168 px: open it about 40% taller (y 790-900), lighten the tongue to a clear red and the teeth to near white, and lower the upper lid of the right eye by about 15% so that no white shows above the iris: grief instead of fright."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
+   "score": 10,
+   "seen": "At 168 px he is known at once: black-brown spikes, red headband across both halves, big brown eyes, dark hoodie. Compared with the film at 1:20 and 10:02: same spikes, same band, same freckles, same beard and same long hair behind the ear. I looked for something off model and found nothing that changes who he is.",
    "fix": ""
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Two faults visible without zooming. (1) The raised hand is made of two different lights: along a straight vertical edge at x 1108-1112, y 770-890 the index finger and palm are dark red-brown (about 78/37/19%) and the folded fingers beside them bright yellow-orange (about 100/71/40%), with a black-white fringe on the finger's right side. (2) The tear (x 688-736, y 745-818) is a flat grey-blue icon with a sharp tip, no shadow and no wet trail, on a 3D face. Found when enlarged: black wedge between thumb and cuff at x 1065-1105, y 865-890 and a loose black sliver at x 1172, y 895-915; the mouth ends in a straight vertical cut with a flat brown wedge at x 655-672, y 815-850; beard edge torn into crumbs at x 715-790, y 1030-1065 with black holes at x 580-610, y 1040-1080; a square dark block at the root of the left spike, x 230-253, y 498-512; grey-white remains between phone and ear at x 205-215, y 640-690. The phone screen faces us instead of the ear (at 1:20 it is edge-on). Letters, split line, spikes and all four corners are clean.",
+   "fix": "Render the old hero's raised hand again in one light (key light from the front left, no patch box) so that index finger, palm and folded fingers have the same skin colour and no vertical edge at x 1110, and close the cuff around the wrist. In the same render use the film's own 3D tears from 10:06 (wet trail from the lid to the beard, soft shadow) in place of the drawn drop."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "In the row my eye went to the red dragon with 'MOM, STOP!' and to ours, the top left one, almost together; the orange/blue split and the empty blue are different from all others. Ours sits in the best place there, so I also mixed the row with ours in the middle: then the dragon and 'DONE.' came first and ours just after. Reason: the letters are smaller than theirs ('SECOND' is 9% of the height, 'DONE.' about 25%), and the lower right third (x 1200-1920, y 650-1080) is empty.",
+   "fix": "Make the letters bigger in the empty blue: '1' from y 60 to 370 (now 90-320), 'SECOND' about 130 px high and 'LATER' about 150 px high in a narrower cut of the same letter so they stay inside x 1150-1890, ending at about y 740, above the time stamp."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
+   "score": 10,
+   "seen": "Title: ten years. Picture: one second. Together they are the riddle, and no main word is repeated. The film shows it: 1:20 he raises one finger with the phone at his ear and says 'One second!', 4:58 'Ten years for you is one second for them', 8:06 'You have a beard now', 10:02 bearded, on the same phone, at the same place, 10:06 tears on both cheeks. I looked for a promise the film does not keep and found none.",
    "fix": ""
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "The phone and the raised finger are at 1:20, the beard from 8:06, the tears at 10:06, and 'one second' for ten years is said at 4:58. The split of the two ages is the true meaning of the film."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "Our own hero from the film (same model at 1:20 and 10:02). The phone shows only a neutral person icon and a red button, no brand. No logo and no picture of others."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "A tear and a sad face; no blood, no injury, nothing sexual, no harmed child."
   }
  }
 }
