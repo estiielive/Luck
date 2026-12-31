@@ -1,6 +1,6 @@
 # The channel's own style
 
-Every team member reads this first. It comes from what the channel's owner asked for and approved, film after film. Change it only when they say so.
+Every team member reads this first. It comes from what the channel's owner asked for and approved, film after film. Change it only when they say so. The makers (script, animation, editing, thumbnail) then read `lessons.md`: what earlier reviews have taught us. The two reviewers do not: they look with their own eyes.
 
 ## The hero (never changes)
 

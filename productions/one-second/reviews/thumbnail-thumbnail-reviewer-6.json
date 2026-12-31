@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Before the title, in the row at 336 px: one face cut in two by a white line, smooth and yellow on the left, bearded with a tear on a blue ground on the right, and '1 SECOND LATER'. Understood within a second: he grew old in one second. The question 'what happened in that second?' is there but mild, because only the beard says 'old': the hair has the same black-brown spikes on both sides of the line, the skin on the right is as smooth as on the left, and the hoodie is dark on both sides. The first reading can also be 'he got a beard'.",
+   "fix": "Make the right half older in more than the beard, so that the two halves differ in outline too: let the long hair of the film hang down past the jaw on the right (at 10:01 it frames the face), break or bend two or three of the spikes there, and add tired lines under the right eye. Leave the left half exactly as it is."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "The eye lands on the split face first (head box 48% of the height, checked: the box is true), and the white line leads down to the mouth. Then it jumps to the '1', which is 28% of the height, the most saturated yellow in the picture and has a thicker black outline than the other two lines. That is one small rival. Phone and finger are third and do not fight.",
+   "fix": "Make the '1' about 20% smaller (letter height .27 to about .21) with the same outline thickness as SECOND and LATER, and use the space to make those two lines larger. The three lines then read as one block and the face stays first."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px: right eye wide open with a light dot of a tear below it, left eye half closed and annoyed, mouth a small dark spot, finger up as a tiny orange stroke. 'Shocked and sad' can be read, but the tear (blue-grey) melts into the grey beard directly under and beside it, and the open mouth is cut by the white line and half covered by the moustache, so the strongest part of the shock is lost.",
+   "fix": "Keep the wide right eye, and give the tear a clean place: end the beard about 40 px lower on the cheek or move the tear up so that all of it lies on skin, and make it brighter (almost white with a blue edge). Open the right half of the mouth some more, so that a dark shape remains at 168 px."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px the spikes, the red headband and the dark hoodie are read at once. The skin is off model: style.md asks for warm brown. On the left forehead and cheek it measures about RGB 255/220/119 (x 300-340, y 700-740), a pale yellow, and on the right cheek 255/184/95. In the film at 1:20 the same face measures 188/109/53 to 220/152/89. In the row he looks like a boy with yellow skin.",
+   "fix": "Bring the skin back to the film's brown on both halves: lower the light on the front layer of the young half until the cheek is near RGB 215/145/85, and take the pale yellow glow off the face. Keep the gold in the background only."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Cut into pieces at 1920 px. Seen already at 1280: (1) the tear at x 675-733, y 715-812 is a smooth grey-blue drop with a hard edge that looks stuck on, lies across the beard edge and the corner of the mouth, and has no wet track. (2) The phone (x 115-237, y 570-806) stands on the cuff: no finger holds it, only a thin strip of hand shows at its left edge; and its screen faces us while he is supposed to have it at his ear. (3) The beard looks like carved, striped wood, with round brown fan patches at about 636,962 and 688,954. Found by searching: ragged dots where hand and cuff cut into each other (1020-1080, 835-855); a straight horizontal seam across the hanging lock (920-965, 697); a loose black stick beside the jaw below the phone (262, 792); a lock tip hanging in the air below the beard (890, 952); a yellow scrap beside the white line (584, 1034); red teeth along the top edge of the headband; an open fold in the left shoulder (350, 1050); rust-brown patches on the right shoulder that look like dirt instead of holes. The letters are clean, and all four corners are clean (only soft background, no leftovers).",
+   "fix": "In this order: replace the drawn tear by the film's own wet track (10:01), wider and brighter, with a small drop at its end that follows the cheek and has a soft shadow; turn the phone so that two or three fingers visibly wrap around its outer edge; render the beard with finer strands and without the round brown patches. Then retouch the cuff (1050,845), the lock seam (945,697), the stick (262,792), the lock tip (890,952) and the scrap (584,1034)."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Opened the row first: my eye went to '100X GRAVITY' with the red hat, then to 'DONE.' and the red dragon; ours, bottom left, came after those. The vertical cut and the real 3D light make it different from the others when you look, but at a glance the pale cream and pale blue are weaker than the neighbours' colours (on the sheet our tile is only 7th of 12 in colour and in saturation, 9th in light-dark contrast), and the brown hair turns to a muddy patch when the row is blurred.",
+   "fix": "Make the two halves hit harder against each other: left background a deep, saturated orange-gold instead of cream (now almost white at the top left), right background a dark cold blue instead of pale sky, so that hair, white line and yellow letters flash out of it. Then check in the row, blurred, that the cut is the first thing seen."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "The title says 10 years, the picture says 1 second: together they make the riddle that neither has alone. The film delivers it: 1:20 'One second!' with the phone at his ear and one finger up, exactly this pose; 9:58-10:02 the bearded one on the phone with wet cheeks, 'You went quiet for a second'. Two deductions: the aged face repeats the title's 'you got older', and the beard is light grey here (about RGB 185/146/128) but dark brown-black in every picture of the film that I pulled (8:06, 9:15, 9:43, 10:01, 10:07). Ten years make him 27, not grey.",
+   "fix": "Give the beard the film's dark brown with a few grey strands and separate it from the hoodie by rim light, not by a grey colour. To add what the title does not say, let one frozen thing from the film (the leaf, or the dog in the air) hang sharp in the empty lower right middle, well above the time stamp."
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "The pose is in the film (1:20 phone and one finger up), the old man on the phone with tears too (9:58-10:07), and ten years within one second is the story itself. The grey beard is exaggerated (dark brown in the film), but its meaning is true."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "Our own hero with spikes, red headband and dark hoodie in the film's own park with the bridge. No logo; the phone shows only a neutral call symbol. No character from elsewhere seen."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "A tear and an open mouth, nothing else. No blood, no wound, nothing sexual, no child in the picture."
   }
  }
 }
