@@ -64,7 +64,7 @@ def birthday(s):   # a slice of bread with a poppy for a candle
     t = s.t; a = abel_still(s, slice_=False); y = on_bench(s, 'later', dz=-.36, worn=.5, tan=.7); p = pose(P['sit'], _o=.07, _u=.62, _f=.30, _e=.4, _fo=-.75, _fu=.05, _ff=.6, _po=0, _pu=1, _pf=0, _c=.25, _i=.2, cp=8); y.poses((0, p)); y.say('you2', s.at('you2'), hands=False); cake(s, y); y.look((0, BENCH + V(.40, .75, -.36)), (.9, a), (1.9, BENCH + V(.40, .75, -.36))); s.camera((0, V(1.90, 1.36, -2.75), V(-.02, 1.28, -2.74)), (s.dur, V(1.78, 1.34, -2.78), V(-.02, 1.28, -2.74)), fov=37, focus=y); light(s, 1.1, blur=.8)
 def cake(s, y, gone=None):
     o = Thing(s, 'slice'); f = Thing(s, 'poppy'); r0 = euler(np.r_[90.], np.r_[0.], np.r_[0.])
-    def put(): c = (y.hold('L', .05, .03)[0] + y.hold('R', .05, .03)[0]) / 2 + V(0, .055, 0); o.at(c, ry(y.turn) @ r0, 1.1); f.at(c + V(0, .125, 0), ry(y.turn), 1.15)
+    def put(): c = (y.hold('L', .05, .03)[0] + y.hold('R', .05, .03)[0]) / 2 + V(0, .030, 0); o.at(c, ry(y.turn) @ r0, 1.1); f.at(c + V(0, .074, 0), ry(y.turn), .68)
     s.later(put)
 @shot('you2', 1)
 def eighteen(s):
