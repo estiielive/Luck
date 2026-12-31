@@ -5,7 +5,7 @@ a little (at most 14 %, pitch stays); a take that does not fit is recorded again
 The key: no key is read from a file. Behind a proxy that adds it nothing is needed; elsewhere set ELEVENLABS_API_KEY."""
 import argparse, base64, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 import numpy as np, soundfile as sf
-ap = argparse.ArgumentParser(); ap.add_argument('episode'); ap.add_argument('--who', default='teller'); ap.add_argument('--voice', required=True); ap.add_argument('--model', default='eleven_v3'); ap.add_argument('--only', nargs='*', default=[]); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--mouth', action='store_true', help='for people who are seen talking: the mouth follows the new voice'); ap.add_argument('--keep', type=float, default=.18, help='word times stay as they are when no word moves by more than this many seconds')
+ap = argparse.ArgumentParser(); ap.add_argument('episode'); ap.add_argument('--who', default='teller'); ap.add_argument('--voice', required=True); ap.add_argument('--model', default='eleven_v3'); ap.add_argument('--only', nargs='*', default=[]); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--first', type=int, default=0, help='start with this take, to hear a line spoken differently'); ap.add_argument('--mouth', action='store_true', help='for people who are seen talking: the mouth follows the new voice'); ap.add_argument('--keep', type=float, default=.18, help='word times stay as they are when no word moves by more than this many seconds')
 a = ap.parse_args(); B = a.episode + '/build'; E = B + '/eleven'; SR = 24000; os.makedirs(E, exist_ok=True); L = [l for l in json.load(open(B + '/lines.json'))['lines'] if l['who'] == a.who and (not a.only or l['id'] in a.only)]
 first = B + '/timing_first.json'   # the timing the pictures were made with
 if not os.path.exists(first):
@@ -61,14 +61,31 @@ def fit(line, y, words):   # puts every beat where the old one was. Returns the 
         if q + 1 < len(cut): e0 = min(e0 + .10, (e0 + words[j][1]) / 2) - .30 + .20
         p, r = edges(y, s0, e0); p1, r1 = edges(was, old[i]['s'], (min(old[j - 1]['e'] + .10, (old[j - 1]['e'] + old[j]['s']) / 2) - .10 if q + 1 < len(cut) else old[j - 1]['e'])); start = p1 / SR; room = (old[cut[q + 1][0]]['s'] - .10 if q + 1 < len(cut) else dur + .22) - start; aim = max((r1 - p1) / SR, .2); have = (r - p) / SR
         tempo = have / aim; tempo = min(1.14, max(.88, tempo)); tempo = max(tempo, have / room); worst = max(worst, abs(np.log(tempo)) / np.log(1.14) + max(0, abs(np.log(have / aim)) - np.log(1.14)) * 4); bent.append(have / aim)
+        p, start = max(0, p - int(.045 * SR)), max(0., start - .045); r = min(len(y), r + int(.04 * SR))   # soft first sounds are quieter than the threshold
         z = stretch(y[p:r], tempo); z = z.copy(); f = int(.006 * SR); z[:f] *= np.linspace(0, 1, f); z[-f:] *= np.linspace(1, 0, f); at = int(start * SR); m = min(len(z), len(out) - at); out[at:at + m] += z[:m]
         new += [dict(w=want[w], s=round(max(0, (words[w][1] - p / SR) / tempo + start), 3), e=round((words[w][2] - p / SR) / tempo + start, 3)) for w in range(i, j)]
     rate[line['id']] = float(np.mean(bent)); return out, new, worst
+def flow(line, y, words):   # for people who are seen talking: their own rhythm and pauses, only the length of the whole line is kept
+    old = OLD[line['id']]; want = line['say'].split(); norm = lambda w: re.sub(r'\W', '', w).lower()
+    if [norm(w) for w, _, _ in words] != [norm(w) for w in want]: return None, None, 9.
+    p, r = edges(y, words[0][1], words[-1][2] + .15); p, r = max(0, min(p, int(words[0][1] * SR)) - int(.05 * SR)), min(len(y), r + int(.05 * SR)); room = old['dur'] + .24; cut = []; k = 0
+    for b in line['beats']: k += len(b['text'].split()); cut.append(k)
+    have = (r - p) / SR; long_ = [max(0., words[c][1] - words[c - 1][2] - .45) for c in cut[:-1]]; spare = sum(long_); over = max(0., have - room); drop = min(1., over / spare) if spare > .05 else 0.   # first shorten long pauses, then speak a little faster
+    out = []; new = []; at = 0.; tempo = max(.92, min(1.3, (have - drop * spare) / room)); a0 = p; i = 0; extra = min(.45, max(0., (room - .25 - have / tempo)) / max(1, len(cut) - 1))   # a short line gets a longer breath in the middle
+    for q, c in enumerate(cut):
+        b1 = r if q + 1 == len(cut) else int((words[c - 1][2] + words[c][1]) / 2 * SR); z = stretch(y[a0:b1], tempo).copy(); f = int(.008 * SR); z[:f] *= np.linspace(0, 1, f); z[-f:] *= np.linspace(1, 0, f)
+        new += [dict(w=want[w], s=round(max(0, (words[w][1] - a0 / SR) / tempo + at), 3), e=round((words[w][2] - a0 / SR) / tempo + at, 3)) for w in range(i, c)]; i = c; out.append(z); at += len(z) / SR; a0 = b1
+        if q + 1 < len(cut):
+            less = drop * long_[q] / tempo; more = extra - less
+            if more >= 0: out.append(np.zeros(int(more * SR), np.float32))
+            else: out[-1] = out[-1][:int(more * SR)]
+            at += more
+    o = np.concatenate(out); rate[line['id']] = have / old['dur']; return o, new, abs(np.log(tempo)) / np.log(1.14)
 ALL = [l for l in json.load(open(B + '/lines.json'))['lines'] if l['who'] == a.who]; report = []; pace = 1.
 for line in L:
     best = None
-    for take in range(a.takes):
-        y, w = ask(line, take, pace * (rate.get(line['id'], 1.) if take else 1.)); o, n, bad = fit(line, y, w)
+    for take in range(a.first, a.first + a.takes):
+        y, w = ask(line, take, pace * (rate.get(line['id'], 1.) if take else 1.)); o, n, bad = (flow if a.mouth else fit)(line, y, w)
         if o is not None and (best is None or bad < best[2]): best = (o, n, bad, take)
         if best and best[2] <= 1.0: break
     if best is None: print('!! words do not match:', line['id'], [x[0] for x in w]); continue
