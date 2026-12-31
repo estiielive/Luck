@@ -10,13 +10,21 @@ def scene(fn): SCENES[fn.__name__] = fn; return fn
 def still(y): y.life = 0; y.blink = False; return y
 def clean(s, front=1.2, **k): light(s, front, blur=.9); s.set(grain=0, vignette=0, colour=1.12, **k)
 
-def bust(s, who, feel, **look):   # exactly the same place, pose and camera for the young and the old one: they become one face. On the phone, one finger up: one second!
-    y = still(s.person(who, H + V(0, 0, -.15), turn=-3, **look).on()); y.poses((0, side(P['wait'], 'L', o=.45, u=.95, f=.16, e=.75, fo=.02, fu=1, ff=.0, po=0, pu=0, pf=1, c=1, i=0, t=.85))); body = {k: v.copy() for k, v in y.ch.items()}; y.feel((-1, *feel)); y.ch.update(body); y.add(nr=5 - y.ch['nr'][0], cr=-y.ch['cr'][0])   # the feeling only in the face: head and hands must fit together
-    held_phone(s, y); frozen(s, 0, only=('kite', 'air', 'birds')); s.camera((0, V(-1.16, 1.50, 4.60), V(-1.12, 1.70, 2.2)), fov=26, focus=y, breathe=0); y.look((0, V(-1.16, 1.52, 6.))); clean(s); return y
+CALL = pose(P['easy'], Ro=.335, Ru=.955, Rf=.10, Re=.50, Rfo=.06, Rfu=1, Rff=.06, Rpo=-.62, Rpu=0, Rpf=.78, Rc=.10, Ri=.08, Rt=.30, Lo=.365, Lu=.930, Lf=.11, Le=.50, Lfo=.10, Lfu=1, Lff=.04, Lpo=-.15, Lpu=0, Lpf=1, Lc=1, Li=0, Lt=.85)   # both hands stand straight on their arms: no skin through the cuffs
+def bust(s, who, feel, face, **look):   # exactly the same place, pose and camera for the young and the old one: they become one face. On the phone, one finger up: one second!
+    y = still(s.person(who, H + V(0, 0, -.15), turn=-3, **look).on()); y.poses((0, CALL)); body = {k: v.copy() for k, v in y.ch.items()}; y.feel((-1, *feel)); y.ch.update(body); y.add(nr=5 - y.ch['nr'][0], cr=-y.ch['cr'][0])   # the feeling only in the face: head and hands must fit together
+    for k, v in face.items(): y.f[k][:] = v
+    held_phone(s, y, on=1., far=(.118, .046)); frozen(s, 0, only=('kite', 'air', 'birds')); s.camera((0, V(-1.16, 1.50, 4.60), V(-1.12, 1.70, 2.2)), fov=26, focus=y, breathe=0); y.look((0, V(-1.16, 1.52, 6.))); clean(s); return y
+def lying(s, y, bone, at, up, size, hue, turn=0):   # a leaf that lies on him. at, up: on the body as it was built
+    o = Thing(s, 'leaf')
+    def put(): m = y.done()[:, bone, :, :3]; n = norm(ap(m, V(*up))); f = np.cross(n, ap(m, V(np.cos(turn), 0, np.sin(turn)))); f = norm(f); o.m[:, 0] = matrix(y.spot(bone, V(*at)), np.stack([np.cross(f, n), f, n], -1), size); o.param[:, 0] = hue
+    s.later(put)
 @scene
-def split_young(s): y = bust(s, 'you', ('anger', .8)); s.eyeOf = None
+def split_young(s): y = bust(s, 'you', ('anger', .8), dict(gape=.046, wide=.5, browT=1.1, browY=-.25)); s.eyeOf = None
 @scene
-def split_old(s): y = bust(s, 'old', ('horror', .7)); s.eyeOf = None
+def split_old(s):   # the tear is set by bin/thumb.py
+    y = bust(s, 'old', ('horror', 1.), dict(gape=.046, teeth=0, open=1.35, pupil=.55, browY=.30, browT=-1.3, tear=0, lids=0, smile=-.6), tan=.8, worn=.9); s.eyeOf = None
+    lying(s, y, CHEST, (.118, .800, .118), (.2, .75, .8), .085, 0, 2.1)
 @scene
 def fall(s):   # ten years older, one second later: he reaches for her, she still hangs in the air
     y = still(s.person('old', V(*B(-.62, 1.62, 1.55)), turn=80)); y.root[:, 1] = deck(-.62); y.poses((0, pose(P['reach1'], Ro=.10, Ru=.98, Rf=.36, cp=10, np=-8))); frozen(s, 5, only=('mila', 'kite', 'stones', 'air')); m = mila_at(5.)

@@ -5,3 +5,4 @@ sheet-*.jpg
 .marks.json
 pack/
 **/pictures/
+.sheets-*.json

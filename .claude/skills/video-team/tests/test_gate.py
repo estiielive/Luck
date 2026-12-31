@@ -51,6 +51,8 @@ class Gate(unittest.TestCase):
     def test_licences(s):
         s.rights([]); s.stopped('rights.json does not say'); s.rights([dict(what='storyteller', licence='free plan', may_earn_money=False)]); s.stopped('not cleared for a channel that earns money'); s.rights([dict(what='storyteller', licence='free plan', may_earn_money=False, credit='elevenlabs.io')]); s.about(earns_money=False); s.stopped('the description must name: elevenlabs.io')
         s.about(earns_money=False, description='You asked for one second. ' * 5 + 'Voices: elevenlabs.io'); s.assertTrue(s.gate()['pass_'])
+    def test_a_form_needs_sheets_of_this_file(s):
+        s.assertRaises(team.Stop, team.main, ['form', 'test', 'video', 'video-reviewer#3']); team.save(s.d + '/.sheets-video.json', team.Production('test').mark('video')); team.main(['form', 'test', 'video', 'video-reviewer#3']); s.stopped('no score from 0 to 10'); open(s.d + '/film.mp4', 'ab').write(b'.'); s.assertRaises(team.Stop, team.main, ['form', 'test', 'video', 'video-reviewer#4'])
     def test_missing_files(s): os.remove(s.d + '/film.mp4'); s.stopped('the video is missing')
     def test_names_cannot_leave_the_folder(s): s.assertRaises(team.Stop, team.Production, '../test')
 

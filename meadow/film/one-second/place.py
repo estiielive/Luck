@@ -92,10 +92,10 @@ def phone_y(w): return .04 + 1.02 * max(0., 1 - (w / 5.) ** 1.25)
 PHROT = euler(np.r_[-14.], np.r_[-28.], np.r_[7.])
 def phone(s, w=0., on=1.):
     p = PHONE + V(0, phone_y(w), 0); flat = min(1., max(0., (w - 4.2) / .8)); o = s.thing('phone', p, PHROT if flat == 0 else euler(np.r_[-14. - 76 * flat], np.r_[-28.], np.r_[7. * (1 - flat)]), PHK); o.param[:, 2] = on; return o
-def held_phone(s, who, hand='R', on=.25, until=None, last=None):   # its back in the palm, the glass towards the ear. until: second in which it is let go
+def held_phone(s, who, hand='R', on=.25, until=None, last=None, far=(.085, .030)):   # its back in the palm, the glass towards the ear. until: second in which it is let go
     o = Thing(s, 'phone'); o.param[:, 2] = on
     def put():
-        p, r = who.hold(hand, .085, .030); f, q = r[:, :, 0], r[:, :, 1]; rot = np.stack([np.cross(f, q), f, q], -1)
+        p, r = who.hold(hand, *far); f, q = r[:, :, 0], r[:, :, 1]; rot = np.stack([np.cross(f, q), f, q], -1)
         if until is not None: k = min(s.T - 1, int(until * FPS)); p, rot = p.copy(), rot.copy(); p[k:], rot[k:] = p[k], rot[k]
         o.m[:, 0] = matrix(p, rot, PHK)
     s.later(put); return o

@@ -1,0 +1,95 @@
+{
+ "name": "one-second",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "pass_": false,
+ "scores": {
+  "video": 37.0,
+  "thumbnail": 75.2
+ },
+ "parts": [
+  {
+   "kind": "video",
+   "need": 95.0,
+   "total": 37.0,
+   "stop": [
+    "0 of 2 independent reviews of exactly this file",
+    "37.0 points, 95 are needed"
+   ],
+   "fix": [
+    "file: 1920 x 1080, 24.00 pictures per second (2 of 4)",
+    "length: 10:46.2 (3 of 4)"
+   ],
+   "measured": 37.0,
+   "reviewers": [],
+   "judged": 0.0,
+   "lines": {}
+  },
+  {
+   "kind": "thumbnail",
+   "need": 95.0,
+   "total": 75.267,
+   "stop": [
+    "75.2 points, 95 are needed"
+   ],
+   "fix": [
+    "letters: 9% of the height, contrast 13.4 (3.867 of 4)",
+    "question 8/10: Make the right half unmistakably ten years older, not only bearded: use the darker tanned skin he has in the film at 8:06 (front light 1.17 down to about 1.0 for split_old), let the long hair hang loose to the shoulder in 3 or 4 separate strands, add grey-dusty worn patches or a torn cuff on the hoodie, and two or three yellow leaves lying on that shoulder.",
+    "focus 8/10: Darken the three lamps by about half and the bridge by 20%, and make the head bigger (from 42% to about 52% of the height, chin at y 830) so the letters clearly come second.",
+    "feeling 5/10: Exaggerate the two halves against each other: left as in the film at 1:20 (eyebrow pressed down onto a half-closed eye, mouth open in 'One second!'), right with the eyebrow lifted at the inner end and moved about 35 px below the headband so it shows, the pupil smaller in a wider eye, and a thick bright tear at least 25 px wide running down into the beard.",
+    "hero 8/10: Bring the hair back to black: lower the warm rim light on the hair so that only the outer 5 to 8 px of each spike glows on the left, and make that rim cold blue-white on the right half.",
+    "craft 5/10: Render both hands again with the cuff pulled 15 px up over the wrist so no skin cuts through it, and turn the phone about 35 degrees so its back or lit screen is seen. Then paint out the hair sliver (402-422, 608-654) and the orange sparks (y 855), replace the tear strip by a round shiny drop, and break the straight hair edge at x 1015 into strands.",
+    "stands_out 5/10: Turn up the difference between the halves, which is what nobody else in the row has: left sky from pale cream to a full golden orange, right sky from light grey-blue to a deep dark blue (about 40% darker), the dividing line twice as wide (0.003 to 0.006), and the '1' about 40% taller so it is as loud as 'NOPE.'.",
+    "with_title 8/10: Let the world stay the same evening on both sides, so that only he changes: back.warm of split_old from -1.35 to about -0.5, and one and the same yellow leaf hanging sharp in the air on each side of the line."
+   ],
+   "measured": 24.867,
+   "reviewers": [
+    "thumbnail-reviewer#1",
+    "thumbnail-reviewer#2"
+   ],
+   "judged": 50.4,
+   "lines": {
+    "question": [
+     8,
+     8
+    ],
+    "focus": [
+     8,
+     8
+    ],
+    "feeling": [
+     5,
+     8
+    ],
+    "hero": [
+     8,
+     8
+    ],
+    "craft": [
+     5,
+     5
+    ],
+    "stands_out": [
+     5,
+     5
+    ],
+    "with_title": [
+     10,
+     8
+    ]
+   }
+  }
+ ],
+ "stop": [
+  "video: 0 of 2 independent reviews of exactly this file",
+  "video: 37.0 points, 95 are needed",
+  "thumbnail: 75.2 points, 95 are needed",
+  "rights: Voices of all speakers (storyteller George, you, mum, Mila, Abel): the licence (free plan: never in videos that earn money, also not after a later upgrade (record them again on a paid plan); otherwise only with \"elevenlabs.io\" in the title. Source: ElevenLabs help center, \"Can I publish the content I generate on the platform?\") is not cleared for a channel that earns money",
+  "rights: the title must name: elevenlabs.io",
+  "supervisor: no \"go\" for exactly these files"
+ ],
+ "marks": {
+  "video": "01d0f4f3e67e716d459b8fb1",
+  "thumbnail": "0c9497f32855b2c3dbe733e9"
+ },
+ "when": "2026-12-31 08:38 UTC"
+}

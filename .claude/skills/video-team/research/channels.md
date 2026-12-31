@@ -82,3 +82,11 @@ Careful: many weak ones are also older, from when the channel was small.
 2. All six draw flat or simple cartoons, one simple 3D. **Our film-quality 3D light is what nobody else here has.** Use it for the impossible picture, not only for scenery.
 3. Borrow the building plan, never their characters, pictures, titles or scripts. YouTube does not pay for generic or repetitive series, and it judges the channel as a whole, so every film needs its own place, story and turn.
 4. "One second" (time stops for everyone but you) belongs to a kind that runs at 0.5x under that title. The same film also has a price, a number and a secret: ten years for one second. **Sell that.**
+
+## Does our thumbnail scorecard see what viewers see? (blind test)
+
+12 thumbnails, one hit (more than 2x its neighbours) and one flop (less than half) from each of the six channels, all uploaded between 1.5 and 32 days before the data was read, shuffled, scored by a reviewer who did not know the numbers (`blind-test/`).
+
+- **5 of 6 pairs the right way round**, the sixth a near miss (40 against 41 of 60). A random hit scored above a random flop in 76% of all comparisons; guessing would give 50%.
+- The strongest single question was "does it raise a question at once" (74%), then "one clear focus" (69%) and "a strong feeling" (67%). "Craft" did not separate them at all (46%): polish alone does not make people click.
+- 12 pictures are few: chance alone gets 5 or more of 6 pairs in about 1 of 9 tries. One of the flops is a 12-hour sleep compilation, which is an easy one. Treat it as a good sign, not as proof, and repeat it with our own films when there are some.

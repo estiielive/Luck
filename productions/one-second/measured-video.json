@@ -1,6 +1,6 @@
 {
- "mark": "1997ec3506c3d2f8e162be9f",
- "tool": "180dc1efc9e5",
+ "mark": "01d0f4f3e67e716d459b8fb1",
+ "tool": "766944806402",
  "points": {
   "file": 2.0,
   "length": 3.0,
@@ -8,10 +8,10 @@
   "peak": 3.0,
   "cuts": 6.0,
   "start": 5.0,
-  "black": 0.0,
+  "black": 4.0,
   "quiet": 3.0,
-  "chapters": 0.0,
-  "captions": 0.0
+  "chapters": 3.0,
+  "captions": 4.0
  },
  "found": {
   "file": "1920 x 1080, 24.00 pictures per second",
@@ -22,7 +22,7 @@
   "start": "sound after 0.1 s, 9 shots in the first 30 seconds",
   "black": "longest black picture 2.0 s",
   "quiet": "no long silence",
-  "chapters": "1 chapters, 646 s each",
-  "captions": "no caption file"
+  "chapters": "17 chapters, 37 s each",
+  "captions": "291 captions"
  }
 }

@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer#1",
+ "mark": "0c9497f32855b2c3dbe733e9",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": 8,
+   "seen": "336 px in the row: one boy cut in half by a white-gold line, left half smooth-faced in a warm evening, right half with a dark beard in a cold blue place, and '1 SECOND LATER'. Understood without the title: he aged at once. The question is 'how did he get old in one second?'. It is mild because the right half is the same smooth, clean, orange boy with a beard on: same skin, same hoodie, same neat hair, so it can also be read as a stuck-on beard and not as ten lived years.",
+   "fix": "Make the right half unmistakably ten years older, not only bearded: use the darker tanned skin he has in the film at 8:06 (front light 1.17 down to about 1.0 for split_old), let the long hair hang loose to the shoulder in 3 or 4 separate strands, add grey-dusty worn patches or a torn cuff on the hoodie, and two or three yellow leaves lying on that shoulder."
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": 8,
+   "seen": "The eye lands on the face (42% of the height, light line through it), then goes to the letters. Small rivals: the yellow '1' is the most saturated thing on the right half and stands alone at the top, and the two white-blue lamps at x 1640 and 1800, y 720 and the bright lamp at x 210, y 480 are little eye-catchers beside the raised finger and the phone.",
+   "fix": "Darken the three lamps by about half and the bridge by 20%, and make the head bigger (from 42% to about 52% of the height, chin at y 830) so the letters clearly come second."
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": 5,
+   "seen": "At 168 px I see two round open eyes and a mouth that is a line of about 6 pixels. A slightly stern look from the left eyebrow is all that is left. The right eyebrow is hidden under the headband (y 430), the tear at x 790, y 600 cannot be seen, and the beard covers the right mouth corner. In my first look at the row I noted 'hands raised' and no feeling. The change from annoyed (left) to shaken (right) can only be read at full size.",
+   "fix": "Exaggerate the two halves against each other: left as in the film at 1:20 (eyebrow pressed down onto a half-closed eye, mouth open in 'One second!'), right with the eyebrow lifted at the inner end and moved about 35 px below the headband so it shows, the pupil smaller in a wider eye, and a thick bright tear at least 25 px wide running down into the beard."
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": 8,
+   "seen": "At 168 px the spikes, the red headband and the dark hoodie are known at once, and they match the film at 1:20 and 9:20. One thing off: the hair is not black. The upper half of every spike is copper-orange on both sides, stronger than in the film, also on the cold blue side where no warm sun is. The light shirt and the red shoes are out of the picture (normal for a close-up).",
+   "fix": "Bring the hair back to black: lower the warm rim light on the hair so that only the outer 5 to 8 px of each spike glows on the left, and make that rim cold blue-white on the right half."
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": 5,
+   "seen": "Several mistakes at full size (1920 px). 1) Left wrist x 288-360, y 616-656: the skin is torn into jagged splinters where hand and cuff meet. 2) Right wrist x 1112-1176, y 672-720: a brown piece of the arm pokes through the cuff. 3) Phone x 348-382, y 468-670 is seen exactly from its edge, so it is a black stick, and its side melts into the yellow light; the thumb comes out behind it. 4) The tear x 782-800, y 580-632 is a flat see-through strip with a square top, like a piece of tape. 5) A black sliver of hair hangs loose beside the young jaw, x 402-422, y 608-654. 6) The long hair on the right, x 985-1015, y 420-720, is a flat board with a ruler-straight edge, and the beard has the grain of carved wood. 7) Small orange sparks where the beard goes into the hoodie, x 692-722 and 775-790, y 855. 8) The young cheek at x 385-430 is burnt out to pure white-yellow. Letters, light line, headband join and all four corners: clean.",
+   "fix": "Render both hands again with the cuff pulled 15 px up over the wrist so no skin cuts through it, and turn the phone about 35 degrees so its back or lit screen is seen. Then paint out the hair sliver (402-422, 608-654) and the orange sparks (y 855), replace the tear strip by a round shiny drop, and break the straight hair edge at x 1015 into strands."
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": 5,
+   "seen": "First look at the row, before any title: my eye went to 'NOPE.' (bottom left), the red dragon (top right) and the crashed car with '1%.' right beside ours. Ours came after those. The others have flat, loud colours and thick letters across half the width or more; ours has a pale cream and grey-blue sky, a dark body and letters over 35% of the width. What does set it apart: it is the only real 3D picture and the only one cut in two.",
+   "fix": "Turn up the difference between the halves, which is what nobody else in the row has: left sky from pale cream to a full golden orange, right sky from light grey-blue to a deep dark blue (about 40% darker), the dividing line twice as wide (0.003 to 0.006), and the '1' about 40% taller so it is as loud as 'NOPE.'."
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": 10,
+   "seen": "Title: 'What If Time Stopped for 10 Years and Only You Got Older?' Picture: '1 SECOND LATER' and a boy who is half bearded. The title gives ten years, the picture gives one second, and only together do they make the riddle; no word is used twice. I looked for a promise the film breaks and found none: phone at the ear and raised finger with 'One second!' at 1:20, '10 YEARS = 1 SECOND' written on the stones at 5:00, 'You have a beard now' at 8:06, the bearded hero in front at 9:20, the same path, lamps and bridge.",
+   "fix": ""
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": false,
+   "why": "No. The film shows the phone-and-finger pose (1:20), the rule ten years = one second (5:00) and the bearded hero (8:06, 9:20). The split picture puts the two together and that is the film's exact meaning."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": false,
+   "why": "No. The hero is the channel's own (host.json), the place is the film's own valley, and there is no logo or foreign character in it."
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": false,
+   "why": "No. A boy with a beard and a small tear. No blood, no wound, nobody harmed."
+  }
+ }
+}

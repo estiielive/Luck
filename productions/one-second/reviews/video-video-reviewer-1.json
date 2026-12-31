@@ -1,0 +1,83 @@
+{
+ "kind": "video",
+ "reviewer": "video-reviewer#1",
+ "mark": "01d0f4f3e67e716d459b8fb1",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "hook": {
+   "question": "The first 30 seconds: does it open inside the most curious moment, and would a stranger stay?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "promise": {
+   "question": "Does the film give what title and thumbnail promise, early and fully?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "story": {
+   "question": "One clear rule, a price, a turn, an end that answers the start. Do all the numbers add up?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "reveals": {
+   "question": "At least 3 moments per 10 minutes that people would rewind to? Name them with times.",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "acting": {
+   "question": "Do the faces, hands and voices turn within the line? Is anyone a statue?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "picture": {
+   "question": "Look at a picture of EVERY shot. Holes, wrong hands, jumps, flat light, empty backgrounds?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "sound": {
+   "question": "Every voice clear, effects on the action, music fits, silence where it counts?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "own": {
+   "question": "Is this film clearly its own: new place, new story, new turn, and our style (style.md)?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  }
+ },
+ "veto": {
+  "rights": {
+   "question": "A voice, sound, piece of music, font or picture without a clear licence for this use (rights.json)",
+   "found": null,
+   "why": ""
+  },
+  "borrowed": {
+   "question": "Somebody else's character, story or script",
+   "found": null,
+   "why": ""
+  },
+  "facts": {
+   "question": "A claim presented as real that has no source or is wrong",
+   "found": null,
+   "why": ""
+  },
+  "harm": {
+   "question": "Something a child could copy and get hurt by, gore, or sexual content",
+   "found": null,
+   "why": ""
+  },
+  "broken": {
+   "question": "A missing scene, a missing voice, picture and sound out of step",
+   "found": null,
+   "why": ""
+  }
+ }
+}

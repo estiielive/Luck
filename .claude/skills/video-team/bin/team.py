@@ -11,7 +11,7 @@ Posting is in post.py, which asks this gate itself, every time.
 
 A film is let through only if video AND thumbnail reach 95 of 100. The points are added up here, not by the reviewers:
 measured points come from the files, judged points from at least two independent reviews, of which the LOWER counts for every question."""
-import hashlib, json, os, re, subprocess, sys, tempfile, time
+import hashlib, inspect, json, os, re, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); TEAM = os.path.dirname(HERE); ROOT = os.path.abspath(os.path.join(TEAM, '../../..')); PLACE = os.environ.get('TEAM_PRODUCTIONS', os.path.join(ROOT, 'productions'))
 FLOOR = 95.0        # the rubrics can ask for more, never for less
@@ -104,13 +104,16 @@ def measure_thumbnail(p):
         letters=(.5 * (1. if low >= .09 else scale(low, .09, .045)) + .5 * (1. if con >= 4.5 else scale(con, 4.5, 1.5)), 'no letters' if not L['letters'] else f'{low * 100:.0f}% of the height, contrast {con:.1f}'), head=(1. if .28 <= head <= .62 else scale(head, .28, .14) if head < .28 else scale(head, .62, .9), f'{head * 100:.0f}% of the height'),
         corner=(0. if under else 1., 'under the time stamp: ' + ', '.join(under) if under else 'free'), cutout=(0. if apart is None else scale(apart, 28, 8), 'no .hero.png' if apart is None else f'difference {apart:.0f}'), small=(scale(tiny, .20, .10), f'contrast {tiny:.2f} at 168 pixels'))
 
+def source(f):   # a new way of measuring makes the old numbers worthless
+    try: return inspect.getsource(f)
+    except (OSError, TypeError): return ''
 def points(kind, m): return {x['id']: round(x['points'] * float(m[x['id']][0]), 3) for x in rubric(kind)['measured']}
 def measured(p, kind, fresh=False):
     mark = p.mark(kind)
     if not mark: raise Stop(f'{kind}: the file is missing ({p.about.get(kind) or "not set in production.json"})')
-    f = f'{p.dir}/measured-{kind}.json'; old = load(f); tool = hashlib.sha256((open(__file__, encoding='utf-8').read() + json.dumps([rubric(kind), p.about.get('chapters'), p.about.get('captions')])).encode()).hexdigest()[:12]
+    f = f'{p.dir}/measured-{kind}.json'; old = load(f); how = {'video': measure_video, 'thumbnail': measure_thumbnail}[kind]; sub = p.file('captions'); tool = hashlib.sha256((source(how) + json.dumps([rubric(kind), p.about.get('chapters'), open(sub, encoding='utf-8').read() if p.about.get('captions') and os.path.isfile(sub) else ''])).encode()).hexdigest()[:12]
     if old and old['mark'] == mark and old['tool'] == tool and not fresh: return old
-    m = {'video': measure_video, 'thumbnail': measure_thumbnail}[kind](p); o = dict(mark=mark, tool=tool, points=points(kind, m), found={k: v[1] for k, v in m.items()}); save(f, o); return o
+    m = how(p); o = dict(mark=mark, tool=tool, points=points(kind, m), found={k: v[1] for k, v in m.items()}); save(f, o); return o
 
 
 # ------------------------------------------------------------ judging
@@ -171,7 +174,7 @@ def gate(name, fresh=False, write=True):
 
 
 # ------------------------------------------------------------ ideas
-KINDS_OF_IDEA = [('secret training', r'secretly train|secretly.*train|trained? (in|for|on|under|with)|weights|gravity|simulated|for [\d,]+ (years|days)'), ('born with', r'born (with|half|as|\d+x)|genetics'), ("family secret", r'raised by|your (dad|mom|grandma|brother|sister|whole family|family)\b'), ('gods, dragons, magic', r'\bgods?\b|dragon|magic|curse'), ('endless IQ, luck, aura', r'infinite|charisma|aura|\biq\b|luck'), ('money', r'money|billionaire|\$|lottery|rich'), ('romance', r'crush|marry|dated|girlfriend|bride'), ('everyone but you', r'everyone|except you|but you|only (human|man|one)')]
+KINDS_OF_IDEA = [('secret training', r'secretly train|secretly.*train|trained? (in|for|on|under|with)|weights|gravity|simulated'), ('born with', r'born (with|half|as|\d+x)|genetics'), ("family secret", r'raised by|your (dad|mom|grandma|brother|sister|whole family|family)\b'), ('gods, dragons, magic', r'\bgods?\b|dragon|magic|curse'), ('endless IQ, luck, aura', r'infinite|charisma|aura|\biq\b|luck'), ('money', r'money|billionaire|\$|lottery|rich'), ('romance', r'crush|marry|dated|girlfriend|bride'), ('everyone but you', r'everyone|except you|but you|only (human|man|one)')]
 def data_points(title):
     import csv, difflib, statistics as st
     rows = list(csv.DictReader(open(TEAM + '/research/videos.csv', encoding='utf-8'))); t = title.lower(); why = []; near = [(k, st.median(g)) for k, r in KINDS_OF_IDEA if re.search(r, t) and len(g := [float(x['times_neighbours']) for x in rows if x['times_neighbours'] and re.search(r, x['title'].lower())]) >= 4]
@@ -231,10 +234,11 @@ def main(a):
     elif c == 'check':
         p = Production(a[0])
         for k in a[1:] or KINDS:
-            m = measured(p, k, True); R = rubric(k); print(f"\n{k}: {sum(m['points'].values()):.1f} of {sum(x['points'] for x in R['measured'])} measured points"); [print(f"  {m['points'][x['id']]:4.1f} / {x['points']}  {x['id']:9s} {m['found'][x['id']]}") for x in R['measured']]; print('  look at:', ', '.join({'video': sheet_video, 'thumbnail': sheet_thumbnail}[k](p, m)), 'in', p.dir)
+            m = measured(p, k, True); R = rubric(k); seen = {'video': sheet_video, 'thumbnail': sheet_thumbnail}[k](p, m); save(f'{p.dir}/.sheets-{k}.json', m['mark']); print(f"\n{k}: {sum(m['points'].values()):.1f} of {sum(x['points'] for x in R['measured'])} measured points"); [print(f"  {m['points'][x['id']]:4.1f} / {x['points']}  {x['id']:9s} {m['found'][x['id']]}") for x in R['measured']]; print('  look at:', ', '.join(seen), 'in', p.dir)
     elif c == 'form':
         p = Production(a[0]); k, who = a[1], a[2]; R = rubric(k); f = f'{p.dir}/reviews/{k}-{re.sub(r"[^a-z0-9-]", "-", who.lower())}.json'; mark = p.mark(k)
         if not mark: raise Stop(f'the {k} is missing')
+        if load(f'{p.dir}/.sheets-{k}.json') != mark: raise Stop(f'The sheets show an earlier version. First: team.py check {p.name} {k}')
         save(f, dict(kind=k, reviewer=who, mark=mark, title=p.about['title'], scores={q['id']: dict(question=q['ask'], score=None, seen='', fix='') for q in R['judged']}, veto={v['id']: dict(question=v['ask'], found=None, why='') for v in R['veto']})); print(f)
     elif c == 'gate': v = gate(a[0], '--fresh' in a); show(v); return 0 if v['pass_'] else 1
     elif c == 'marks': p = Production(a[0]); print(json.dumps({k: p.mark(k) for k in KINDS}))

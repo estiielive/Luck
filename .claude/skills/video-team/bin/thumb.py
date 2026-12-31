@@ -6,6 +6,9 @@ A recipe is JSON; paths are relative to it, places go from 0 to 1 (left to right
   out        thumbnail.jpg        size  [1920, 1080]
   pictures   [{"file": "young.png", "hero": [1.5, 3.4], "crop": [x, y, width], "back": {...}, "front": {...}}]     hero: what lies between these distances (metres) is cut out
              back / front: {"light": 1, "colour": 1, "warm": 0, "blur": 0, "contrast": 1} for what is behind, and for the hero
+             "not": [[x, y, w, h]]   these places are not him: the background goes on there
+             "patches": [{"box": [x, y, w, h], "soft": .01, "keep_red": true, "light": .7, "colour": .4}]   other colours for a part of the hero (keep_red: not for a red headband or green leaves)
+  drops      [{"at": [.4, .5], "size": .02, "from": [.4, .45]}]    a tear: water that bends what is behind it, with a wet line from where it came
   split      {"x": .4, "lean": .03, "width": .004, "colour": "#fff3c4"}    two pictures: the second one begins right of this line
   glow       {"colour": "#ffd27a", "strength": .5, "size": .1}             light around the hero
   shade      [{"at": [.8, .3], "size": [.3, .3], "strength": .4}]          quiet, darker places behind the letters
@@ -33,12 +36,25 @@ def pictures(q, here, size):
     W, H = size; im = Image.open(os.path.join(here, q['file'])).convert('RGB'); w, h = im.size; x, y, k = q.get('crop', [0, 0, 1]); part = (x * w, y * h, (x + k) * w, y * h + k * w * H / W); a = np.asarray(im.resize((W, H), Image.LANCZOS, box=part), 'float32') / 255; d = os.path.splitext(os.path.join(here, q['file']))[0] + '.depth'; m = np.zeros((H, W), 'float32')
     if 'hero' in q and os.path.exists(d):
         z = np.fromfile(d, '<f4'); n = int(round((len(z) * 16 / 9) ** .5)); z = z.reshape(-1, n); near, far = q['hero']; k_ = n / w; m = np.asarray(Image.fromarray(((z > near) & (z < far)).astype('float32'), 'F').resize((W, H), Image.BILINEAR, box=[v * k_ for v in part]))
+        whole = m
         for cut in q.get('not', []): x0, y0, x1, y1 = [int(v) for v in (cut[0] * W, cut[1] * H, (cut[0] + cut[2]) * W, (cut[1] + cut[3]) * H)]; m = m.copy(); m[y0:y1, x0:x1] = 0
         g = a @ [.3, .6, .1]; edge = follow(g, m, max(2, W // 640)); m = np.where(blur(m, 2) > .995, 1, np.where(blur(m, 2) < .005, 0, np.clip((edge - .08) / .84, 0, 1))).astype('float32')
-    return a, m
+        return a, m, np.maximum(m, blur(whole, 2)) if q.get('not') else m
+    return a, m, m
 def tone(a, o):
     if not o: return a
     g = (a @ np.array([.2126, .7152, .0722], 'float32'))[..., None]; a = g + (a - g) * o.get('colour', 1); w = o.get('warm', 0); a = a * np.array([1 + .16 * w, 1 + .02 * w, 1 - .20 * w], 'float32') * o.get('light', 1); c = o.get('contrast', 1); a = np.clip(a, 0, 1.2); a = .42 + (a - .42) * c; return np.clip(a, 0, 1)
+def patch(a, q, X, Y):
+    x, y, w, h = q['box']; e = q.get('soft', .01); f = np.clip(np.minimum(np.minimum(X - x, x + w - X), np.minimum(Y - y, y + h - Y)) / e, 0, 1)
+    if q.get('keep_red'): f = f * np.clip((a[..., 1] / np.maximum(a[..., 0], .02) - .24) / .10 + (a[..., 0] < .10), 0, 1) * np.clip((1.02 - a[..., 1] / np.maximum(a[..., 0], .02)) / .12 + (a[..., 0] < .10), 0, 1)
+    return a * (1 - f[..., None]) + tone(a, q) * f[..., None]
+def drop(im, q, W, H):   # looks through the water: upside down and wider; bright below, dark at the rim, one sharp glint
+    r = q['size'] * W; cx, cy = q['at'][0] * W, q['at'][1] * H; Yp, Xp = np.mgrid[0:H, 0:W].astype('float32'); im = im.copy()
+    if 'from' in q: fx, fy = q['from'][0] * W, q['from'][1] * H; k = np.clip((Yp - fy) / (cy - fy), 0, 1); mid = fx + (cx - fx) * k; wide = r * (.20 + .30 * k); d = np.clip(1 - np.abs(Xp - mid) / wide, 0, 1) * ((Yp > fy) & (Yp < cy)); side_ = (Xp - mid) / wide; im = im * (1 + .30 * d[..., None]) + (np.clip(1 - np.abs(side_ + .35) / .28, 0, 1) * (d > 0) * .38)[..., None]
+    u, v = (Xp - cx) / r, (Yp - cy) / r; top = np.clip(-v, 0, 2.1) / 2.1; wide = np.where(v < 0, (1 - top) ** 1.15 * (1 + .55 * top), np.sqrt(np.clip(1 - v * v, 0, 1))); d = np.where(v < 0, np.abs(u) / np.maximum(wide, 1e-3), np.hypot(u, v)); a = np.clip((1 - d) * r * np.clip(wide, .15, 1) + .5, 0, 1) * (v > -2.1) * (v < 1)
+    near = q.get('through', q.get('from', q['at'])); x0, y0 = int(near[0] * W), int(near[1] * H); e = int(r * .7); skin = im[max(y0 - e, 0):y0 + e + 1, max(x0 - e, 0):x0 + e + 1].reshape(-1, 3).mean(0)   # the light that comes through is that of the cheek
+    see = (skin * .35 + np.array([.66, .84, 1.0]) * .65) * (.80 + .70 * np.clip(v * .7 + .45, 0, 1) - .80 * np.clip(d - .70, 0, 1) / .30)[..., None]
+    see = see + (np.exp(-(((u + .34) / .20) ** 2 + ((v + .28) / .30) ** 2) * 1.3) * 1.3)[..., None] + (np.exp(-(((u - .30) / .34) ** 2 + ((v - .52) / .16) ** 2) * 1.2) * .55)[..., None]; low = blur(np.roll(a, int(r * .22), 0), r * .25); im = im * (1 - .38 * (low * (1 - a))[..., None]); return im * (1 - a[..., None]) + np.clip(see, 0, 1.1) * a[..., None]
 def letters(t, size):   # one line of letters: its fill, its edge, its place
     W, H = size; t['height'] *= min(1, t.get('fit', 9) * W / (lambda b: b[2] - b[0])(ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), int(t['height'] * H / .70)).getbbox(t['text']))); big = int(t['height'] * H / .70); f = ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), big); x0, y0, x1, y1 = f.getbbox(t['text']); edge = int(t.get('stroke', .085) * t['height'] * H); pad = edge * 2 + 12; one = lambda st: (lambda im: (ImageDraw.Draw(im).text((pad - x0, pad - y0), t['text'], font=f, fill=255, stroke_width=st, stroke_fill=255), im)[1])(Image.new('L', (x1 - x0 + 2 * pad, y1 - y0 + 2 * pad), 0))
     fill, line = one(0), one(edge); turn = lambda im: im.transform(im.size, Image.AFFINE, (1, t.get('slant', .0), -t.get('slant', .0) * im.height / 2, 0, 1, 0), Image.BICUBIC).rotate(t.get('turn', 0), Image.BICUBIC, expand=True); fill, line = turn(fill), turn(line); x, y = int(t['at'][0] * W - fill.width / 2), int(t['at'][1] * H - fill.height / 2); out = []
@@ -46,11 +62,13 @@ def letters(t, size):   # one line of letters: its fill, its edge, its place
     b = Image.fromarray((out[0] > .5).astype('uint8') * 255).getbbox() or (0, 0, 1, 1); return out[0], out[1], [b[0] / W, b[1] / H, (b[2] - b[0]) / W, (b[3] - b[1]) / H]
 def make(file):
     r = json.load(open(file)); here = os.path.dirname(os.path.abspath(file)); W, H = size = r.get('size', [1920, 1080]); P = [pictures(q, here, size) for q in r['pictures']]; X, Y = np.meshgrid((np.arange(W) + .5) / W, (np.arange(H) + .5) / H); backs, fronts, masks = [], [], []
-    for (a, m), q in zip(P, r['pictures']):   # the background is blurred without the hero, so that he leaves no halo in it
+    for (a, m, all_), q in zip(P, r['pictures']):   # the background is blurred without the hero, so that he leaves no halo in it
         o = q.get('back', {}); k = o.get('blur', 0) * W; b = a
-        if m.any() and k > 0: keep = 1 - np.clip(blur(m, W / 480) * 3, 0, 1); b = blur(a * keep[..., None], k) / np.maximum(blur(keep, k), .02)[..., None]
+        if m.any() and k > 0: keep = 1 - np.clip(blur(all_, W / 480) * 3, 0, 1); b = blur(a * keep[..., None], k) / np.maximum(blur(keep, k), .02)[..., None]
         elif k > 0: b = blur(a, k)
-        backs.append(tone(b, o)); fronts.append(tone(a, q.get('front', {}))); masks.append(m)
+        backs.append(tone(b, o)); f = tone(a, q.get('front', {}))
+        for u in q.get('patches', []): f = patch(f, u, X, Y)
+        fronts.append(f); masks.append(m)
     side = None
     if 'split' in r: s = r['split']; line = s['x'] + s.get('lean', 0) * (.5 - Y) + s.get('jag', 0) * (np.abs((Y * s.get('teeth', 7)) % 1 - .5) * 2 - .5); side = np.clip((X - line) * W + .5, 0, 1)[..., None].astype('float32'); back, front, m = (x[0] * (1 - side) + x[1] * side for x in (backs, fronts, [q[..., None] for q in masks]))
     else: back, front, m = backs[0], fronts[0], masks[0][..., None]
@@ -65,6 +83,7 @@ def make(file):
             drop = t.get('shadow', .06) * t['height'] * H; sh = blur(np.roll(line, int(drop), 0), drop * .8 + 1); im = im * (1 - .62 * sh[..., None]); im = im * (1 - line[..., None]) + rgb(t.get('edge', '#14100c')) * line[..., None]; c = rgb(t.get('colour', '#ffffff')); y0, y1 = t['at'][1] - t['height'] / 2, t['at'][1] + t['height'] / 2; shade = np.clip((Y - y0) / (y1 - y0), 0, 1)[..., None]; c = c * (1.04 - .16 * shade); im = im * (1 - fill[..., None]) + np.clip(c, 0, 1) * fill[..., None]; ink = np.maximum(ink * (1 - line), fill) if not behind else np.maximum(ink, fill * (1 - m[..., 0]))
         return im
     im = write(back, True); im = im * (1 - m) + front * m
+    for q in r.get('drops', []): im = drop(im, q, W, H)
     if 'split' in r: s = r['split']; d = np.abs(X - line) * W; core = np.clip(s.get('width', .003) * W - d + 1, 0, 1); near = np.exp(-(d / (s.get('spread', .012) * W)) ** 1.1) * s.get('light', .75); c = rgb(s.get('colour', '#fff3c4')); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - near[..., None] * c); im = im * (1 - core[..., None]) + (c * .3 + .7) * core[..., None]
     im = write(im, False); im = np.clip(im, 0, 1); im = im + (im - blur(im, W / 1100)) * r.get('sharpen', .45); im = Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype('uint8')); out = os.path.join(here, r['out']); base = os.path.splitext(out)[0]
     for q in (95, 93, 90, 86, 82, 78):
