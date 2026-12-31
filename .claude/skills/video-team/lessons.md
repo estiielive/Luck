@@ -10,6 +10,7 @@ The makers read this after `style.md`; the reviewers do not. After each review r
 - **Faces in big moments.** Whoever feels most is seen from the front. In a hug, the camera goes behind the other one, on the side to which the head leans.
 - **Frozen people still tell the story.** What a face shows must fit what the film knows at that time (joy, surprise, fright, fear, trust).
 - **What was moved stays moved.** Keep a list of what the hero changed, and go through all later pictures with it.
+- **The rule of the world holds from the first second.** What shows that time stands still (things hanging in the air) may not be seen before it stops, not even a ball waiting for its throw.
 - **A clue must be readable on a phone.** If a real shadow is too soft to be seen, paint it.
 - **Do not go behind the scenery.** Simple far-away trees are only for far away.
 - **Living world, living sound.** Every place that is not frozen has its own quiet sound; what the voice says is gone must not be heard.

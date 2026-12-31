@@ -83,7 +83,8 @@ def late_again(s):
 @shot('even3')
 def biscuit(s):
     t = s.t; k = s.word('even3', 'chase'); p = track(t, [(0, (-.75, 0, 5.1)), (k, (-.75, 0, 5.1)), (k + 1.1, (.62, 0, 4.5), 'into')]); d = Dog(s, p, turn=track(t, [(0, 60.), (k, 75.), (k + .3, 100.)])); hop = np.abs(np.sin(9 * t)) * .05 * (t < k) + np.abs(np.sin(11 * (t - k))) * .13 * (t >= k); d.pos[:, 1] = floor_(p[:, 0], p[:, 2]) + hop; run = np.sin(22 * (t - k)) * smooth(k, k + .15, t); d.set(tail=38 * np.sin(24 * t), fl=run * 38 - 10 * hop * 5, fr=run * 34, bl=-run * 38, br=-run * 34, pitch=-60 * hop * (t >= k) + 6 * np.sin(18 * t) * (t < k), ear=-120 * hop, headp=-14 * (t < k), headr=8 * np.sin(3 * t))
-    q = np.clip(t - k + .25, 0, None); b = np.stack([-.2 + 1.35 * q, .60 + np.abs(np.cos(q * 5.2)) * .62 * np.exp(-q * .9) + .05, 5.0 - .45 * q], -1); b[q <= 0] = V(-.3, .60, 5.6) + np.outer(t[q <= 0], V(.1, 0, 0)) + V(0, .8, 0); s.thing('ball', b, euler(500 * q, 100 * q, 0 * q), 1.3); air(s, 0, moving=True)
+    q = np.maximum(t - k + .25, -1.5); x, z = -.2 + np.where(q > 0, 1.35, 2.3) * q, 5.0 - .45 * q - .95 * (1 - np.exp(4 * np.minimum(q, 0)))   # it bounces in from the left, behind him: before time stops nothing may hang in the air
+    b = np.stack([x, .65 + floor_(x, z) - floor_(-.2, 5.0) + np.abs(np.cos(q * 5.2)) * .62 * np.exp(-q * .9), z], -1); s.thing('ball', b, euler(500 * q, 100 * q, 0 * q), 1.3); air(s, 0, moving=True)
     s.camera((0, V(.55, 1.22, 7.3), V(-.45, .98, 4.95)), (s.dur, V(.75, 1.18, 7.1), V(-.10, .92, 4.8)), fov=36, focus=V(-.3, .9, 4.9)); light(s, .8, blur=.7); s.fx('dog', .5, .8); s.fx('jump', k, .5)
 @shot('even3', 1)
 def biscuit_keeps(s):
