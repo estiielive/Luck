@@ -12,6 +12,7 @@ The makers read this after `style.md`; the reviewers do not. After each review r
 - **What was moved stays moved.** Keep a list of what the hero changed, and go through all later pictures with it.
 - **The rule of the world holds from the first second.** What shows that time stands still (things hanging in the air) may not be seen before it stops, not even a ball waiting for its throw.
 - **Look at the background at full size.** Trees that were made for the distance (plain cones) stood right behind the hero and looked like paper. When the camera goes to a new place, look there at 100 % first; trees near a place of the film are grown in `src/world.cpp` (`fir`, `crown`).
+- **Small things that fly past the camera need a real shape.** Loose leaves were four-cornered scraps; now they have a stem, teeth and veins (`uFine` in `shaders/leaf.vert`). Check bursts, rain and litter at 100 %.
 - **A clue must be readable on a phone.** If a real shadow is too soft to be seen, paint it.
 - **Do not go behind the scenery.** Simple far-away trees are only for far away.
 - **Living world, living sound.** Every place that is not frozen has its own quiet sound; what the voice says is gone must not be heard.
