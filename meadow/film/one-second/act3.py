@@ -193,7 +193,7 @@ def screams(s):   # he reaches over the gap; she is just out of reach
 def two_metres(s):   # past her, straight down
     r = frozen(s, 3, ('mila', 'stones')); f = mila_at(3); s.camera((0, V(*(B(-.25, 1.50, 5.05))), V(*B(.29, 1.75, 3.0))), (s.dur, V(*(B(-.15, 1.40, 4.55))), V(*B(.36, 1.95, 1.4))), fov=46, focus=[(0, r['mila']), (1.2, V(*B(.3, 2.0, .3)))], roll=track(s.t, [(0, 0.), (s.dur, 7.)])); light(s, .7, blur=.4); s.fx('whoosh', .3, .5)
 @shot('fall4', 1)
-def rocks(s): frozen(s, 3, ('stones',)); s.camera((0, V(*B(.35, 4.9, .55)), V(*B(.42, 1.9, .20))), (s.dur, V(*B(.35, 4.3, .60)), V(*B(.42, 1.9, .28))), fov=36, focus=V(*B(.42, 1.9, .2))); s.near = (B(.4, 1.9, .3), 1.4); light(s, .3, blur=.6); s.fx('impact' if False else 'boom', .35, .7)
+def rocks(s): frozen(s, 3, ('stones',)); s.camera((0, V(*B(.35, 4.35, .60)), V(*B(.42, 1.9, .27))), (s.dur, V(*B(.35, 3.8, .66)), V(*B(.42, 1.9, .32))), fov=38, focus=V(*B(.42, 1.9, .2))); s.near = (B(.4, 1.9, .3), 1.4); light(s, .3, blur=.6); s.fx('impact' if False else 'boom', .35, .7)
 @shot('fall5', mood='tender', amb='wind')
 def walked_past(s):   # year one, again: happy, on the river, and above him, small, she
     s.floor = water; y = s.person('you', worn=.1); y.walk([(2.6, -6.4), (2.2, -9.5), (1.6, -13)], start=-2, speed=.60); y.feel((0, 'joy')); y.look((0, y.root + V(1.2, 1.0, -3))); d = Duck(s, (0, 0, 0)); d.walk([(3.25, -6.0), (2.9, -9.5), (2.2, -13)], start=-2, speed=.60); r = frozen(s, 1, ('mila', 'kite', 'stones')); s.camera((0, V(3.7, .55, -4.2), V(1.95, 1.45, -12)), (s.dur, V(3.75, .62, -4.6), V(1.9, 1.75, -13)), fov=44, focus=[(0, y), (1.8, V(*mila_at(1)))]); light(s, .4, blur=.4, calm=.97)
