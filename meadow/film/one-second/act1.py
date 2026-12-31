@@ -90,12 +90,13 @@ def biscuit_keeps(s):
     t = s.t; k = s.word('even3', 'back') - .15; d = Dog(s, V(-.55, floor_(-.55, 4.5), 4.5), turn=track(t, [(0, 25.), (k, 25.), (k + .35, 172.)])); d.set(sit=track(t, [(0, 1.), (k, 1.), (k + .15, 0.)]), heady=track(t, [(0, -20.), (.7, -20.), (1.0, 14.), (1.9, 14.), (2.2, -4.)]), headr=track(t, [(1., 0.), (1.4, 15.)]), tail=30 * np.sin(20 * t)); go = np.clip(t - k - .25, 0, None); d.pos = d.pos + np.stack([.35 * go, np.abs(np.sin(go * 12)) * .14, -2.6 * go], -1); r = np.sin(24 * go) * (go > 0); d.set(fl=r * 40, fr=r * 36, bl=-r * 40, br=-r * 36); b = s.thing('ball', (0, 0, 0), None, 1.25); s.later(lambda: (d.done(), b.at(times(d.m[:, 1], matrix(V(0, .372, .318)))[:, :, 3], None, 1.25)))
     y = s.person('you'); y.poses((0, P['phone'])); y.walk([(-1.9, 1.5), (-1.5, 4), (-1.5, 9)], start=-1, speed=.7, arms=dict(R=0)); held_phone(s, y); y.feel((0, 'weary'))
     s.camera((0, V(.35, .98, 6.5), V(-.62, .98, 4.4)), (s.dur, V(.25, .98, 6.4), V(-.64, 1.0, 4.4)), fov=37, focus=V(-.5, 1., 4.6)); light(s, 1., blur=.8); s.fx('dog', k + .1, .6); s.fx('swish', k, .5)
+UP = V(*B(.27, 2.9, 3.3)) * .55 + KITE * .45 - V(0, .9, 0)   # a bit under the kite: she looks up, and her hair stays in the picture
 @shot('even4')
 def bridge_crane(s):
     t = s.t; m = mila_wall(s); kite(s, 0); air(s, 0, moving=True); s.things[-1]; birds(s, V(-3, 8, -30), t=t); m.look((0, KITE)); c = B(2.4, 6.2, .45); e = B(1.6, 4.2, 3.0); s.camera((0, V(*c), V(*B(.4, 1.0, 2.2))), (s.dur, V(*e), V(*B(.55, 1.8, 3.35))), fov=44, focus=m); light(s, .8, blur=.3); s.fx('wind', .2, .6); s.fx('whoosh', .5, .3)
 @shot('even4', word='Seven')
 def mila_seven(s):
-    t = s.t; m = mila_wall(s); m.look((0, KITE), (1.3, V(-1.2, 1.7, 0))); s.camera((0, V(*B(1.35, 2.75, 2.75)), V(*B(.30, 1.22, 2.95))), (s.dur, V(*B(1.15, 2.60, 2.85)), V(*B(.30, 1.22, 3.0))), fov=36, focus=m); light(s, 1.1, blur=.8)
+    t = s.t; m = mila_wall(s); m.look((0, UP), (1.3, V(-1.2, 1.7, 0))); s.camera((0, V(*B(1.35, 2.75, 2.75)), V(*B(.30, 1.22, 2.95))), (s.dur, V(*B(1.15, 2.60, 2.85)), V(*B(.30, 1.22, 3.0))), fov=36, focus=m); light(s, 1.1, blur=.8)
 def red_kite_view(s, w=None): pass
 @shot('even4', word='kite', off=-.2)
 def the_kite(s):
@@ -105,7 +106,7 @@ def she_waves(s):   # the same picture comes back after eight minutes, and means
     m = mila_wall(s, wave=.25); m.look((0, V(-1.35, 1.7, 2.3))); s.camera((0, V(*B(-.55, 3.35, 2.95)), V(*B(.42, 1.22, 2.98))), (s.dur, V(*B(-.45, 3.15, 2.98)), V(*B(.42, 1.22, 3.0))), fov=33, focus=m); light(s, 1.1, blur=.8); s.fx('ta', .5, .4)
 @shot('mila1')
 def mila_look(s):
-    m = mila_wall(s); m.say('mila1', s.at('mila1'), hands=False); m.look((0, KITE), (1.0, V(-1.35, 1.7, 2.3)), (1.6, KITE)); m.add(hy=.018 * np.abs(np.sin(9 * s.t))); s.camera((0, V(*B(.95, 2.35, 3.02)), V(*B(.27, 1.22, 3.04))), (s.dur, V(*B(.85, 2.2, 3.04)), V(*B(.27, 1.22, 3.06))), fov=36, focus=m); light(s, 1.2, blur=1.)
+    m = mila_wall(s); m.say('mila1', s.at('mila1'), hands=False); m.look((0, UP), (1.0, V(-1.35, 1.7, 2.3)), (1.6, UP)); m.add(hy=.018 * np.abs(np.sin(9 * s.t))); s.camera((0, V(*B(.95, 2.35, 3.02)), V(*B(.27, 1.22, 3.04))), (s.dur, V(*B(.85, 2.2, 3.04)), V(*B(.27, 1.22, 3.06))), fov=36, focus=m); light(s, 1.2, blur=1.)
 @shot('mila1', 1)
 def not_looking(s):   # over her shoulder: you walk away
     m = mila_wall(s, wave=.05); m.say('mila1', s.at('mila1'), hands=False); m.look((0, V(-1.35, 1.7, 2.3))); y = s.person('you'); y.poses((0, P['phone'])); y.walk([(-1.6, -1.2), (-1.5, 1.5), (-1.45, 6)], start=-2, speed=.72, arms=dict(R=0)); held_phone(s, y); s.camera((0, V(*B(1.05, .10, 3.35)), V(-.75, 1.75, -3)), (s.dur, V(*B(1.0, .15, 3.35)), V(-.8, 1.7, -3)), fov=34, focus=[(0, m), (1.0, V(-1.5, 1.4, 1.5))]); light(s, .4, blur=.5)

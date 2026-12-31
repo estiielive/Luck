@@ -13,7 +13,7 @@ def looks_round(s):   # nothing answers
     s.camera((0, V(-3.4, 2.1, 6.4), V(-.7, 1.35, 1.6)), (s.dur, V(-3.9, 2.35, 6.0), V(-.6, 1.35, 1.4)), fov=40, focus=y); light(s, .8, blur=.4); s.fx('wind', .1, .15)
 @shot('still1')
 def no_wind(s):
-    frozen(s, 0, ('ducks', 'abel')); s.camera((0, V(2.75, .52, -.95), V(1.18, .52, -2.42)), (s.dur, V(2.55, .50, -1.15), V(1.18, .54, -2.42)), fov=34, focus=V(1.3, .5, -2.4)); light(s, .9, blur=1.0); s.fx('water', 0, .5); s.fx('powerdown', .5, .5)
+    frozen(s, 0, ('ducks', 'abel')); s.camera((0, V(3.05, .62, -.70), V(1.10, .80, -2.42)), (s.dur, V(2.85, .60, -.90), V(1.10, .82, -2.42)), fov=42, focus=V(1.3, .5, -2.4)); light(s, .9, blur=1.0); s.fx('water', 0, .5); s.fx('powerdown', .5, .5)
 @shot('still1', 1)
 def no_voice(s):   # he presses the phone to his ear and closes the other one with his hand
     t = s.t; y = you(s); q = side(P['phone'], 'L', o=.33, u=.99, f=.06, e=1, fo=-.05, fu=1, ff=-.15, po=-1, pu=0, pf=0, c=.12, i=.05, t=.2); y.poses((0, P['phone']), (.35, q)); y.feel((0, 'doubt'), (1.2, 'fear')); y.look((0, V(-2.3, 1.9, 5)), (.9, V(-.5, 1.9, 5)), (1.9, V(-1.2, 1.6, 6))); held_phone(s, y); air(s, 0); s.camera((0, V(-1.30, 1.74, 4.10), V(-1.36, 1.70, 2.2)), (s.dur, V(-1.32, 1.74, 3.80), V(-1.36, 1.70, 2.2)), fov=33, focus=y); light(s, 1.15, blur=1.); s.fx('buzz', .3, .25)
