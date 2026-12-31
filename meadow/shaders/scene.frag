@@ -4,7 +4,12 @@
 #include "caustics.glsl"
 #include "shine.glsl"
 in vec3 vPos, vNormal; in vec2 vUV, vExtra; in vec4 vColor; out vec4 oColor;
+// The film makes one program per material (MAT), and leaves out what a patch cannot need: DRY (nothing under water), NOPATH, NOHILL. A processor that draws works through every branch, taken or not
+#ifdef MAT
+const int uMat = MAT;
+#else
 uniform int uMat;
+#endif
 uniform sampler2D uPaving, uPavingN, uMasonry, uMasonryN, uRock, uRockN, uBark, uBarkN;
 const int GROUND = 0, PAVING = 1, MASONRY = 2, STONE = 3, BARK = 4, IRON = 5, GLASS = 6, GRASS = 7, LEAF = 8, FARTREE = 9;
 
@@ -32,7 +37,9 @@ vec3 tilt(vec3 n, vec2 slope) { return normalize(n - vec3(slope.x, 0, slope.y));
 void groundMaterial(inout Material m) {
     float river = vExtra.x, side = abs(vUV.x), away = distance(vPos, uEye), far = smoothstep(14.0, 55.0, away), r = length(vPos.xz); vec2 p = vPos.xz;
     vec3 soil = vec3(0.105, 0.115, 0.040), field = vec3(0.225, 0.265, 0.075), sand = vec3(0.270, 0.235, 0.165); m.color = mix(soil, field, far);
+#ifndef NOHILL
     if (r > 90.0) { float s = texture(uNoise, p * 0.006).r, u = texture(uNoise, p * 0.031).g; vec3 hill = mix(vec3(0.075, 0.110, 0.035), vec3(0.150, 0.165, 0.050), s), rock = mix(vec3(0.20, 0.18, 0.165), vec3(0.33, 0.30, 0.27), u); m.color = mix(m.color, mix(rock, hill, smoothstep(0.66, 0.86, m.n.y + (u - 0.5) * 0.3)), smoothstep(90.0, 190.0, r)); }
+#endif
     m.open = mix(1.0, 0.58, smoothstep(1.12, 1.55, side) * smoothstep(0.15, 0.4, vPos.y) * (1.0 - far));   // grass stands on it and takes its light
     if (uStep < 3) { m.color = mix(sand, m.color, smoothstep(0.16, 0.24, vPos.y)); if (side < 1.1 && river > 0.4) pavingMaterial(m, vUV); return; }
 
@@ -44,6 +51,7 @@ void groundMaterial(inout Material m) {
     // the beach: its edge wanders, with small pebbles
     float beach = 1.0 - smoothstep(0.13, 0.25, vPos.y + (b - 0.5) * 0.20 + (big2 - 0.5) * 0.12), pebble = smoothstep(0.60, 0.68, texture(uNoise, p * 0.93 + 0.13).a) * close; vec3 shore = sand * mix(0.72, 1.22, b) * (1.0 + (grain - 0.5) * 0.7 * close); shore = mix(shore, mix(vec3(0.17, 0.165, 0.155), vec3(0.36, 0.33, 0.29), fract(big * 17.0)), pebble); m.color = mix(land, shore, beach); m.open = mix(m.open, 1.0, beach); m.rough = mix(0.96, mix(0.90, 0.60, pebble), beach); m.wet = beach * smoothstep(0.10, 0.03, vPos.y + (b - 0.5) * 0.10);
     // the path: stones at its edge stick out or are missing, earth and moss creep in
+#ifndef NOPATH
     if (side < 1.65 && river > 0.4) {
         Material s = m; s.n = normalize(vNormal); pavingMaterial(s, vUV); vec4 q = texture(uPaving, vUV / 5.12); float ragged = 1.06 - side + (texture(uNoise, p * 0.16 + 0.2).b - 0.5) * 0.75 + (b - 0.5) * 0.35, over = ragged + (q.b - 0.75) * 0.22 + (q.g - 0.5) * 0.15;
         vec3 gap = mix(earth * 0.72, moss * 0.95, smoothstep(0.42, 0.56, big2)) * (1.0 + (grain - 0.5) * 0.9 * close); s.color = mix(gap, s.color * mix(0.80, 1.16, big) * (1.0 + (grain - 0.5) * 0.42 * close), q.b);
@@ -51,6 +59,7 @@ void groundMaterial(inout Material m) {
         s.rough = mix(s.rough, 0.97, max(dust * 0.8, 1.0 - q.b)); float damp = smoothstep(0.57, 0.66, texture(uNoise, p * 0.052 + 0.63).a) * q.b; s.wet = damp * 0.8;
         float on = smoothstep(-0.03, 0.04, over); m.rough = mix(m.rough, s.rough, on); m.wet = max(m.wet, s.wet * on); m.color = mix(m.color, s.color, on); m.open = mix(m.open, s.open, on); m.n = normalize(mix(m.n, s.n, on * mix(1.0, q.b, 0.7) * (1.0 - dust * 0.6)));
     }
+#endif
 }
 Material material() {
     Material m; m.n = normalize(vNormal); m.glow = vec3(0.0); m.color = vColor.rgb; m.open = 1.0; m.rough = 0.95; m.wet = 0.0;
@@ -75,7 +84,10 @@ vec3 sunThrough(Material m, vec3 n, vec3 eye, float thin) {
 
 void main() {
     Material m = material(); vec3 eye = normalize(uEye - vPos); bool plant = uMat == GRASS || uMat == LEAF; if (uMat != GROUND && dot(m.n, eye) < 0.0) m.n = -m.n; vec3 shade = plant ? normalize(m.n + vec3(0, 1.1, 0)) : m.n;
-    float facing = saturate(dot(shade, uSun)), sun = facing > 0.0 || plant ? sunShadow(vPos, plant ? shade : normalize(vNormal), plant) : 0.0; if (vPos.y < 0.0) sun *= caustics(vPos);
+    float facing = saturate(dot(shade, uSun)), sun = facing > 0.0 || plant ? sunShadow(vPos, plant ? shade : normalize(vNormal), plant) : 0.0; 
+#ifndef DRY
+    if (vPos.y < 0.0) sun *= caustics(vPos);
+#endif
     float open = uStep < 2 ? 1.0 : m.open * texture(uAO, gl_FragCoord.xy / uSize).r;   // step 2: less skylight in corners and gaps, and a little less sun
     vec3 light = SUN_COLOR * facing * sun * mix(0.72, 1.0, open) + skylight(shade) * open;
     for (int i = 0; i < uLampCount; i++) { vec3 d = uLamps[i] - vPos; float r2 = dot(d, d); if (r2 < 64.0) light += open * vec3(1.0, 0.52, 0.20) * 1.7 * uLampPower * saturate(dot(shade, d) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }

@@ -4,8 +4,21 @@
 #include "caustics.glsl"
 #include "shine.glsl"
 in vec3 vPos, vLocal, vNormal, vAxis; in vec4 vPartsA, vPartsB, vSpot, vWrap, vTurn; out vec4 oColor;   // vSpot: open, thick, edge, rib
-uniform vec4 uRiver, uFace[6]; uniform vec3 uColors[8], uIris, uBrow; uniform int uOutfit;   // see src/person.h. uOutfit: 0 hoodie, 1 rubber raincoat, 2 cardigan, 3 wool coat
- uniform float uRiverHalf; uniform int uHero; uniform mat4 uEyesView; uniform sampler2D uAO, uEyes, uKnit, uKnitN, uTwill, uTwillN, uSkin, uSkinN, uStrands, uStrandsN;
+uniform vec4 uRiver, uFace[6]; uniform vec3 uColors[8], uIris, uBrow; 
+// The film makes one program per part of the body (PART) and per kind of clothes (OUTFIT); NOFACE: skin, but not of the face; DRY: far from the river
+#ifdef OUTFIT
+const int uOutfit = OUTFIT;
+#else
+uniform int uOutfit;
+#endif
+// see src/person.h. uOutfit: 0 hoodie, 1 rubber raincoat, 2 cardigan, 3 wool coat
+ uniform float uRiverHalf;
+#ifdef FILM
+const int uHero = 12;
+#else
+uniform int uHero;
+#endif
+uniform mat4 uEyesView; uniform sampler2D uAO, uEyes, uKnit, uKnitN, uTwill, uTwillN, uSkin, uSkinN, uStrands, uStrandsN;
 const int SKIN = 0, HAIR = 1, BAND = 2, HOODIE = 3, PANTS = 4, SHOE = 5, SOLE = 6, CORD = 7;
 const vec3 EARTH = vec3(0.165, 0.120, 0.072);
 
@@ -88,7 +101,9 @@ Look dress(int part, vec3 p) {
         vec4 t = texture(uSkin, p.xy / 0.06) * n.z * n.z + texture(uSkin, p.zy / 0.06) * n.x * n.x + texture(uSkin, p.xz / 0.06) * n.y * n.y; m.rough = mix(0.46, 0.64, t.a); m.f0 = 0.030;
         if (uHero >= 6) { vec2 x = texture(uSkinN, p.zy / 0.06).rg - 0.5, y = texture(uSkinN, p.xz / 0.06).rg - 0.5, z = texture(uSkinN, p.xy / 0.06).rg - 0.5; m.n = normalize(n + (vec3(0, x.y, x.x) * n.x * n.x + vec3(y.x, 0, y.y) * n.y * n.y + vec3(z, 0) * n.z * n.z) * 0.85); }
         m.color *= mix(vec3(1.0), vec3(0.50, 0.40, 0.36), uFace[5].y * smoothstep(-0.012, 0.012, p.x + (bumps - 0.5) * 0.010));   // sun from one side only, for years
+#ifndef NOFACE
         face(m, p);
+#endif
     } else if (part == HAIR) {
         Cloth c = fabric(0.10); if (p.z > 0.0 && p.y < 1.06) { vec2 q = vec2(atan(p.x, p.z + 0.06) * 2.1 + (bumps - 0.5) * 0.10, p.y * 5.0 + abs(p.x) * 2.0); c = Cloth(q, dFdx(q), dFdy(q)); }   // a beard hangs down
         vec4 t = on(uStrands, c); if (uHero >= 3) m.color *= mix(0.35, 1.75, t.r) * mix(vec3(1.0), vec3(1.9, 1.35, 0.95), smoothstep(0.45, 1.0, rib) * 0.7) * mix(0.8, 1.2, patches); m.rough = t.a; if (uHero >= 6) { m.n = bumped(uStrandsN, c, n, 1.15); m.open *= mix(0.55, 1.0, t.b); } m.f0 = 0.045;
@@ -136,13 +151,20 @@ float ownShadow(vec3 p, vec3 n) { vec2 q = abs((uCascade[4] * vec4(p, 1.0)).xy -
 
 void main() {
     // which part of him is this? The corners know their distance to every part, so the border runs smoothly between them
+#ifdef PART
+    const int a = PART; vec3 p = vLocal; Look m = dress(PART, p);   // all of this triangle belongs to one part
+#else
     float d[8] = float[8](vPartsA.x, vPartsA.y, vPartsA.z, vPartsA.w, vPartsB.x, vPartsB.y, vPartsB.z, vPartsB.w); vec3 p = vLocal;
     if (uHero >= 3) { float lock = texture(uStrands, vec2(atan(p.x, p.z) * 2.2, p.y * 3.0)).r - 0.5, fray = cloud(p.xy * 9.0 + p.z * 7.0) - 0.5; d[HAIR] += lock * 0.007; d[BAND] += fray * 0.0035; d[SOLE] += fray * 0.0025; }   // step 3: hairs reach into the skin, the band's edge is worn
     int a = 0, b = 1; for (int i = 1; i < 8; i++) if (d[i] < d[a]) a = i; if (a == 1) b = 0; for (int i = 0; i < 8; i++) if (i != a && d[i] < d[b]) b = i;
     Look m = dress(a, p); m.color = mix(m.color, uColors[b], saturate(0.5 - (d[b] - d[a]) / (2.5 * length(fwidth(p)))));
+#endif
 
     vec4 t4 = normalize(vTurn); mat3 turn = mat3(1.0 - 2.0 * (t4.y * t4.y + t4.z * t4.z), 2.0 * (t4.x * t4.y + t4.z * t4.w), 2.0 * (t4.x * t4.z - t4.y * t4.w), 2.0 * (t4.x * t4.y - t4.z * t4.w), 1.0 - 2.0 * (t4.x * t4.x + t4.z * t4.z), 2.0 * (t4.y * t4.z + t4.x * t4.w), 2.0 * (t4.x * t4.z + t4.y * t4.w), 2.0 * (t4.y * t4.z - t4.x * t4.w), 1.0 - 2.0 * (t4.x * t4.x + t4.y * t4.y)); vec3 n = turn * normalize(m.n), g = turn * normalize(vNormal), eye = normalize(uEye - vPos); if (dot(g, eye) < 0.0) { g = -g; n = -n; }
-    float facing = saturate(dot(n, uSun)), sun = uHero < 1 ? 1.0 : dot(g, uSun) > -0.25 ? ownShadow(vPos, g) : 0.0; if (uHero >= 8 && vPos.y < 0.0) sun *= caustics(vPos);
+    float facing = saturate(dot(n, uSun)), sun = uHero < 1 ? 1.0 : dot(g, uSun) > -0.25 ? ownShadow(vPos, g) : 0.0; 
+#ifndef DRY
+    if (uHero >= 8 && vPos.y < 0.0) sun *= caustics(vPos);
+#endif
     float open = uHero < 2 ? 1.0 : m.open * m.open * mix(1.0, texture(uAO, gl_FragCoord.xy / uSize).r, 0.6);
     vec3 diffuse = SUN_COLOR * 0.80 * facing * sun * mix(0.70, 1.0, open);
     if (uHero >= 9 && a == SKIN && m.eye < 0.5) {   // step 9: light wanders under the skin before it comes out. Red goes furthest, so the edge between light and shade is warm and soft
@@ -151,7 +173,9 @@ void main() {
     vec3 light = diffuse + skylight(n) * open;
     light += uFill * vec3(1.0, 0.84, 0.66) * open * saturate(dot(n, normalize(normalize(uEye - vPos) + vec3(0.0, 0.45, 0.0))) * 0.75 + 0.25);
     for (int i = 0; i < uLampCount; i++) { vec3 l = uLamps[i] - vPos; float r2 = dot(l, l); if (r2 < 64.0) light += open * vec3(1.0, 0.52, 0.20) * 1.7 * uLampPower * saturate(dot(n, l) / sqrt(r2) * 0.8 + 0.2) / (0.35 + r2) * (1.0 - r2 / 64.0); }
+#ifndef DRY
     if (uHero >= 8) light += waterLight(vPos, n) * mix(0.4, 1.0, open);
+#endif
     vec3 color = m.color * light; float glow = 0.0; bool wet = vPos.y < 0.0;
 
     if (uHero >= 4 && m.eye > 0.5) color += mirrored(reflect(-eye, n), 0.0) * (0.05 + 0.95 * pow(1.0 - saturate(dot(n, eye)), 4.0)) * 2.2 * mix(0.5, 1.0, open);   // step 4

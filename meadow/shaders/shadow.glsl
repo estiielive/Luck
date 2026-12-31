@@ -6,23 +6,25 @@ uniform vec3 uSunX, uSunY; uniform float uSpin;
 
 #ifdef FILM
 const int LOOK = 6, LOOK_OWN = 9, TAPS = 7;    // fewer samples, turned differently in every pixel and every frame
-vec2 diskPoint(int i, int n) { float a = float(i) * 2.39996 + uSpin + 6.2831853 * speckle(gl_FragCoord.xy, uFrame);
+vec2 turned() { float a = uSpin + 6.2831853 * speckle(gl_FragCoord.xy, uFrame); return vec2(cos(a), sin(a)); }
 #else
 const int LOOK = 10, LOOK_OWN = 24, TAPS = 18;
-vec2 diskPoint(int i, int n) { float a = float(i) * 2.39996 + uSpin;
+vec2 turned() { return vec2(cos(uSpin), sin(uSpin)); }
 #endif
-    return vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / float(n)); }
+// points on a disc, laid out like the seeds of a sunflower. The layout is always the same, only turned: that is much quicker than working it out for every pixel
+const vec2 SEEDS[24] = vec2[](vec2(0.707107, 0.000000), vec2(-0.903086, 0.827306), vec2(0.138222, -1.575086), vec2(1.138299, 1.484680), vec2(-2.088898, -0.369469), vec2(1.978761, -1.258771), vec2(-0.661816, 2.462113), vec2(-1.262301, -2.430349), vec2(2.738594, 1.000050), vec2(-2.848990, 1.176119), vec2(1.373323, -2.934959), vec2(1.015036, 3.235692), vec2(-3.059052, -1.772625), vec2(3.588503, -0.789080), vec2(-2.189887, 3.115188), vec2(-0.506136, -3.904334), vec2(3.106154, 2.617596), vec2(-4.179718, 0.173074), vec2(3.048614, -3.034131), vec2(-0.203705, 4.411179), vec2(-2.901159, -3.476101), vec2(4.595442, 0.617993), vec2(-3.893480, 2.709393), vec2(1.063624, -4.729556));
+vec2 diskPoint(int i, int n, vec2 t) { vec2 q = SEEDS[i]; return vec2(q.x * t.x - q.y * t.y, q.x * t.y + q.y * t.x) * inversesqrt(float(n)); }
 
 float cascadeShadow(int c, vec3 p, vec3 n, bool thin) {   // map 4 is the hero's own: small, so its shadows can be much sharper where things touch
     bool own = c == 4;
     float px = uCascadeInfo[c].x, wide = uCascadeInfo[c].y, deep = uCascadeInfo[c].z; p += n * (own ? 0.006 : px * (thin ? 0.6 : 1.4)) + uSun * (px * 1.2 + (thin ? 0.012 : own ? 0.008 : 0.004));
     vec3 q = (uCascade[c] * vec4(p, 1.0)).xyz; vec2 slope = vec2(0.0);                                   // how the surface tilts away from the sun, so a wide blur does not shade itself
     if (!thin) { slope = vec2(dot(n, uSunX), dot(n, uSunY)) / max(dot(n, uSun), 0.08); slope *= min(1.0, 5.0 / max(length(slope), 1e-4)); }
-    float found = 0.0, depth = 0.0, search = own ? 0.07 : max(0.16, px * 2.5);
-    int look = own ? LOOK_OWN : LOOK; for (int i = 0; i < look; i++) { vec2 o = diskPoint(i, look) * search; float z = texture(uShadowRaw, vec3(q.xy + o / wide, c)).r, ref = q.z + dot(o, slope) / deep; if (z < ref) { depth += z; found += 1.0; } }
+    vec2 t = turned(); float found = 0.0, depth = 0.0, search = own ? 0.07 : max(0.16, px * 2.5);
+    int look = own ? LOOK_OWN : LOOK; for (int i = 0; i < look; i++) { vec2 o = diskPoint(i, look, t) * search; float z = texture(uShadowRaw, vec3(q.xy + o / wide, c)).r, ref = q.z + dot(o, slope) / deep; if (z < ref) { depth += z; found += 1.0; } }
     if (found == 0.0) return 1.0;
     float gap = max(q.z - depth / found, 0.0) * deep, blur = own ? clamp(gap * 0.11, 0.0070, 0.05) : max(clamp(gap * 0.020, 0.010, 0.20), px * 1.3), lit = 0.0;   // far from what casts it, a shadow gets softer
-    for (int i = 0; i < TAPS; i++) { vec2 o = diskPoint(i, TAPS) * blur; lit += texture(uShadow, vec4(q.xy + o / wide, c, q.z + dot(o, slope) / deep)); }
+    for (int i = 0; i < TAPS; i++) { vec2 o = diskPoint(i, TAPS, t) * blur; lit += texture(uShadow, vec4(q.xy + o / wide, c, q.z + dot(o, slope) / deep)); }
     return lit / float(TAPS);
 }
 float sunShadow(vec3 p, vec3 n, bool thin) {
