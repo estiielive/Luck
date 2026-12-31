@@ -6,13 +6,13 @@ A recipe is JSON; paths are relative to it, places go from 0 to 1 (left to right
   out        thumbnail.jpg        size  [1920, 1080]
   pictures   [{"file": "young.png", "hero": [1.5, 3.4], "crop": [x, y, width], "back": {...}, "front": {...}}]     hero: what lies between these distances (metres) is cut out
              back / front: {"light": 1, "colour": 1, "warm": 0, "blur": 0, "contrast": 1} for what is behind, and for the hero
-             "not": [[x, y, w, h]]   these places are not him: the background goes on there
+             "not": [[x, y, w, h, .2]]   these places are not him: the background goes on there (a fifth number: only what is darker than this)
              "patches": [{"box": [x, y, w, h], "soft": .01, "keep_red": true, "light": .7, "colour": .4}]   other colours for a part of the hero (keep_red: not for a red headband or green leaves)
-  drops      [{"at": [.4, .5], "size": .02, "from": [.4, .45]}]    a tear: water that bends what is behind it, with a wet line from where it came
+  drops      [{"at": [.4, .5], "size": .02, "from": [.4, .45], "clear": .6}]    a tear: water that bends what is behind it, with a wet line from where it came
   split      {"x": .4, "lean": .03, "width": .004, "colour": "#fff3c4"}    two pictures: the second one begins right of this line
   glow       {"colour": "#ffd27a", "strength": .5, "size": .1}             light around the hero
   shade      [{"at": [.8, .3], "size": [.3, .3], "strength": .4}]          quiet, darker places behind the letters
-  letters    [{"text": "1 SECOND", "at": [.78, .2], "height": .13, "colour": "#ffe135", "edge": "#14100c", "turn": -4, "fit": .36, "behind": false}]   fit: never wider than this; behind: the hero stands in front of them
+  letters    [{"text": "1 SECOND", "at": [.78, .2], "height": .13, "colour": "#ffe135", "edge": "#14100c", "turn": -4, "fit": .36, "gap": .05, "behind": false}]   fit: never wider than this; gap: more room between the letters; behind: the hero stands in front of them
   head       [x, y, width, height]   the hero's face, chin to headband        important  {"finger": [x, y, w, h]}
 It writes the picture, and next to it what the scoring needs: .layout.json, .hero.png (cut-out) and .letters.png."""
 import json, os, sys
@@ -32,14 +32,14 @@ def blur(a, r):   # soft, for pictures from 0 to 1 with any number of layers; la
 def box(a, r): c = np.pad(np.cumsum(np.cumsum(np.pad(a, r + 1, 'edge')[..., :], 0, dtype='float64'), 1), 0); n = 2 * r + 1; return ((c[n:, n:] - c[:-n, n:] - c[n:, :-n] + c[:-n, :-n]) / n / n)[:a.shape[0], :a.shape[1]]
 def follow(guide, m, r=6, e=2e-4):   # makes a rough cut-out follow the edges of the picture
     g, m = guide.astype('float64'), m.astype('float64'); mg, mm = box(g, r), box(m, r); a = (box(g * m, r) - mg * mm) / (box(g * g, r) - mg * mg + e); b = mm - a * mg; return np.clip(box(a, r) * g + box(b, r), 0, 1)
-def pictures(q, here, size):
+def pictures(q, here, size, cut=True):
     W, H = size; im = Image.open(os.path.join(here, q['file'])).convert('RGB'); w, h = im.size; x, y, k = q.get('crop', [0, 0, 1]); part = (x * w, y * h, (x + k) * w, y * h + k * w * H / W); a = np.asarray(im.resize((W, H), Image.LANCZOS, box=part), 'float32') / 255; d = os.path.splitext(os.path.join(here, q['file']))[0] + '.depth'; m = np.zeros((H, W), 'float32')
-    if 'hero' in q and os.path.exists(d):
+    if cut and 'hero' in q and os.path.exists(d):
         z = np.fromfile(d, '<f4'); n = int(round((len(z) * 16 / 9) ** .5)); z = z.reshape(-1, n); near, far = q['hero']; k_ = n / w; m = np.asarray(Image.fromarray(((z > near) & (z < far)).astype('float32'), 'F').resize((W, H), Image.BILINEAR, box=[v * k_ for v in part]))
-        whole = m
-        for cut in q.get('not', []): x0, y0, x1, y1 = [int(v) for v in (cut[0] * W, cut[1] * H, (cut[0] + cut[2]) * W, (cut[1] + cut[3]) * H)]; m = m.copy(); m[y0:y1, x0:x1] = 0
+        gone = np.zeros_like(m)
+        for x_, y_, w_, h_, *dark in q.get('not', []): p = np.s_[int(y_ * H):int((y_ + h_) * H), int(x_ * W):int((x_ + w_) * W)]; gone[p] = 1 if not dark else a[p] @ np.array([.2, .7, .1], 'float32') < dark[0]
         g = a @ [.3, .6, .1]; edge = follow(g, m, max(2, W // 640)); m = np.where(blur(m, 2) > .995, 1, np.where(blur(m, 2) < .005, 0, np.clip((edge - .08) / .84, 0, 1))).astype('float32')
-        return a, m, np.maximum(m, blur(whole, 2)) if q.get('not') else m
+        return a, m * (1 - np.clip(blur(gone, 1.6) * 2.6, 0, 1)), m
     return a, m, m
 def tone(a, o):
     if not o: return a
@@ -47,26 +47,31 @@ def tone(a, o):
 def patch(a, q, X, Y):
     x, y, w, h = q['box']; e = q.get('soft', .01); f = np.clip(np.minimum(np.minimum(X - x, x + w - X), np.minimum(Y - y, y + h - Y)) / e, 0, 1)
     if q.get('keep_red'): f = f * np.clip((a[..., 1] / np.maximum(a[..., 0], .02) - .24) / .10 + (a[..., 0] < .10), 0, 1) * np.clip((1.02 - a[..., 1] / np.maximum(a[..., 0], .02)) / .12 + (a[..., 0] < .10), 0, 1)
-    return a * (1 - f[..., None]) + tone(a, q) * f[..., None]
+    return a * (1 - f[..., None]) + tone(blur(a, q.get('blur', 0) * a.shape[1]), q) * f[..., None]
 def drop(im, q, W, H):   # looks through the water: upside down and wider; bright below, dark at the rim, one sharp glint
-    r = q['size'] * W; cx, cy = q['at'][0] * W, q['at'][1] * H; Yp, Xp = np.mgrid[0:H, 0:W].astype('float32'); im = im.copy()
+    r = q['size'] * W; cx, cy = q['at'][0] * W, q['at'][1] * H; Yp, Xp = np.mgrid[0:H, 0:W].astype('float32'); dry = im; im = im.copy()
     if 'from' in q: fx, fy = q['from'][0] * W, q['from'][1] * H; k = np.clip((Yp - fy) / (cy - fy), 0, 1); mid = fx + (cx - fx) * k; wide = r * (.20 + .30 * k); d = np.clip(1 - np.abs(Xp - mid) / wide, 0, 1) * ((Yp > fy) & (Yp < cy)); side_ = (Xp - mid) / wide; im = im * (1 + .30 * d[..., None]) + (np.clip(1 - np.abs(side_ + .35) / .28, 0, 1) * (d > 0) * .38)[..., None]
-    u, v = (Xp - cx) / r, (Yp - cy) / r; top = np.clip(-v, 0, 2.1) / 2.1; wide = np.where(v < 0, (1 - top) ** 1.15 * (1 + .55 * top), np.sqrt(np.clip(1 - v * v, 0, 1))); d = np.where(v < 0, np.abs(u) / np.maximum(wide, 1e-3), np.hypot(u, v)); a = np.clip((1 - d) * r * np.clip(wide, .15, 1) + .5, 0, 1) * (v > -2.1) * (v < 1)
-    near = q.get('through', q.get('from', q['at'])); x0, y0 = int(near[0] * W), int(near[1] * H); e = int(r * .7); skin = im[max(y0 - e, 0):y0 + e + 1, max(x0 - e, 0):x0 + e + 1].reshape(-1, 3).mean(0)   # the light that comes through is that of the cheek
-    see = (skin * .35 + np.array([.66, .84, 1.0]) * .65) * (.80 + .70 * np.clip(v * .7 + .45, 0, 1) - .80 * np.clip(d - .70, 0, 1) / .30)[..., None]
-    see = see + (np.exp(-(((u + .34) / .20) ** 2 + ((v + .28) / .30) ** 2) * 1.3) * 1.3)[..., None] + (np.exp(-(((u - .30) / .34) ** 2 + ((v - .52) / .16) ** 2) * 1.2) * .55)[..., None]; low = blur(np.roll(a, int(r * .22), 0), r * .25); im = im * (1 - .38 * (low * (1 - a))[..., None]); return im * (1 - a[..., None]) + np.clip(see, 0, 1.1) * a[..., None]
+    u, v = (Xp - cx) / r, (Yp - cy) / r; top = np.clip(-v, 0, 2.1) / 2.1; wide = np.where(v < 0, (1 - top) ** 1.15 * (1 + .55 * top), np.sqrt(np.clip(1 - v * v, 0, 1))); wide = np.where(v < 0, wide, 1.); d = np.where(v < 0, np.abs(u) / np.maximum(wide, 1e-3), np.hypot(u, v)); a = np.clip((1 - d) * r * np.clip(wide, .15, 1) * .8 + .5, 0, 1) * (v > -2.1) * (v < 1.02)
+    box_ = np.s_[max(int(cy - 2.3 * r), 0):int(cy + 1.6 * r), max(int(cx - 1.4 * r), 0):int(cx + 1.4 * r)]; U, Vv, A, dd = u[box_], v[box_], a[box_], np.clip(d[box_], 0, 1); bend = .55 + .75 * dd * dd   # water turns the picture behind it upside down, and more so at the rim
+    see = blur(dry, r * .10)[np.clip(cy - (Vv + .35) * r * .55 * bend, 0, H - 1).astype(int), np.clip(cx - U * r * bend, 0, W - 1).astype(int)]; clear = q.get('clear', .60); see = see * clear * 1.15 + np.array([.50, .84, 1.08]) * (1 - clear) * (1.02 + .25 * np.clip(Vv, -1, 1))[..., None]
+    see = see * (1 - .42 * np.clip(dd - .72, 0, 1) / .28 * np.clip(.75 - .5 * Vv - .3 * U, 0, 1))[..., None] + (np.exp(-(((U + .36) / .17) ** 2 + ((Vv + .22) / .30) ** 2) * 1.4) * 1.25)[..., None] + (np.exp(-(((U - .26) / .42) ** 2 + ((Vv - .58) / .20) ** 2) * 1.2) * .60)[..., None]
+    low = blur(np.roll(a, int(r * .20), 0), r * .22)[box_]; o = im[box_] * (1 - .30 * (low * (1 - A))[..., None]); im[box_] = o * (1 - A[..., None]) + np.clip(see, 0, 1.1) * A[..., None]; return im
 def letters(t, size):   # one line of letters: its fill, its edge, its place
-    W, H = size; t['height'] *= min(1, t.get('fit', 9) * W / (lambda b: b[2] - b[0])(ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), int(t['height'] * H / .70)).getbbox(t['text']))); big = int(t['height'] * H / .70); f = ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), big); x0, y0, x1, y1 = f.getbbox(t['text']); edge = int(t.get('stroke', .085) * t['height'] * H); pad = edge * 2 + 12; one = lambda st: (lambda im: (ImageDraw.Draw(im).text((pad - x0, pad - y0), t['text'], font=f, fill=255, stroke_width=st, stroke_fill=255), im)[1])(Image.new('L', (x1 - x0 + 2 * pad, y1 - y0 + 2 * pad), 0))
+    W, H = size; gap = t.get('gap', 0); wide = lambda h: (lambda b: b[2] - b[0])(ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), int(h * H / .70)).getbbox(t['text'])) + gap * h * H * (len(t['text']) - 1); t['height'] *= min(1, t.get('fit', 9) * W / wide(t['height'])); big = int(t['height'] * H / .70); f = ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), big); x0, y0, x1, y1 = f.getbbox(t['text']); edge = int(t.get('stroke', .085) * t['height'] * H); pad = edge * 2 + 12; more = gap * t['height'] * H
+    def one(st):   # letter after letter, so that no edge bites into its neighbour
+        im = Image.new('L', (int(x1 - x0 + 2 * pad + more * (len(t['text']) - 1)), y1 - y0 + 2 * pad), 0); pen = ImageDraw.Draw(im)
+        for i, c in enumerate(t['text']): pen.text((pad - x0 + f.getlength(t['text'][:i + 1]) - f.getlength(c) + more * i, pad - y0), c, font=f, fill=255, stroke_width=st, stroke_fill=255)
+        return im
     fill, line = one(0), one(edge); turn = lambda im: im.transform(im.size, Image.AFFINE, (1, t.get('slant', .0), -t.get('slant', .0) * im.height / 2, 0, 1, 0), Image.BICUBIC).rotate(t.get('turn', 0), Image.BICUBIC, expand=True); fill, line = turn(fill), turn(line); x, y = int(t['at'][0] * W - fill.width / 2), int(t['at'][1] * H - fill.height / 2); out = []
     for im in (fill, line): a = Image.new('L', (W, H), 0); a.paste(im, (x, y)); out.append(np.asarray(a, 'float32') / 255)
     b = Image.fromarray((out[0] > .5).astype('uint8') * 255).getbbox() or (0, 0, 1, 1); return out[0], out[1], [b[0] / W, b[1] / H, (b[2] - b[0]) / W, (b[3] - b[1]) / H]
 def make(file):
     r = json.load(open(file)); here = os.path.dirname(os.path.abspath(file)); W, H = size = r.get('size', [1920, 1080]); P = [pictures(q, here, size) for q in r['pictures']]; X, Y = np.meshgrid((np.arange(W) + .5) / W, (np.arange(H) + .5) / H); backs, fronts, masks = [], [], []
     for (a, m, all_), q in zip(P, r['pictures']):   # the background is blurred without the hero, so that he leaves no halo in it
-        o = q.get('back', {}); k = o.get('blur', 0) * W; b = a
-        if m.any() and k > 0: keep = 1 - np.clip(blur(all_, W / 480) * 3, 0, 1); b = blur(a * keep[..., None], k) / np.maximum(blur(keep, k), .02)[..., None]
+        o = q.get('back', {}); k = o.get('blur', 0) * W; own = a; a = pictures(dict(q, file=o['file'], hero=q['hero']), here, size, False)[0] if 'file' in o else a; b = a   # the background may come from another light: same place, same pose
+        if m.any() and k > 0: keep = 1 - np.clip(blur(all_, W / 480) * 3, 0, 1); near = blur(keep, k); sure = np.clip(near / .25, 0, 1)[..., None]; wide = blur(keep, W / 50); b = blur(a * keep[..., None], k) / np.maximum(near, .02)[..., None] * sure + blur(a * keep[..., None], W / 50) / np.maximum(wide, .002)[..., None] * (1 - sure)   # where nothing is known, the colours from further away
         elif k > 0: b = blur(a, k)
-        backs.append(tone(b, o)); f = tone(a, q.get('front', {}))
+        backs.append(tone(b, o)); f = tone(own, q.get('front', {}))
         for u in q.get('patches', []): f = patch(f, u, X, Y)
         fronts.append(f); masks.append(m)
     side = None

@@ -11,7 +11,7 @@ def reel(kit):
     for a in ('act1', 'act2', 'act3', 'act4', 'act5'):
         if os.path.exists(f'{f.folder}/{a}.py'): __import__(a)
     from gaps import GAPS
-    return f, Reel(f, GAPS, gap=.42, tail=5., stop=('stop1', 0), go=('end1', 1))
+    return f, Reel(f, GAPS, gap=.42, tail=5., stop=('stop1', 0), go=('end1', 1), gain=dict(mum1=1.4, mum3=1.6, mum4=1.3))
 def one(job):
     kit, name = job; global R
     if 'R' not in globals(): R = reel(kit)[1]

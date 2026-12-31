@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer#4",
+ "mark": "ed8243185ae40cc4275710b3",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": 8,
+   "seen": "336 px, one second: one boy's face cut in two by a light line. Left he is young, in gold light, with a phone at his ear; right he has a black beard and a tear, in blue light. Beside it '1 SECOND LATER'. I understood 'he became old in one second' and wanted to know how. It is not a 10: the ageing hangs on one dark shape. The beard (mean brightness 18 of 255) runs into the hoodie below it (4), the side hair (10) and the sleeve (13), so at 336 px the right half is one black lump, and it first looks like shadow or a scarf. Forehead, eye, headband and spikes are the same on both sides. The words have to finish the thought.",
+   "fix": "Make the beard readable as a beard at once. In the film at 10:04 it is brown, full and separate from the hoodie (brightness about 56). On split_old lift the beard box (x 0.31-0.50, y 0.67-0.93) to a brightness of 50-60, warm brown, and give it a light rim along its whole lower edge so that it ends clearly above the hoodie."
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": 8,
+   "seen": "The split face with the white line is the main thing: it stands left of the middle, 48% of the height, and the light line leads into it. One rival: the yellow '1' (28% of the height, the brightest and most saturated area of the right half) pulls the eye to the far right. Small things beside the face (phone, raised finger, chrome drop, leaf on the chest) are four extra stops, but at 336 px only the phone and the drop are noticed.",
+   "fix": "Take the leaf off the chest (x 685-762, y 1010-1070): at 336 px it is a yellow crumb that tells nothing. Then let the finger, which matters, stand free: 25% larger and with clear background between it and the hair."
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": 8,
+   "seen": "168 px: left a half-closed eye, a slanted brow and an open mouth = annoyed; right a wide eye with a white drop under it = shocked or sad. The difference between the two can be read, and both fit the story (1:18 'Mum, I am busy', 10:04 tears at the phone). But the right mouth is gone: between the light line and the moustache there is only a black hole (x 590-680, y 760-860), and the drop sits on the moustache like a light tag. So the old half has only one eye to act with.",
+   "fix": "Give the old half its mouth back: light the lips and the lower teeth as in the film at 10:04 (there the open mouth is clear below the moustache), corner pulled down. Put the drop on bare cheek, above the edge of the beard (its lower end at y 0.70 or higher, now 0.773)."
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": 10,
+   "seen": "Known at once at 168 px: big round head, warm brown skin, spiky hair, broad red headband, dark hoodie. Compared with the film at 1:16, 1:21 and 10:04: same head, same eyes, same headband, the same beard and long side hair on the old side. Shoes are outside the crop, which is right for a face. I looked for something off model; the only thing is the rust red in the hair, which the film has at its rims too (counted under craft).",
+   "fix": ""
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": 5,
+   "seen": "Several faults, two of them visible without searching at 1280. (1) The drop (x 666-726, y 743-835) is an opaque grey chrome sticker: hard outline, no skin or beard seen through it, flat cut-off bottom with a dark line at y 834, and its pink track starts under the eye without touching it and meets the drop left of its tip. (2) The old mouth is a black hole with loose orange edge lines; the beard has a wood-grain pattern and reads as bark. Harder to find: (3) the hand on the right: a black jagged bite between thumb and first finger (x 985-992, y 765-797), the finger part dark and the fist part light with a hard border between them, and a dark smeared band where the fist meets the cuff (y 836-845). (4) The side hair ends in a ruler-straight vertical edge at x 968 from y 580 to 860. (5) A grey blurred stub of hair hangs alone in the gap between beard and sleeve (x 882-897, y 920-950). (6) Left sleeve: a grey-blue seam with pale ribs outside the black cuff (x 104-130, y 800-910), and a dark smudge on the phone's lower left corner (x 135-150, y 795-802). (7) Rust-red streaks and yellow-green fringes on the left spikes. Corners: top left, bottom left and bottom right are clean; at the top edge there is a cut red spot (x 1768, y 0-10). Letters are clean. The maker's boxes for head, letters and finger are true; the phone box sits about 40 px too low (phone really y 570-805, box y 609-858).",
+   "fix": "First the drop: draw it half see-through with the skin and beard colour inside, a soft edge, no flat bottom, and its track running from the lower eyelid exactly into its tip. Next render split_old again with more fill light from the right front instead of lifting it with patches: that repairs mouth, beard, hand and cuff together. Then remove the hair stub at x 890, y 935 and the seam on the left sleeve, and take the hair patch's contrast back until the red streaks are gone."
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": 5,
+   "seen": "In the row I did not see ours first. 'DEAD?' on cyan, 'NO IDEA.' and the Earth picture came before it; the glowing baby too. Blurred and measured on the sheet, ours is 9th of 12 in colourfulness (91 against 157 for the first) and 8th of 12 in how strongly it differs from its surroundings. What is special is the split and the real 3D light, but only the left third is bright. The right 57% is dull: the lower part behind the letters is dark olive and slate (average #373F31), trees and bridge are only dark spots there. Not among the first two, so by the words of the rubric the lower step.",
+   "fix": "Turn the old side into one clear, bright colour: set its background light from 0.78 to about 1.1 and colour from 1.05 to about 1.6, and remove or strongly fade the trees and bridge below 'LATER' so that a clean strong blue stands against the gold. Then the picture is two big colour fields, gold and blue, which nobody else in the row has."
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": 10,
+   "seen": "Title: time stopped for 10 years. Picture: '1 SECOND LATER'. The two numbers contradict each other, and that contradiction is the question; neither says it alone. The film delivers it exactly: 1:21 'One second!' with the phone at the ear and the raised finger, 4:58 'Ten years for you is one second for them', 8:06 'You have a beard now', 10:04 the bearded hero in tears on the phone. No main word of the title is repeated. I looked for something the film does not have: the old man never raises the finger himself, but it is the same gesture, finished ten years later.",
+   "fix": ""
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": false,
+   "why": "No. He says 'One second!' at 1:21, ten of his years are one second of the world (4:58), and he comes back with beard and tears (8:06, 10:04)."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": false,
+   "why": "No. Our own hero, own scenes from the film, plain letters. The call screen on the phone is a neutral drawing without a maker's sign."
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": false,
+   "why": "No. One tear, nobody hurt, no child in the picture."
+  }
+ }
+}

@@ -198,7 +198,7 @@ class Shot:
             else: still += a.astype('<f4').tobytes()
         for im, c, a, r, g in s.signs: head.append(f'sign {im.width} {im.height} {int(g)} ' + ' '.join(f'{v:.5f}' for v in c)); still += im.tobytes(); rows += [np.stack([a, r], 1)]
         for im, x, y, k, a in s.cards: head.append(f'card {im.width} {im.height}'); still += im.tobytes(); rows += [np.stack([x, y, k, a], 1)]
-        data = np.concatenate([np.asarray(r, '<f4').reshape(T, -1) for r in rows], 1); assert np.isfinite(data).all(), (file, 'has a broken number'); os.makedirs(os.path.dirname(file), exist_ok=True); open(file, 'wb').write(('\n'.join(head) + '\nDATA\n').encode() + still + data.astype('<f4').tobytes()); return s
+        data = np.concatenate([np.asarray(r, '<f4').reshape(T, -1) for r in rows], 1); assert np.isfinite(data).all(), (file, 'has a broken number'); os.makedirs(os.path.dirname(file), exist_ok=True); open(file + '.new', 'wb').write(('\n'.join(head) + '\nDATA\n').encode() + still + data.astype('<f4').tobytes()); os.replace(file + '.new', file); return s
     def project(s, p, i):   # a point in the world -> x, y in the 1920 x 1080 frame and its distance
         e, g = s.m['eye'][i], s.m['target'][i]; f = norm(g - e); r = norm(np.cross(f, V(0, 1, 0))); u = np.cross(r, f); d = np.asarray(p, float) - e; z = d @ f; k = 540 / np.tan(np.radians(s.m['fov'][i]) / 2); return np.stack([960 + d @ r / np.maximum(z, 1e-3) * k, 540 - d @ u / np.maximum(z, 1e-3) * k], -1), z
     def sees_water(s):
@@ -214,6 +214,22 @@ class Film:
         for k, l in s.lines.items():   # until a line is recorded: guess its length
             if k not in s.timing: w = l['say'].split(); s.timing[k] = dict(dur=len(w) * .36 + .3, words=[dict(w=x, s=i * .36, e=i * .36 + .3) for i, x in enumerate(w)], amp=[.2 + .15 * np.sin(i) for i in range(int((len(w) * .36 + .3) * 24))])
 
+def phrases(said, most=5, wide=30):
+    """Cuts a spoken line into captions of 2 to 5 words, where a speaker would breathe: at a full stop always, at a comma gladly, before a small word rather than after it."""
+    q = lambda t: set(t.split()); hang = q('a an the to of for with that who which in on at as than because until when if under over into from and or but not your her his my its their this is are was were be you she he it they we no by one other every each last first just too very has have had will can cannot does do did only still and so then there what how old really')
+    lead = q('to of for with that who which in on at as than because until when if under over into from and or but by like exactly every'); cling = q('her him it them me us go too yet now has')
+    clean = lambda w: w.lower().strip('.,!?:;"')
+    n = len(said); best = [(0., None)] + [(1e9, None)] * n
+    for j in range(1, n + 1):
+        for i in range(max(0, j - most), j):
+            w = said[i:j]
+            if any(x[-1] in '.!?' for x in w[:-1]) or (j - i > 1 and len(' '.join(w)) > wide): continue
+            whole = (i == 0 or said[i - 1][-1] in '.!?') and (j == n or w[-1][-1] in '.!?'); cost = 1. + (0 if whole else [0, 5., 1.2, .2, 0, .3][j - i]) + 1.2 * sum(x[-1] == ',' for x in w[:-1]) + (0 if j == n or w[-1][-1] in '.!?,' else 2.3 * (clean(w[-1]) in hang) + 1.1 * (clean(said[j]) in cling) + .5 - .4 * (clean(said[j]) in lead))
+            if best[i][0] + cost < best[j][0]: best[j] = (best[i][0] + cost, i)
+    o, j = [], n
+    while j: i = best[j][1]; o.append(list(range(i, j))); j = i
+    return o[::-1]
+
 # ---- the cut: which picture is on screen when
 CUT = []
 def shot(line, beat=None, word=None, off=None, nth=0, **opts):
@@ -221,8 +237,10 @@ def shot(line, beat=None, word=None, off=None, nth=0, **opts):
     def keep(fn): CUT.append(dict(line=line, beat=beat, word=word, nth=nth, off=off, fn=fn, name=line + (f'_{beat}' if beat else '') + (f'_{word}{nth or ""}' if word else '') + (opts.pop('tag', '')), **{'mood': None, 'amb': None, 'frozen': None, **opts})); return fn
     return keep
 class Reel:
-    def __init__(s, film, gaps, gap=.5, tail=2., stop=None, go=None):
-        """gaps: seconds of silence before a line. Between the lines `stop` and `go` the clock of the world stands still."""
+    def __init__(s, film, gaps, gap=.5, tail=2., stop=None, go=None, air='evening', gain={}):
+        """gaps: seconds of silence before a line. Between the lines `stop` and `go` the clock of the world stands still.
+        air: what is heard in the living world where a shot says nothing else. gain: louder or softer lines."""
+        s.air, s.gain = air, gain
         s.film, film.reel = film, s; t = 0; s.start = {}; clean = lambda w: ''.join(c for c in w.lower() if c.isalnum()); s.clean = clean
         for k, l in film.lines.items(): t += gaps.get(k, gap); s.start[k] = t; t += film.timing[k]['dur']
         s.dur = t + tail; s.cuts = []
@@ -237,11 +255,7 @@ class Reel:
     def clock(s, t): return np.where(t < s.stop, t, np.where(t < s.go, s.stop, s.stop + t - s.go))   # the time of the world
     def captions(s):   # what is written in the picture: (begin, end, words, line, who)
         for k, a in s.start.items():
-            tm, l = s.film.timing[k], s.film.lines[k]; said, W = l['say'].split(), tm['words']; n = len(said); idx = [min(int(i * len(W) / n), len(W) - 1) for i in range(n)]; parts, cur = [], [0]
-            for i in range(1, n):
-                if len(' '.join(said[j] for j in cur)) + len(said[i]) > 33 or said[i - 1][-1] in '.!?' or (said[i - 1][-1] == ',' and len(cur) > 2): parts.append(cur); cur = [i]
-                else: cur.append(i)
-            parts.append(cur)
+            tm, l = s.film.timing[k], s.film.lines[k]; said, W = l['say'].split(), tm['words']; n = len(said); idx = [min(int(i * len(W) / n), len(W) - 1) for i in range(n)]; parts = phrases(said)
             for q, p in enumerate(parts):
                 b, e = a + W[idx[p[0]]]['s'] - .06, a + (W[idx[parts[q + 1][0]]]['s'] - .06 if q + 1 < len(parts) else W[idx[p[-1]]]['e'] + .40); yield b, min(e, a + W[idx[p[-1]]]['e'] + .9), ' '.join(said[j] for j in p), k, l['who']
     def subtitles(s, sh, colour):
@@ -252,7 +266,7 @@ class Reel:
     def make(s, c, colour):   # one shot, ready to be written
         sh = Shot(s.film, c['dur']); sh.start = c['start']; t = sh.start + sh.t; sh.set(time=s.clock(t) + 20.); sh.frozen = s.stop <= sh.start + .05 < s.go if c['frozen'] is None else c['frozen']; sh.set(calm=.80 if sh.frozen else .30); c['fn'](sh); s.subtitles(sh, colour); return sh
     def cues(s, shots, fx={}):   # for the sound mixer of the kit
-        out = [dict(id='-', start=c['start'], dur=c['dur'], pre=0, fx=None, mood=c['mood'], amb=c['amb'] or 'dead', hush=c.get('hush', []), music=c.get('music', 1)) for c in s.cuts]; mood = None
+        out = [dict(id='-', start=c['start'], dur=c['dur'], pre=0, fx=None, mood=c['mood'], amb=c['amb'] or ('dead' if (s.stop <= c['start'] + .05 < s.go if c['frozen'] is None else c['frozen']) else s.air), hush=c.get('hush', []), music=c.get('music', 1)) for c in s.cuts]; mood = None
         for o in out: mood = o['mood'] = o['mood'] or mood or 'none'
-        out += [dict(id=k, start=a, dur=.001, pre=0, fx=fx.get(k), mood=out[-1]['mood'], amb=None, hush=[], music=1) for k, a in s.start.items()]
+        out += [dict(id=k, start=a, dur=.001, pre=0, fx=fx.get(k), gain=s.gain.get(k, 1.), mood=out[-1]['mood'], amb=None, hush=[], music=1) for k, a in s.start.items()]
         return dict(dur=s.dur, score='cutout', shots=out, cues=sorted([c['start'] + t, n, g] for c, l in zip(s.cuts, shots) for t, n, g in l))

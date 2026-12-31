@@ -28,8 +28,10 @@ P['liedown'] = pose(P['stand'], _o=.30, _u=.62, _f=-.02, _c=.2)
 def mila_feet(w):   # height of her soles. She leaves the wall going up, then falls. From year 3 on you hold her hand
     w = np.asarray(w, float); return np.interp(w, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [2.23, 2.46, 2.60, 2.64, 2.62, 2.54, 2.40, 2.18, 1.88, 1.50, 1.06])
 def mila_at(w): return B(np.full(np.shape(w), BROKE), np.interp(w, [0, 3, 10], [1.30, 1.60, 1.76]), mila_feet(w))
-def mila(s, w=0., face=('joy', .55), **kw):
-    m = s.person('mila', np.broadcast_to(mila_at(w), (s.T, 3)), turn=yaw(OUT) + 0); m.poses((0, P['fall'])); m.feel((-1, face[0], face[1])); m.life = 0; m.blink = False; m.tilt = (euler(np.full(s.T, 10.), np.zeros(s.T), np.full(s.T, -4.)), m.root + V(0, .5, 0)); m.f['gape'][:] = .016
+MILA = [(0, ('joy', .55), .016), (3.1, ('curious', 1.), .020), (4.6, ('shock', .75), .030), (6.2, ('fear', .8), .030), (8.4, ('fear', .55), .022), (9.5, ('plead', .8), .018)]   # what she feels in which year
+def mila(s, w=0., face=None, **kw):
+    now = [q for q in MILA if q[0] <= w][-1]; face = face or now[1]
+    m = s.person('mila', np.broadcast_to(mila_at(w), (s.T, 3)), turn=yaw(OUT) + 0); m.poses((0, P['fall'])); m.feel((-1, face[0], face[1])); m.life = 0; m.blink = False; m.tilt = (euler(np.full(s.T, 10.), np.zeros(s.T), np.full(s.T, -4.)), m.root + V(0, .5, 0)); m.f['gape'][:] = now[2]
     for k, v in kw.items(): m.f[k][:] = v
     return m
 KITE = B(.9, 6.2, 6.4)
@@ -48,7 +50,7 @@ def stones(s, w=0., whole=False):   # the piece of the wall that broke
     for k in range(9): u = g.random(5); s.thing(f'chunk{k % 4}', B(BROKE + (u[0] - .5) * .85, 1.33 + u[1] * .42 + .02 * w, max(2.12 - u[2] * .42 - d * (.8 + .3 * u[3]), .42 + .1 * u[4])), euler(np.r_[u[3] * 360], np.r_[u[4] * 360], np.r_[u[0] * 90 + 4. * w]), .35 + .75 * u[1])
 def dog(s, w=0.):
     y = np.interp(w, [0, 1, 3, 5, 10], [.52, .47, .33, .12, 0]); d = Dog(s, DOG + V(.10, y, .02) + V(.03, 0, 0) * w, turn=76).leap(); d.set(headp=-14, headr=10); return d
-def ball(s, w=0.): return s.thing('ball', BALL + V(.03 * w, np.interp(w, [0, .3, 3, 10], [.86, .84, .62, .04]), 0), euler(np.r_[30.], np.r_[20.], np.r_[40.]), 1.3)
+def ball(s, w=0.): return s.thing('ball', BALL + V(0, .86 if w <= 0 else .06, 0), euler(np.r_[30.], np.r_[20.], np.r_[40.]), 1.3)   # on the first day he wakes it, and it falls: from then on it lies there
 def bench(s): return s.thing('bench', BENCH + V(-.03, .02, 0), ry(np.radians(np.r_[90.])))
 def abel(s, at=BENCH, pose_='throw', feel=('joy', .7), alive=False, slice_=True, loaf=True, **kw):
     a = s.person('abel', at + V(0, .035, .16), turn=88); a.poses((0, P[pose_])); a.feel((-1, *feel))

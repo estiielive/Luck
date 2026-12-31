@@ -13,7 +13,7 @@ def looks_round(s):   # nothing answers
     s.camera((0, V(-3.4, 2.1, 6.4), V(-.7, 1.35, 1.6)), (s.dur, V(-3.9, 2.35, 6.0), V(-.6, 1.35, 1.4)), fov=40, focus=y); light(s, .8, blur=.4); s.fx('wind', .1, .15)
 @shot('still1')
 def no_wind(s):
-    frozen(s, 0, ('ducks', 'abel')); s.camera((0, V(3.05, .62, -.70), V(1.10, .80, -2.42)), (s.dur, V(2.85, .60, -.90), V(1.10, .82, -2.42)), fov=42, focus=V(1.3, .5, -2.4)); light(s, .9, blur=1.0); s.fx('water', 0, .5); s.fx('powerdown', .5, .5)
+    frozen(s, 0, ('ducks', 'abel')); s.camera((0, V(3.05, .62, -.70), V(1.10, .80, -2.42)), (s.dur, V(2.85, .60, -.90), V(1.10, .82, -2.42)), fov=42, focus=V(1.3, .5, -2.4)); light(s, .9, blur=1.0); s.fx('powerdown', .1, .5)
 @shot('still1', 1)
 def no_voice(s):   # he presses the phone to his ear and closes the other one with his hand
     t = s.t; y = you(s); q = side(P['phone'], 'L', o=.33, u=.99, f=.06, e=1, fo=-.05, fu=1, ff=-.15, po=-1, pu=0, pf=0, c=.12, i=.05, t=.2); y.poses((0, P['phone']), (.35, q)); y.feel((0, 'doubt'), (1.2, 'fear')); y.look((0, V(-2.3, 1.9, 5)), (.9, V(-.5, 1.9, 5)), (1.9, V(-1.2, 1.6, 6))); held_phone(s, y); air(s, 0); s.camera((0, V(-1.30, 1.74, 4.10), V(-1.36, 1.70, 2.2)), (s.dur, V(-1.32, 1.74, 3.80), V(-1.36, 1.70, 2.2)), fov=33, focus=y); light(s, 1.15, blur=1.); s.fx('buzz', .3, .25)
@@ -28,7 +28,7 @@ def hangs(s):   # he walks round it, waves a hand under it, looks at it from bel
 def shove(s, y, k=0): t = s.t; y.add(hz=.010 * np.sin(34 * t), cr=1.3 * np.sin(29 * t)); slip = np.mod(t * 1.5 + k, 1); y.add(rf=-.16 * smooth(0, .75, slip) * (slip < .78) + .0, ru=.05 * np.sin(np.pi * np.clip((slip - .75) / .25, 0, 1)))
 @shot('still3', mood='bounce')
 def push_ball(s):
-    frozen(s, 0, ('dog', 'air')); ball(s, 0); y = you(s, at=BALL + V(.50, 0, .02), turn=-90); y.root[:, 1] = BALL[1] + .10; y.poses((0, pose(P['push'], _u=.70, _f=.33))); shove(s, y); y.feel((0, 'resolve'), (.8, 'pain')); y.look((0, BALL + V(0, .88, 0)))
+    frozen(s, 0, ('dog', 'air')); ball(s, 0); y = you(s, at=BALL + V(.39, 0, .02), turn=-90); y.root[:, 1] = BALL[1] + .10; y.poses((0, pose(P['push'], _u=.70, _f=.33))); shove(s, y); c = BALL + V(0, .86, 0); [y.pin(q, c + V(.076, -.052, z), V(-.10, 1, -z * 2), V(-1, -.1, 0)) for q, z in (('L', -.046), ('R', .046))]; y.feel((0, 'resolve'), (.8, 'pain')); y.look((0, BALL + V(0, .88, 0)))
     s.camera((0, V(-.45, 1.30, 7.35), V(.38, 1.15, 4.85)), (s.dur, V(-.30, 1.28, 7.1), V(.40, 1.15, 4.85)), fov=33, focus=y); light(s, 1.1, blur=.6); s.fx('squeak', .4, .5); s.fx('squeak', 1.1, .5); s.fx('step', .8, .5)
 @shot('still3', 1)
 def like_a_house(s):   # with his back, then he slides down
@@ -60,25 +60,30 @@ def anybody(s):   # and slides on his shoes, arms up
 
 # ---- bread: the rule
 def on_bench(s, who='you', dz=-.34, **k): p = s.person(who, BENCH + V(0, .035, dz), turn=88, **k); p.poses((0, P['sit'])); return p
-def abel_still(s, slice_=True):
+GIVEN = BENCH + V(.36, .60, .06)   # where the slice hangs while he pulls
+def abel_still(s, slice_=True, offer=False):   # offer: the slice is held out as far as his arm goes, for two people to pull at
     bench(s); a = s.person('abel', BENCH + V(0, .035, .16), turn=88); a.poses((0, P['throw'])); a.feel((-1, 'joy', .7)); a.life, a.blink = 0, False; a.look((0, V(1.6, .3, -2.3)), w=.8); wear(s, a); s.thing('cane', BENCH + V(.10, .03, .60), euler(np.r_[-4.], np.r_[0.], np.r_[12.])); crumbs(s, 0)
-    if slice_: in_hand(s, a, 'slice', 'L', rot=SLICE)
+    if offer: a.pin('L', GIVEN + V(-.080, -.040, 0), V(1, .15, 0), V(0, 1, 0))
+    if slice_ and offer: s.thing('slice', GIVEN, ry(np.radians(np.r_[88.])) @ SLICE)
+    elif slice_: in_hand(s, a, 'slice', 'L', rot=SLICE)
     return a
 @shot('bread1', mood='bounce')
 def hungry(s):
     t = s.t; a = abel_still(s); y = on_bench(s); k = s.word('bread1', 'Abel'); y.poses((0, pose(P['sit'], Ro=.03, Ru=.60, Rf=.15, Re=.5, Rfo=-1, Rfu=0, Rff=.1, Rpo=0, Rpu=0, Rpf=-1, Rc=.2)), (k, P['sit'])); y.feel((0, 'weary'), (k + .1, 'curious')); y.look((0, V(2, .9, -2.9)), (k - .1, BENCH + V(.35, .60, .02))); s.camera((0, V(2.35, 1.22, -2.0), V(.0, 1.08, -2.72)), (s.dur, V(2.15, 1.20, -2.05), V(.0, 1.08, -2.72)), fov=36, focus=y); light(s, 1.1, blur=.7); s.fx('wah', .3, .5); s.fx('ding', k + .3, .5)
+def grip(y, w=1.):   # both hands on the slice, one from each side
+    for q, z in (('L', -1), ('R', 1)): y.pin(q, GIVEN + V(.066, -.012, .030 * z), V(-1, .06, -.10 * z), V(0, .05, -z), w)
 @shot('bread1', 1)
 def tug(s):
-    t = s.t; a = abel_still(s); y = s.person('you', V(.62, floor_(.62, -2.62), -2.62), turn=-88); y.root[:, 1] += .03; y.poses((0, pose(P['tug'], _u=.60, _f=.36))); w = np.sin(2 * np.pi * 2.3 * t); y.add(hz=-.022 * np.maximum(w, 0), cp=-5 * w, np=5 * w); y.feel((0, 'resolve'), (.7, 'pain')); y.look((0, BENCH + V(.36, .62, .06))); s.camera((0, V(1.75, 1.18, -.75), V(.35, 1.02, -2.6)), (s.dur, V(1.65, 1.16, -.85), V(.36, 1.02, -2.6)), fov=36, focus=y, shake=.05); light(s, 1.1, blur=.6)
+    t = s.t; a = abel_still(s, offer=True); y = s.person('you', V(.33, floor_(.33, -2.56), -2.56), turn=-88); y.root[:, 1] += .03; y.poses((0, pose(P['tug'], _u=.60, _f=.36, cp=2, np=-8))); w = np.sin(2 * np.pi * 2.3 * t); y.add(hz=-.022 * np.maximum(w, 0), cp=-5 * w, np=5 * w); y.feel((0, 'resolve'), (.7, 'pain')); y.look((0, BENCH + V(.36, .62, .06))); grip(y); s.camera((0, V(1.10, 1.20, -.42), V(.26, 1.06, -2.56)), (s.dur, V(1.02, 1.18, -.52), V(.27, 1.06, -2.56)), fov=36, focus=y, shake=.05); light(s, 1.1, blur=.6)
     for i in range(3): s.fx('squeak', .3 + i * .43, .45)
 @shot('bread2', mood='sneak')
 def waits(s):   # the same picture, later and later
-    t = s.t; a = abel_still(s); y = on_bench(s, dz=-.36); g = side(P['sit'], 'L', o=-.12, u=.60, f=.30, e=.3, fo=-.8, fu=.05, ff=.55, po=0, pu=-1, pf=.2, c=.5, i=.5, t=.5); n = 3; cut = s.dur / n; ps = [g, pose(g, cp=22, np=8, Ro=.05, Ru=.80, Rf=.18, Re=.35, Rfo=-.4, Rfu=.9, Rff=.1, Rpo=-.2, Rpu=0, Rpf=-1, Rc=.8), pose(g, hp=-16, cp=-6, np=-26, nr=14, Ro=.30, Ru=.40, Rf=.0, **{'.f': .36})]; y.poses(*[q for i in range(n) for q in ((i * cut, ps[i]), ((i + 1) * cut - .05, ps[i], 'hold'))], soft=False); y.feel((0, 'resolve')); f = [('resolve'), ('weary'), ('weary')]; y.look((0, BENCH + V(.36, .62, .06)), (cut, V(2.6, 1.0, -2.0)), (2 * cut, V(1, 3, -3))); y.f['open'] = np.where(t < cut, .85, np.where(t < 2 * cut, .55, .12))
+    t = s.t; a = abel_still(s, offer=True); y = on_bench(s, dz=-.36); g = side(P['sit'], 'L', o=-.12, u=.60, f=.30, e=.3, fo=-.8, fu=.05, ff=.55, po=0, pu=-1, pf=.2, c=.5, i=.5, t=.5); n = 3; cut = s.dur / n; ps = [g, pose(g, cp=22, np=8, Ro=.05, Ru=.80, Rf=.18, Re=.35, Rfo=-.4, Rfu=.9, Rff=.1, Rpo=-.2, Rpu=0, Rpf=-1, Rc=.8), pose(g, hp=-9, cp=-4, np=2, nr=12, Ro=.26, Ru=.42, Rf=.10, **{'.f': .36})]; y.poses(*[q for i in range(n) for q in ((i * cut, ps[i]), ((i + 1) * cut - .05, ps[i], 'hold'))], soft=False); y.feel((0, 'resolve')); f = [('resolve'), ('weary'), ('weary')]; y.look((0, BENCH + V(.36, .62, .06)), (cut, V(2.6, 1.0, -2.0)), (2 * cut, V(2.6, 1.35, -2.2))); y.f['open'] = np.where(t < cut, .85, np.where(t < 2 * cut, .55, .12))
     s.camera((0, V(2.25, 1.20, -2.05), V(.02, 1.06, -2.74)), (s.dur, V(2.05, 1.18, -2.10), V(.02, 1.06, -2.74)), fov=36, focus=y, breathe=.3); light(s, 1.1, blur=.7); [s.fx('tick', x, .6) for x in np.arange(.1, s.dur, .32)]; [s.fx('tock', x + .16, .5) for x in np.arange(.1, s.dur, .32)]
 @shot('bread2', 1)
 def lets_go(s):
-    t = s.t; k = s.word('bread2', 'lets') - .05; a = abel_still(s, slice_=False); y = s.person('you', V(.62, floor_(.62, -2.62) + .03, -2.62), turn=-88); q = pose(P['tug'], _u=.60, _f=.36); fall = pose(P['legsout'], hp=-20, cp=-6, np=6, Ro=.10, Ru=.55, Rf=.20, Re=.4, Rfo=-.1, Rfu=.8, Rff=.6, Rpo=-1, Rpu=0, Rpf=0, Rc=.5, Ri=.4, Rt=.4); y.poses((0, q), (k, q), (k + .38, fall, 'into'), (k + .9, fall), (k + 1.5, side(fall, 'R', o=.03, u=.86, f=.22, e=.5, fo=-.5, fu=.8, ff=0, po=-.5, pu=0, pf=-1, c=.5, i=.4, t=.4))); y.root[:, 0] += .30 * smooth(k, k + .4, t); y.root[:, 1] = np.maximum(floor_(y.root[:, 0], y.root[:, 2]) + .02, .12); y.feel((0, 'weary'), (k + .1, 'shock'), (k + .9, 'joy')); y.look((0, BENCH + V(.36, .62, .06)), (k + .6, V(.8, .95, -2.2)), (k + 1.2, V(1.0, 1.2, -.4)))
-    p0 = BENCH + V(.36, .60, .06); o = Thing(s, 'slice'); g = lambda: y.hold('R', .085, .03)
+    t = s.t; k = s.word('bread2', 'lets') - .05; a = abel_still(s, slice_=False, offer=True); y = s.person('you', V(.33, floor_(.33, -2.56) + .03, -2.56), turn=-88); grip(y, 1 - smooth(k - .02, k + .10, t)); q = pose(P['tug'], _u=.60, _f=.36); fall = pose(P['legsout'], hp=-20, cp=-6, np=6, Ro=.10, Ru=.55, Rf=.20, Re=.4, Rfo=-.1, Rfu=.8, Rff=.6, Rpo=-1, Rpu=0, Rpf=0, Rc=.5, Ri=.4, Rt=.4); y.poses((0, q), (k, q), (k + .38, fall, 'into'), (k + .9, fall), (k + 1.5, side(fall, 'R', o=.03, u=.86, f=.22, e=.5, fo=-.5, fu=.8, ff=0, po=-.5, pu=0, pf=-1, c=.5, i=.4, t=.4))); y.root[:, 0] += .30 * smooth(k, k + .4, t); y.root[:, 1] = np.maximum(floor_(y.root[:, 0], y.root[:, 2]) + .02, .12); y.feel((0, 'weary'), (k + .1, 'shock'), (k + .9, 'joy')); y.look((0, BENCH + V(.36, .62, .06)), (k + .6, V(.8, .95, -2.2)), (k + 1.2, V(1.0, 1.2, -.4)))
+    p0 = GIVEN; o = Thing(s, 'slice'); g = lambda: y.hold('R', .085, .03)
     def put(): p, r = g(); m = matrix(p, r @ SLICE); m0 = matrix(np.broadcast_to(p0, (s.T, 3)), ry(np.radians(np.r_[88.])) @ SLICE); o.m[:, 0] = np.where((t < k)[:, None, None], m0, m)
     s.later(put); s.camera((0, V(1.05, 1.22, -.35), V(.42, 1.05, -2.6)), (k, V(1.05, 1.20, -.40), V(.42, 1.05, -2.6)), (k + .5, V(1.10, 1.08, -.45), V(.66, .82, -2.6)), (s.dur, V(1.05, 1.05, -.60), V(.72, .80, -2.6)), fov=38, focus=y); light(s, 1.1, blur=.6); s.fx('pop', k, .9); s.fx('bodyfall', k + .36, .7); s.fx('bite', k + 1.7, .8)
 @shot('rule1', mood='wonder')

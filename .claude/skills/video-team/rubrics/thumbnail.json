@@ -86,7 +86,7 @@
   {
    "id": "head",
    "points": 4,
-   "ask": "The hero's head is 28 to 62% of the height"
+   "ask": "The hero's face (chin to headband, without the hair) is 28 to 62% of the height"
   },
   {
    "id": "corner",

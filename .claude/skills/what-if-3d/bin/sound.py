@@ -63,7 +63,7 @@ def put(buf, x, t, g=1.):
     if i >= 0 and n > 0: buf[i:i + n] += x[:n] * g
 for s in C['shots']:
     p = f'{B}/vo/{s["id"]}.wav'
-    if os.path.exists(p) and s['id'] in json.load(open(f'{B}/timing.json')): put(vo, voicefx(level(load(p)), s.get('fx')), s['start'] + s['pre'])
+    if os.path.exists(p) and s['id'] in json.load(open(f'{B}/timing.json')): put(vo, voicefx(level(load(p)), s.get('fx')), s['start'] + s['pre'], s.get('gain') or 1.)
 for t, name, g in C['cues']:
     if name not in cache:
         own = next((f'{ep}/sfx/{name}.{e}' for e in ('wav', 'mp3') if os.path.exists(f'{ep}/sfx/{name}.{e}')), None)

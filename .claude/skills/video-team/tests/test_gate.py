@@ -82,4 +82,9 @@ class Gate(unittest.TestCase):
     # ---- ideas
     def test_ideas(s):
         f = s.tmp.name + '/ideas.json'; j = {q['id']: 9 for q in team.rubric('idea')['judged']}; team.save(f, [dict(title='What If You Found Some Money?', scores=dict(j)), dict(title='What If You Secretly Trained Inside a Volcano for 10 Years?', scores=dict(j))]); o = team.ideas(f); s.assertIn('Volcano', o[0]['title']); s.assertTrue(o[0]['make_it']); s.assertFalse(o[1]['make_it']); team.save(f, [dict(title='What If?', scores={})]); s.assertRaises(team.Stop, team.ideas, f)
+    # ---- the pictures the critics look at
+    def test_times_on_the_sheets(s):   # a film that gets lighter every second: the picture itself tells when it was taken
+        f = s.tmp.name + '/grey.mp4'; team.run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', "color=black:s=192x108:r=10:d=31,format=gray,geq=lum='16+T*5'", '-g', '20', f)
+        team.sheet_video(mock.Mock(file=lambda k: f, dir=s.tmp.name), None); from PIL import Image; im = Image.open(s.tmp.name + '/sheets/sheet00.jpg').convert('L'); first = im.getpixel((200, 120))
+        for k in range(10): s.assertAlmostEqual((im.getpixel((k % 5 * 384 + 200, k // 5 * 216 + 120)) - first) * 219 / 255 / 5, 3 * k, delta=.45)
 if __name__ == '__main__': unittest.main(buffer=True)

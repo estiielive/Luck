@@ -210,9 +210,9 @@ def sheet_thumbnail(p, m):
             except OSError: a = Image.new('RGB', (336, 189), (60, 60, 60))
         row.paste(a.resize((336, 189), Image.LANCZOS), (x, y)); d.text((x, y + 194), t[:54], fill=(235, 235, 235)); d.text((x, y + 208), t[54:108], fill=(235, 235, 235))
     row.save(p.dir + '/sheet-row.jpg', quality=92); return ['sheet-thumbnail.jpg', 'sheet-row.jpg' + ('' if got else ' (without the others: no network)')]
-def sheet_video(p, m):   # one picture every 3 seconds
+def sheet_video(p, m):   # one picture every 3 seconds, with the time at which exactly this picture is shown
     f = p.file("video"); dur = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f).stdout); d = p.dir + '/sheets'; os.makedirs(d, exist_ok=True); [os.remove(f'{d}/{x}') for x in os.listdir(d) if re.fullmatch(r'sheet\d+\.jpg', x)]; step, per = 3., 40; n = int(dur / step); jobs = [(i, i * per * step) for i in range((n + per - 1) // per)]
-    def one(j): i, t = j; run('ffmpeg', '-v', 'error', '-y', '-threads', '1', '-ss', f'{t}', '-t', f'{per * step}', '-i', f, '-an', '-vf', f"fps=1/{step:g}:round=down,scale=384:216:flags=area,drawtext=text='%{{pts\\:gmtime\\:{int(t)}\\:%M\\\\\\:%S}}':x=6:y=6:fontsize=20:fontcolor=white:box=1:boxcolor=black@.6,tile=5x8", '-frames:v', '1', '-q:v', '3', f'{d}/sheet{i:02d}.jpg')
+    def one(j): i, t = j; run('ffmpeg', '-v', 'error', '-y', '-threads', '1', '-ss', f'{t}', '-t', f'{per * step}', '-i', f, '-an', '-vf', f"select=gte(t+.001\\,selected_n*{step:g}),scale=384:216:flags=area,drawtext=text='%{{pts\\:gmtime\\:{int(t)}\\:%M\\\\\\:%S}}':x=6:y=6:fontsize=20:fontcolor=white:box=1:boxcolor=black@.6,tile=5x8", '-frames:v', '1', '-q:v', '3', f'{d}/sheet{i:02d}.jpg')
     with ThreadPoolExecutor(3) as ex: list(ex.map(one, jobs))
     return [f'sheets/{x}' for x in sorted(os.listdir(d)) if x.startswith('sheet')]
 

@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer#3",
+ "mark": "ed8243185ae40cc4275710b3",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": 8,
+   "seen": "At 336 px, before reading the title: one head cut by a bright line, left a boy with a phone, right the same head with a dark beard and a tear, and '1 SECOND LATER'. I understood 'he got old in one second' and wanted to know what happened to him. But without the three words it is only 'young / old and crying': the impossible part is in the letters. The two halves are also very alike (same spikes, same headband, same skin, same hoodie); the beard is the only sign of age, and it melts into the black hoodie, so the first glance is one face with a line through it.",
+   "fix": "Make the old half older at first sight: lift the beard to the warm brown of its sunlit side in the film at 10:03-10:06 (its average brightness here is only about 0.07 of 1; make it at least twice as bright), so that its lower edge is clearly apart from the black hoodie, and let the long hair behind the ear hang visibly down to the shoulder. Then young/old is read before the words."
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": 8,
+   "seen": "The head is about half the height and the red headband and the light line pull the eye there first. Rivals: the yellow '1' is 0.27 of the height, the brightest and most saturated spot of the picture, and in the row I looked at it nearly at the same moment as the face. Smaller ones: the yellow-green leaf on the chest at (725,1040) and the two pale cyan lamps at (1700,875) and (1890,870).",
+   "fix": "Make the '1' about a fifth smaller (height 0.27 to 0.21), take away the leaf on the chest at (725,1040), and darken the two cyan lamps on the right, so that eye, tear and beard are the brightest small things."
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": 8,
+   "seen": "At 168 px I can read the wide open eye and a white dot below it as a tear, and the slanted brow over it: sad or shocked. The boy's half-closed, annoyed eye only becomes clear from about 336 px; at 168 both eyes look like two similar round circles. The old half's mouth is a black hole at (620,810) from 336 px down to 168, so the grief is carried by the tear alone, and the wide round eye says 'startled' more than 'moved'.",
+   "fix": "Light the old half's mouth so that a lip line can be seen (in the film at 10:06 the mouth inside the moustache is readable), lower his upper lid a little as in that same shot, and close the boy's lid a bit further, so that annoyed against moved is readable at 168 px."
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": 10,
+   "seen": "At 168 px he is known at once: crown of black spikes, broad red headband, warm brown round head, black hoodie sleeves left and right. Compared with film pictures at 1:20, 8:06 and 10:03: same head, same spikes, same headband, same eyes, same beard, same hoodie. I looked for something off model and found only faults of the retouching, which are counted under craft.",
+   "fix": ""
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": 5,
+   "seen": "In the 1920 x 1080 file. (1) The tear at (695,790) is a flat grey, opaque metal drop: its bottom is cut off straight at y 835, its red track starts about 10 px under the eye and meets the drop beside its tip, not in it, and nothing of the beard shines through; it is visible as a sticker already at 1280. (2) Left sleeve: a blurred grey strip along the outer edge at (105-130, 800-920) which ends with a hard step where the golden rim light begins again. (3) Phone: a dark smear over the lower left corner of the screen at (140,798); the hand is nearly gone, the phone stands on the cuff. (4) Left end of the headband at (250-300, 460-490): turned grey and yellow instead of red, with a red fringe on the hair above. (5) Raised hand: a black bite between thumb and finger at (988,780), and fingers cut straight by the cuff. (6) The old half's mouth at (590-660, 750-870) is a black hole. (7) The long hair at x 965 is a dead straight vertical edge with one loose spike at (1000,635), and a grey stub hangs in the gap at (890,930). (8) Letters: the outline of each letter bites into the one before it (foot of the L and of the E in LATER, both E's, the C). Corners: top left, top right, bottom left and bottom right are clean.",
+   "fix": "First the tear: draw it like the tears in the film at 10:06, a thin transparent wet track that starts on the lower lid, with a small round drop at its end which lets the beard shine through. Then take out the retouching patches that left traces (sleeve at x 0.048-0.078, phone corner at 0.0985/0.742, headband left of x 0.155) or paint them with a soft mask along the arm, and set the letters about 2% further apart so that no outline cuts its neighbour."
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": 5,
+   "seen": "In sheet-row.jpg, and again at half size and blurred, my eye went first to 'DEAD?' (cyan and yellow, row 3), then to 'NO IDEA.' and the glowing Earth, then to ours. Ours is the only 3D head, the only split and has one of the largest faces, but its right two thirds are muted: grey-blue sky, dark bridge, dark green trees, black beard and black hoodie. A quick measurement of the 12 pictures (brightness and colour contrast against the surroundings) puts ours 9th on average. That is not among the first two.",
+   "fix": "Give the right half one clean strong colour: a bright saturated blue without mountain, bridge and lamps in the middle grey (or blurred far more and lifted by about a third), and a thick light edge of 6 to 8 px around the hair, beard and right arm, so that the dark head stands on two bright fields, orange and blue."
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": 8,
+   "seen": "Title: 10 years, only you got older. Picture: '1 second later'. Together they make the riddle 'ten years or one second?', which neither says alone. The film delivers it: 1:18-1:21 'Mum, I am busy ... One second!' with phone and raised finger, 'Ten years for you is one second for them' at 4:58, beard at 8:06, tears at the phone at 10:02-10:06. A little repetition: the picture's young/old says 'got older' again. One thing does not agree: in the film the evening after that second is the same golden light and every tree in the valley is suddenly bare (said at 9:28-9:31, seen at 10:02-10:34); here the old half stands in blue light before full green trees, and the young half before the orange ones, so the season seems to run backwards.",
+   "fix": "Use the bare trees of the ending (film at 10:02-10:34) behind the old half in place of the leafy green ones. It is true to the film, it says 'much time has gone' without a word, and it adds something the title does not say."
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": false,
+   "why": "Phone and raised finger happen at 1:20, the beard from year five at 8:06, the tears at the phone at 10:02-10:06, and 'ten years for you is one second for them' (4:58) is the rule of the film. The split puts two real moments side by side. The blue light and the leafy trees behind the old half are not from the film's ending, but they do not promise a scene that is missing."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": false,
+   "why": "The hero is the channel's own (style.md, same model as in the film). The phone shows a neutral head-and-shoulders sign and a red hang-up button, no logo of a firm. Nobody else's character or picture is in it."
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": false,
+   "why": "A crying grown man and a boy with a phone. No blood, no wound, nothing sexual, no harmed child."
+  }
+ }
+}
