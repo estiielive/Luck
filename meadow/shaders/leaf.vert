@@ -5,7 +5,7 @@ layout(location = 0) in vec4 aPlace;  // place, size
 layout(location = 1) in vec4 aDir;    // where the tip points, hue
 layout(location = 2) in vec4 aFace;   // which way it faces, phase (0..1) + how open it sits in the tree (0..8)
 #ifdef FILM
-uniform float uWide, uBare;   // uBare: share of the leaves that is gone
+uniform float uWide, uBare;   // uBare: share of the leaves that is gone (needles, hue below 0, stay)
 #else
 const float uWide = 1.0, uBare = 0.0;
 #endif
@@ -19,7 +19,7 @@ vec3 cornerAt(vec4 place, vec4 dir_, vec4 face, float time, vec3 v, bool petal) 
 #endif
 void main() {
     vec3 v = V[I[gl_VertexID]]; bool petal = aDir.w > 1.5; if (petal) v.x *= 1.35; vec2 w = windAt(aPlace.xz * 0.6 + aFace.w * 0.7); float flutter = petal ? 0.0 : sin(uTime * 4.0 + aFace.w * 40.0) * 0.12 * uWind;
-    vec3 dir = normalize(aDir.xyz + vec3(0, flutter, 0)), side = normalize(cross(dir, aFace.xyz + vec3(0.001, 0, 0))), n = cross(side, dir); vPos = aPlace.xyz + (side * v.x + n * v.y + dir * v.z) * aPlace.w * (petal || fract(aPlace.x * 7.31 + aPlace.y * 13.7 + aPlace.z * 3.9) >= uBare ? uWide : 0.0) + vec3(w.x, 0, w.y) * (petal ? 0.03 : 0.035);
+    vec3 dir = normalize(aDir.xyz + vec3(0, flutter, 0)), side = normalize(cross(dir, aFace.xyz + vec3(0.001, 0, 0))), n = cross(side, dir); vPos = aPlace.xyz + (side * v.x + n * v.y + dir * v.z) * aPlace.w * (petal || aDir.w < 0.0 || fract(aPlace.x * 7.31 + aPlace.y * 13.7 + aPlace.z * 3.9) >= uBare ? uWide : 0.0) + vec3(w.x, 0, w.y) * (petal ? 0.03 : 0.035);
     vNormal = petal ? n : normalize(n * 0.45 + aFace.xyz + side * v.x * -0.7); vUV = vec2(v.x, v.z); vExtra = vec2(0); vColor = vec4(aDir.w / 4.0, 0, 0, petal ? 1.0 : floor(aFace.w) / 8.0); 
 #ifdef MOTION
     vNow = uNow * vec4(vPos, 1.0); vPast = uPast * vec4(uLoose == 1 && distance(aPlace.xyz, bPlace.xyz) < uFar ? cornerAt(bPlace, bDir, bFace, uTimeBefore, v, petal) : cornerAt(aPlace, aDir, aFace, uTimeBefore, v, petal), 1.0);
