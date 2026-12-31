@@ -1,11 +1,11 @@
 """Records one cast member with an ElevenLabs voice and keeps the timing of an episode that is already animated.
-    .venv/bin/python bin/eleven_voice.py <episode folder> --who teller --voice <voice id> [--model eleven_v3] [--only id ...] [--takes 2] [--fit-only]
+    .venv/bin/python bin/eleven_voice.py <episode folder> --who teller --voice <voice id> [--model eleven_v3] [--only id ...] [--takes 2] [--mouth]
 Every line keeps its start, its length and the start of each beat, so finished pictures stay in time. A take that is too long or too short is stretched
 a little (at most 14 %, pitch stays); a take that does not fit is recorded again. Recordings are kept in build/eleven, so nothing is paid for twice.
 The key: no key is read from a file. Behind a proxy that adds it nothing is needed; elsewhere set ELEVENLABS_API_KEY."""
 import argparse, base64, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 import numpy as np, soundfile as sf
-ap = argparse.ArgumentParser(); ap.add_argument('episode'); ap.add_argument('--who', default='teller'); ap.add_argument('--voice', required=True); ap.add_argument('--model', default='eleven_v3'); ap.add_argument('--only', nargs='*', default=[]); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--fit-only', action='store_true'); ap.add_argument('--keep', type=float, default=.18, help='word times stay as they are when no word moves by more than this many seconds')
+ap = argparse.ArgumentParser(); ap.add_argument('episode'); ap.add_argument('--who', default='teller'); ap.add_argument('--voice', required=True); ap.add_argument('--model', default='eleven_v3'); ap.add_argument('--only', nargs='*', default=[]); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--mouth', action='store_true', help='for people who are seen talking: the mouth follows the new voice'); ap.add_argument('--keep', type=float, default=.18, help='word times stay as they are when no word moves by more than this many seconds')
 a = ap.parse_args(); B = a.episode + '/build'; E = B + '/eleven'; SR = 24000; os.makedirs(E, exist_ok=True); L = [l for l in json.load(open(B + '/lines.json'))['lines'] if l['who'] == a.who and (not a.only or l['id'] in a.only)]
 first = B + '/timing_first.json'   # the timing the pictures were made with
 if not os.path.exists(first):
@@ -73,5 +73,7 @@ for line in L:
         if best and best[2] <= 1.0: break
     if best is None: print('!! words do not match:', line['id'], [x[0] for x in w]); continue
     o, n, bad, take = best; o = o / max(1e-6, np.abs(o).max()) * .85; sf.write(f"{B}/vo/{line['id']}.wav", o, SR); old = OLD[line['id']]; move = max(abs(p['s'] - q['s']) for p, q in zip(n, old['words'])); same = move <= a.keep
-    NOW[line['id']] = dict(old, words=old['words'] if same else n, voice=a.voice); report.append((bad, line['id'], round(rate[line['id']], 2), take + 1, round(move, 2), same)); json.dump(NOW, open(B + '/timing.json', 'w'))
+    NOW[line['id']] = dict(old, words=old['words'] if same and not a.mouth else n, voice=a.voice)
+    if a.mouth: h = SR // 24; k = o[:int(old['dur'] * SR)]; amp = [float(np.sqrt(np.mean(k[i:i + h] ** 2))) for i in range(0, len(k), h)]; NOW[line['id']]['amp'] = [round(min(1, x / (max(amp) or 1) * 1.2), 2) for x in amp]
+    report.append((bad, line['id'], round(rate[line['id']], 2), take + 1, round(move, 2), same)); json.dump(NOW, open(B + '/timing.json', 'w'))
 report.sort(reverse=True); print(len(report), 'lines; bent most (1 = 14 %):', [(i, round(b, 2), r, t) for b, i, r, t, _, _ in report[:12]]); print('new word times:', [(i, m) for _, i, _, _, m, s in report if not s])
