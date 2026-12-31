@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Read from the row sheet before the title: a boy with a phone on the left, the same face with a beard and a tear on the right, a white line between them, '1 SECOND LATER'. I understood 'he got old in one second' at once. What I wanted to know was 'what happened in that second?'. But the only sign of age is the beard: the hair, the headband, the skin and the sleeve are the same on both sides, so at 336 px it can also be read as 'he suddenly has a beard'. I had to stop and think about what the raised finger on the bearded side means.",
+   "fix": "Make the right half ten years older, not only bearded. Add the long dark strands he has in the film at 10:08, hanging from under the headband at about (935,540) down in front of the cheek to about (960,900), at least 45 px wide. Now only a black strip of about 10 px shows there. Do not change the words."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "The eye lands on the split face first: it is the largest thing, and the white line runs through it. The rival is the yellow '1' at x 1410-1633, y 32-325: the brightest, most saturated shape, and at 168 px as loud as the face. The phone (88-212, 538-787) and the finger (1030-1168, 757-890) are small and stay behind.",
+   "fix": "Make the '1' about a quarter smaller (from about 255 px to about 190 px of yellow height) and move it down so that it sits close above SECOND, with its top at about y 130. Then the empty blue above it is calm and the face is clearly the first thing. SECOND and LATER keep their size (SECOND is only just 9% of the height)."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px: left eye half closed under a slanting brow (annoyed), right eye wide open with a pale blue drop (shocked, sad). The two eyes can be read and it is the right turn for the story (1:20 impatient, 10:04 in tears). But both halves share one open mouth at (515-660, 795-890), which is neither annoyed nor sad, and the drop is about 4 px wide at 168. So it reads as 'surprised' more than as grief.",
+   "fix": "Give each half its own mouth, as in the film: left the tight line with the corner down (film 1:21.2), right the trembling open mouth with the corner pulled down (film 10:04). Put the join under the white line. In the right half also lift the inner end of the eyebrow at (670,548) clear of the headband by about 25 px, so that the sad slope can be seen when small."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Known at once at 168 px from the black spikes, the red headband and the black sleeves. Not fully on model: the skin is paler and yellower than in the film (left cheek about 224,155,79 here, 178,102,53 at 1:22; right forehead about 221,173,116 here, 186,113,68 at 10:08), while style.md says warm brown. The hoodie cannot be recognised as a hoodie: hood and drawstrings are behind the beard and the white line, with only one pale scrap of a string at (540,1070).",
+   "fix": "Darken the skin of both halves to the film's warm brown (about 185,112,66 in the middle tones, highlights not above 215,150,100). Leave eyes, headband and rim light as they are."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Several faults, one of them visible without searching: (1) the right hand, 1030-1168 x 757-890: the index finger and thumb are dark brick red and the folded fingers pale peach, with a hard vertical seam at x 1107-1112, so it looks like two hands glued together; the thumb tip is black. (2) Beard, 590-950 x 750-1075: smooth wavy bands with yellow slivers, it looks like carved wood, and its upper edge at the moustache (590-690, 770-825) is a torn pale fringe. (3) Both cuffs: skin breaks through the knitting as speckles, left 100-190 x 815-855, right 1085-1172 x 880-922. (4) Brown patches on the shoulder, 830-915 x 1005-1045: in the film these are the holes in his worn hoodie, but cut off here they look like beard colour that has leaked. (5) Loose grey dashes beside the left jaw at (232-250, 775-815). (6) The right side of the head is cut dead straight at x 940-942 from y 525 to 740, with an orange flap sticking out of the headband at (945,525). (7) The tear at 688-735 x 745-818 is a cold, clean sticker without any of the warm light. Good: the letters are clean, no halo, evenly spaced; the corners top left, top right and bottom right are clean; the eyes are sharp.",
+   "fix": "First render the right hand again with one light on the whole hand: index finger, thumb and folded fingers the same warm brown, no seam at x 1110, and the wrist pulled 10 px out of the cuff so that the skin does not break through. Do the same at the left cuff. Then paint out the grey dashes at (232-250, 775-815), the flap at (945,525) and the brown patches at 830-915 x 1005-1045, and round the head edge at x 940."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "In the row I first saw 'YES, LORD!' with the glowing wings top left, then the white ball head with the wings (row 2, third), and ours only after that. It is recognisable as the only 3D picture and by the orange/blue split, but it is darker than most (mean lightness 107 of 255, 9th of the 12 pictures) and its lower right quarter is a muddy olive and grey-blue blur, where the neighbours have clean bright colour. The dark hair and dark beard have only a thin soft glow around them, while the others have a thick clear outline.",
+   "fix": "Clean and light up the right background, x 950-1920, y 450-1080: replace the olive bridge and the brown trees by one clear bright blue that runs from about (60,125,250) at the top to about (120,190,255) at the bottom, with the bridge at most as a soft lighter shape. Then put a hard, near-white outline of 8 to 10 px around the whole hero in place of the soft glow."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
+   "score": 10,
+   "seen": "The title says ten years, the picture says one second: together they give the film's rule, which neither says alone, and no word of the title comes back in the letters. Checked in the film: 1:20.6 he holds the phone in the same hand, the finger up, mouth open, 'One second!'; 4:58 'Ten years for you is one second for them'; 8:06 'You have a beard now'; 10:04 the bearded hero with the phone and tears, 'I am here, Mum'. I looked for a promise that the film does not keep and found none; only the blue air on the right is a colour choice (the film stays golden). The title is 57 letters.",
    "fix": ""
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "Phone, raised finger and 'One second!' are at 1:20, the beard at 8:06, the tears on the phone at 10:04. That ten years for him are one second for the others is said at 4:58."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "Our own hero in our own 3D render, with the bridge and the phone screen of the film. No logo, no brand on the phone, no character that I know from elsewhere. I compared only by eye."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "One tear and a beard. No blood, no wound, nothing sexual, no child harmed."
   }
  }
 }

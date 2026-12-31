@@ -6,10 +6,12 @@ A recipe is JSON; paths are relative to it, places go from 0 to 1 (left to right
   out        thumbnail.jpg        size  [1920, 1080]
   pictures   [{"file": "young.png", "hero": [1.5, 3.4], "crop": [x, y, width], "back": {...}, "front": {...}}]     hero: what lies between these distances (metres) is cut out
              back / front: {"light": 1, "colour": 1, "warm": 0, "blur": 0, "contrast": 1} for what is behind, and for the hero
+             back also: "file": another picture of the same place; "fade": {"top": "#2f74ff", "bottom": "#7cc4ff", "share": .8}   one clear field of colour, the place only shines through
              "not": [[x, y, w, h, .2]]   these places are not him: the background goes on there (a fifth number: only what is darker than this). Or the corners of any shape: [[x, y], [x, y], [x, y], ...]
              "patches": [{"box": [x, y, w, h], "soft": .01, "keep_red": true, "light": .7, "colour": .4}]   other colours for a part of the hero (keep_red: not for a red headband or green leaves)
   drops      [{"at": [.4, .5], "size": .02, "from": [.4, .45], "clear": .6}]    a tear: water that bends what is behind it, with a wet line from where it came
   split      {"x": .4, "lean": .03, "width": .004, "colour": "#fff3c4"}    two pictures: the second one begins right of this line
+  outline    {"width": .0045, "colour": "#fff8ea"}                        a hard light line around the hero, like a sticker
   glow       {"colour": "#ffd27a", "strength": .5, "size": .1}             light around the hero
   shade      [{"at": [.8, .3], "size": [.3, .3], "strength": .4}]          quiet, darker places behind the letters
   letters    [{"text": "1 SECOND", "at": [.78, .2], "height": .13, "colour": "#ffe135", "edge": "#14100c", "turn": -4, "fit": .36, "gap": .05, "behind": false}]   fit: never wider than this; gap: more room between the letters; behind: the hero stands in front of them
@@ -72,7 +74,9 @@ def make(file):
         o = q.get('back', {}); k = o.get('blur', 0) * W; own = a; a = pictures(dict(q, file=o['file'], hero=q['hero']), here, size, False)[0] if 'file' in o else a; b = a   # the background may come from another light: same place, same pose
         if m.any() and k > 0: keep = 1 - np.clip(blur(all_, W / 480) * 3, 0, 1); near = blur(keep, k); sure = np.clip(near / .25, 0, 1)[..., None]; wide = blur(keep, W / 50); b = blur(a * keep[..., None], k) / np.maximum(near, .02)[..., None] * sure + blur(a * keep[..., None], W / 50) / np.maximum(wide, .002)[..., None] * (1 - sure)   # where nothing is known, the colours from further away
         elif k > 0: b = blur(a, k)
-        backs.append(tone(b, o)); f = tone(own, q.get('front', {}))
+        b = tone(b, o)
+        if 'fade' in o: q_ = o['fade']; k_ = q_.get('share', .8); down = np.clip(Y[..., None], 0, 1).astype('float32'); b = b * (1 - k_) + (rgb(q_['top']) * (1 - down) + rgb(q_['bottom']) * down) * k_
+        backs.append(b); f = tone(own, q.get('front', {}))
         for u in q.get('patches', []): f = patch(f, u, X, Y)
         fronts.append(f); masks.append(m)
     side = None
@@ -81,6 +85,7 @@ def make(file):
     for q in r.get('shade', []): (x, y), (w, h) = q['at'], q['size']; back = back * (1 - q['strength'] * np.exp(-(((X - x) / w) ** 2 + ((Y - y) / h) ** 2) * 1.6))[..., None]
     if 'rays' in r: q = r['rays']; an = np.arctan2((Y - q['at'][1]) * H, (X - q['at'][0]) * W); far = np.hypot((X - q['at'][0]) * W, (Y - q['at'][1]) * H) / W; back = back + ((np.sin(an * q.get('count', 14)) > 0) * q['strength'] * np.clip(1 - far / q.get('size', .7), 0, 1))[..., None] * rgb(q.get('colour', '#ffffff'))
     if 'glow' in r: g = r['glow']; k = g.get('size', .06) * W; around = np.clip(blur(m[..., 0], k) * 1.5, 0, 1) * .6 + np.clip(blur(m[..., 0], k * .22) * 1.3, 0, 1) * .4; back = 1 - (1 - back) * (1 - around[..., None] * g.get('strength', .5) * rgb(g['colour']))
+    if 'outline' in r: q = r['outline']; k = q.get('width', .0045) * W; ring = np.clip((blur(np.clip(m[..., 0], 0, 1), k * .62) - q.get('from', .055)) * k * .9, 0, 1)[..., None]; back = back * (1 - ring) + rgb(q.get('colour', '#fff8ea')) * ring
     T = [letters(t, size) for t in r.get('letters', [])]; ink = np.zeros((H, W), 'float32')
     def write(im, behind):
         nonlocal ink

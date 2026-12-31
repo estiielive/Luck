@@ -20,12 +20,12 @@ def lying(s, y, bone, at, up, size, hue, turn=0):   # a leaf that lies on him. a
     def put(): m = y.done()[:, bone, :, :3]; n = norm(ap(m, V(*up))); f = np.cross(n, ap(m, V(np.cos(turn), 0, np.sin(turn)))); f = norm(f); o.m[:, 0] = matrix(y.spot(bone, V(*at)), np.stack([np.cross(f, n), f, n], -1), size); o.param[:, 0] = hue
     s.later(put)
 def lit(s, side, bare=0.):   # each half has the sun on its own side, a little behind him: brown skin, a rim of light, and a beard that is brown and not black
-    s.eyeOf = None; s.set(sun=norm(V(.93 * side, .52, .10)), sunColor=V(2.5, 1.95, 1.40), skyTint=V(1.02, 1.02, 1.04), spare=.62, bare=bare)
+    s.eyeOf = None; s.set(sun=norm(V(.80 * side, .50, .46)), sunColor=V(2.5, 1.95, 1.40), skyTint=V(1.02, 1.02, 1.04), spare=.62, bare=bare)
 @scene
-def split_young(s): bust(s, 'you', ('anger', .8), dict(gape=.046, wide=.5, browT=1.1, browY=-.25)); lit(s, -1)
+def split_young(s): bust(s, 'you', ('anger', .8), dict(gape=0, wide=.5, smile=-1., browT=1.1, browY=-.25)); lit(s, -1)   # annoyed, lips together: 'One second!'
 @scene
 def split_old(s):   # the tear is set by bin/thumb.py
-    bust(s, 'old', ('horror', 1.), dict(gape=.046, teeth=1., open=1.35, pupil=.55, browY=.30, browT=-1.3, tear=0, lids=0, smile=-.6), tan=.8, worn=.8); lit(s, 1, .94)
+    bust(s, 'old', ('horror', 1.), dict(gape=.046, teeth=1., open=1.35, pupil=.55, browY=.06, browT=-1.5, tear=0, lids=0, smile=-.6), tan=.8); lit(s, 1, .94)
 @scene
 def fall(s):   # ten years older, one second later: he reaches for her, she still hangs in the air
     y = still(s.person('old', V(*B(-.62, 1.62, 1.55)), turn=80)); y.root[:, 1] = deck(-.62); y.poses((0, pose(P['reach1'], Ro=.10, Ru=.98, Rf=.36, cp=10, np=-8))); frozen(s, 5, only=('mila', 'kite', 'stones', 'air')); m = mila_at(5.)

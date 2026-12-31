@@ -21,3 +21,8 @@ The makers read this after `style.md`; the reviewers do not. After each review r
 - Dark on dark disappears: beard, hoodie and hair each need their own brightness.
 - The background is two or three large, clean, bright fields. Blur it until nothing in it can be read.
 - Look at it at 1280 AND at 168 pixels, and in the row with the others, before the reviewers do.
+- Two halves need two different FACES (lips pressed together against open mouth), not only two different beards.
+- Age is more than a beard: the outline must change too, for example long hair below the headband.
+- Golden rim light on a beard looks like carved wood; red light through fingers looks like a second hand. For a thumbnail both go down (`thumbs.sh` does it).
+- A hard light outline (`outline`) and one clear field of colour on each side (`fade`) do more in the row than any detail in the background.
+- Never cut the hero with straight edges. If a part of him disturbs, draw it again in the right colour.

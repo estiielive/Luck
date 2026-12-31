@@ -5,6 +5,7 @@
   ideas FILE.json             score a list of ideas ([{title, minutes, why, scores: {picture: 0-10, ...}}])
   check NAME [thumbnail|video]  measure the finished files, draw the sheets the reviewers look at
   form NAME KIND REVIEWER     an empty review, tied to exactly these files
+  score NAME thumbnail|video  only a look at one of the two scores; lets nothing through
   gate NAME                   may it be posted? Counts everything again and says why not
   status                      all productions at a glance
 Posting is in post.py, which asks this gate itself, every time.
@@ -241,6 +242,8 @@ def main(a):
         if load(f'{p.dir}/.sheets-{k}.json') != mark: raise Stop(f'The sheets show an earlier version. First: team.py check {p.name} {k}')
         save(f, dict(kind=k, reviewer=who, mark=mark, title=p.about['title'], scores={q['id']: dict(question=q['ask'], score=None, seen='', fix='') for q in R['judged']}, veto={v['id']: dict(question=v['ask'], found=None, why='') for v in R['veto']})); print(f)
     elif c == 'gate': v = gate(a[0], '--fresh' in a); show(v); return 0 if v['pass_'] else 1
+    elif c == 'score':   # only a look at one of the two: it writes nothing and lets nothing through
+        o = score(Production(a[0]), a[1]); print(f"{a[1]}: {int(o['total'] * 10 + 1e-6) / 10:.1f} of 100   (measured {o.get('measured', 0):.1f}, judged {o.get('judged', 0):.1f}; needed {o['need']:g}; reviewers: {', '.join(o.get('reviewers', [])) or 'none'})"); [print(f'  {k:12s}', *v) for k, v in o.get('lines', {}).items()]; [print('  to fix  ', x) for x in o['fix']]; [print('  -', x) for x in o['stop']]; print('This is no permission to post. Only the gate gives that.'); return 1
     elif c == 'marks': p = Production(a[0]); print(json.dumps({k: p.mark(k) for k in KINDS}))
     elif c == 'status':
         for n in sorted(os.listdir(PLACE) if os.path.isdir(PLACE) else []):
