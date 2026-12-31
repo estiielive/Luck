@@ -65,8 +65,17 @@ Then start `build/meadow` (on Windows with Visual Studio: `build\Release\meadow.
     python3 film/make.py film/one-second                      # everything: write the shots, draw, mix, join
     python3 film/make.py film/one-second --only end4* mila5   # only some shots
     python3 film/make.py film/one-second --minutes 60         # stop after an hour, the next run goes on from there
+    python3 film/make.py film/one-second --fine               # the same film in 4K at 60 pictures per second
 
 The result is `film/one-second/build/one-second.mp4`. Only shots that changed are drawn again. On four processor cores without a graphics card one minute of film takes about 15 minutes.
+
+### 4K at 60 pictures per second (`--fine`)
+
+The files of this version lie in `film/one-second/build60`, next to those of the first one. It needs a processor with AVX2.
+
+* **Sharpness.** Every drawing is 1920x1080, each time shifted by a part of a pixel. `film/develop.cpp` puts them together over time into a picture of 3840x2160 with real detail, not a stretched one. Letters and chalk are drawn at twice the size.
+* **60 pictures.** Half or more of the pictures are not drawn but worked out: the program knows exactly how far every point moves, so it can place it anywhere between two drawings. It looks ahead first. Fast or curved movement, a talking mouth and flying leaves are drawn more often than a calm picture.
+* **Motion blur.** Only what moves is smeared, along its own way, as if the shutter were open for 80 % of one picture (1/75 s).
 
 | File | What is in it |
 |---|---|
@@ -78,6 +87,7 @@ The result is `film/one-second/build/one-second.mp4`. Only shots that changed ar
 | `film/rig.py` | poses, walking, hands that reach a point |
 | `film/toys.cpp` | dog, duck, bench, kite, phone, leaf and the other things |
 | `film/stage.cpp` | the film renderer: small picture grown to 1920x1080 over time, focus blur, less detail far away |
+| `film/develop.cpp` | the last steps for 4K at 60: growing, in-between pictures, motion blur, glow, colours, letters |
 
 To make a new film, copy the folder `film/one-second`, write a new `script.py`, record the voices with the what-if kit in `.claude/skills/what-if-3d`, and write new shots.
 
