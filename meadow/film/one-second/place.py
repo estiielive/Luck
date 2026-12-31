@@ -128,6 +128,7 @@ def start(folder, kit):
     f = Film(folder, kit); f.floor = floor_ = floor(f.ground)
     from gaps import WORDS
     for k, at in WORDS.items():
+        if 'voice' in f.timing[k]: continue   # recorded again with exact times
         w = f.timing[k]['words']; assert len(w) == len(at), k
         for x, a, b in zip(w, at, at[1:] + [at[-1] + .4]): x['s'], x['e'] = a, b
     return f
