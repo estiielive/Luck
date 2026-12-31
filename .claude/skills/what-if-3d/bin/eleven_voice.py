@@ -50,21 +50,38 @@ def stretch(y, tempo):
 ENG = 'rubberband=tempo' if ' rubberband ' in subprocess.run(['ffmpeg', '-hide_banner', '-filters'], capture_output=True, text=True).stdout else 'atempo'
 def edges(y, s, e):   # the real start and end of the sound around these times
     n = SR // 100; lv = np.sqrt(np.convolve(y ** 2, np.ones(n) / n, 'same')); th = max(.012, .035 * lv.max()); i0, i1 = max(0, int((s - .12) * SR)), min(len(y), int((e + .30) * SR)); on = np.where(lv[i0:i1] > th)[0]; return (i0 + on[0], i0 + on[-1] + 1) if len(on) else (i0, i1)
-def fit(line, y, words):   # puts every beat where the old one was. Returns the sound, the new words, and how far it had to be bent
+def fit(line, y, words): return min((fit_(line, y, words, s, m) for s in (1, 0) for m in (1, 0)), key=lambda r: r[2])   # cut at every emotion or only at real pauses; wait for every caption or only for the cue words
+def fit_(line, y, words, split, wait):   # puts every phrase where the old one was. Returns the sound, the new words, and how far it had to be bent
     was, _ = sf.read(f"{B}/vo_first/{line['id']}.wav"); old = OLD[line['id']]['words']; want = line['say'].split(); norm = lambda w: re.sub(r'\W', '', w).lower()
     if [norm(w) for w, _, _ in words] != [norm(w) for w in want]: return None, None, 9.
-    dur = OLD[line['id']]['dur']; out = np.zeros(int((dur + .30) * SR), np.float32); new = []; worst = 0.; k = 0; cut = []; bent = []
-    for b in line['beats']: n = len(b['text'].split()); cut.append((k, k + n)); k += n
-    for q, (i, j) in enumerate(cut):
-        s0, e0 = words[i][1], words[j - 1][2]
-        if q: s0 = max(s0, (words[i - 1][2] + s0) / 2)
-        if q + 1 < len(cut): e0 = min(e0 + .10, (e0 + words[j][1]) / 2) - .30 + .20
-        p, r = edges(y, s0, e0); p1, r1 = edges(was, old[i]['s'], (min(old[j - 1]['e'] + .10, (old[j - 1]['e'] + old[j]['s']) / 2) - .10 if q + 1 < len(cut) else old[j - 1]['e'])); start = p1 / SR; room = (old[cut[q + 1][0]]['s'] - .10 if q + 1 < len(cut) else dur + .22) - start; aim = max((r1 - p1) / SR, .2); have = (r - p) / SR
-        tempo = have / aim; tempo = min(1.14, max(.88, tempo)); tempo = max(tempo, have / room); worst = max(worst, abs(np.log(tempo)) / np.log(1.14) + max(0, abs(np.log(have / aim)) - np.log(1.14)) * 4); bent.append(have / aim)
-        p, start = max(0, p - int(.045 * SR)), max(0., start - .045); r = min(len(y), r + int(.04 * SR))   # soft first sounds are quieter than the threshold
-        z = stretch(y[p:r], tempo); z = z.copy(); f = int(.006 * SR); z[:f] *= np.linspace(0, 1, f); z[-f:] *= np.linspace(1, 0, f); at = int(start * SR); m = min(len(z), len(out) - at); out[at:at + m] += z[:m]
-        new += [dict(w=want[w], s=round(max(0, (words[w][1] - p / SR) / tempo + start), 3), e=round((words[w][2] - p / SR) / tempo + start, 3)) for w in range(i, j)]
-    rate[line['id']] = float(np.mean(bent)); return out, new, worst
+    dur = OLD[line['id']]['dur']; out = np.zeros(int((dur + .30) * SR), np.float32); new = []; worst = 0.; bent = []; k = 0; beats = set()
+    for b in line['beats']: beats.add(k); k += len(b['text'].split())
+    n = SR // 50; lv = np.sqrt(np.convolve(y ** 2, np.ones(n) / n, 'same')); at = [0]; gap = [0]   # phrases: at every beat, and at every comma or full stop where the voice really pauses
+    for i in range(1, len(want)):
+        if (split and i in beats) or want[i - 1][-1] in '.!?,;:':
+            i0, i1 = int((words[i - 1][1] * .4 + words[i - 1][2] * .6) * SR), max(int(words[i][1] * SR + .10 * SR), int(words[i - 1][2] * SR) + 1); q = i0 + int(np.argmin(lv[i0:i1]))
+            if i in beats or (lv[q] < .05 * lv.max() and old[i]['s'] - old[i - 1]['e'] > -.01): at.append(i); gap.append(q)
+    at.append(len(want)); gap.append(len(y)); starts = []
+    for i, j in zip(at, at[1:]): starts.append(edges(was, old[i]['s'], (min(old[j - 1]['e'] + .10, (old[j - 1]['e'] + old[j]['s']) / 2) - .10 if j < len(want) else old[j - 1]['e'])))
+    need = {*CUES.get(line['id'], []), *at} | (marks(line) if wait else set()); done = 0.
+    for q, (i, j) in enumerate(zip(at, at[1:])):
+        on = np.where(lv[gap[q]:gap[q + 1]] > max(.010, .03 * lv.max()))[0]; p, r = gap[q] + on[0], gap[q] + on[-1] + 1; p1, r1 = starts[q]; have = (r - p) / SR; aim = max((r1 - p1) / SR, .2)
+        last = (old[j]['s'] - .06 if j < len(want) else dur + .22); first = max(done + .05, p1 / SR if q == 0 else old[i]['s'] - .15); tempo = max(min(1.14, max(.90, have / aim)), have / max(.15, last - first)); worst = max(worst, max(0., np.log(tempo)) / np.log(1.14)); bent.append(have / aim)
+        off = [old[m]['s'] - (max(words[m][1], p / SR) - p / SR) / tempo for m in range(i, j) if (m in need or m in beats) and (m or q)] + ([p1 / SR] if q == 0 else []); start = (min(off) + max(off)) / 2   # the picture waits for these words
+        start = max(done + .05 if q else 0., min(start, last - have / tempo)); p0 = max(gap[q], p - int(.045 * SR)); r = min(gap[q + 1], r + int(.05 * SR)); done = start + have / tempo; z = stretch(y[p0:r], tempo).copy(); start = max(0., start - (p - p0) / SR / tempo)
+        f = int(.006 * SR); z[:f] *= np.linspace(0, 1, f); z[-f:] *= np.linspace(1, 0, f); o = int(start * SR); m = min(len(z), len(out) - o); out[o:o + m] += z[:m]
+        new += [dict(w=want[w], s=round(max(0, (max(words[w][1], p / SR) - p0 / SR) / tempo + start), 3), e=round((words[w][2] - p0 / SR) / tempo + start, 3)) for w in range(i, j)]
+    rate[line['id']] = float(np.mean(bent)); return out, new, worst + 4 * max(0., marked(line, new) - a.keep)
+CUES = json.load(open(B + '/cue_words.json')) if os.path.exists(B + '/cue_words.json') else {}   # words on which something happens in the picture
+def marks(line):   # the words that the picture depends on: the first word of every caption, and the cue words
+    said = line['say'].split(); first = [0]
+    for i in range(1, len(said)):
+        if len(' '.join(said[first[-1]:i])) + len(said[i]) > 33 or said[i - 1][-1] in '.!?' or (said[i - 1][-1] == ',' and i - first[-1] > 2): first.append(i)
+    return {*first, *CUES.get(line['id'], [])}
+def marked(line, new):   # how far they moved
+    old = OLD[line['id']]['words']; k = 0; beats = set()
+    for b in line['beats']: beats.add(k); k += len(b['text'].split())
+    return max(abs(new[i]['s'] - old[i]['s']) for i in (marks(line) | beats) - {0} or {0})
 def flow(line, y, words):   # for people who are seen talking: their own rhythm and pauses, only the length of the whole line is kept
     old = OLD[line['id']]; want = line['say'].split(); norm = lambda w: re.sub(r'\W', '', w).lower()
     if [norm(w) for w, _, _ in words] != [norm(w) for w in want]: return None, None, 9.
@@ -89,7 +106,7 @@ for line in L:
         if o is not None and (best is None or bad < best[2]): best = (o, n, bad, take)
         if best and best[2] <= 1.0: break
     if best is None: print('!! words do not match:', line['id'], [x[0] for x in w]); continue
-    o, n, bad, take = best; o = o / max(1e-6, np.abs(o).max()) * .85; sf.write(f"{B}/vo/{line['id']}.wav", o, SR); old = OLD[line['id']]; move = max(abs(p['s'] - q['s']) for p, q in zip(n, old['words'])); same = move <= a.keep
+    o, n, bad, take = best; o = o / max(1e-6, np.abs(o).max()) * .85; sf.write(f"{B}/vo/{line['id']}.wav", o, SR); old = OLD[line['id']]; move = max(abs(p['s'] - q['s']) for p, q in zip(n, old['words'])) if a.mouth else marked(line, n); same = move <= a.keep
     NOW[line['id']] = dict(old, words=old['words'] if same and not a.mouth else n, voice=a.voice)
     if a.mouth: h = SR // 24; k = o[:int(old['dur'] * SR)]; amp = [float(np.sqrt(np.mean(k[i:i + h] ** 2))) for i in range(0, len(k), h)]; NOW[line['id']]['amp'] = [round(min(1, x / (max(amp) or 1) * 1.2), 2) for x in amp]
     report.append((bad, line['id'], round(rate[line['id']], 2), take + 1, round(move, 2), same)); json.dump(NOW, open(B + '/timing.json', 'w'))
