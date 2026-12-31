@@ -16,7 +16,14 @@ namespace {
 enum { Ground, Paving, Masonry, Stone, Bark, Iron, Glass, Grass, LeafMat, FarTreeMat };   // must match shaders/scene.frag
 const bool timing = std::getenv("MEADOW_TIMES") != nullptr; double clockAt = 0;
 double cpu() { timespec t; clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t); return double(t.tv_sec) * 1e3 + double(t.tv_nsec) * 1e-6; }
-void lap(const char* name) { if (!timing) return; glFinish(); double n = cpu(); if (name) std::printf("%s %.0f  ", name, n - clockAt); clockAt = cpu(); }
+// The software renderer stores up drawing jobs faster than it finishes them, more than a gigabyte of them. After every so many triangles this waits until the batch before is done
+PFNGLFENCESYNCPROC fence = nullptr; PFNGLCLIENTWAITSYNCPROC await = nullptr; PFNGLDELETESYNCPROC forget = nullptr; PFNGLFLUSHPROC send = nullptr;
+long batch = std::getenv("MEADOW_BATCH") ? std::atol(std::getenv("MEADOW_BATCH")) : 400000, waiting = 0; GLsync earlier = nullptr;
+void pace(long triangles) {
+    if (batch <= 0 || (waiting += triangles) < batch) return; waiting = 0; GLsync here = fence(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (earlier) { await(earlier, GL_SYNC_FLUSH_COMMANDS_BIT, GLuint64(60) * 1000000000); forget(earlier); } else send(); earlier = here;
+}
+void lap(const char* name) { pace(batch / 4); if (!timing) return; glFinish(); double n = cpu(); if (name) std::printf("%s %.0f  ", name, n - clockAt); clockAt = cpu(); }
 PFNGLCOPYIMAGESUBDATAPROC copyImage = nullptr;
 constexpr int momentSize = sizeof(Moment) / 4, personSize = 1 + BoneCount * 12 + 24;
 int thingSize(int bones) { return 1 + bones * 12 + 8; }
@@ -151,6 +158,7 @@ Stage::Stage(const World& wo, int ow, int oh, int iw, int ih, bool fine) : outW(
 
     for (int k = 0; k < Kinds; k++) programs[DepthOnly * Kinds + k].load(vertexOf[k], "depth.frag", FILM); for (int k : {GrassKind, LeafKind}) programs[Moving * Kinds + k].load(vertexOf[k], "film/motion.frag", std::string(FILM) + "#define MOTION\n#define FORWARD\n"); const std::string moves = std::string(FILM) + (fine ? "#define FORWARD\n" : ""); motion[0].load("film/motion_person.vert", "film/motion.frag", moves); motion[1].load("film/motion_toy.vert", "film/motion.frag", moves);
     fog.load("full.vert", "fog.frag", FILM); fogHalf.load("full.vert", "fog.frag", std::string(FILM) + "#define HALF\n"); haze.load("full.vert", "film/haze.frag", FILM); down.load("full.vert", "bloom_down.frag", FILM); up.load("full.vert", "bloom_up.frag", FILM); ao.load("full.vert", "ao.frag", FILM); aoBlur.load("full.vert", "ao_blur.frag", FILM); sky.load("full.vert", "sky.frag", FILM); water.load("water.vert", "water.frag", FILM); blurP.load("full.vert", "film/blur.frag", FILM); widest.load("full.vert", "film/widest.frag", FILM); grow.load("full.vert", "film/grow.frag", FILM); finishP.load("full.vert", "film/finish.frag", FILM); sign.load("film/sign.vert", "film/sign.frag", FILM); card.load("film/card.vert", "film/card.frag", FILM);
+    fence = reinterpret_cast<PFNGLFENCESYNCPROC>(extraGL("glFenceSync")); await = reinterpret_cast<PFNGLCLIENTWAITSYNCPROC>(extraGL("glClientWaitSync")); forget = reinterpret_cast<PFNGLDELETESYNCPROC>(extraGL("glDeleteSync")); send = reinterpret_cast<PFNGLFLUSHPROC>(extraGL("glFlush")); if (!fence || !await || !forget || !send) batch = 0;
     copyImage = reinterpret_cast<PFNGLCOPYIMAGESUBDATAPROC>(extraGL("glCopyImageSubData"));
     for (GLuint* t : {&shadowStill, &shadowTex}) {
         glGenTextures(1, t); glBindTexture(GL_TEXTURE_2D_ARRAY, *t); glTexImage3D(GL_TEXTURE_2D_ARRAY, 0, GL_DEPTH_COMPONENT32F, shadowSize, shadowSize, layers, 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr); for (GLenum q : {GL_TEXTURE_MIN_FILTER, GL_TEXTURE_MAG_FILTER}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_LINEAR); for (GLenum q : {GL_TEXTURE_WRAP_S, GL_TEXTURE_WRAP_T}) glTexParameteri(GL_TEXTURE_2D_ARRAY, q, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE); glTexParameteri(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_COMPARE_FUNC, GL_LEQUAL);
@@ -203,7 +211,7 @@ void Stage::world(Pass pass, const View& v) {
                 if (list.empty()) continue; glBindVertexArray(solids[i].vao);
                 for (int needs = 0; needs < 8; needs++) {
                     if (pass == DepthOnly ? needs > 0 : !(all >> needs & 1)) continue; if (pass == Main) ready(special(Solid, solidMaterial[i], 0, needs));
-                    int from = 0, n = 0; auto flush = [&] { if (n) glDrawElements(GL_TRIANGLES, n, GL_UNSIGNED_INT, (void*)(size_t(from) * 4)); n = 0; };
+                    int from = 0, n = 0; auto flush = [&] { if (n) glDrawElements(GL_TRIANGLES, n, GL_UNSIGNED_INT, (void*)(size_t(from) * 4)), pace(n / 3); n = 0; };
                     for (auto [a, l] : list) { if (pass == Main && ch[size_t(a)].needs != needs) continue; const Chunk& k = solids[i].simple[l][size_t(a)]; if (n && from + n == k.first) n += k.count; else { flush(); from = k.first; n = k.count; } } flush();
                 }
             }
@@ -216,9 +224,9 @@ void Stage::world(Pass pass, const View& v) {
                 if (!sees(f, c.mid, c.r, faces)) continue; float d = std::max(length(c.mid - v.eye) - c.r, .3f); int n = c.count, verts = k.vertices, rows = k.rows; if (d > v.reach) continue;
                 if (kind == GrassKind) {
                     float share = v.grass, blade = k.rows > 2 ? .012f : .030f; if (v.cascade >= 0) { if (v.cascade > 2) continue; share = v.cascade < 2 ? .75f : .35f; } else share *= clamp(blade * 1.15f / (pixel * d), .10f, 1); n = std::max(1, int(c.count * share)); if (rows > 3 && d > 5) rows = 3; if (rows > 2 && d > 11) rows = 2; verts = rows * 2 + 1; p.set("uRows", rows); p.set("uWide", std::pow(1 / share, .62f));
-                    instance(k, c.first); glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, verts, n);
-                } else if (kind == LeafKind) { float share = v.cascade >= 0 ? 1 : clamp(.16f * v.grass / (pixel * d) * .5f, .3f, 1); n = std::max(1, int(c.count * share)); p.set("uWide", std::pow(1 / share, .5f)); instance(k, c.first); glDrawArraysInstanced(GL_TRIANGLES, 0, verts, n); }
-                else { instance(k, c.first); glDrawElementsInstanced(GL_TRIANGLES, k.vertices, GL_UNSIGNED_INT, nullptr, n); }
+                    instance(k, c.first); glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, verts, n); pace(long(n) * (verts - 2));
+                } else if (kind == LeafKind) { float share = v.cascade >= 0 ? 1 : clamp(.16f * v.grass / (pixel * d) * .5f, .3f, 1); n = std::max(1, int(c.count * share)); p.set("uWide", std::pow(1 / share, .5f)); instance(k, c.first); glDrawArraysInstanced(GL_TRIANGLES, 0, verts, n); pace(long(n) * verts / 3); }
+                else { instance(k, c.first); glDrawElementsInstanced(GL_TRIANGLES, k.vertices, GL_UNSIGNED_INT, nullptr, n); pace(long(n) * k.vertices / 3); }
             }
         }
     }
@@ -232,14 +240,14 @@ float Stage::finest(vec3 mid, float r, const View& v) const {
 // each: is told the part before its triangles are drawn, or nothing if one program does for all
 template <class F> void Stage::drawFigure(int figure, const float* bones, const View& v, F each) {
     const Body& b = figures[figure]; float s = finest(personMid(bones), .9f, v); int l = 0; while (l + 1 < Levels && levelCell[l + 1] <= s) l++;
-    if constexpr (std::is_same_v<F, std::nullptr_t>) { glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, b.size[l], GL_UNSIGNED_INT, (void*)(size_t(b.first[l]) * 4)); }
-    else for (auto& g : b.groups[l]) { each(g.key); glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, g.count, GL_UNSIGNED_INT, (void*)(size_t(g.first) * 4)); }
+    if constexpr (std::is_same_v<F, std::nullptr_t>) { glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, b.size[l], GL_UNSIGNED_INT, (void*)(size_t(b.first[l]) * 4)); pace(b.size[l] / 3); }
+    else for (auto& g : b.groups[l]) { each(g.key); glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, g.count, GL_UNSIGNED_INT, (void*)(size_t(g.first) * 4)); pace(g.count / 3); }
 }
 template <class F> void Stage::drawToy(int mesh, const float* d, const View& v, const Planes& seen, F each) {
     const Body& b = toyBody[size_t(mesh)]; vec3 c = b.mid, at{d[0] * c.x + d[1] * c.y + d[2] * c.z + d[3], d[4] * c.x + d[5] * c.y + d[6] * c.z + d[7], d[8] * c.x + d[9] * c.y + d[10] * c.z + d[11]}; auto len = [&](int k) { return length(vec3{d[k], d[k + 4], d[k + 8]}); }; float big = std::max(len(0), std::max(len(1), len(2))); if (!sees(seen, at, b.r * big, v.cascade >= 0 ? 4 : 6)) return;
     float s = finest(at, b.r * big, v) / std::max(big, 1e-4f); int l = 0; while (l + 1 < Levels && levelCell[l + 1] <= s) l++; if (b.size[l] < 60) l = 0;
-    if constexpr (std::is_same_v<F, std::nullptr_t>) { glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, b.size[l], GL_UNSIGNED_INT, (void*)(size_t(b.first[l]) * 4)); }
-    else for (auto& g : b.groups[l]) { each(g.key); glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, g.count, GL_UNSIGNED_INT, (void*)(size_t(g.first) * 4)); }
+    if constexpr (std::is_same_v<F, std::nullptr_t>) { glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, b.size[l], GL_UNSIGNED_INT, (void*)(size_t(b.first[l]) * 4)); pace(b.size[l] / 3); }
+    else for (auto& g : b.groups[l]) { each(g.key); glBindVertexArray(b.vao); glDrawElements(GL_TRIANGLES, g.count, GL_UNSIGNED_INT, (void*)(size_t(g.first) * 4)); pace(g.count / 3); }
 }
 // Could light from the river reach this body? The shaders for dry places leave that out
 bool Stage::nearWater(vec3 p) const {

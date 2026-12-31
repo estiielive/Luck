@@ -19,29 +19,38 @@ cut = json.load(open(B + '/cut.json')); sha = lambda f: hashlib.sha1(open(f, 'rb
 def todo(): return [c for c in cut if not (os.path.exists(B + f"/clips/{c['name']}.mp4") and os.path.exists(key(c['name'])) and open(key(c['name'])).read() == sha(B + f"/shots/{c['name']}.bin"))]
 if 'render' in steps:
     left = [c for c in todo() if wanted(c['name'])]; frames = sum(round(c['dur'] * FPS) for c in left); print(f'{len(left)} of {len(cut)} shots to draw, {frames} frames', flush=True); start = time.time()
-    # every process takes the next shot from its own queue; the queues are filled so that they end together
-    q = [[] for _ in range(a.procs)]; load = [0] * a.procs
-    for c in sorted(left, key=lambda c: -c['dur']): i = load.index(min(load)); q[i].append(c); load[i] += c['dur']
-    order = {c['name']: i for i, c in enumerate(cut)}; run = []
-    for i, l in enumerate(q):
-        if not l: continue
-        l.sort(key=lambda c: order[c['name']]); f = B + f'/jobs{i}.txt'; open(f, 'w').write(''.join(f"--movie {B}/clips/{c['name']}.mp4 {B}/shots/{c['name']}.bin\n" for c in l))
-        for c in l:
-            if os.path.exists(key(c['name'])): os.remove(key(c['name']))
-        run.append((subprocess.Popen(['xvfb-run', '-a', 'build/meadow_film', *(['--fine'] if a.fine else []), '--crf', a.crf, '--jobs', f], cwd=ROOT, env={**os.environ, 'LP_NUM_THREADS': '1'}, stdout=open(B + f'/render{i}.log', 'w'), stderr=subprocess.STDOUT, start_new_session=True), l)); time.sleep(2)
-    done = set()
-    while True:
-        busy = any(p.poll() is None for p, _ in run)
-        for _, l in run:
-            for k, c in enumerate(l):   # the program renames a clip when it is complete
-                n = c['name']; f = B + f'/clips/{n}.mp4'
-                if n not in done and os.path.exists(f) and os.path.getmtime(f) > start: open(key(n), 'w').write(sha(B + f'/shots/{n}.bin')); done.add(n)
-        got = sum(round(c['dur'] * FPS) for c in left if c['name'] in done); spent = time.time() - start; open(B + '/progress.txt', 'w').write(f'{len(done)}/{len(left)} shots, {got}/{frames} frames, {spent / 60:.1f} min, {got / max(spent, 1):.2f} frames/s\n')
-        if not busy: break
-        if spent > a.minutes * 60:
-            import signal; [os.killpg(p.pid, signal.SIGTERM) for p, _ in run if p.poll() is None]; print('time is up, the next run goes on from here'); break
-        time.sleep(3)
-    print(open(B + '/progress.txt').read(), [p.poll() for p, _ in run]); missing = [c['name'] for c in left if c['name'] not in done]
+    # every shot gets a process of its own: the shaders it needed go with it, and if one dies (no memory left), only its shot is drawn again
+    def limit():   # what this shell may use, in MB: a container often allows less than the machine has
+        for f in ('/sys/fs/cgroup/memory.max', *(f'/sys/fs/cgroup/memory{l.split(":")[2].strip()}/memory.limit_in_bytes' for l in open('/proc/self/cgroup') if ':memory:' in l)):
+            try: return min(int(open(f).read()) >> 20, 1 << 24)
+            except (OSError, ValueError): pass
+        return 1 << 24
+    def spare():   # free memory in MB, counting what the running ones will still take
+        m = {l.split(':')[0]: int(l.split()[1]) // 1024 for l in open('/proc/meminfo')}['MemAvailable']; used = {p.pid: rss(p.pid) for p, _, _ in run}; now = time.time()
+        return min(m, cap - sum(used.values()) - 600) - sum(max(0, need - used[p.pid]) for p, c, t in run if now - t < 60)
+    def rss(pid):   # the whole family: xvfb-run, X server, renderer, ffmpeg
+        try: kids = open(f'/proc/{pid}/task/{pid}/children').read().split(); return int(open(f'/proc/{pid}/statm').read().split()[1]) * 4 // 1024 + sum(rss(k) for k in kids)
+        except OSError: return 0
+    import signal
+    need = 2900 if a.fine else 1500; cap = limit(); wait = list(left); run = []; done = set(); tries = {}; got = 0; last = 0
+    while wait or run:
+        for r in list(run):
+            p, c, t = r; n = c['name']
+            if p.poll() is None: continue
+            run.remove(r)   # the program renames a clip when it is complete
+            f = B + f'/clips/{n}.mp4'
+            if p.returncode == 0 and os.path.exists(f) and os.path.getmtime(f) > t: open(key(n), 'w').write(sha(B + f'/shots/{n}.bin')); done.add(n); got += round(c['dur'] * FPS); print(f"{n} {time.time() - t:.0f} s", flush=True)
+            else:
+                tries[n] = tries.get(n, 0) + 1; print(f"{n} stopped ({p.returncode}), try {tries[n]}: {open(B + f'/logs/{n}.txt').read()[-200:].strip()}", flush=True)
+                if tries[n] < 3: wait.insert(0, c)
+        spent = time.time() - start; open(B + '/progress.txt', 'w').write(f'{len(done)}/{len(left)} shots, {got}/{frames} frames, {spent / 60:.1f} min, {got / max(spent, 1):.2f} frames/s\n')
+        if spent > a.minutes * 60: [os.killpg(p.pid, signal.SIGTERM) for p, _, _ in run]; print('time is up, the next run goes on from here'); break
+        if wait and len(run) < a.procs and time.time() - last > 2 and (not run or spare() > need):
+            c = wait.pop(0); n = c['name']; os.makedirs(B + '/logs', exist_ok=True); last = time.time()
+            if os.path.exists(key(n)): os.remove(key(n))
+            run.append((subprocess.Popen(['xvfb-run', '-a', 'build/meadow_film', *(['--fine'] if a.fine else []), '--crf', a.crf, '--movie', B + f'/clips/{n}.mp4', B + f'/shots/{n}.bin'], cwd=ROOT, env={**os.environ, 'LP_NUM_THREADS': '1'}, stdout=open(B + f'/logs/{n}.txt', 'w'), stderr=subprocess.STDOUT, start_new_session=True), c, last))
+        time.sleep(1)
+    print(open(B + '/progress.txt').read()); missing = [c['name'] for c in left if c['name'] not in done]
     if missing: print('missing:', *missing); sys.exit(1)
 if 'sound' in steps: subprocess.run([PY, KIT + '/bin/sound.py', film], check=True)
 if 'join' in steps:
