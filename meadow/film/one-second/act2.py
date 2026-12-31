@@ -91,17 +91,17 @@ def wake_leaf(s):   # a fingertip on the leaf; the green comes back into it, and
     s.camera((0, V(-2.20, 1.74, 4.55), V(-2.16, 1.71, 3.15)), (k, V(-2.20, 1.74, 4.40), V(-2.16, 1.71, 3.15)), (s.dur, V(-2.20, 1.68, 4.40), V(-2.16, 1.56, 3.1)), fov=32, focus=LEAF); light(s, 1.1, blur=1.4); s.fx('chimes', k - .1, .8); s.fx('shimmer', k, .6)
 
 # ---- prices, scratched into the path
-def chalk(w=1100, h=760): return Image.new('RGBA', (w, h), (255, 0, 0, 0))
+def chalk(w=1100, h=760): return Image.new('RGBA', (w * SHARP, h * SHARP), (255, 0, 0, 0))
 def strokes(im, lines, a, b, width=15, tone=255):   # drawn in order from time a to b (0..1): red = brightness, green = when
     d = ImageDraw.Draw(im); L = [np.asarray(l, float) for l in lines]; ln = [np.linalg.norm(np.diff(l, axis=0), axis=1).sum() for l in L]; tot, done = sum(ln), 0; r = np.random.default_rng(3)
     for l, n in zip(L, ln):
         for p, q in zip(l[:-1], l[1:]):
             k = np.linalg.norm(q - p); m = max(1, int(k / 5))
-            for i in range(m): x, y = p + (q - p) * (i + r.random() * .4) / m + r.normal(size=2) * 1.1; g = int(254 * (a + (b - a) * (done + k * i / m) / tot)); z = width / 2 * r.uniform(.75, 1.1); d.ellipse((x - z, y - z, x + z, y + z), fill=(tone, g, 0, 255))
+            for i in range(m): x, y = p + (q - p) * (i + r.random() * .4) / m + r.normal(size=2) * 1.1; g = int(254 * (a + (b - a) * (done + k * i / m) / tot)); z = width / 2 * r.uniform(.75, 1.1); d.ellipse(((x - z) * SHARP, (y - z) * SHARP, (x + z) * SHARP, (y + z) * SHARP), fill=(tone, g, 0, 255))
             done += k
     return im
 def write(im, text, x, y, size, a, b, tone=255, font=1):   # letters that appear one after the other
-    f = ImageFont.truetype(FONT[font], size); d = ImageDraw.Draw(im); tot = f.getlength(text)
+    x, y, size = x * SHARP, y * SHARP, size * SHARP; f = ImageFont.truetype(FONT[font], size); d = ImageDraw.Draw(im); tot = f.getlength(text)
     for i, c in enumerate(text): d.text((x + f.getlength(text[:i]), y), c, font=f, fill=(tone, int(254 * (a + (b - a) * f.getlength(text[:i]) / tot)), 0, 255))
     return im
 def circ(x, y, r, a0=0, a1=6.4, n=26, ry_=None): a = np.linspace(a0, a1, n); return np.stack([x + r * np.cos(a), y + (ry_ or r) * np.sin(a)], -1)
@@ -111,7 +111,7 @@ def draw_duck(x, y, k=1.): return [circ(x - 10 * k, y + 25 * k, 70 * k, ry_=42 *
 def draw_girl(x, y, k=1.): return [circ(x, y - 85 * k, 42 * k), np.array([[x - 40 * k, y + 50 * k], [x, y - 42 * k], [x + 40 * k, y + 50 * k], [x - 40 * k, y + 50 * k]]), np.array([[x - 16 * k, y + 50 * k], [x - 16 * k, y + 100 * k]]), np.array([[x + 16 * k, y + 50 * k], [x + 16 * k, y + 100 * k]]), np.array([[x - 14 * k, y - 10 * k], [x - 70 * k, y - 60 * k]]), np.array([[x + 14 * k, y - 10 * k], [x + 72 * k, y - 48 * k]]), np.array([[x - 40 * k, y - 90 * k], [x - 72 * k, y - 60 * k]]), np.array([[x + 40 * k, y - 90 * k], [x + 72 * k, y - 60 * k]])]
 def chalked(im):   # a dark, damp edge around the chalk, so that it reads on sunlit stone too
     from PIL import ImageFilter
-    a = np.asarray(im).astype(float); wide = im.getchannel('A').filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(5)); g = np.asarray(im.getchannel('G').filter(ImageFilter.MaxFilter(21))).astype(float); k = a[..., 3:] / 255; h = np.asarray(wide).astype(float)[..., None] / 255 * .72; al = k + h * (1 - k); tone = a[..., :1] * k / np.maximum(al, 1e-3); gr = np.where(k > .5, a[..., 1:2], g[..., None]); return Image.fromarray(np.concatenate([tone, gr, 0 * tone, al * 255], -1).clip(0, 255).astype(np.uint8), 'RGBA')
+    a = np.asarray(im).astype(float); one = im if SHARP == 1 else im.resize((im.width // SHARP, im.height // SHARP), Image.BOX); wide = one.getchannel('A').filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(5)).resize(im.size, Image.BICUBIC); g = np.asarray(im.resize(one.size, Image.NEAREST).getchannel('G').filter(ImageFilter.MaxFilter(21)).resize(im.size, Image.NEAREST)).astype(float); k = a[..., 3:] / 255; h = np.asarray(wide).astype(float)[..., None] / 255 * .72; al = k + h * (1 - k); tone = a[..., :1] * k / np.maximum(al, 1e-3); gr = np.where(k > .5, a[..., 1:2], g[..., None]); return Image.fromarray(np.concatenate([tone, gr, 0 * tone, al * 255], -1).clip(0, 255).astype(np.uint8), 'RGBA')
 LIST = V(-1.55, 0, 3.45)   # where the price list is scratched
 def price_list(t=(0, .25, .30, .45, .5, .7, .75, 1.), duck=None):
     im = chalk(1150, 900); strokes(im, draw_leaf(130, 130), t[0], t[1]); write(im, '= 1 MIN', 300, 62, 110, t[2], t[3]); strokes(im, draw_bread(130, 385), t[4], t[5]); write(im, '= 1 HOUR', 300, 312, 110, t[6], t[7])

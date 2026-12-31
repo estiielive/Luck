@@ -33,7 +33,9 @@ public:
     void begin(const Shot& s);
     void draw(int frame, bool first);          // first: the shot starts here, nothing to build on
     void warm(int frame, int n);                // the same moment again, shifted a little: gives the first frame of a shot its sharpness
+    int next(int frame) const;                 // the picture to draw after this one
     bool jumps(int frame) const;               // is this picture somewhere else than the one before?
+    static constexpr int Ahead = 5;            // never look further ahead than this
     int reach(int frame, int last) const;      // the next picture that must be drawn; those in between can be worked out from the movement
     const Develop& develop(int frame, float between = 0);   // fine only: finishes the last drawing (0), or a picture between the last two (0 to 1). frame: whose light and letters to use
     void read(uint8_t* rgba); const int outW, outH; const std::vector<ToyMesh>& toys() const { return toyMeshes; }

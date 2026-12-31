@@ -137,14 +137,15 @@ class Duck(Thing):
 
 HERE = os.path.dirname(os.path.abspath(__file__)); FONT = [HERE + '/fonts/Rubik-Bold.ttf', HERE + '/fonts/Dela.ttf', HERE + '/fonts/Rubik-Medium.ttf']
 def letters(text, size, fill=(255, 255, 255, 255), edge=0, edgefill=(18, 12, 10, 255), font=None, shadow=0, space=0):   # a picture of a line of text
-    f = ImageFont.truetype(font or FONT[0], size); w = sum(f.getlength(c) + space for c in text) if space else f.getlength(text); pad = edge + shadow * 3 + 8; im = Image.new('RGBA', (int(w) + pad * 2, int(size * 1.35) + pad * 2), (*edgefill[:3], 0)); d = ImageDraw.Draw(im)
+    size, edge, shadow, space = size * SHARP, edge * SHARP, shadow * SHARP, space * SHARP; f = ImageFont.truetype(font or FONT[0], size); w = sum(f.getlength(c) + space for c in text) if space else f.getlength(text); pad = edge + shadow * 3 + 8 * SHARP; im = Image.new('RGBA', (int(w) + pad * 2, int(size * 1.35) + pad * 2), (*edgefill[:3], 0)); d = ImageDraw.Draw(im)
     def put(dr, x, y, fl, st):
         if space:
             for c in text: dr.text((x, y), c, font=f, fill=fl, stroke_width=st, stroke_fill=edgefill); x += f.getlength(c) + space
         else: dr.text((x, y), text, font=f, fill=fl, stroke_width=st, stroke_fill=edgefill)
     if shadow:
         from PIL import ImageFilter; sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); put(ImageDraw.Draw(sh), pad, pad + shadow // 2, (0, 0, 0, 215), edge); im = Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(shadow)), im); d = ImageDraw.Draw(im)
-    put(d, pad, pad, fill, edge); return im
+    put(d, pad, pad, fill, edge); im.sharp = SHARP; return im
+def width(im): return im.width / getattr(im, 'sharp', 1)   # in pixels of a 1920 x 1080 frame
 
 class Shot:
     floor = None
@@ -167,7 +168,7 @@ class Shot:
     def rope(s, pts, radius=.0022, color=(.55, .5, .42)): p = np.asarray(pts, float); s.ropes.append((p, radius, color)); return s
     def fly(s, pos, size, dirs, normals, hue, phase=None): s.leaves.append((np.asarray(pos, float), np.asarray(size, float), np.asarray(dirs, float), np.asarray(normals, float), np.asarray(hue, float))); return s   # (T or 1, n, 3) ...
     def sign(s, im, corners, alpha=1, reveal=1, ground=True): s.signs.append((im.convert('RGBA'), np.asarray(corners, float).reshape(12), np.broadcast_to(np.asarray(alpha, float), s.T), np.broadcast_to(np.asarray(reveal, float), s.T), ground)); return s
-    def card(s, im, x=960, y=540, scale=1, alpha=1): s.cards.append((im.convert('RGBA'), *[np.broadcast_to(np.asarray(v, float), s.T) for v in (x, y, scale, alpha)])); return s
+    def card(s, im, x=960, y=540, scale=1, alpha=1): scale = np.asarray(scale, float) / getattr(im, 'sharp', 1); s.cards.append((im.convert('RGBA'), *[np.broadcast_to(np.asarray(v, float), s.T) for v in (x, y, scale, alpha)])); return s
     def write(s, file):
         T = s.T; [fn() for fn in s.late]; [p.done() for p in s.people]; [o.done() for o in s.things if hasattr(o, 'done')]; m = s.m; f = s.focus_
         if s.eyeOf is not None: s.people.insert(0, s.people.pop(s.people.index(s.eyeOf)))   # the eyes of the first person mirror the world
@@ -207,7 +208,7 @@ class Shot:
 
 class Film:
     def __init__(s, folder, kit):
-        s.folder, s.build = folder, folder + '/build'; s.ground = Ground(s.build + '/ground.bin'); s.emotions = emotions(kit); s.clock = 0.; j = json.load(open(s.build + '/lines.json')); s.lines = {l['id']: l for l in j['lines']}; f = s.build + '/timing.json'; s.timing = json.load(open(f)) if os.path.exists(f) else {}
+        s.folder, s.build = folder, folder + '/' + os.environ.get('FILM_BUILD', 'build'); s.ground = Ground(s.build + '/ground.bin'); s.emotions = emotions(kit); s.clock = 0.; j = json.load(open(s.build + '/lines.json')); s.lines = {l['id']: l for l in j['lines']}; f = s.build + '/timing.json'; s.timing = json.load(open(f)) if os.path.exists(f) else {}
         s.floor = s.ground
         j, i = np.nonzero(s.ground.h[::3, ::3] < -.03); s.water = np.stack([s.ground.x + i * .3, 0 * i, s.ground.z + j * .3], -1)
         for k, l in s.lines.items():   # until a line is recorded: guess its length

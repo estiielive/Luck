@@ -27,9 +27,9 @@ def except_you(s):
 def title_words(s):
     s.mute = ('title',)
     for row, y, size in (((('what', 'WHAT'), ('if', 'IF')), 190, 120), ((('time', 'TIME'), ('stopped', 'STOPPED')), 375, 168)):
-      ims = [letters(txt, size, (255, 246, 226, 255) if txt != 'STOPPED' else (255, 92, 66, 255), 0, font=FONT[1], shadow=16) for _, txt in row]; gap = -10; x0 = 960 - (sum(i.width for i in ims) + gap) / 2
+      ims = [letters(txt, size, (255, 246, 226, 255) if txt != 'STOPPED' else (255, 92, 66, 255), 0, font=FONT[1], shadow=16) for _, txt in row]; gap = -10; x0 = 960 - (sum(width(i) for i in ims) + gap) / 2
       for (w, txt), im in zip(row, ims):
-        a = s.word('title', w) - .03; x = x0 + im.width / 2; x0 += im.width + gap; s.card(im, x, y, 1 + .35 * (1 - EASE['out'](np.clip((s.t - a) / .16, 0, 1))), (s.t >= a) * 1.); s.fx('boom' if w == 'stopped' else 'thud', a + .03, .9 if w == 'stopped' else .5)
+        a = s.word('title', w) - .03; x = x0 + width(im) / 2; x0 += width(im) + gap; s.card(im, x, y, 1 + .35 * (1 - EASE['out'](np.clip((s.t - a) / .16, 0, 1))), (s.t >= a) * 1.); s.fx('boom' if w == 'stopped' else 'thud', a + .03, .9 if w == 'stopped' else .5)
 @shot('title', mood='none', amb='dead', frozen=True, off=-.35)
 def title(s):
     frozen(s, 3, ('dog', 'ball', 'abel', 'mila', 'kite', 'air', 'birds')); y = s.person('later', H + V(.1, 0, .6), turn=180, worn=.45).on(); y.poses((0, P['easy'])); s.camera((0, V(-.95, 1.55, 9.6), V(-.15, 2.25, -4)), (s.dur, V(-.95, 1.60, 8.9), V(-.15, 2.25, -4)), fov=42, focus=y); light(s, .3, blur=.15); title_words(s); s.fx('chimes', .2, .6)

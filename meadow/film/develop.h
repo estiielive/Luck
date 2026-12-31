@@ -22,7 +22,8 @@ public:
     const std::vector<uint8_t>& film() const { return yuv; }          // the finished frame as YUV 4:2:0, BT.709
     void rgba(uint8_t* to) const;                                      // the same as RGBA, bottom row first
 
-private:
+private: int age = 0;   // drawings since the last cut
+   
     struct Field { std::vector<float> x, y, z; void size(size_t n) { x.resize(n); y.resize(n); z.resize(n); } };   // per point of the drawing: movement in pixels of the finished frame, distance in metres
     struct Picture { std::vector<int16_t> px; Field own, seen; std::vector<float> raw; mat4 camera; vec2 jitter; bool alone = true; };   // px: brightness, two colour differences, glow. own: this point. seen: the nearest thing around it. raw: depth as drawn, below 0 for people and things
     const int W, H, w, h; Picture pic[2]; int now = 0; std::vector<int16_t> mid, work; Field seenMid; std::vector<float> shareA, shareB, splatZ[2]; std::vector<int32_t> splatI[2], nearI[2]; float zn = .05f, zf = 900;

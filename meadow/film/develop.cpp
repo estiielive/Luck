@@ -78,7 +78,7 @@ void Develop::nearest(const float* z, int32_t* index) {
 }
 
 void Develop::grow(const mat4& cam, const mat4& past, vec2 jit, bool restart, float nearest_, float farthest) {
-    now ^= 1; Picture &p = pic[now], &old = pic[now ^ 1]; p.camera = cam; p.jitter = jit; p.alone = restart; zn = nearest_; zf = farthest; const float zoomX = float(W) / w, zoomY = float(H) / h;
+    now ^= 1; Picture &p = pic[now], &old = pic[now ^ 1]; p.camera = cam; p.jitter = jit; p.alone = restart; age = restart ? 0 : age + 1; const float young = 1 / (.3f + .45f * float(age)); zn = nearest_; zf = farthest; const float zoomX = float(W) / w, zoomY = float(H) / h;
     // how far has everything moved since the drawing before?
     const Mat back = times(wide(past), invert(wide(cam))); float M[4][4]; for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) M[i][j] = float(back.m[i][j]); const float ka = 2 * zn * zf, kb = zf + zn, kc = zf - zn;
     for (int y = 0; y < h; y++) {
@@ -103,7 +103,8 @@ void Develop::grow(const mat4& cam, const mat4& past, vec2 jit, bool restart, fl
             cellRow = r.c; float *u = one.data() + 8, *v = two.data() + 8; for (int i = -8; i < w * 4 + 8; i += 8) { __m256 q0 = _mm256_loadu_ps(a + i), q1 = _mm256_loadu_ps(b + i), q2 = _mm256_loadu_ps(c + i); _mm256_storeu_ps(u + i, _mm256_add_ps(q0, _mm256_add_ps(q1, q2))); _mm256_storeu_ps(v + i, _mm256_fmadd_ps(q0, q0, _mm256_fmadd_ps(q1, q1, _mm256_mul_ps(q2, q2)))); }
             const float *fx = &p.seen.x[size_t(r.c) * w], *fy = &p.seen.y[size_t(r.c) * w]; const __m128 ninth = _mm_set1_ps(1 / 9.f);
             for (int x = 0; x < w; x++) {
-                Cell& q = cells[size_t(x)]; float speed = std::sqrt(fx[x] * fx[x] + fy[x] * fy[x]) * unit, loose = 1.9f - .9f * std::min(speed * .25f, 1.f); q.s = spot(-fx[x], -fy[x]); q.fresh = .075f + .085f * std::min(speed * .12f, 1.f); const float *u4 = u + x * 4, *v4 = v + x * 4;
+                Cell& q = cells[size_t(x)]; float speed = std::sqrt(fx[x] * fx[x] + fy[x] * fy[x]) * unit, loose = 1.9f - .9f * std::min(speed * .25f, 1.f); q.s = spot(-fx[x], -fy[x]); q.fresh = std::max(.075f + .085f * std::min(speed * .12f, 1.f), young);   // right after a cut every drawing counts the same, so the picture is sharp as soon as possible
+                const float *u4 = u + x * 4, *v4 = v + x * 4;
                 __m128 mean = _mm_mul_ps(_mm_add_ps(_mm_loadu_ps(u4 - 4), _mm_add_ps(_mm_loadu_ps(u4), _mm_loadu_ps(u4 + 4))), ninth), sq = _mm_mul_ps(_mm_add_ps(_mm_loadu_ps(v4 - 4), _mm_add_ps(_mm_loadu_ps(v4), _mm_loadu_ps(v4 + 4))), ninth);
                 __m128 dev = _mm_sqrt_ps(_mm_max_ps(_mm_fnmadd_ps(mean, mean, sq), _mm_setzero_ps())); q.mean = _mm_mul_ps(mean, scale); q.tight = _mm_div_ps(_mm_set1_ps(1), _mm_max_ps(_mm_mul_ps(dev, _mm_set1_ps(loose * ONE)), least));
             }

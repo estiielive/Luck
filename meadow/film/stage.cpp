@@ -120,7 +120,9 @@ void Stage::addFlock(Kind k, int material, const float* data, size_t n, std::vec
 
 Stage::Stage(const World& wo, int ow, int oh, int iw, int ih, bool fine) : outW(ow), outH(oh), w(iw), h(ih), lamps(wo.lamps) {
     if (fine) dark = std::make_unique<Develop>(ow, oh, iw, ih); const int tw = fine ? 16 : outW, th = fine ? 16 : outH;   // then the big pictures are not kept here
-    glEnable(GL_DEPTH_TEST); glDepthFunc(GL_LEQUAL); glGenVertexArrays(1, &empty); tex = makeTextures(); const uint8_t one[4] = {255, 255, 255, 255}; glGenTextures(1, &white); glBindTexture(GL_TEXTURE_2D, white); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, one); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glEnable(GL_DEPTH_TEST); glDepthFunc(GL_LEQUAL); glGenVertexArrays(1, &empty); tex = makeTextures();
+    if (fine) { const char* e = std::getenv("MEADOW_BIAS"); bias = e ? float(std::atof(e)) : -.8f; for (const Surface* q : {&tex.paving, &tex.masonry, &tex.rock, &tex.bark, &tex.knit, &tex.twill, &tex.skin, &tex.strands}) for (GLuint t : {q->map, q->normal}) { glBindTexture(GL_TEXTURE_2D, t); glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_LOD_BIAS, q == &tex.knit || q == &tex.twill ? bias * .35f : bias); } }   // the finished picture is twice as fine as a drawing, so its textures must be too
+    const uint8_t one[4] = {255, 255, 255, 255}; glGenTextures(1, &white); glBindTexture(GL_TEXTURE_2D, white); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, one); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     addSolid(wo.ground, Ground); addSolid(wo.paving, Paving); addSolid(wo.masonry, Masonry); addSolid(wo.stone, Stone); addSolid(wo.bark, Bark); addSolid(wo.iron, Iron); addSolid(wo.glass, Glass);
     addFlock(GrassKind, Grass, &wo.grassNear[0].root.x, wo.grassNear.size(), {4, 4}, 11, 5, 3); addFlock(GrassKind, Grass, &wo.grassFar[0].root.x, wo.grassFar.size(), {4, 4}, 5, 2, 9); addFlock(GrassKind, Grass, &wo.grassOverPath[0].root.x, wo.grassOverPath.size(), {4, 4}, 9, 4, 3);
     addFlock(LeafKind, LeafMat, &wo.leaves[0].pos.x, wo.leaves.size(), {4, 4, 4}, 12, 0, 4); addFlock(FarKind, FarTreeMat, &wo.roundTrees[0].pos.x, wo.roundTrees.size(), {4, 1}, 0, 0, 50, &wo.roundTree); addFlock(FarKind, FarTreeMat, &wo.pineTrees[0].pos.x, wo.pineTrees.size(), {4, 1}, 0, 1, 50, &wo.pineTree);
@@ -309,7 +311,7 @@ void Stage::signsPass() {   // chalk, scratches, writing: laid over the ground o
     if (shot->signs.empty()) return; const float* d = loose(frame); for (auto& r : shot->ropes) if (r.moves) d += r.points * 3; for (auto& l : shot->leaves) if (l.moves) d += l.count * 12;
     common(sign); sign.set("uPicture", 1); glEnable(GL_BLEND); glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE); glDepthMask(GL_FALSE); glEnable(GL_POLYGON_OFFSET_FILL); glPolygonOffset(-2, -8); glBindVertexArray(signVao); for (size_t i = 0; i < shot->signs.size(); i++) { if (d[i * 2] < .004f) continue; bindTexture(1, signTex[i]); sign.set("uAlpha", d[i * 2]); sign.set("uReveal", d[i * 2 + 1]); glDrawArrays(GL_TRIANGLES, signFirst[i], signCount); } glDisable(GL_POLYGON_OFFSET_FILL); glDepthMask(GL_TRUE); glDisable(GL_BLEND);
 }
-void Stage::aim(const Program& p) { Moment old; std::memcpy(static_cast<void*>(&old), &shot->data[size_t(before) * shot->stride], sizeof old); p.set("uNow", plainViewProj); p.set("uPast", pastViewProj); p.set("uTimeBefore", old.time); p.set("uLoose", 0); }
+void Stage::aim(const Program& p) { Moment old; std::memcpy(static_cast<void*>(&old), &shot->data[size_t(before) * shot->stride], sizeof old); p.set("uNow", plainViewProj); p.set("uPast", pastViewProj); p.set("uTimeBefore", old.time); p.set("uLoose", 0); p.set("uFar", .30f * float(std::max(gap, 1))); }
 void Stage::motionPass() {   // how far people and things have moved on the picture since the last frame
     glBindFramebuffer(GL_FRAMEBUFFER, move.fbo); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT); glDepthMask(GL_FALSE); glEnable(GL_POLYGON_OFFSET_FILL); glPolygonOffset(-1, -2); View v{viewProj, m.eye}; Planes seen = planesOf(viewProj);
     motion[0].use(); motion[0].set("uViewProj", viewProj); motion[0].set("uNow", plainViewProj); motion[0].set("uPast", pastViewProj); for (int i = 0; i < int(shot->people.size()); i++) { const float *d = person(frame, i), *e = person(before, i); if (d[0] < .5f || !sees(seen, personMid(d + 1), 1.5f)) continue; glUniform4fv(motion[0].loc("uBones"), 63, d + 1); glUniform4fv(motion[0].loc("uBefore"), 63, (e[0] < .5f ? d : e) + 1); drawFigure(shot->people[size_t(i)], d + 1, v, nullptr); }
@@ -359,9 +361,17 @@ void Stage::draw(int f, bool first) {
     shadows(); lap("shadows"); if (first || eyesAge++ >= 40) { eyesPass(); eyesAge = 0; } lap("eyes"); scene(); if (!dark) finish(); pastViewProj = plainViewProj; if (timing) std::puts("");
 }
 void Stage::warm(int f, int n) { for (int i = 0; i < n; i++) { frame = f; restart = false; jitter = {halton(drawn % 32 + 1, 2) - .5f, halton(drawn % 32 + 1, 3) - .5f}; drawn++; viewProj = plainViewProj; mat4 shift{}; for (int q = 0; q < 4; q++) shift.at(q, q) = 1; shift.at(0, 3) = -jitter.x * 2 / w; shift.at(1, 3) = -jitter.y * 2 / h; viewProj = shift * plainViewProj; invViewProj = inverse(viewProj); scene(); } if (n && !dark) finish(); }
+int Stage::next(int f) const { if (jumps(f + 1)) return f + 1; int last = f + 1; while (last < shot->frames - 1 && last < f + Ahead && !jumps(last + 1)) last++; return reach(f, last); }
 bool Stage::jumps(int f) const {
     if (f < 1) return true; Moment a, b; std::memcpy(static_cast<void*>(&a), &shot->data[size_t(f - 1) * shot->stride], sizeof a); std::memcpy(static_cast<void*>(&b), &shot->data[size_t(f) * shot->stride], sizeof b);
-    float far = length(b.target - b.eye), cosine = dot(normalize(a.target - a.eye), normalize(b.target - b.eye)); return length(b.eye - a.eye) > .10f + .12f * far || cosine < .985f || std::fabs(b.fov - a.fov) > 4;
+    float far = length(b.target - b.eye), cosine = dot(normalize(a.target - a.eye), normalize(b.target - b.eye)); if (length(b.eye - a.eye) > .10f + .12f * far || cosine < .985f || std::fabs(b.fov - a.fov) > 4) return true;
+    if (!dark) return false;   // a person or a thing that is suddenly somewhere else: the pictures before are of no use there
+    for (int i = 0; i < int(shot->people.size()); i++) {
+        const float *p = person(f - 1, i) + 1, *q = person(f, i) + 1; if ((p[-1] < .5f) != (q[-1] < .5f)) return true; if (p[-1] < .5f) continue;
+        for (auto& [bone, x] : {std::pair<int, vec3>{Head, {0, 1.2f, 0}}, {HandL, {.37f, .53f, 0}}, {HandR, {-.37f, .53f, 0}}, {FootL, {.09f, .03f, .08f}}, {FootR, {-.09f, .03f, .08f}}}) { auto at = [&, bone = bone, x = x](const float* r) { r += bone * 12; return vec3{r[0] * x.x + r[1] * x.y + r[2] * x.z + r[3], r[4] * x.x + r[5] * x.y + r[6] * x.z + r[7], r[8] * x.x + r[9] * x.y + r[10] * x.z + r[11]}; }; if (length(at(q) - at(p)) > .13f) return true; }
+    }
+    for (int i = 0; i < int(shot->things.size()); i++) { const float *p = thing(f - 1, i), *q = thing(f, i); if (p[0] > .5f && q[0] > .5f && length(vec3{q[4] - p[4], q[8] - p[8], q[12] - p[12]}) > .35f) return true; }
+    return false;
 }
 // Between two drawings everything is taken to move in a straight line. So look ahead: how far off would that be, in pixels of the finished frame, and how much would change that cannot be moved, like a face?
 int Stage::reach(int f, int last) const {
@@ -379,8 +389,9 @@ int Stage::reach(int f, int last) const {
         }
         for (int i = 0; i < int(shot->things.size()); i++) { const float *p = thing(f, i), *q = thing(g, i); if ((p[0] < .5f) != (q[0] < .5f)) return false; if (p[0] < .5f) continue; for (int bone = 0; bone < shot->things[size_t(i)].bones; bone++) if (!straight([&](int k) { const float* r = thing(k, i) + 1 + bone * 12; return vec3{r[3], r[7], r[11]}; })) return false; }
         return true; };
-    bool flying = false; for (auto& l : shot->leaves) flying = flying || l.moves; const int g = f + 3; if (g <= last && !flying && std::fabs(eyeAt(g).m.time - a.m.time) * a.m.wind < 1e-5f && calm(g, 1.2f, 60, true)) return g;
-    if (f + 2 <= last && calm(f + 2, 5, 600, false)) return f + 2; return f + 1;
+    bool flying = false; for (auto& l : shot->leaves) flying = flying || l.moves;
+    if (!flying) for (int g = std::min(f + Ahead, last); g >= f + 3; g--) if (std::fabs(eyeAt(g).m.time - a.m.time) * a.m.wind < 1e-5f && calm(g, 1.2f, 60, true)) return g;
+    return f + 2 <= last && calm(f + 2, 5, 600, false) ? f + 2 : f + 1;
 }
 const Develop& Stage::develop(int f, float between) {
     lap(nullptr); Moment q; std::memcpy(static_cast<void*>(&q), &shot->data[size_t(f) * shot->stride], sizeof q); if (between > 0) dark->between(between); lap("between"); std::vector<Overlay> over; const float* d = shot->data.data() + size_t(f + 1) * shot->stride - shot->cards.size() * 4; const float k = float(outH) / 1080;

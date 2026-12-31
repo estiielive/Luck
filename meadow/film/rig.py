@@ -1,7 +1,9 @@
 """Bodies for the film. A pose is a row of named numbers; a movement is poses at certain times. From them come the 21 bones per frame.
 Person space: metres, feet at y = 0, looking along +z, the person's left is +x. Hands: (outwards, up, forward) so one pose works for both sides."""
+import os
 import numpy as np
-FPS = 24
+FPS = int(os.environ.get('FILM_FPS', 24))         # pictures per second
+SHARP = int(os.environ.get('FILM_SHARP', 1))      # letters and chalk are drawn this many times larger (2 for a 4K film)
 def V(*a): return np.array(a, float)
 def norm(v): return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 def smooth(a, b, x): x = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
@@ -131,11 +133,11 @@ def face_rows(f, T, who=None):   # named face values (T,) -> the 24 numbers of t
     o[:, 4] = g['browY'] * .030; o[:, 5] = .10 + g['browT'] * .42; o[:, 6] = g['browA'] * .020; o[:, 7] = 5.0 - g['browT'] * 1.5; sm = g['smile']; o[:, 8] = np.where(sm > 0, .5 + sm * 9.4, .5 + sm * 9.5); o[:, 9] = g['gape']; o[:, 10] = .052 + g['wide'] * .012 + np.maximum(sm, 0) * .004 - .002; o[:, 11] = .10 * np.sign(.2) * (1 if who.get('crooked', True) else .2) + g['skew'] * .22
     o[:, 12] = g['pupil']; o[:, 13] = .28 + g['blush'] * .5; o[:, 14] = g['tear']; o[:, 15] = g['teeth']; big = who.get('eye', 1); o[:, 16] = .046 * big * (1 + .04 * np.clip(op - 1, 0, 1)); o[:, 17] = .052 * big * (1 + .10 * np.clip(op - 1, 0, 1)); o[:, 18] = who.get('iris', 1); o[:, 19] = who.get('lashes', 0)
     o[:, 20] = who.get('worn', 0); o[:, 21] = who.get('tan', 0); o[:, 22] = who.get('freckles', 1); o[:, 23] = g['sweat']; return o
-def blinks(T, seed=0, every=3.2):   # 1 = open, 0 = shut
-    r = np.random.default_rng(seed); o = np.ones(T); t = r.uniform(.8, every)
-    while t * FPS < T:
+def blinks(T, seed=0, every=3.2):   # 1 = open, 0 = shut. The shape is made for 24 pictures per second and followed at any other speed
+    r = np.random.default_rng(seed); n = T if FPS == 24 else int(np.ceil(T * 24 / FPS)) + 2; o = np.ones(n); t = r.uniform(.8, every)
+    while t * 24 < n:
         for k, v in enumerate((.55, .02, .12, .55, .88)):
-            i = int(t * FPS) + k
-            if i < T: o[i] = min(o[i], v)
+            i = int(t * 24) + k
+            if i < n: o[i] = min(o[i], v)
         t += r.uniform(.55, 1.45) * every if r.random() > .16 else .32
-    return o
+    return o if FPS == 24 else np.interp(np.arange(T) / FPS, np.arange(n) / 24, o)
