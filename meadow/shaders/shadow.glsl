@@ -19,6 +19,9 @@ float cascadeShadow(int c, vec3 p, vec3 n, bool thin) {   // map 4 is the hero's
     bool own = c == 4;
     float px = uCascadeInfo[c].x, wide = uCascadeInfo[c].y, deep = uCascadeInfo[c].z; p += n * (own ? 0.006 : px * (thin ? 0.6 : 1.4)) + uSun * (px * 1.2 + (thin ? 0.012 : own ? 0.008 : 0.004));
     vec3 q = (uCascade[c] * vec4(p, 1.0)).xyz; vec2 slope = vec2(0.0);                                   // how the surface tilts away from the sun, so a wide blur does not shade itself
+#ifdef TRUE_NORMALS   // thin things whose normals are those of the real surface, seen from either side
+    if (thin) { float d = dot(n, uSun); slope = vec2(dot(n, uSunX), dot(n, uSunY)) / (d < 0.0 ? min(d, -0.08) : max(d, 0.08)); slope *= min(1.0, 5.0 / max(length(slope), 1e-4)); }
+#endif
     if (!thin) { slope = vec2(dot(n, uSunX), dot(n, uSunY)) / max(dot(n, uSun), 0.08); slope *= min(1.0, 5.0 / max(length(slope), 1e-4)); }
     vec2 t = turned(); float found = 0.0, depth = 0.0, search = own ? 0.07 : max(0.16, px * 2.5);
     int look = own ? LOOK_OWN : LOOK; for (int i = 0; i < look; i++) { vec2 o = diskPoint(i, look, t) * search; float z = texture(uShadowRaw, vec3(q.xy + o / wide, c)).r, ref = q.z + dot(o, slope) / deep; if (z < ref) { depth += z; found += 1.0; } }

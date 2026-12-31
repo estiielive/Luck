@@ -1,5 +1,6 @@
 // Fur, feathers, wood, cloth, bread, rubber, stone: the same light and the same steps as the meadow and the hero.
 #include "common.glsl"
+#define TRUE_NORMALS
 #include "shadow.glsl"
 #include "caustics.glsl"
 #include "shine.glsl"

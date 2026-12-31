@@ -25,8 +25,8 @@ public:
 private: int age = 0;   // drawings since the last cut
    
     struct Field { std::vector<float> x, y, z; void size(size_t n) { x.resize(n); y.resize(n); z.resize(n); } };   // per point of the drawing: movement in pixels of the finished frame, distance in metres
-    struct Picture { std::vector<int16_t> px; Field own, seen; std::vector<float> raw; mat4 camera; vec2 jitter; bool alone = true; };   // px: brightness, two colour differences, glow. own: this point. seen: the nearest thing around it. raw: depth as drawn, below 0 for people and things
-    const int W, H, w, h; Picture pic[2]; int now = 0; std::vector<int16_t> mid, work; Field seenMid; std::vector<float> shareA, shareB, splatZ[2]; std::vector<int32_t> splatI[2], nearI[2]; float zn = .05f, zf = 900;
+    struct Picture { std::vector<int16_t> px; Field own, seen; std::vector<float> goX, goY, raw, rim; mat4 camera; vec2 jitter; bool alone = true; };   // px: brightness, two colour differences, glow. own: this point. go: how far it will move until the next drawing (people and things). seen: the nearest thing around it. rim: the nearest distance within two points. raw: depth as drawn, below 0 for people and things
+    const int W, H, w, h; Picture pic[2]; int now = 0; std::vector<int16_t> mid, work; Field seenMid; std::vector<uint8_t> spoilt; std::vector<float> lendX, lendY, shareA, shareB, splatZ[2]; std::vector<int32_t> splatI[2], nearI[2]; float zn = .05f, zf = 900;
     std::vector<uint8_t> yuv; std::vector<float> glow[6][3], full[3], noise, tmp; int gw[6], gh[6];
     void nearest(const float* z, int32_t* index); const int16_t* smear(const int16_t* from, const Field& f, float k); void shine(const int16_t* from);
 };

@@ -31,7 +31,7 @@ class Stage {
 public:
     Stage(const World& w, int outWidth, int outHeight, int width, int height, bool fine = false);   // fine: the last steps are done by develop.cpp, for 4K at 60 pictures per second
     void begin(const Shot& s);
-    void draw(int frame, bool first);          // first: the shot starts here, nothing to build on
+    void draw(int frame, bool first, int then = -1);   // first: the shot starts here, nothing to build on. then: which picture will be drawn next (fine only)? -1: ask next()
     void warm(int frame, int n);                // the same moment again, shifted a little: gives the first frame of a shot its sharpness
     int next(int frame) const;                 // the picture to draw after this one
     bool jumps(int frame) const;               // is this picture somewhere else than the one before?
@@ -56,9 +56,9 @@ private:
     const float* person(int frame, int i) const; const float* thing(int frame, int i) const; const float* loose(int frame) const;
 
     std::vector<Body> solids; std::vector<int> solidMaterial; std::vector<vec4> solidBall; std::vector<Flock> flocks; Body figures[int(Figure::Count)]; std::vector<Body> toyBody; std::vector<ToyMesh> toyMeshes; std::map<int, Program> programs; const Program& special(Kind k, int part, int outfit, int needs); template <class F> void sortParts(std::vector<uint32_t>& all, Body& b, F key); Program motion[2], fog, down, up, ao, aoBlur, sky, water, blurP, grow, finishP, sign, card, widest, fogHalf, haze;
-    Textures tex; GLuint white = 0, empty = 0, looseVao = 0, looseVbo[2] = {}, looseNow = 0; std::vector<float> looseOld; GLuint ropeVao = 0, ropeVbo[2] = {}; int ropeCount = 0; std::vector<GLuint> signTex, cardTex; GLuint signVao = 0, signVbo = 0; std::vector<int> signFirst; int signCount = 0;
+    Textures tex; GLuint white = 0, empty = 0, looseVao = 0, looseVbo[3] = {}; std::vector<float> looseOld; GLuint ropeVao = 0, ropeVbo[2] = {}; int ropeCount = 0; std::vector<GLuint> signTex, cardTex; GLuint signVao = 0, signVbo = 0; std::vector<int> signFirst; int signCount = 0;
     Target sceneT, behind, mirror, mirrorFog, half, fogged, blurred, wideA, wideB, aoA, aoB, move, past[2], bloom[6], last, eyes; int now = 0, w, h, drawn = 0;
     static constexpr int shadowSize = 2048, layers = 5; GLuint shadowStill = 0, shadowTex = 0, fboStill[layers] = {}, fboShadow[layers] = {}, rawSampler = 0; mat4 cascade[layers]; vec3 cascadeInfo[layers]; vec3 keptMid[layers]; float keptR[layers] = {}; bool kept[layers] = {};
-    std::unique_ptr<Develop> dark; int before = 0, gap = 0; float bias = 0;
+    std::unique_ptr<Develop> dark; int before = 0, after = 0, gap = 0; mat4 nextViewProj; float bias = 0;
     const Shot* shot = nullptr; Moment m; int frame = 0; mat4 viewProj, plainViewProj, pastViewProj, invViewProj, invPlain; vec4 lens; vec2 jitter; std::vector<vec3> lamps; mat4 eyesView; int eyesAge = 0; bool inMirror = false, inEyes = false, restart = false;
 };

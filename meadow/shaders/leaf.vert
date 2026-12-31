@@ -11,8 +11,8 @@ const float uWide = 1.0, uBare = 0.0;
 #endif
 out vec3 vPos, vNormal; out vec2 vUV, vExtra; out vec4 vColor;
 const vec3 V[5] = vec3[5](vec3(0, 0, 0), vec3(-0.33, 0.10, 0.44), vec3(0.33, 0.10, 0.44), vec3(0, -0.10, 1.0), vec3(0, 0, 0.42)); const int I[12] = int[12](0, 2, 4, 0, 4, 1, 4, 2, 3, 4, 3, 1);
-#ifdef MOTION             // where was this corner one drawing ago? (film/motion.frag). uLoose: a flying leaf, with its old place, tip and face
-uniform mat4 uNow, uPast; uniform float uTimeBefore; uniform int uLoose; uniform float uFar; layout(location = 3) in vec4 bPlace; layout(location = 4) in vec4 bDir; layout(location = 5) in vec4 bFace; out vec4 vNow, vPast;
+#ifdef MOTION             // where was this corner one drawing ago? (film/motion.frag). uLoose: a flying leaf, with its old (b) and next (c) place, tip and face
+uniform mat4 uNow, uPast, uNext; uniform float uTimeBefore, uTimeNext; uniform int uLoose; uniform float uFar; layout(location = 3) in vec4 bPlace; layout(location = 4) in vec4 bDir; layout(location = 5) in vec4 bFace; layout(location = 6) in vec4 cPlace; layout(location = 7) in vec4 cDir; layout(location = 8) in vec4 cFace; out vec4 vNow, vPast, vNext;
 vec3 cornerAt(vec4 place, vec4 dir_, vec4 face, float time, vec3 v, bool petal) {
     vec2 w = windAt(place.xz * 0.6 + face.w * 0.7, time); float flutter = petal ? 0.0 : sin(time * 4.0 + face.w * 40.0) * 0.12 * uWind; vec3 dir = normalize(dir_.xyz + vec3(0, flutter, 0)), side = normalize(cross(dir, face.xyz + vec3(0.001, 0, 0))), n = cross(side, dir); return place.xyz + (side * v.x + n * v.y + dir * v.z) * place.w * uWide + vec3(w.x, 0, w.y) * (petal ? 0.03 : 0.035);
 }
@@ -23,6 +23,7 @@ void main() {
     vNormal = petal ? n : normalize(n * 0.45 + aFace.xyz + side * v.x * -0.7); vUV = vec2(v.x, v.z); vExtra = vec2(0); vColor = vec4(aDir.w / 4.0, 0, 0, petal ? 1.0 : floor(aFace.w) / 8.0); 
 #ifdef MOTION
     vNow = uNow * vec4(vPos, 1.0); vPast = uPast * vec4(uLoose == 1 && distance(aPlace.xyz, bPlace.xyz) < uFar ? cornerAt(bPlace, bDir, bFace, uTimeBefore, v, petal) : cornerAt(aPlace, aDir, aFace, uTimeBefore, v, petal), 1.0);
+    vNext = uNext * vec4(uLoose == 1 && distance(aPlace.xyz, cPlace.xyz) < uFar ? cornerAt(cPlace, cDir, cFace, uTimeNext, v, petal) : cornerAt(aPlace, aDir, aFace, uTimeNext, v, petal), 1.0);
 #endif
     gl_ClipDistance[0] = uAboveOnly > 0.5 ? vPos.y + 0.02 : 1.0; gl_Position = uViewProj * vec4(vPos, 1.0);
 }

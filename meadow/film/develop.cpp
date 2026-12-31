@@ -65,7 +65,7 @@ inline void part(const int16_t* p, F& a, F& b, F& c, F& d) {
 }  // namespace
 
 Develop::Develop(int ow, int oh, int iw, int ih) : W(ow), H(oh), w(iw), h(ih) {
-    const size_t in = size_t(w) * h, out = size_t(W) * H; color.resize(in * 4); move.resize(in * 4); depth.resize(in); for (auto& p : pic) { p.px.resize(out * 4); p.own.size(in); p.seen.size(in); p.raw.resize(in); } mid.resize(out * 4); work.resize(out * 4); seenMid.size(in); shareA.resize(in); shareB.resize(in); for (int k = 0; k < 2; k++) { splatZ[k].resize(in); splatI[k].resize(in); nearI[k].resize(in); }
+    const size_t in = size_t(w) * h, out = size_t(W) * H; color.resize(in * 4); move.resize(in * 4); depth.resize(in); for (auto& p : pic) { p.px.resize(out * 4); p.own.size(in); p.seen.size(in); p.raw.resize(in); p.rim.resize(in); p.goX.resize(in); p.goY.resize(in); } mid.resize(out * 4); work.resize(out * 4); seenMid.size(in); tmp.resize(in * 2); lendX.resize(in); lendY.resize(in); spoilt.resize(in); shareA.resize(in); shareB.resize(in); for (int k = 0; k < 2; k++) { splatZ[k].resize(in); splatI[k].resize(in); nearI[k].resize(in); }
     yuv.resize(out * 3 / 2); for (int i = 0; i < 6; i++) { gw[i] = std::max(2, 960 >> i); gh[i] = std::max(2, 540 >> i); for (auto& c : glow[i]) c.resize(size_t(gw[i]) * gh[i]); } for (auto& c : full) c.resize(1920 * 1080); noise.resize(512 * 512); Rng r(77); for (float& x : noise) x = r() - .5f;
 }
 // For every point: which of the 3 x 3 points around it is nearest to the camera?
@@ -77,6 +77,7 @@ void Develop::nearest(const float* z, int32_t* index) {
         for (int x = 0; x < w; x++) { float t = zb[x]; int32_t i = ib[x]; bool s = za[x] < t; t = s ? za[x] : t; i = s ? ia[x] : i; o[x] = zc[x] < t ? ic[x] : i; } }
 }
 
+constexpr uint16_t Still = 0x5640;   // 100: nothing moves here but the camera
 void Develop::grow(const mat4& cam, const mat4& past, vec2 jit, bool restart, float nearest_, float farthest) {
     now ^= 1; Picture &p = pic[now], &old = pic[now ^ 1]; p.camera = cam; p.jitter = jit; p.alone = restart; age = restart ? 0 : age + 1; const float young = 1 / (.3f + .45f * float(age)); zn = nearest_; zf = farthest; const float zoomX = float(W) / w, zoomY = float(H) / h;
     // how far has everything moved since the drawing before?
@@ -85,9 +86,10 @@ void Develop::grow(const mat4& cam, const mat4& past, vec2 jit, bool restart, fl
         const float *d = &depth[size_t(y) * w]; const uint16_t* mv = &move[size_t(y) * w * 4]; float *ox = &p.own.x[size_t(y) * w], *oy = &p.own.y[size_t(y) * w], *oz = &p.own.z[size_t(y) * w], *raw = &p.raw[size_t(y) * w]; const float ny = (y + .5f + jit.y) * 2 / h - 1;
         for (int x = 0; x < w; x++) { float nx = (float(x) + .5f + jit.x) * 2 / w - 1, nz = d[x] * 2 - 1, c = 1 / (M[3][0] * nx + M[3][1] * ny + M[3][2] * nz + M[3][3]); ox[x] = (nx - (M[0][0] * nx + M[0][1] * ny + M[0][2] * nz + M[0][3]) * c) * .5f * W; oy[x] = (ny - (M[1][0] * nx + M[1][1] * ny + M[1][2] * nz + M[1][3]) * c) * .5f * H; oz[x] = ka / (kb - nz * kc); raw[x] = d[x]; }
         if (restart) std::memset(ox, 0, size_t(w) * 4), std::memset(oy, 0, size_t(w) * 4);
-        for (int x = 0; x < w; x++) if (mv[x * 4 + 3]) { __m128 q = _mm_cvtph_ps(_mm_loadl_epi64(reinterpret_cast<const __m128i*>(mv + x * 4))); alignas(16) float f[4]; _mm_store_ps(f, q); ox[x] = f[0] * W; oy[x] = f[1] * H; raw[x] = -d[x]; }
+        for (int x = 0; x < w; x++) if (mv[x * 4] != Still) { __m128 q = _mm_cvtph_ps(_mm_loadl_epi64(reinterpret_cast<const __m128i*>(mv + x * 4))); alignas(16) float f[4]; _mm_store_ps(f, q); ox[x] = f[0] * W; oy[x] = f[1] * H; raw[x] = -d[x]; p.goX[size_t(y) * w + x] = f[2] * W; p.goY[size_t(y) * w + x] = f[3] * H; }
     }
     nearest(p.own.z.data(), nearI[0].data()); for (size_t i = 0, n = size_t(w) * h; i < n; i++) { size_t k = size_t(nearI[0][i]); p.seen.x[i] = p.own.x[k]; p.seen.y[i] = p.own.y[k]; p.seen.z[i] = p.own.z[k]; }
+    for (int y = 0; y < h; y++) { const float *a = &p.seen.z[size_t(std::max(y - 1, 0)) * w], *b = &p.seen.z[size_t(y) * w], *c = &p.seen.z[size_t(std::min(y + 1, h - 1)) * w]; float *t = tmp.data(), *o = &p.rim[size_t(y) * w]; for (int x = 0; x < w; x++) t[x] = std::min(a[x], std::min(b[x], c[x])); o[0] = std::min(t[0], t[1]); o[w - 1] = std::min(t[w - 1], t[w - 2]); for (int x = 1; x + 1 < w; x++) o[x] = std::min(t[x - 1], std::min(t[x], t[x + 1])); }
     // the new picture
     const float soft = restart ? .45f : 1.1f, unit = 1080.f / H; struct Col { int c; float w[3], best; }; std::vector<Col> col(static_cast<size_t>(W)); float allX = 0;
     auto weigh = [&](int i, float zoom, float j, int n) { Col k; float at = (i + .5f) / zoom; k.c = fold(int(std::floor(at - j)), n); float all = 0; k.best = 0; for (int q = 0; q < 3; q++) { float d = (k.c + q - 1 + .5f + j - at) * zoom; k.w[q] = std::exp(-d * d * soft); all += k.w[q]; k.best = std::max(k.best, k.w[q]); } for (float& q : k.w) q /= all; allX = all; return k; };
@@ -126,21 +128,34 @@ void Develop::between(float t) {
     const Picture &b = pic[now], &a = pic[now ^ 1]; const size_t n = size_t(w) * h; const float ix = float(w) / W, iy = float(h) / H; for (int k = 0; k < 2; k++) std::fill(splatZ[k].begin(), splatZ[k].end(), 1e9f);
     auto put = [&](int k, float x, float y, float z, int32_t i) { int cx = int(x), cy = int(y); if (x < 0 || y < 0 || cx >= w || cy >= h) return; size_t c = size_t(cy) * w + cx; if (z < splatZ[k][c]) { splatZ[k][c] = z; splatI[k][c] = i; } };
     for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) { size_t i = size_t(y) * w + x; put(1, x + .5f + b.jitter.x - (1 - t) * b.own.x[i] * ix, y + .5f + b.jitter.y - (1 - t) * b.own.y[i] * iy, b.own.z[i], int32_t(i)); }
-    // the older drawing: where will its points go? People and things keep their pace, the rest follows from the camera
+    // the older drawing: where will its points go? For people and things the drawing says so, the rest follows from the camera
     const Mat on = times(wide(b.camera), invert(wide(a.camera))); float M[4][4]; for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) M[i][j] = float(on.m[i][j]); std::vector<float>& gone = tmp; gone.resize(n * 2);
     for (int y = 0; y < h; y++) {
         const float ny = (y + .5f + a.jitter.y) * 2 / h - 1; float *gx = &gone[size_t(y) * w], *gy = gx + n; const float* d = &a.raw[size_t(y) * w];
         for (int x = 0; x < w; x++) { float nx = (float(x) + .5f + a.jitter.x) * 2 / w - 1, nz = std::fabs(d[x]) * 2 - 1, c = 1 / (M[3][0] * nx + M[3][1] * ny + M[3][2] * nz + M[3][3]); gx[x] = ((M[0][0] * nx + M[0][1] * ny + M[0][2] * nz + M[0][3]) * c - nx) * .5f * W; gy[x] = ((M[1][0] * nx + M[1][1] * ny + M[1][2] * nz + M[1][3]) * c - ny) * .5f * H; }
-        for (int x = 0; x < w; x++) { size_t i = size_t(y) * w + x; if (d[x] < 0 && !a.alone) { gx[x] = a.own.x[i]; gy[x] = a.own.y[i]; } put(0, x + .5f + a.jitter.x + t * gx[x] * ix, y + .5f + a.jitter.y + t * gy[x] * iy, a.own.z[i], int32_t(i)); }
+        for (int x = 0; x < w; x++) { size_t i = size_t(y) * w + x; if (d[x] < 0) { gx[x] = a.goX[i]; gy[x] = a.goY[i]; } put(0, x + .5f + a.jitter.x + t * gx[x] * ix, y + .5f + a.jitter.y + t * gy[x] * iy, a.own.z[i], int32_t(i)); }
     }
     for (int k = 0; k < 2; k++) nearest(splatZ[k].data(), nearI[k].data());
     for (size_t i = 0; i < n; i++) {
         size_t ca = size_t(nearI[0][i]), cb = size_t(nearI[1][i]); float za = splatZ[0][ca], zb = splatZ[1][cb], z = std::min(za, zb); if (z > 1e8f) { shareA[i] = shareB[i] = 1; seenMid.x[i] = seenMid.y[i] = 0; seenMid.z[i] = zf; continue; }
         float room = 1 / (.02f + .04f * z), wa = std::max(0.f, 1 - (za - z) * room), wb = std::max(0.f, 1 - (zb - z) * room); shareA[i] = wa; shareB[i] = wb; seenMid.z[i] = z; if (wb >= wa) { size_t q = size_t(splatI[1][cb]); seenMid.x[i] = b.own.x[q]; seenMid.y[i] = b.own.y[q]; } else { size_t q = size_t(splatI[0][ca]); seenMid.x[i] = gone[q]; seenMid.y[i] = gone[q + n]; }
     }
+    // right beside the edge of something nearer, a picture has mixed colours, and under it none at all. The better of the two pictures wins there, or a pale copy of the edge would stay behind.
+    // Where neither has seen the spot, it borrows the colour of the nearest clean one (lendX, lendY: how many points away)
+    std::fill(lendX.begin(), lendX.end(), 0.f); std::fill(lendY.begin(), lendY.end(), 0.f);
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+        const size_t i = size_t(y) * w + x; const float z = seenMid.z[i], close = z - .02f - .04f * z, mx = seenMid.x[i] * ix, my = seenMid.y[i] * iy;
+        auto grade = [&](const Picture& p, float k) { int sx = std::min(std::max(int(x + .5f + k * mx), 0), w - 1), sy = std::min(std::max(int(y + .5f + k * my), 0), h - 1); size_t q = size_t(sy) * w + sx; return p.rim[q] >= close ? 0 : p.seen.z[q] >= close ? 1 : p.own.z[q] >= close ? 2 : 3; };
+        const int ga = grade(a, -t), gb = grade(b, 1 - t); if (ga > gb) shareA[i] = 0, shareB[i] = 1; else if (gb > ga) shareB[i] = 0, shareA[i] = 1; spoilt[i] = uint8_t(std::min(ga, gb));
+    }
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+        const size_t i = size_t(y) * w + x; if (spoilt[i] < 2) continue; const float close = seenMid.z[i] * .96f - .02f; int best = 1 << 20; size_t from = i;
+        for (int v = std::max(y - 6, 0); v <= std::min(y + 6, h - 1); v++) for (int u = std::max(x - 6, 0); u <= std::min(x + 6, w - 1); u++) { const size_t q = size_t(v) * w + u; const int far = (u - x) * (u - x) + (v - y) * (v - y); if (far < best && spoilt[q] < 2 && seenMid.z[q] >= close) best = far, from = q, lendX[i] = float(u - x), lendY[i] = float(v - y); }
+        if (from != i) { shareA[i] = shareA[from]; shareB[i] = shareB[from]; seenMid.x[i] = seenMid.x[from]; seenMid.y[i] = seenMid.y[from]; }
+    }
     struct Cell { Spot a, b; float wa, wb; }; std::vector<Cell> cells(static_cast<size_t>(w)); std::vector<int> col(static_cast<size_t>(W)); for (int x = 0; x < W; x++) col[size_t(x)] = std::min(int((x + .5f) * ix), w - 1); int done = -1; const Sheet A{a.px.data(), W, H}, B{b.px.data(), W, H};
     for (int y = 0; y < H; y++) {
-        int cy = std::min(int((y + .5f) * iy), h - 1); if (cy != done) { done = cy; for (int x = 0; x < w; x++) { size_t i = size_t(cy) * w + x; cells[size_t(x)] = {spot(-t * seenMid.x[i], -t * seenMid.y[i]), spot((1 - t) * seenMid.x[i], (1 - t) * seenMid.y[i]), shareA[i] * (1 - t), shareB[i] * t}; } }
+        int cy = std::min(int((y + .5f) * iy), h - 1); if (cy != done) { done = cy; for (int x = 0; x < w; x++) { size_t i = size_t(cy) * w + x; const float lx = lendX[i] / ix, ly = lendY[i] / iy; cells[size_t(x)] = {spot(lx - t * seenMid.x[i], ly - t * seenMid.y[i]), spot(lx + (1 - t) * seenMid.x[i], ly + (1 - t) * seenMid.y[i]), shareA[i] * (1 - t), shareB[i] * t}; } }
         int16_t* o = &mid[size_t(y) * W * 4];
         for (int x = 0; x < W; x++) {
             const Cell& c = cells[size_t(col[size_t(x)])]; int ax = x + c.a.dx, ay = y + c.a.dy, bx = x + c.b.dx, by = y + c.b.dy; float wa = A.inside(ax, ay) ? c.wa : 0, wb = B.inside(bx, by) ? c.wb : 0; if (wa + wb < .01f) wb = 1;
