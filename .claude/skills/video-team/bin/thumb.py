@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Puts a thumbnail together from 3D pictures.   python3 .claude/skills/video-team/bin/thumb.py recipe.json [recipe.json ...]
+
+The pictures come from the film's own scene (see meadow/film/one-second/thumbs.py) with a .depth file next to them, so the hero can be cut out exactly.
+A recipe is JSON; paths are relative to it, places go from 0 to 1 (left to right, top to bottom):
+  out        thumbnail.jpg        size  [1920, 1080]
+  pictures   [{"file": "young.png", "hero": [1.5, 3.4], "crop": [x, y, width], "back": {...}, "front": {...}}]     hero: what lies between these distances (metres) is cut out
+             back / front: {"light": 1, "colour": 1, "warm": 0, "blur": 0, "contrast": 1} for what is behind, and for the hero
+  split      {"x": .4, "lean": .03, "width": .004, "colour": "#fff3c4"}    two pictures: the second one begins right of this line
+  glow       {"colour": "#ffd27a", "strength": .5, "size": .1}             light around the hero
+  shade      [{"at": [.8, .3], "size": [.3, .3], "strength": .4}]          quiet, darker places behind the letters
+  letters    [{"text": "1 SECOND", "at": [.78, .2], "height": .13, "colour": "#ffe135", "edge": "#14100c", "turn": -4, "fit": .36, "behind": false}]   fit: never wider than this; behind: the hero stands in front of them
+  head       [x, y, width, height]   the hero's face, chin to headband        important  {"finger": [x, y, w, h]}
+It writes the picture, and next to it what the scoring needs: .layout.json, .hero.png (cut-out) and .letters.png."""
+import json, os, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../..')); FONT = ROOT + '/meadow/film/fonts/'
+rgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float) / 255
+def soft(a, r):   # Gauss, along both directions, on numbers with fractions (PIL can only do that with 8 bits)
+    n = max(1, int(r * 3)); k = np.exp(-.5 * (np.arange(-n, n + 1) / r) ** 2).astype('float32'); k /= k.sum()
+    for ax in (0, 1): p = np.pad(a, [(n, n) if i == ax else (0, 0) for i in range(a.ndim)], 'edge'); a = sum(w * np.take(p, range(i, i + a.shape[ax]), ax) for i, w in enumerate(k))
+    return a
+def blur(a, r):   # soft, for pictures from 0 to 1 with any number of layers; large ones are made small first
+    a = np.asarray(a, 'float32'); k = max(1, int(r / 2.5)); h, w = a.shape[:2]
+    if r < .3: return a
+    if k == 1: return soft(a, r)
+    size = lambda x, s, how: np.asarray(Image.fromarray(np.ascontiguousarray(x), 'F').resize(s, how)) if x.ndim == 2 else np.stack([size(x[..., i], s, how) for i in range(x.shape[2])], -1); return size(soft(size(a, (max(w // k, 2), max(h // k, 2)), Image.BOX), r / k), (w, h), Image.BICUBIC)
+def box(a, r): c = np.pad(np.cumsum(np.cumsum(np.pad(a, r + 1, 'edge')[..., :], 0, dtype='float64'), 1), 0); n = 2 * r + 1; return ((c[n:, n:] - c[:-n, n:] - c[n:, :-n] + c[:-n, :-n]) / n / n)[:a.shape[0], :a.shape[1]]
+def follow(guide, m, r=6, e=2e-4):   # makes a rough cut-out follow the edges of the picture
+    g, m = guide.astype('float64'), m.astype('float64'); mg, mm = box(g, r), box(m, r); a = (box(g * m, r) - mg * mm) / (box(g * g, r) - mg * mg + e); b = mm - a * mg; return np.clip(box(a, r) * g + box(b, r), 0, 1)
+def pictures(q, here, size):
+    W, H = size; im = Image.open(os.path.join(here, q['file'])).convert('RGB'); w, h = im.size; x, y, k = q.get('crop', [0, 0, 1]); part = (x * w, y * h, (x + k) * w, y * h + k * w * H / W); a = np.asarray(im.resize((W, H), Image.LANCZOS, box=part), 'float32') / 255; d = os.path.splitext(os.path.join(here, q['file']))[0] + '.depth'; m = np.zeros((H, W), 'float32')
+    if 'hero' in q and os.path.exists(d):
+        z = np.fromfile(d, '<f4'); n = int(round((len(z) * 16 / 9) ** .5)); z = z.reshape(-1, n); near, far = q['hero']; k_ = n / w; m = np.asarray(Image.fromarray(((z > near) & (z < far)).astype('float32'), 'F').resize((W, H), Image.BILINEAR, box=[v * k_ for v in part]))
+        for cut in q.get('not', []): x0, y0, x1, y1 = [int(v) for v in (cut[0] * W, cut[1] * H, (cut[0] + cut[2]) * W, (cut[1] + cut[3]) * H)]; m = m.copy(); m[y0:y1, x0:x1] = 0
+        g = a @ [.3, .6, .1]; edge = follow(g, m, max(2, W // 640)); m = np.where(blur(m, 2) > .995, 1, np.where(blur(m, 2) < .005, 0, np.clip((edge - .08) / .84, 0, 1))).astype('float32')
+    return a, m
+def tone(a, o):
+    if not o: return a
+    g = (a @ np.array([.2126, .7152, .0722], 'float32'))[..., None]; a = g + (a - g) * o.get('colour', 1); w = o.get('warm', 0); a = a * np.array([1 + .16 * w, 1 + .02 * w, 1 - .20 * w], 'float32') * o.get('light', 1); c = o.get('contrast', 1); a = np.clip(a, 0, 1.2); a = .42 + (a - .42) * c; return np.clip(a, 0, 1)
+def letters(t, size):   # one line of letters: its fill, its edge, its place
+    W, H = size; t['height'] *= min(1, t.get('fit', 9) * W / (lambda b: b[2] - b[0])(ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), int(t['height'] * H / .70)).getbbox(t['text']))); big = int(t['height'] * H / .70); f = ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), big); x0, y0, x1, y1 = f.getbbox(t['text']); edge = int(t.get('stroke', .085) * t['height'] * H); pad = edge * 2 + 12; one = lambda st: (lambda im: (ImageDraw.Draw(im).text((pad - x0, pad - y0), t['text'], font=f, fill=255, stroke_width=st, stroke_fill=255), im)[1])(Image.new('L', (x1 - x0 + 2 * pad, y1 - y0 + 2 * pad), 0))
+    fill, line = one(0), one(edge); turn = lambda im: im.transform(im.size, Image.AFFINE, (1, t.get('slant', .0), -t.get('slant', .0) * im.height / 2, 0, 1, 0), Image.BICUBIC).rotate(t.get('turn', 0), Image.BICUBIC, expand=True); fill, line = turn(fill), turn(line); x, y = int(t['at'][0] * W - fill.width / 2), int(t['at'][1] * H - fill.height / 2); out = []
+    for im in (fill, line): a = Image.new('L', (W, H), 0); a.paste(im, (x, y)); out.append(np.asarray(a, 'float32') / 255)
+    b = Image.fromarray((out[0] > .5).astype('uint8') * 255).getbbox() or (0, 0, 1, 1); return out[0], out[1], [b[0] / W, b[1] / H, (b[2] - b[0]) / W, (b[3] - b[1]) / H]
+def make(file):
+    r = json.load(open(file)); here = os.path.dirname(os.path.abspath(file)); W, H = size = r.get('size', [1920, 1080]); P = [pictures(q, here, size) for q in r['pictures']]; X, Y = np.meshgrid((np.arange(W) + .5) / W, (np.arange(H) + .5) / H); backs, fronts, masks = [], [], []
+    for (a, m), q in zip(P, r['pictures']):   # the background is blurred without the hero, so that he leaves no halo in it
+        o = q.get('back', {}); k = o.get('blur', 0) * W; b = a
+        if m.any() and k > 0: keep = 1 - np.clip(blur(m, W / 480) * 3, 0, 1); b = blur(a * keep[..., None], k) / np.maximum(blur(keep, k), .02)[..., None]
+        elif k > 0: b = blur(a, k)
+        backs.append(tone(b, o)); fronts.append(tone(a, q.get('front', {}))); masks.append(m)
+    side = None
+    if 'split' in r: s = r['split']; line = s['x'] + s.get('lean', 0) * (.5 - Y) + s.get('jag', 0) * (np.abs((Y * s.get('teeth', 7)) % 1 - .5) * 2 - .5); side = np.clip((X - line) * W + .5, 0, 1)[..., None].astype('float32'); back, front, m = (x[0] * (1 - side) + x[1] * side for x in (backs, fronts, [q[..., None] for q in masks]))
+    else: back, front, m = backs[0], fronts[0], masks[0][..., None]
+    for q in r.get('shade', []): (x, y), (w, h) = q['at'], q['size']; back = back * (1 - q['strength'] * np.exp(-(((X - x) / w) ** 2 + ((Y - y) / h) ** 2) * 1.6))[..., None]
+    if 'rays' in r: q = r['rays']; an = np.arctan2((Y - q['at'][1]) * H, (X - q['at'][0]) * W); far = np.hypot((X - q['at'][0]) * W, (Y - q['at'][1]) * H) / W; back = back + ((np.sin(an * q.get('count', 14)) > 0) * q['strength'] * np.clip(1 - far / q.get('size', .7), 0, 1))[..., None] * rgb(q.get('colour', '#ffffff'))
+    if 'glow' in r: g = r['glow']; k = g.get('size', .06) * W; around = np.clip(blur(m[..., 0], k) * 1.5, 0, 1) * .6 + np.clip(blur(m[..., 0], k * .22) * 1.3, 0, 1) * .4; back = 1 - (1 - back) * (1 - around[..., None] * g.get('strength', .5) * rgb(g['colour']))
+    T = [letters(t, size) for t in r.get('letters', [])]; ink = np.zeros((H, W), 'float32')
+    def write(im, behind):
+        nonlocal ink
+        for t, (fill, line, _) in zip(r.get('letters', []), T):
+            if bool(t.get('behind')) != behind: continue
+            drop = t.get('shadow', .06) * t['height'] * H; sh = blur(np.roll(line, int(drop), 0), drop * .8 + 1); im = im * (1 - .62 * sh[..., None]); im = im * (1 - line[..., None]) + rgb(t.get('edge', '#14100c')) * line[..., None]; c = rgb(t.get('colour', '#ffffff')); y0, y1 = t['at'][1] - t['height'] / 2, t['at'][1] + t['height'] / 2; shade = np.clip((Y - y0) / (y1 - y0), 0, 1)[..., None]; c = c * (1.04 - .16 * shade); im = im * (1 - fill[..., None]) + np.clip(c, 0, 1) * fill[..., None]; ink = np.maximum(ink * (1 - line), fill) if not behind else np.maximum(ink, fill * (1 - m[..., 0]))
+        return im
+    im = write(back, True); im = im * (1 - m) + front * m
+    if 'split' in r: s = r['split']; d = np.abs(X - line) * W; core = np.clip(s.get('width', .003) * W - d + 1, 0, 1); near = np.exp(-(d / (s.get('spread', .012) * W)) ** 1.1) * s.get('light', .75); c = rgb(s.get('colour', '#fff3c4')); im = 1 - (1 - np.clip(im, 0, 1)) * (1 - near[..., None] * c); im = im * (1 - core[..., None]) + (c * .3 + .7) * core[..., None]
+    im = write(im, False); im = np.clip(im, 0, 1); im = im + (im - blur(im, W / 1100)) * r.get('sharpen', .45); im = Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype('uint8')); out = os.path.join(here, r['out']); base = os.path.splitext(out)[0]
+    for q in (95, 93, 90, 86, 82, 78):
+        im.save(out, quality=q, subsampling=0, optimize=True)
+        if os.path.getsize(out) < 1.95e6: break
+    Image.fromarray((m[..., 0] * 255).astype('uint8')).resize((960, 540)).save(base + '.hero.png', optimize=True); Image.fromarray((ink * 255).astype('uint8')).save(base + '.letters.png', optimize=True)
+    json.dump(dict(head=r['head'], letters=[dict(text=t['text'], box=[round(v, 4) for v in b]) for t, (_, _, b) in zip(r.get('letters', []), T)], important=r.get('important', {})), open(base + '.layout.json', 'w'), indent=1); print(out, f'{os.path.getsize(out) / 1e6:.2f} MB')
+if __name__ == '__main__':
+    if len(sys.argv) < 2: print(__doc__); sys.exit(0)
+    for f in sys.argv[1:]: make(f)

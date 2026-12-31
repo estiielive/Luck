@@ -1,0 +1,28 @@
+{
+ "mark": "1997ec3506c3d2f8e162be9f",
+ "tool": "180dc1efc9e5",
+ "points": {
+  "file": 2.0,
+  "length": 3.0,
+  "loudness": 4.0,
+  "peak": 3.0,
+  "cuts": 6.0,
+  "start": 5.0,
+  "black": 0.0,
+  "quiet": 3.0,
+  "chapters": 0.0,
+  "captions": 0.0
+ },
+ "found": {
+  "file": "1920 x 1080, 24.00 pictures per second",
+  "length": "10:46.2",
+  "loudness": "-14.0 LUFS",
+  "peak": "-1.6 dBTP",
+  "cuts": "215 shots, 3.0 s on average, longest 9.5 s (at 20 s)",
+  "start": "sound after 0.1 s, 9 shots in the first 30 seconds",
+  "black": "longest black picture 2.0 s",
+  "quiet": "no long silence",
+  "chapters": "1 chapters, 646 s each",
+  "captions": "no caption file"
+ }
+}

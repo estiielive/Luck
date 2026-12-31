@@ -1,0 +1,50 @@
+{
+ "kind": "idea",
+ "need": 85,
+ "about": "Decides what is worth making. The data part comes from research/videos.csv.",
+ "judged": [
+  {
+   "id": "picture",
+   "points": 20,
+   "ask": "Can you see ONE impossible picture from the title alone?",
+   "ten": "A stranger draws the thumbnail from the title without asking anything",
+   "five": "The idea needs a label or a second sentence"
+  },
+  {
+   "id": "price",
+   "points": 15,
+   "ask": "Is there a price, a secret, and a moment when it comes out?",
+   "ten": "All three, and they pull against each other",
+   "five": "Only a power, nothing lost"
+  },
+  {
+   "id": "new",
+   "points": 15,
+   "ask": "Is it new? Search videos.csv for the same promise.",
+   "ten": "Nobody in the list has it, and it is not just another number",
+   "five": "Same promise, other place"
+  },
+  {
+   "id": "story",
+   "points": 15,
+   "ask": "Does it carry 13 to 25 minutes with a turn at half time and an end that answers the start?",
+   "ten": "The turn changes what the first half meant",
+   "five": "A list of episodes"
+  },
+  {
+   "id": "ours",
+   "points": 10,
+   "ask": "Is it better with our hero and our 3D than on any other channel?",
+   "ten": "It lives from light, space or faces that only we have",
+   "five": "Anybody could make it"
+  },
+  {
+   "id": "safe",
+   "points": 5,
+   "ask": "No borrowed characters, no medical or dangerous advice, fine for advertisers?",
+   "ten": "Yes",
+   "five": "Needs care"
+  }
+ ],
+ "measured": 20
+}

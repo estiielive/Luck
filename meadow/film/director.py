@@ -235,19 +235,20 @@ class Reel:
     def when(s, line, beat=0): b = beat_times(s.film.lines[line], s.film.timing[line]); return s.start[line] + (b[beat][0] if beat else 0)
     def word(s, line, w, nth=0): q = [x for x in s.film.timing[line]['words'] if s.clean(x['w']) == s.clean(w)]; assert len(q) > nth, (line, w, [x['w'] for x in s.film.timing[line]['words']]); return s.start[line] + q[nth]['s']
     def clock(s, t): return np.where(t < s.stop, t, np.where(t < s.go, s.stop, s.stop + t - s.go))   # the time of the world
-    def subtitles(s, sh, colour):
+    def captions(s):   # what is written in the picture: (begin, end, words, line, who)
         for k, a in s.start.items():
-            tm, l = s.film.timing[k], s.film.lines[k]
-            if k in getattr(sh, 'mute', ()) or a > sh.start + sh.dur or a + tm['dur'] + .5 < sh.start: continue
-            said, W = l['say'].split(), tm['words']; n = len(said); idx = [min(int(i * len(W) / n), len(W) - 1) for i in range(n)]; parts, cur = [], [0]
+            tm, l = s.film.timing[k], s.film.lines[k]; said, W = l['say'].split(), tm['words']; n = len(said); idx = [min(int(i * len(W) / n), len(W) - 1) for i in range(n)]; parts, cur = [], [0]
             for i in range(1, n):
                 if len(' '.join(said[j] for j in cur)) + len(said[i]) > 33 or said[i - 1][-1] in '.!?' or (said[i - 1][-1] == ',' and len(cur) > 2): parts.append(cur); cur = [i]
                 else: cur.append(i)
             parts.append(cur)
             for q, p in enumerate(parts):
-                b, e = a + W[idx[p[0]]]['s'] - .06, a + (W[idx[parts[q + 1][0]]]['s'] - .06 if q + 1 < len(parts) else W[idx[p[-1]]]['e'] + .40); e = min(e, a + W[idx[p[-1]]]['e'] + .9); t = sh.t + sh.start
-                if e < sh.start or b > sh.start + sh.dur: continue
-                txt = ' '.join(said[j] for j in p); al = np.clip((t - b) / .09, 0, 1) * np.clip((e - t) / .10, 0, 1) * (t < e); sh.card(letters(txt, 52, colour.get(l['who'], (255, 255, 255, 255)), 3, (24, 14, 10, 255), shadow=7), 960, 968 + 12 * (1 - EASE['out'](np.clip((t - b) / .2, 0, 1))), 1, al)
+                b, e = a + W[idx[p[0]]]['s'] - .06, a + (W[idx[parts[q + 1][0]]]['s'] - .06 if q + 1 < len(parts) else W[idx[p[-1]]]['e'] + .40); yield b, min(e, a + W[idx[p[-1]]]['e'] + .9), ' '.join(said[j] for j in p), k, l['who']
+    def subtitles(s, sh, colour):
+        t = sh.t + sh.start
+        for b, e, txt, k, who in s.captions():
+            if k in getattr(sh, 'mute', ()) or e < sh.start or b > sh.start + sh.dur: continue
+            al = np.clip((t - b) / .09, 0, 1) * np.clip((e - t) / .10, 0, 1) * (t < e); sh.card(letters(txt, 52, colour.get(who, (255, 255, 255, 255)), 3, (24, 14, 10, 255), shadow=7), 960, 968 + 12 * (1 - EASE['out'](np.clip((t - b) / .2, 0, 1))), 1, al)
     def make(s, c, colour):   # one shot, ready to be written
         sh = Shot(s.film, c['dur']); sh.start = c['start']; t = sh.start + sh.t; sh.set(time=s.clock(t) + 20.); sh.frozen = s.stop <= sh.start + .05 < s.go if c['frozen'] is None else c['frozen']; sh.set(calm=.80 if sh.frozen else .30); c['fn'](sh); s.subtitles(sh, colour); return sh
     def cues(s, shots, fx={}):   # for the sound mixer of the kit

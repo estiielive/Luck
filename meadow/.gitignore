@@ -2,3 +2,4 @@ build/
 build60/
 figures.cache
 __pycache__/
+build_thumb/
