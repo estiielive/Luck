@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Row at 336 px, before reading the title: a bearded man with a red headband holds up a phone and has a small girl by the hand; she lies sideways in the air over a broken wall, blocks fly at the right, '1 SECOND LATER'. What happens is clear: she falls, he has her. What I want to know is 'one second after what?'. Two things stay mild. She floats level with his chest (head y 500-880, boots y 820-1080) with solid wall behind and under her (x 770-1560, y 800-1080), so it looks as much like swinging her round as like saving her. And nothing in the picture itself says that the beard is new; that needs the title.",
+   "fix": "Put her over nothing. Open the break in the wall from x 900 to x 1560, from y 760 to the bottom edge: take out the wall, the plank and the grey slab there, and let the dark purple go all the way down, with one broken stone edge left and right. Turn her 25 to 30 degrees around the two hands (1005, 670), so that her boots hang lower than her head, as in the film at 7:17. Then the danger is read before the letters."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 336 and 168 px my eye goes to the hero's dark head on orange (x 245-895, y 105-820), then along his look and his arm to the girl, then to the letters. Man, arm and girl are one group. The small rival is the phone at the far left (x 185-305, y 530-750): it lies opposite to where he looks, is lit lilac on orange, and pulls the eye away from the girl. The point of the story, the two hands, is only about 60 px wide (x 970-1030, y 645-725).",
+   "fix": "Make the hands the centre: both hands 1.6 times larger, his fingers closed round hers, at about (1005, 670), with a small warm light behind them. Make the phone quieter: the screen 25% darker, and the phone about 40 px closer to his head, so that it belongs to his outline."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px the girl reads as startled: two round eyes and a dark open mouth, arms thrown wide. His stretched arm reads as holding. His face reads only as 'looks at her': the upper lids are half down, the mouth is a closed straight line (x 695-785, y 610-650), and the sad brows (y 450-475) are thin and touch the headband, so they are gone at 168 px. Tired and calm, while in the film he is terrified of letting go (5:42 'No, no, no', 8:41).",
+   "fix": "Only his face: lift the upper lids until the whole iris is free, move both brows 15 px down, clear of the headband, make them 1.5 times thicker with the inner ends 20 px higher, and open the mouth to about 110 x 50 px with clenched teeth. Check at 168 px that fear or effort can be read without the girl."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px known at once from the black spikes, the red headband (x 410-855, y 385-485) and the dark hoodie. Hidden: the red shoes, because the picture ends at his waist, and the lower face, because of the beard. The beard is redder than in the film: here about rgb(62,16,1) with orange-red streaks (x 430-860, y 640-820), in the film at 10:03 almost black, about rgb(22,14,13), the same as the hair.",
+   "fix": "Give the beard and the long side hair (x 310-430, y 450-770) the colour of the spikes, about rgb(40,26,20), with only a thin golden edge on the left. Take the red-orange out of the lower half of the beard. The shoes may stay outside the picture."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Letters, headband, eyes and hair spikes are clean. But at full size I found more than one mistake. (1) Brown, torn-looking patch on his shoulder under the beard (x 767-840, y 763-815), with a loose tan curl at its left end and another at (808, 845): looks like skin or a hole. (2) Hard yellow triangle of background between beard and arm (x 827-842, y 732-744). (3) Between the girl's chin, arm and pigtail (x 1327-1475, y 862-921) the white line is missing and there is a thin purple fringe from the old background; everywhere else the line is there. (4) The hands: of hers only two pale stubs come out of the sleeve (x 1000-1030, y 650-675), his thumb stands up beside them; nothing really grips. (5) The upper edge of her coat is smeared into the white line (x 990-1110, y 755-775). (6) Thin light arc across the left side of his pocket (x 535-555, y 1005-1055). (7) The two flying blocks at the right (x 1655-1880, y 465-720) have saw-tooth edges. Corners: top left, top right and bottom left clean; bottom right only stone.",
+   "fix": "In this order: paint the shoulder (x 765-845, y 730-850) in hoodie black rgb(28,26,28) and close the yellow triangle; remove the purple fringe (x 1327-1475, y 862-921) and either draw the same white line there or fill the small hole with the clean wall; render the hands again with four of her fingers visible and his fingers closed over them, without motion blur, so that the coat edge is sharp too; remove the arc on the pocket; smooth the edges of the two blocks by rendering them at double size."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "In the row I saw the chrome head with 'NOPE.' first (bottom left), then the three big faces at the top left, and ours only after that. The split of orange and purple and the real 3D look are different from all the others, but ours is darker: average lightness 0.44, and eight of the other eleven are at the same level or higher. The big shapes are dark brown and black (hair, beard, hoodie), the purple is deep, and the lowest quarter is beige-grey stone, rgb(156,136,108), the dullest area in the row.",
+   "fix": "Lighter and larger. Make hero and girl 15% larger and lower '1 SECOND LATER' to about 85% of its size to make room; lift the right background from rgb(71,38,121) to a bright violet of about rgb(120,50,230); the orange behind his hair to a light yellow (255,205,60) so that the spikes cut out; and tint the wall dark violet so that it is no longer a beige strip. Then look at the row again: ours must win from 'NOPE.'"
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "The title says 10 years and older, the picture says 1 second and shows who it was for: the girl is not in the title, so each adds something. In the film: 4:58 'Ten years for you is one second for them', 7:05 he takes her hand on the broken bridge, 8:04 year five with the beard and her hand, 10:02 with the beard and the phone. Small minus: phone and hand are never together in the film (he lets go of the phone at 1:37, and it landed five years before the end), she hangs upright there and not sideways, and the beard repeats 'Got Older'.",
+   "fix": "Show her as the film shows her at 7:17 and 8:05: upright and hanging, her face turned to the viewer. Keep the phone only if it hangs loose in the air beside him, as in the film (1:39 'The phone does not let go of the air'); then it is true, and it also shows that time stands still. Leave title and words as they are."
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. The bearded hero holding Mila's hand on the broken bridge is in the film (he takes it at 7:05, and has the beard from year five, 8:04 to 8:46), and '1 second later' is the exact rule (4:58). The phone in his hand at the same moment is a combination of two scenes, but true to the meaning: his 'One second!' on the phone costs him these ten years."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. Hero and girl are the same figures as in the film; no logo, no character from elsewhere, and the phone shows only a neutral call symbol. Nothing taken from the other pictures in the row."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. The girl is startled and is falling, but she is held, unhurt and fully dressed; no blood, no wound, no impact."
   }
  }
 }

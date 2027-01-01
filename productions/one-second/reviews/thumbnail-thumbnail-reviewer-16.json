@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "First look at 336 px in sheet-row.jpg, before reading the title: a bearded man with a red headband holds a phone in one hand and, with the other, a girl who hangs sideways in the air beside a broken wall. That was right, so the scene is clear. I could not tell 'falling' from 'floating': behind her (x 1190-1560, y 960-1080) there is wall, slab and plank, and no drop is visible. That he aged ten years in that second comes only from the words, not from the picture. The question that stays is a mild one: one second after what?",
+   "fix": "Show the drop. Under Mila, at x 1150-1600, y 900-1080, take out the pale slab (1190-1410, 970-1080) and the planks (1130-1560, 950-1060), and open the wall into a clear V-shaped gap with the dark river and rocks far below, as at 5:46 in the film. Then one second of looking asks 'will he hold her?'."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "The eye lands on the dark spiky head on orange first (head box 40% of the height). After that Mila (x 840-1570, head about 330 px wide against his 430) and the yellow '1 SECOND' (49% of the width) ask for attention. His arm leads to her, but his look does not: both pupils sit almost in the middle of the eye, (670,535) and (803,535), and look level past her, over her head.",
+   "fix": "Aim his eyes at her face: move both pupils about 14 px to the right and 14 px down (at 1920 x 1080), towards (1330,720). Then look, arm and girl make one line and the rival becomes part of the main thing."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px I can read two white open eyes, a closed mouth in the beard, and the body: both arms spread, one with the phone, one holding the girl. Mila's open mouth is readable too. At full size his upper lids hang and the inner brows go up slightly: tired, worried. At 168 px the lids disappear and he looks neutral, a little dazed. Readable, but not the strong 'I will not let go' of 7:28.",
+   "fix": "Make the brows do the work at phone size: lift the inner ends (at about 700,455 and 770,450) by 20 px, lower the outer ends by 8 px and make the brows half as thick again. Together with the pupils turned to Mila this reads as fear for her, at 168 px too."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Red headband, spikes and dark hoodie are there and known at 168 px. One thing is off the model: the beard and the long side hair are red-brown, not black. Measured: beard at (560,740) is rgb 63,16,0, and in the film at 9:57 it is 29,19,19. The top spikes at (640,330) are right (24,16,16), so he has two hair colours on one head. Red shoes and light shirt are outside the picture.",
+   "fix": "Take the colour out of beard and side hair (x 310-870, y 450-820) until the beard measures about rgb 30,20,19, as in the film and as the spikes already do. Keep the warm rim of light only on the outer edge."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "I looked for one mistake and found six, all at full size, none of them loud. (1) The grip, the heart of the picture: at (985-1030, 645-725) his hand stands open with the fingers up, and her hand is two pale stubs coming out of the corner of a sleeve without a cuff. Nobody holds anybody. (2) A flat tan patch on his black shoulder at (785-835, 765-810), with a tan curl at (800-820, 838-860), looks like a stain. (3) The upper hem of Mila's coat is smeared into grey-white at (1045-1115, 765-790). (4) A hard purple line of 1-2 px runs along her chin, ear, ponytail and sleeve at (1380-1475, 862-925), on top of the stones. (5) Between phone and hair (300-345, 585-715) the cream outline is missing, while the gap between the two arms has it. (6) A torn grey-white scrap sits behind the headband at (382-408, 444-454). Clean: eyes, letters, phone screen, all four corners. More than one to search for, so not an 8.",
+   "fix": "Render the hands again: his four fingers closed around her wrist with the thumb on top, her hand with separate fingers and the stitched cuff that her other sleeve has at (1410,930). Then paint the shoulder patch (785-835, 765-810) in the black of the hoodie, and remove the purple line at (1380-1475, 862-925) by giving that gap the same cream outline or the colour of the stones."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "In the row I saw the three pointing people (top left) first, then 'NOPE.' (bottom left), and ours third or fourth. In a mirrored row, with ours at the top left, the white round heads and the cyan pictures still pull harder. Orange with purple is rare in this row and helps. What holds it back: the lower 30% is mid-grey stone full of small texture, the beard is a large dark mass in the middle of the hero, and five neighbours use the same fat yellow letters.",
+   "fix": "Take the grey out of the lower 30%: make the wall (from y 750 down) about 45% darker and give it the colour of the sky behind it, orange-brown left of x 900 and violet right of it, with less texture contrast. Make the lit side of his face (430-850, 470-640) about 20% lighter. Then two bright faces stand on two clean colours."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
+   "score": 10,
+   "seen": "The title says ten years, the picture says one second, and no main word comes twice: each makes the other strange. The film delivers the meaning exactly: 4:58-5:05 'Ten years for you is one second for them', 5:33 the broken stone, 7:11-8:47 he holds her hand on the broken bridge, from 8:06 with a beard, 9:57 the phone with the call still running. I looked for a mismatch: he never holds the phone and Mila at the same moment (the phone hangs in the air from 1:39 and he picks it up after she is safe), and in the film she hangs more upright. Both halves are real, and together they are the true meaning of the film. The title has 56 letters and holds the number that the film delivers.",
    "fix": ""
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. The bearded hero holds the falling Mila by the hand on the broken bridge (7:11-8:47), and 'one second later' is the rule of the film (4:58-5:05). Phone and girl in one picture is two real scenes joined, which is the true meaning."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. Hero and Mila are the same models as in the film, the phone shows a plain contact sign and a red button without a brand, and the letters use an open font (rights.json). No logo or foreign character found."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. Mila is surprised and is being held. No blood, no wound, no pain, nothing sexual."
   }
  }
 }

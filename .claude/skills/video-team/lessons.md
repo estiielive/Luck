@@ -41,3 +41,7 @@ The makers read this after `style.md`; the reviewers do not. After each review r
 - Two heads of the same size compete. One leads (about 1.7 times as large), the other one is what he looks at.
 - Blue sky is what everybody has. Gold behind the dark hair, violet behind the letters and the light figure: every outline is clear, and nobody in the row looks like it.
 - Turn a girl with side hair so far to the front that no bare temple shows, and keep fingers behind the phone: single finger tips on the glass look like balls.
+- What joins two people is a hand: one hand on the phone, one holding the girl in the air says the whole film. The grip must be seen closed (the hand comes from behind, fingers and thumb towards us), not two open palms.
+- A wall behind people is tinted like the sky behind it and darkened by a third (`middle` with `tint`), and the gap is really open: only the front wall stays (`between`), the rest is sky.
+- Switch the camera's blur off for a thumbnail (`blur=0`), cut with `"edge": "depth"`, and blur the background afterwards: everything that is cut out is sharp.
+- Zoom into every join at 250% before a review: hands, collar, hem, the holes between arm and body. Critics find exactly these.

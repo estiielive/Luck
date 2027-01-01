@@ -1,5 +1,5 @@
 {
- "mark": "b7c385e7af279e06867433ce",
+ "mark": "c236963e5168a36b2ae86282",
  "tool": "89430441ba95",
  "points": {
   "format": 3.0,
@@ -13,10 +13,10 @@
  "found": {
   "format": "1920 x 1080, 0.81 MB",
   "words": "3 words",
-  "letters": "17% of the height, contrast 15.2",
-  "head": "40% of the height",
+  "letters": "17% of the height, contrast 15.4",
+  "head": "42% of the height",
   "corner": "free",
-  "cutout": "difference 57",
+  "cutout": "difference 63",
   "small": "contrast 0.30 at 168 pixels"
  }
 }
