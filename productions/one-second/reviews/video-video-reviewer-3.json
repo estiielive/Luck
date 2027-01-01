@@ -1,0 +1,83 @@
+{
+ "kind": "video",
+ "reviewer": "video-reviewer#3",
+ "mark": "0bb48f076557eaad58542217",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "hook": {
+   "question": "The first 30 seconds: does it open inside the most curious moment, and would a stranger stay?",
+   "score": 8,
+   "seen": "Looked at 0:00-0:30 at 4 pictures per second. Sound from 0.0 s, first words at 0:00.8: a single yellow leaf hangs in the air, 'This leaf is falling', 0:02.4 his face behind it, 'for three years'; 0:05.4 the dog hangs over the grass, 0:08 he sits down beside it, 'since you were seventeen'; 0:11.2 old man, duck and water drops frozen; 0:15.8 he walks away over the river; 0:18.7 'WHAT IF TIME STOPPED', 0:22 he turns round and shrugs. No logo, no greeting, no explanation. The slow line comes after it: voice ends 0:23.2, fade to black at 0:24.1, then one wide picture of 5.7 s (0:24.1-0:29.8) with the hero as a tiny figure, only the letters '7:42 PM - TUESDAY', and no voice until 0:26.0 (2.8 s; one bell, the rest at about -30 to -40 dB).",
+   "fix": "0:23.2-0:29.8: start 'Seven forty-two' at 0:24.6 instead of 0:26.0 (gap before even1 from 2.2 s to 0.8 s), and end the wide picture after about 3.5 s: cut to the red shoes (now 0:29.8) on 'on a Tuesday evening'."
+  },
+  "promise": {
+   "question": "Does the film give what title and thumbnail promise, early and fully?",
+   "score": 8,
+   "seen": "Title: time stopped for 10 years and only you got older. Thumbnail: half boy with phone, half bearded man, '1 second later'. First proof of the stopped time at 0:02.4 (leaf, three years), 0:08 'since you were seventeen', the sum '10 years = 1 second' at 4:58-5:02, the phone call '1 second later' at 9:56-10:05: 'You went quiet for a second'. Delivered fully, and the biggest proof (she is falling, 5:29-5:41) surprises. But 'you got older' is only SAID early: at 0:22 (20 years old) his face is the same as at 0:45 (17), apart from a tan line and small holes in the hoodie; the first visibly older face, the one on the thumbnail, comes at 7:57 of 10:46.",
+   "fix": "Give him a visible three years in the pictures of year 3: 0:02.4-0:23 and 4:14-7:10 with first fluff on the chin and the longer side hair of the bearded model (half length), so that 0:22 against 0:45 already shows 'only you got older'."
+  },
+  "story": {
+   "question": "One clear rule, a price, a turn, an end that answers the start. Do all the numbers add up?",
+   "score": 8,
+   "seen": "One rule said in one breath at 2:23-2:31, prices at 2:32-2:44, a turn at 4:39-5:41 (time never stopped; she is not jumping, she falls), a second turn at 9:01 ('She was waking you'), the end answers the first 'One second!' (1:20) with Mila's (10:35). The turn is planted: she hangs over the bridge at 1:27, 3:06 and 4:14. Calculated again: 3 years = 0.3 s; 17+3 = 20; 3+7 = 10 years = 1 s; the last 7 years = 0.7 s, free fall 2.4 m against 'two metres' (2 m needs 0.64 s): fits; 2 m in 2555 days = 0.8 mm = a grain of sand a day: fits; phone 5 years = 0.5 s = 1.2 m: fits 'landed five years ago'; 9 days late = 9 days short: fits; 7:42 against dinner at 8: fits. The soft spot is the proof itself: in 0.3 s the sun moves 4.5 arc seconds; with a lamp of about 2.5 m and the sun as high as in that picture (about 36 degrees) the tip moves 0.2 mm, not 'one finger', about 100 times too much. The scratch is also never seen before 4:24; it is explained at the moment it is needed. Smaller: 10:15 'You had ten years, and nobody to give them to', although he gave seven of them to Mila (7:10-9:06); and nothing says why a girl costs exactly the seven years that are left.",
+   "fix": "4:39-4:44: say 'It has moved. By one hair.' (show a hair from his head laid in the gap) instead of 'one finger', and plant the scratch: 2 s on the first day (after 1:49, before the river) in which he scratches the line at the tip of the lamp's shadow. 10:15: change the line to 'You had ten years. You would have given her all of them.' or similar, so that it does not deny the seven years with Mila."
+  },
+  "reveals": {
+   "question": "At least 3 moments per 10 minutes that people would rewind to? Name them with times.",
+   "score": 8,
+   "seen": "0:02 leaf 'for three years'; 1:22 the world loses its colour and stops (loudest hit of the film, -10 dB, then -40); 1:39-1:43 the phone stays in the air; 1:55-2:00 he stands on the sky in the river; 2:51 the duck looks at him; 3:14 tan on exactly one side; 4:39-4:44 the shadow has moved; 5:29-5:41 her feet stand on nothing, she falls; 7:02 not waving, reaching; 8:30-8:40 her boot touches the leaves, nine days short; 9:10-9:13 they drop and the hill explodes into leaves; 9:56-10:01 'You went quiet for a second'; 10:36 Mila says it too. 13 in 10:46, spread out and growing. The weak one is the most important for the story, 4:39-4:44: the tip of the shadow looks like a wet stain with a hard straight edge inside one paving stone, a second real shadow (his own) lies beside it, and his hand covers the gap between line and shadow just as the voice says 'by one finger' (4:43).",
+   "fix": "4:41.5-4:44.7: show the gap free for one second before the hand comes in, point from below (from the right, hand outside the gap), let the whole lamp head be seen as the shape of the shadow (camera 30% higher), and take his own shadow out of this picture."
+  },
+  "acting": {
+   "question": "Do the faces, hands and voices turn within the line? Is anyone a statue?",
+   "score": 8,
+   "seen": "Faces turn within the line: 1:18 tired, 1:20 angry with a raised finger; 3:46-3:51 'Happy birthday to me' smiling, 'I think' not; 5:42-5:45 eyes wide, hands to the head, then reaching; 8:14-8:18 lids sink on 'Who says that to their mum?'; 10:03-10:09 tears and a smile; 10:17-10:19 mum shocked, then tender. Mila's face changes over the years (joy 5:39, surprise 7:21, fear 8:06), a fine idea. Flat: 7:24-7:28 'Your arm hurts. Then it stops hurting' shows only the back of his head; 8:52-9:01, just before the impact, his face is sleepy (half closed lids, no tension) although he waits for the rocks. Also 5:42-5:44: her boot and knee hide part of his face at his strongest cry. I cannot hear: voices not judged by ear, only that every line sits at about -12 to -18 dB, the scream 'Mila!' (5:44) no louder than the storyteller.",
+   "fix": "7:24.3-7:28.6: turn the camera to his face (the position of 7:33 works): teeth together and shaking arm on 'hurts', empty look on 'stops hurting'. 8:52.5-9:01: eyes pressed shut, brows together, shoulders up, and only on 'you understand' let the face open."
+  },
+  "picture": {
+   "question": "Look at a picture of EVERY shot. Holes, wrong hands, jumps, flat light, empty backgrounds?",
+   "score": 5,
+   "seen": "One picture from the middle of all 206 entries of the cut list, plus about 90 more and the first 30 s at 4 per second. Light, depth, water, fog and the burst at 9:10 are strong. But things that anybody notices sit exactly on the emotional moments: (1) 10:19.4-10:23.4, the hug with mum: seen from behind she has no arms at all, two loose hands meet in the air before his chest, one sleeve is pale and ends in a cut ring, and the back of her hair mirrors the landscape like polished metal. (2) 8:40.9-8:46.3 'Her hand is still cold' and 9:03.5-9:06 'She was waking you': the close-up of two hands shows one hand; Mila's blue sleeve ends closed like a stump, at 9:05 three lumps stick out of his hand. (3) 8:28.3-8:32.8, first boot on the hill: the leaves are flat four-cornered pieces of paper on a smooth yellow dome, with one real leaf among them; 40 seconds later (9:10) all leaves are real. The same flat green lozenges hang in the sky over the dog in the hook (0:05.4-0:11), and at 1:45, 2:39, 5:14. (4) 8:52.5-8:55.6 'your back to the rocks': he stands upright, his back to the bridge, no rocks in the picture; 8:57 'in the dark' is a golden evening. (5) Jump: mum's arms are open at 10:16.8, at the cut 10:17.6 her hands are at her cheeks again. Small: the caption 'as stone.' comes at 8:45.0-8:46.4, one second after it was said (voice ends 8:44.1); 0:09.7-0:11 the dog's nose is in his hair and the paw on his cheek; 2:31-2:37 and 6:05-6:10 his face is cut off above the eyes.",
+   "fix": "Re-render first: end5_1 (10:19.35-10:23.45) with the camera on the other side, so that mum's face and both her arms round his back are seen, and matt hair; then hold11 (8:40.85-8:46.35) and hold13_2 (9:03.5-9:06) with Mila's open hand lying visibly in his; then hold9 (8:28.3-8:32.8) and the hanging leaves of hook2/hook2_1 (0:05.4-0:11.2), still3, rule2_1 and line8_dog with the real leaf shape that the burst already has. Caption: 'as stone.' at 8:43.2-8:44.2, 'Her hand is still cold' to end at 8:43.2, and the two seconds after it without a caption."
+  },
+  "sound": {
+   "question": "Every voice clear, effects on the action, music fits, silence where it counts?",
+   "score": 8,
+   "seen": "Not heard, only measured (mix.wav in steps of 0.25 s, cue list). Voices lie at about -12 to -18 dB, the gaps at -27 to -40, so 12 to 15 dB clear of music and air everywhere; -14.0 LUFS, -2.2 dBTP. Silence counts: after the stop at 1:22 (-10 dB) the gaps fall to -38/-41, no high tones; 9:07.5-9:09.5 before the landing -38; when the world returns (9:16) the band above 4 kHz jumps from about -60 to -23 dB, so 'You had forgotten that it had a sound' can really be heard. Steps, scratches, heartbeats, bell and chimes are set on the actions. The one balance: the music bed stays at -28 to -33 dB from 1:55 to 9:06 whatever happens; at the embrace the gaps are -31 (8:49) and -33 (8:56), quieter than behind the duck joke (2:40, -27). The top of the story does not swell.",
+   "fix": "8:49.0-9:06.0: let the music grow by about 6 to 8 dB in the gaps (from -32 to about -25) up to 'She was waking you', then cut it dead at 9:06.0, so that the black at 9:08 falls into real silence. Then have somebody listen to the whole film once by ear."
+  },
+  "own": {
+   "question": "Is this film clearly its own: new place, new story, new turn, and our style (style.md)?",
+   "score": 10,
+   "seen": "Looked for borrowed or repeated parts: it is the only film in meadow/film and the only production; park, bridge, Abel, Biscuit, Mila and the duck called Second are in our own code; the premise of stopped time is common, but the turn (time never stopped, one second = ten years, waking costs your own time, leaves against a fall) is the film's own. Style kept: spiky hair, red headband, red shoes, dark hoodie in all ages, low golden sun, dry voice over funny pictures, captions of 1 to 5 words with one colour per speaker, no picture over 6.3 s.",
+   "fix": ""
+  }
+ },
+ "veto": {
+  "rights": {
+   "question": "A voice, sound, piece of music, font or picture without a clear licence for this use (rights.json)",
+   "found": true,
+   "why": "rights.json itself: all voices (George, you, mum, Mila, Abel; 95 lines) were recorded on the ElevenLabs free plan, 'never in videos that earn money, also not after a later upgrade', may_earn_money false; otherwise only with 'elevenlabs.io' in the TITLE. production.json says earns_money true, and the title has no 'elevenlabs.io' (only the description). Sounds (CC0), music, 3D and letters (OFL) are clear. To lift it: record all lines again on a paid plan and write that into rights.json."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, story or script",
+   "found": false,
+   "why": "No known character, story, line or logo found. Stopped time is a common idea, not somebody's script; people, place and turn are its own."
+  },
+  "facts": {
+   "question": "A claim presented as real that has no source or is wrong",
+   "found": false,
+   "why": "It is a fairy tale and claims nothing as real fact; clock times, prices and years are rules of the story. The one sentence with real physics ('The shadow has moved by one finger' in 0.3 s) is about 100 times too much; counted under story, not presented as knowledge."
+  },
+  "harm": {
+   "question": "Something a child could copy and get hurt by, gore, or sexual content",
+   "found": false,
+   "why": "No blood, no weapon, nothing sexual. A girl stands on the wall of a bridge and he stands on it too (7:12-7:39), but the film shows exactly that as the cause of a fall onto rocks (5:32-5:50); walking on water works only because the world stands still and is shown flowing again at the end (9:16)."
+  },
+  "broken": {
+   "question": "A missing scene, a missing voice, picture and sound out of step",
+   "found": false,
+   "why": "All 206 pictures of the cut list are in the file, every line of the script is heard as sound at its time (measured), lips and voice were in step where checked (1:18-1:22, 9:13-9:15). The black at 9:08-9:10 is 2.0 s and meant. One caption of 327 is late: 'as stone.' stands at 8:45.0-8:46.4 in picture and .srt, but the voice has finished the sentence at 8:44.1. One late caption is a fault to repair, not a broken film."
+  }
+ }
+}

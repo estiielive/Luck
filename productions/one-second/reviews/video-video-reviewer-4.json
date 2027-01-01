@@ -1,0 +1,83 @@
+{
+ "kind": "video",
+ "reviewer": "video-reviewer#4",
+ "mark": "0bb48f076557eaad58542217",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "hook": {
+   "question": "The first 30 seconds: does it open inside the most curious moment, and would a stranger stay?",
+   "score": 8,
+   "seen": "Looked at 2 pictures per second from 0:00 to 0:31. 0:00 a leaf hangs in the air, 0:03 his face behind it and 'three years', 0:05 the dog hangs over him, 0:09 'since you were seventeen', 0:16 he walks on water with Mila small on the bridge behind him, 0:19 the title question. 10 shots in 30 s, no greeting, no logo. The slow line: 0:11.2-0:15.8 is one 4.6 s picture of Abel on the bench in which nothing moves, under two lines that say nearly the same thing ('Nothing moves.' 0:11, 'Nothing breathes.' 0:13). In that same picture the duck Second hangs in the air, although he was woken in the first weeks (2:40-2:53) and this is year three. At 0:10-0:11 he sits above the grass with his soles visible and the dog's muzzle goes into his hair.",
+   "fix": "Cut the bench shot at 0:13.8 to a close picture (water drops hanging, or Abel's eye that does not blink). In act1.py line 22 call frozen(...) with second=False so that Second is not in the air in year three. At 0:09.5-0:11.2 lower him onto the grass and move the dog 15 cm to the side."
+  },
+  "promise": {
+   "question": "Does the film give what title and thumbnail promise, early and fully?",
+   "score": 8,
+   "seen": "Stopped time is proved at 0:02-0:11 (leaf, dog, bench), the price rule is on the stones at 2:32, and the biggest proofs surprise: 4:50 time never stopped, 5:38 she is falling, 9:03 she is waking you. The phone half of the thumbnail (phone, raised finger, '1 second later') comes at 1:20-1:22 and 9:47-10:02. The other half of the title, 'only you got older', is only said early on: at 0:03 and 4:14 (age 20) his face, hair and size are those of 17, only tanned. The beard from the thumbnail is seen for the first time at 7:57.",
+   "fix": "Make the three years visible on him in the hook (0:02.4-0:11.0) and in every shot from 3:46 on: hair to the collar, a first beard shadow, sleeves that end above the wrist. Then the first proof of 'older' comes at second 3 and not at minute 8."
+  },
+  "story": {
+   "question": "One clear rule, a price, a turn, an end that answers the start. Do all the numbers add up?",
+   "score": 8,
+   "seen": "One rule (what you touch wakes, and costs you time), a price list (2:32, 6:06-6:12), a turn (4:42-5:38: the shadow moved, so time never stopped, so she is falling), and an end that answers the first 'one second' (9:47-10:02, then Mila at 10:36). Calculated again: 3 years + 9 days + (7 years - 9 days) = 10 years = 1 second; 17, 18, 20, 27; 0.7 s of falling = 2.40 m, over 7 years about 0.6 to 0.9 mm a day = 'a grain of sand a day'; the phone falls 1.2 m in 0.5 s = 'landed five years ago'. These fit. The soft spot is the turn itself: (a) in year three Mila hangs about 45 cm ABOVE the wall she stood on (clear at 4:14-4:16, 5:15, 5:52-5:59; place.py: feet 2.64, wall 2.19), he says 'jumping' at 5:20, the film says 'she is not jumping, she is falling' at 5:36, and nobody says how she got up there; (b) the scratch at the lamp's shadow 'of the first day' is never seen before 4:25, it is only told at 4:30, so a viewer cannot have known it; (c) 'by one finger' (4:42) does not fit the rule: three years are 0.3 s, and in 0.3 s the tip of that shadow (lamp 2.5 m above it, sun at 36 degrees in act3.py) moves about 0.2 mm, the width of a hair or two. Few will calculate it, but the whole turn stands on it. Smaller: 'past her every day, for three years' (5:52) against a month in the mountains (3:18).",
+   "fix": "Show the scratch being made on day one: 2 s of his hand and a stone at the tip of the lamp's shadow, at 1:43 or right after the price list at 2:36. At 5:33 let the kite lift her: 'The kite pulled. The stone broke. The string snapped.' (or set her feet in place.py to at most 2.19 for years 1 to 3). At 4:42 say 'By one hair.' and bring the camera closer: it is right, and it is more frightening than a finger."
+  },
+  "reveals": {
+   "question": "At least 3 moments per 10 minutes that people would rewind to? Name them with times.",
+   "score": 8,
+   "seen": "1:22 the world stops, 1:57 the river carries him, 2:51 the duck wakes, 4:42-4:50 the shadow moved / time never stopped, 5:38 she is falling, 6:17 seven years, 7:02 she was never waving, 9:03 she was waking you, 9:11 the leaf burst, 9:50 the phone is still talking, 10:37 it happens to Mila. Spread over the whole film and growing. The weak one is 2:50.7-2:53: 'the duck looks at you', but his beak points away to the right for the whole shot, so the look does not happen. Also 1:22.0: the finger of the 'one second' gesture is gone at the moment of the freeze.",
+   "fix": "2:51.0-2:53.0: turn the duck's head to the hero's face within 0.3 s on the word 'looks', hold it for 1 s without moving, then one blink."
+  },
+  "acting": {
+   "question": "Do the faces, hands and voices turn within the line? Is anyone a statue?",
+   "score": 8,
+   "seen": "Faces that turn inside the line: 1:12-1:21 (bored, mocking, angry), 3:46-3:51 (birthday), 4:50-4:54 (wonder to tears), 10:03.9-10:09 (tears into a smile), 10:36.6-10:39.6 (Mila: proud, puzzled, 'Um'). Mila's frozen face goes from a smile (5:39) to an open mouth (7:03) to fear (8:06). Two flat moments: 10:19.4-10:23.4 the hug with mum, two figures in one pose for 4 s, only the camera moves; 5:43.5-5:43.8 on 'No, no, no' his mouth has the wide shape of a laugh. Smaller: 10:02.3-10:03.5 'I am here, Mum' has the same half-closed lids as the boredom at 1:18. Voices NOT heard, only levels and captions, so no 10 was possible.",
+   "fix": "Hug: at 10:20.0 her arms close and both bodies sink 3 cm together, at 10:20.8 his eyes shut and his shoulders drop, at 10:22 one breath out and her head comes down on his. At 5:43.2-5:43.9 use a small round mouth with raised inner brows. At 10:02.3 open his lids fully on the word 'Mum'."
+  },
+  "picture": {
+   "question": "Look at a picture of EVERY shot. Holes, wrong hands, jumps, flat light, empty backgrounds?",
+   "score": 5,
+   "seen": "Two pictures (at 20 and 85 per cent) of every one of the 206 shots, and close sequences where it looked odd. Light, water, depth and backgrounds are rich everywhere. Faults a viewer notices: 10:19.4-10:23.4 the hug: mum has a shoulder stump and no arms around him, a loose hand floats before his chest, the back of her head is a polished ball with torn black blotches, jagged collar. 1:22.0-1:24.7 the freeze: the raised finger, seen beside his eye at 1:20.2-1:21.9, is sunk into his cheek, a fist and a dark slit remain. 1:30.82-1:31.15 a shot of 20 pictures, phone in front of the face, then at the ear again. 3:39-3:45 (and 2:15) his head is pushed into Abel's, half his face is inside. 4:41.5-4:43 wrist and cuff torn into black triangles in a close-up. 10:35.5-10:37.7 Mila's big last close-up: thumb and raised finger are dark brown, the other fingers of the same hand pale, hard edge between them, the cuff torn into spikes. 5:42-5:44 his hand is inside his head. 0:59.0-0:59.35 the kite string ends in the air before time stops. Smaller: 0:10 sits above the grass; Abel's hands pale pink under a brown face (0:37, 2:15, 3:42); mum's hair painted like animal print (4:10, 10:16-10:26); flat green diamonds as leaves (0:06-0:11, 5:12); hard edge between bank and water (2:12-2:21); 6 ducks fly up at 9:26 where 3 were. Stills only: flicker at 60 per second was not judged.",
+   "fix": "Render these again, in this order: (1) 10:19.4-10:23.4 from her face side, both her arms visible around his back; (2) 1:20.1-1:24.7 with the hand of P['wait'] moved out of the head (place.py, o from .20 to about .38), and Mila's hand at 10:35.5-10:37.7 with the same change (the head's shadow lies on half of the hand) and a closed cuff; (3) 3:39-3:45 and 2:15 with him 25 cm further along the bench; (4) 4:41.5-4:43 with the cuff mesh repaired or the camera on fingers and stone only; (5) delete the 0.33 s shot at 1:30.82 and lengthen its neighbour."
+  },
+  "sound": {
+   "question": "Every voice clear, effects on the action, music fits, silence where it counts?",
+   "score": 8,
+   "seen": "MEASURED on meadow/film/one-second/build60/mix.wav (646.16 s, the length of the film), not heard, and not measured on the track inside film.mp4. Every voice line lies between -14.6 and -18.5 dB (teller -16.2, Abel -15.1, Mila -16.7, mum -17.1, you -17.3 on average), the bed between the lines at -27 to -32, so 10 to 15 dB of room for the voice. Hit at 1:22.0 (-10 dB) on the freeze, near silence (-35 to -38) after 'She is falling' 5:39.5-5:41.5 and before the leaves 9:08.9-9:09.7, then the burst at -17. Mouth and voice within about 0.25 s where checked (5:44 'Mila!', 'Hello?', 'Why me?'). One balance: at the hug, 10:22.0-10:24.7, the bed stays at -28 to -31 dB, as quiet as under any walk, so the biggest feeling has no swell.",
+   "fix": "From 10:19.4 let the music rise by 8 to 10 dB within 1.5 s, keep 10:22.0-10:24.7 without any voice, and come back down before 10:25.5."
+  },
+  "own": {
+   "question": "Is this film clearly its own: new place, new story, new turn, and our style (style.md)?",
+   "score": 10,
+   "seen": "Looked for a copy and found none. The park with bridge, lamp and river, the rule 'ten years for him, one second for the world', the turn with the shadow and the ending that hands the second to Mila are this film's own; hero with spikes, red headband, torn hoodie, own engine, the look that style.md asks for. Nobody in it looks like a known character. rights.json lists models, script and pictures as own work.",
+   "fix": ""
+  }
+ },
+ "veto": {
+  "rights": {
+   "question": "A voice, sound, piece of music, font or picture without a clear licence for this use (rights.json)",
+   "found": true,
+   "why": "rights.json itself says that the voices come from the ElevenLabs free plan, that they may not be used in videos that earn money (may_earn_money: false), and that 'elevenlabs.io' must stand in the title. production.json says earns_money: true, and the title does not contain elevenlabs.io. So every voice in the film is without a licence for this use. To lift it: record all voices again on a plan that allows commercial use and write that in rights.json; or set earns_money to false and put elevenlabs.io in the title. Everything else in rights.json is own work, CC0 or OFL."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, story or script",
+   "found": false,
+   "why": "Own hero, Mila, Abel, mum and duck, own script. Compared with what I know, I recognised no character, scene or text from somewhere else. Stopped time as an idea is common property."
+  },
+  "facts": {
+   "question": "A claim presented as real that has no source or is wrong",
+   "found": false,
+   "why": "Fiction, and told as 'what if'. No claim about the real world is presented as fact. The physics used inside the story (fall of 0.7 s = 2.4 m, phone 0.5 s = 1.2 m) is right. The shadow: 0.3 s of sun moves it about 0.2 mm and the film says a finger; that is a wrong story number (counted under story), not a claim about the real world."
+  },
+  "harm": {
+   "question": "Something a child could copy and get hurt by, gore, or sexual content",
+   "found": false,
+   "why": "Mila, a child, stands on a bridge wall, but the film shows it as the mistake: the stone breaks and she falls. The fall ends in leaves, no injury, no blood, no sexual content. Nothing in it invites a child to climb a wall."
+  },
+  "broken": {
+   "question": "A missing scene, a missing voice, picture and sound out of step",
+   "found": false,
+   "why": "All 206 shots are there, all 327 captions have a voice level under them where I measured, chapters run to the end, black only at 9:08 and after 10:43. Lips and voice at most about 0.25 s apart. The 0.33 s shot at 1:30.82 looks like a mistake but no scene is missing (counted under picture)."
+  }
+ }
+}

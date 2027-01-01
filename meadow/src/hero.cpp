@@ -113,7 +113,7 @@ void describe(const Shape& S, HeroVertex& v) {
     // openness: a few wide cones, felt out with the distances themselves. The ground counts too
     auto free = [&](vec3 q) { return std::min(body(S, q), q.y); }; vec3 n = v.normal, a = sideways(n), b = cross(n, a); float sum = 0, all = 0;
     for (int k = 0; k < 9; k++) { float an = k * 2.39996f, r = std::sqrt((k + .2f) / 9.f) * .92f; vec3 dir = normalize(n * std::sqrt(1 - r * r) + a * (std::cos(an) * r) + b * (std::sin(an) * r)); float see = 1; for (float h : {.010f, .026f, .058f, .12f, .22f}) see = std::min(see, clamp(free(p + n * .002f + dir * h) / (h * .55f), 0, 1)); sum += see; all += 1; }
-    v.open = sum / all;
+    v.open = sum / all; if (!S.posed && part == Skin && m.x > .24f && p.y < .72f) v.open = mix(v.open, 1, .8f);   // hands move away from the legs they hang beside here: they must not carry that shade along
     // thickness: how far until we come out at the back?
     v.thick = .10f; for (float h = .006f; h < .10f; h += .006f) if (body(S, p - n * h) > 0) { v.thick = h; break; }
     // which bones move this corner, and how much
@@ -127,7 +127,7 @@ void describe(const Shape& S, HeroVertex& v) {
         } else if (part == Skin) { w[Head] = smoothstep(.835f, .885f, p.y); w[Chest] = 1 - w[Head]; }
         else if (part == Hair || (part == Band && S.who != Figure::Mum)) w[Head] = 1; else if (part == Band) w[Chest] = 1;
         else {
-            float a = part == Cord ? 0 : smoothstep(.030f, -.020f, s.sleeve - std::min(s.chest, s.hood)) * smoothstep(-.035f, .045f, arm); w[ArmL + side] = a * (1 - lower); w[ForeL + side] = a * lower;
+            float a = part == Cord ? 0 : smoothstep(.030f, -.020f, s.sleeve - std::min(s.chest, s.hood)) * smoothstep(-.035f, .045f, arm); const float cuff = part == Hoodie ? smoothstep(-.014f, .012f, arm - .340f) : 0; w[ArmL + side] = a * (1 - lower); w[ForeL + side] = a * lower * (1 - cuff); w[HandL + side] = a * lower * cuff;   // the end of the sleeve goes with the hand, or it tears when the hand turns
             float up = smoothstep(.54f, .67f, p.y), skirt = S.coat > 0 ? smoothstep(.52f, .36f, p.y) * .62f : 0; w[Chest] = (1 - a) * up; w[Hips] = (1 - a) * (1 - up) * (1 - skirt); legs((1 - a) * (1 - up) * skirt, 0);
         }
     }

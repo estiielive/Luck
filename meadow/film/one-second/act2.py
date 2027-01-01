@@ -7,10 +7,6 @@ def you(s, who='you', at=HERE_, turn=6., **k): return s.person(who, at, turn=tur
 def mum_q(s):
     t = s.t; a, b = s.at('mum2'), s.at('mum2', 1); frozen(s, 0, ('air',)); y = you(s); y.poses((0, P['phone'])); y.say('mum2', a, hands=False); y.poses((0, P['phone']), (b - .75, P['phone']), (b - .30, P['show']), (b + 1.0, P['show']), (b + 1.5, P['phone'])); o = held_phone(s, y); o.param[:, 2] = .3 + .7 * smooth(b - .7, b - .3, t); y.look((0, V(-.9, 1.7, 6)), (.5, V(.6, 1.9, 5)), (b - .5, V(-1.40, 1.62, 2.6)), (b + .9, V(-3.5, 1.8, 5)))
     s.camera((0, V(-1.02, 1.74, 4.05), V(-1.36, 1.68, 2.2)), (s.dur, V(-1.05, 1.74, 3.85), V(-1.36, 1.68, 2.2)), fov=33, focus=y); light(s, 1.15, blur=1.); s.fx('heart', .3, .5); s.fx('heart', 1.4, .5)
-@shot('mum2', 1, off=.95)
-def looks_round(s):   # nothing answers
-    frozen(s, 0, ('dog', 'ball', 'air', 'birds', 'mila', 'kite')); t = s.t; y = you(s); y.turn[:] = np.radians(track(t, [(0, 6.), (.2, 6.), (1.0, 150.), (1.9, 60.)])); y.poses((0, P['phone']), (.6, pose(P['phone'], hy=-.03, cp=4, Ro=.24, Ru=.80, Rf=.18, Re=.3))); y.feel((0, 'fear')); y.look((0, V(-.9, 1.7, 6)), (.2, V(1, 2.4, -15)), (1.2, V(3, 1.4, 4))); held_phone(s, y)
-    s.camera((0, V(-3.4, 2.1, 6.4), V(-.7, 1.35, 1.6)), (s.dur, V(-3.9, 2.35, 6.0), V(-.6, 1.35, 1.4)), fov=40, focus=y); light(s, .8, blur=.4); s.fx('wind', .1, .15)
 @shot('still1')
 def no_wind(s):
     frozen(s, 0, ('ducks', 'abel')); s.camera((0, V(3.05, .62, -.70), V(1.10, .80, -2.42)), (s.dur, V(2.85, .60, -.90), V(1.10, .82, -2.42)), fov=42, focus=V(1.3, .5, -2.4)); light(s, .9, blur=1.0); s.fx('powerdown', .1, .5)
@@ -36,7 +32,11 @@ def like_a_house(s):   # with his back, then he slides down
     s.camera((0, V(-.10, 1.22, 7.35), V(.48, 1.22, 4.85)), (k, V(-.08, 1.20, 7.25), V(.50, 1.20, 4.85)), (s.dur, V(-.05, 1.10, 7.05), V(.50, 1.02, 4.85)), fov=36, focus=y); light(s, 1.1, blur=.6); s.fx('squeak', .3, .5); s.fx('slide', k, .5); s.fx('thud', k + .45, .7)
 
 # ---- the river
-@shot('river1', mood='sneak')
+@shot('river1', mood='sneak', off=-1.85, tag='_mark')
+def first_mark(s):   # the very first day: he scratches a line where the lamp's shadow ends. It comes back in the third year
+    from act3 import scratching
+    c, d, r, y = scratching(s, -.55, 1.15); s.camera((0, c - r * .92 - d * .95 + V(0, .74, 0), c + r * .24 + V(0, .45, 0)), (s.dur, c - r * .80 - d * .82 + V(0, .66, 0), c + r * .24 + V(0, .44, 0)), fov=42, focus=c + r * .25); light(s, 1., blur=.5); s.fx('scratch', .05, .7); s.fx('scratch2', .65, .6)
+@shot('river1', off=-.10)
 def foot(s):
     t = s.t; k = s.dur - .30; y = s.person('you', V(1.36, .02, .65), turn=90); y.root[:, 1] = .10; up = pose(P['easy'], lu=.16, lf=.20, lp=-10, hx=-.03); y.poses((0, pose(up, lu=.20, lf=.06)), (.9, up), (k, pose(up, lu=.0, lf=.22, lp=0))); y.add(lu=.012 * np.sin(20 * t) * (t < k)); s.camera((0, V(2.55, .30, 1.35), V(1.50, .22, .66)), (s.dur, V(2.45, .26, 1.25), V(1.52, .16, .66)), fov=34, focus=V(1.5, .2, .7)); light(s, .8, blur=1.1); s.fx('heart', .4, .5); s.fx('heart', 1.3, .6)
 @shot('river1', 1)
@@ -78,7 +78,7 @@ def tug(s):
     for i in range(3): s.fx('squeak', .3 + i * .43, .45)
 @shot('bread2', mood='sneak')
 def waits(s):   # the same picture, later and later
-    t = s.t; a = abel_still(s, offer=True); y = on_bench(s, dz=-.36); g = side(P['sit'], 'L', o=-.12, u=.60, f=.30, e=.3, fo=-.8, fu=.05, ff=.55, po=0, pu=-1, pf=.2, c=.5, i=.5, t=.5); n = 3; cut = s.dur / n; ps = [g, pose(g, cp=22, np=8, Ro=.05, Ru=.80, Rf=.18, Re=.35, Rfo=-.4, Rfu=.9, Rff=.1, Rpo=-.2, Rpu=0, Rpf=-1, Rc=.8), pose(g, hp=-9, cp=-4, np=2, nr=12, Ro=.26, Ru=.42, Rf=.10, **{'.f': .36})]; y.poses(*[q for i in range(n) for q in ((i * cut, ps[i]), ((i + 1) * cut - .05, ps[i], 'hold'))], soft=False); y.feel((0, 'resolve')); f = [('resolve'), ('weary'), ('weary')]; y.look((0, BENCH + V(.36, .62, .06)), (cut, V(2.6, 1.0, -2.0)), (2 * cut, V(2.6, 1.35, -2.2))); y.f['open'] = np.where(t < cut, .85, np.where(t < 2 * cut, .55, .12))
+    t = s.t; a = abel_still(s, offer=True); y = on_bench(s, dz=-.44); g = side(pose(P['sit'], cp=8, cw=24), 'R', c=.5, i=.5, t=.5); y.pin('R', GIVEN + V(.040, -.025, -.050), V(-.35, .10, 1), V(-.2, 1, 0)); n = 3; cut = s.dur / n; ps = [g, pose(g, cp=22, np=8, Lo=.05, Lu=.80, Lf=.18, Le=.35, Lfo=-.4, Lfu=.9, Lff=.1, Lpo=-.2, Lpu=0, Lpf=-1, Lc=.8), pose(g, hp=-9, cp=-4, np=2, nr=-12, Lo=.26, Lu=.42, Lf=.10, **{'.f': .36})]; y.poses(*[q for i in range(n) for q in ((i * cut, ps[i]), ((i + 1) * cut - .05, ps[i], 'hold'))], soft=False); y.feel((0, 'resolve')); f = [('resolve'), ('weary'), ('weary')]; y.look((0, BENCH + V(.36, .62, .06)), (cut, V(2.6, 1.0, -2.0)), (2 * cut, V(2.6, 1.35, -2.2))); y.f['open'] = np.where(t < cut, .85, np.where(t < 2 * cut, .55, .12))
     s.camera((0, V(2.25, 1.20, -2.05), V(.02, 1.06, -2.74)), (s.dur, V(2.05, 1.18, -2.10), V(.02, 1.06, -2.74)), fov=36, focus=y, breathe=.3); light(s, 1.1, blur=.7); [s.fx('tick', x, .6) for x in np.arange(.1, s.dur, .32)]; [s.fx('tock', x + .16, .5) for x in np.arange(.1, s.dur, .32)]
 @shot('bread2', 1)
 def lets_go(s):
@@ -151,7 +151,7 @@ def week(s):   # monday, tuesday ... : one picture, seven poses
     for i, d in enumerate(('MONDAY', 'TUESDAY', 'THURSDAY', 'SATURDAY', 'SUNDAY')): s.card(letters(d, 58, WHITE, 0, font=FONT[1], shadow=9, space=5), 960, 112, 1, ((t >= i * cut) & (t < (i + 1) * cut)) * 1.); s.fx('tock', i * cut, .8)
 @shot('duck2', 1)
 def looks_at_you(s):
-    t = s.t; k = s.word('duck2', 'looks') - .15; y = you(s, at=V(-1.30, .6, -2.15), turn=60); y.poses((0, pose(P['cradle'], np=6))); hold_duck(s, y, hd=dict(headp=track(t, [(0, 14.), (k, 14.), (k + .16, -12.)]), heady=track(t, [(0, 0.), (k, 0.), (k + .22, -52., 'back')]), headr=track(t, [(0, 6.), (k + .5, 6.), (k + .8, -14.)]), wings=track(t, [(0, .5), (k, .5), (k + .25, .06)]), lf=track(t, [(0, 40.), (k, 40.), (k + .3, 10.)]), rf=track(t, [(0, 55.), (k, 55.), (k + .3, 10.)]))); y.feel((0, 'weary'), (k + .25, 'shock'), (k + 1.2, 'joy')); y.look((0, V(-.2, 1.5, -.4)), (k + .2, V(-1.05, 1.42, -1.95))); s.camera((0, V(-.32, 1.54, -.72), V(-1.21, 1.50, -2.05)), (s.dur, V(-.42, 1.52, -.90), V(-1.21, 1.50, -2.05)), fov=35, focus=V(-1.1, 1.4, -1.95)); light(s, 1., blur=1.1); s.fx('duck', k + .3, .8); s.fx('pop2', k, .5)
+    t = s.t; k = s.word('duck2', 'looks') - .15; y = you(s, at=V(-1.30, .6, -2.15), turn=60); y.poses((0, pose(P['cradle'], np=6))); hold_duck(s, y, hd=dict(headp=track(t, [(0, 14.), (k, 14.), (k + .24, -36.)]), heady=track(t, [(0, 0.), (k, 0.), (k + .26, -138., 'back')]), headr=track(t, [(0, 6.), (k, 6.), (k + .2, 0.), (k + 1.2, 0.), (k + 1.4, -16.)]), wings=track(t, [(0, .5), (k, .5), (k + .25, .06)]), lf=track(t, [(0, 40.), (k, 40.), (k + .3, 10.)]), rf=track(t, [(0, 55.), (k, 55.), (k + .3, 10.)]))); y.feel((0, 'weary'), (k + .25, 'shock'), (k + 1.2, 'joy')); y.look((0, V(-.2, 1.5, -.4)), (k + .2, V(-1.05, 1.42, -1.95))); s.camera((0, V(-.32, 1.54, -.72), V(-1.21, 1.50, -2.05)), (s.dur, V(-.42, 1.52, -.90), V(-1.21, 1.50, -2.05)), fov=35, focus=V(-1.1, 1.4, -1.95)); light(s, 1., blur=1.1); s.fx('duck', k + .3, .8); s.fx('pop2', k, .5)
 @shot('duck3', mood='town')
 def second(s):
     t = s.t; y = s.person('you'); y.poses((0, P['easy'])); y.walk([(-1.75, -4.5), (-1.55, -1), (-1.45, 4)], start=-1, speed=.62); d = Duck(s, (0, 0, 0)); d.walk([(-1.25, -5.7), (-1.35, -2), (-1.3, 4)], start=-1, speed=.62); y.feel((0, 'joy')); y.look((0, V(-1.2, 1.6, 6)), (.9, V(-1.2, .8, -1.5))); d.a['headp'] = d.a['headp'] - 12; s.camera((0, V(-.65, .92, 1.7), V(-1.42, 1.05, -2.6)), (s.dur, V(-.60, .92, 2.2), V(-1.40, 1.0, -1.6)), fov=38, focus=y); light(s, 1., blur=.6); s.fx('duck', s.word('duck3', 'Second') + .5, .8); [s.fx('step', x, .5) for x in np.arange(.2, s.dur, .62)]

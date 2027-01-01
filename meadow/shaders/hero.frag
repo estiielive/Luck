@@ -31,6 +31,11 @@ struct Cloth { vec2 uv, x, y; };
 Cloth fabric(float tile) {
     float n = floor(vWrap.w + 0.5), a = atan(vWrap.y, vWrap.x) / 6.2831853, b = fract(a); vec2 da = vec2(dFdx(a), dFdy(a)), db = vec2(dFdx(b), dFdy(b)), d = dot(da, da) < dot(db, db) ? da : db; return Cloth(vec2(a * n, vWrap.z / tile), vec2(d.x * n, dFdx(vWrap.z) / tile), vec2(d.y * n, dFdy(vWrap.z) / tile));
 }
+// Mum's hair is combed back to her bun: the strands run over the head towards it. axis: along the strand
+Cloth hairCloth(vec3 p, out vec3 axis) {
+    axis = vAxis; if (uOutfit != 3 || length(p - vec3(0.0, 1.345, -0.205)) < 0.118) return fabric(0.10);
+    const vec3 to = vec3(0.0, 0.724, -0.690), e2 = vec3(0.0, 0.690, 0.724); vec3 d = normalize(p - vec3(0.0, 1.12, 0.01)); axis = normalize(to - d * dot(to, d)); float a = atan(d.x, dot(d, e2)) / 6.2831853, b = fract(a), z = acos(clamp(dot(d, to), -0.999, 0.999)) * 1.5; vec2 da = vec2(dFdx(a), dFdy(a)), db = vec2(dFdx(b), dFdy(b)), k = dot(da, da) < dot(db, db) ? da : db; return Cloth(vec2(a * 9.0, z), vec2(k.x * 9.0, dFdx(z)), vec2(k.y * 9.0, dFdy(z)));
+}
 vec4 on(sampler2D t, Cloth c) { return textureGrad(t, c.uv, c.x, c.y); }
 // Step 6: turn the surface's direction by a normal map. The shape itself stays as it is.
 vec3 bumped(sampler2D map, Cloth c, vec3 n, float strength) {
@@ -105,7 +110,7 @@ Look dress(int part, vec3 p) {
         face(m, p);
 #endif
     } else if (part == HAIR) {
-        Cloth c = fabric(0.10); if (p.z > 0.0 && p.y < 1.06) { vec2 q = vec2(atan(p.x, p.z + 0.06) * 2.1 + (bumps - 0.5) * 0.10, p.y * 5.0 + abs(p.x) * 2.0); c = Cloth(q, dFdx(q), dFdy(q)); }   // a beard hangs down
+        vec3 along; Cloth c = hairCloth(p, along); if (uOutfit != 3 && p.z > 0.0 && p.y < 1.06) { vec2 q = vec2(atan(p.x, p.z + 0.06) * 2.1 + (bumps - 0.5) * 0.10, p.y * 5.0 + abs(p.x) * 2.0); c = Cloth(q, dFdx(q), dFdy(q)); }   // a beard hangs down
         vec4 t = on(uStrands, c); if (uHero >= 3) m.color *= mix(0.35, 1.75, t.r) * mix(vec3(1.0), vec3(1.9, 1.35, 0.95), smoothstep(0.45, 1.0, rib) * 0.7) * mix(0.8, 1.2, patches); m.rough = t.a; if (uHero >= 6) { m.n = bumped(uStrandsN, c, n, 1.15); m.open *= mix(0.55, 1.0, t.b); } m.f0 = 0.045;
     } else if (part == HOODIE && uOutfit == 1) {   // a rubber raincoat: smooth, a little shiny, creased
         float h = 0.0040 * cloud3(p * 1.7 + 0.2, n) + 0.0012 * bumps, seam = 1.0 - smoothstep(0.0, 0.0022, edge); if (uHero >= 3) m.color *= mix(0.80, 1.16, patches) * mix(0.94, 1.05, grains); m.rough = mix(0.26, 0.46, bumps); m.f0 = 0.045; m.open *= 1.0 - 0.45 * seam; if (uHero >= 6) { m.n = normalize(n + (slope(h - 0.0018 * seam, n) - n) * 1.0); m.color = mix(m.color, vec3(0.62, 0.70, 0.74), stitch(edge, 0.0046) * 0.7); }
@@ -182,7 +187,7 @@ void main() {
     if (uHero >= 5 && !wet) {
         float sky = open * open;
         if (a == HAIR) {   // hair shines in bands across the strands
-            vec3 t = normalize(turn * vAxis + n * (on(uStrands, fabric(0.10)).r - 0.5) * 0.5), h = normalize(eye + uSun); float th = dot(t, h), sh = sqrt(max(1.0 - th * th, 0.0)); color += SUN_COLOR * sun * saturate(dot(g, uSun) * 0.7 + 0.3) * (pow(sh, 90.0) * 0.10 + pow(sh, 22.0) * vec3(0.060, 0.042, 0.030)) * open; vec3 up = normalize(eye + vec3(0, 1, 0)); float tu = dot(t, up); color += mirrored(reflect(-eye, n), 0.55) * (0.020 + 0.075 * pow(sqrt(max(1.0 - tu * tu, 0.0)), 14.0)) * sky;
+            vec3 along; Cloth hc = hairCloth(p, along); vec3 t = normalize(turn * along + n * (on(uStrands, hc).r - 0.5) * 0.5), h = normalize(eye + uSun); float th = dot(t, h), sh = sqrt(max(1.0 - th * th, 0.0)); color += SUN_COLOR * sun * saturate(dot(g, uSun) * 0.7 + 0.3) * (pow(sh, 90.0) * 0.10 + pow(sh, 22.0) * vec3(0.060, 0.042, 0.030)) * open; vec3 up = normalize(eye + vec3(0, 1, 0)); float tu = dot(t, up); color += mirrored(reflect(-eye, n), 0.55) * (0.020 + 0.075 * pow(sqrt(max(1.0 - tu * tu, 0.0)), 14.0)) * sky;
         } else {
             color += SUN_COLOR * sun * min(sunShine(n, eye, uSun, m.rough, m.f0), vec3(6.0)) * mix(0.5, 1.0, open); if (m.eye < 0.5) color += mirrored(reflect(-eye, n), m.rough) * mirrorShare(n, eye, m.rough, m.f0) * sky * (m.f0 > 0.3 ? 1.4 : 0.8);
             if (m.fuzz > 0.0) { float grazing = pow(1.0 - saturate(dot(n, eye)), 3.0); color += (skylight(n) * open * 0.055 + SUN_COLOR * sun * saturate(dot(n, uSun) + 0.25) * 0.030) * grazing * m.fuzz; }   // fine hairs on the fabric catch the light at its edge

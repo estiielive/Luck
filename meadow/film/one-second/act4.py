@@ -91,7 +91,7 @@ def by_wall(s, w, who='later', cp=14, cr=-6, only=('mila', 'stones'), **k):   # 
 def by_seat(s, w, only=('mila', 'stones'), **k):   # later he sits on the wall
     r = frozen(s, w, only); y = s.person('old', B(.84, 1.40), turn=yaw(OUT) - 14, **{'worn': 1., 'tan': .9, **k}); y.root[:, 1] = CAP - .43; y.poses((0, pose(P['sit'], lp=12, rp=16, cp=6))); y.look((0, r['mila'])); clasp(s, y, r['mila'], w); return y, r['mila'], r
 def by_hill(s, w, k=1., only=('mila', 'stones'), **kw):   # and in the end he stands on the leaves
-    r = frozen(s, w, only); mound(s, k); y = s.person('old', B(1.08, 1.70, hill_top(k) - .12), turn=yaw(-ALONG) + 55, **{'worn': 1., 'tan': .9, **kw}); y.poses((0, pose(P['easy'], cp=6))); y.look((0, r['mila'])); clasp(s, y, r['mila'], w, 'R', -ALONG * .8 + V(0, .05, 0) + OUT * .35); s.set(bare=.92); return y, r['mila'], r
+    r = frozen(s, w, only); mound(s, k); y = s.person('old', B(1.08, 1.70, hill_top(k) - .12), turn=yaw(-ALONG) + 55, **{'worn': 1., 'tan': .9, **kw}); y.poses((0, pose(P['easy'], cp=6))); y.look((0, r['mila'])); clasp(s, y, r['mila'], w, 'R', open_=True); s.set(bare=.92); return y, r['mila'], r
 def fades(s, line, a=.2): return s
 @shot('run5', 1, mood='wonder')
 def takes_it(s):   # two hands
@@ -189,18 +189,18 @@ def only_thing(s):
     t = s.t; y, m, r = by_hill(s, 10); y.feel((0, 'doubt'), (1.0, 'resolve')); y.look((0, m), (.3, V(*B(.0, 2.1, .3))), (1.3, m)); s.camera((0, V(*B(1.00, 3.55, 1.88)), V(*B(.92, 1.75, 1.86))), (s.dur, V(*B(1.0, 3.15, 1.90)), V(*B(.96, 1.75, 1.90))), fov=32, focus=y); light(s, 1.2, blur=1.)
 def embrace(s, w=10, k=1., tilt=0., back=0.):   # his back to the rocks, she in his arms
     r = frozen(s, w, ('mila',)); m = r['mila']; mound(s, k); f = mila_at(w); y = s.person('old', B(.62, 1.50, f[1] - .22), turn=yaw(OUT) - 38, worn=1., tan=.9); y.poses((0, pose(P['easy'], _o=.05, _u=.76, _f=.32, _e=.8, _fo=-1, _fu=.10, _ff=.20, _po=0, _pu=0, _pf=-1, _c=.25, _i=.2, cp=6, cr=5, nr=9, Ro=.20, Ru=.74, Rf=.24))); s.set(bare=.92); return y, m
-@shot('hold12', mood='wonder', amb='dead')
+@shot('hold12', mood='wonder', amb='dead', music=1.5)
 def arms_around(s):
     t = s.t; y, m = embrace(s); y.feel((0, 'tender')); p = np.array([.85, 0]); k = smooth(0, 1.6, t); y.root = y.root + (1 - k)[:, None] * (ALONG * .30 - OUT * .05); y.look((0, m)); y.add(_o=.18 * (1 - smooth(.5, 1.8, t))); s.camera((0, V(*B(2.2, 3.35, 2.0)), V(*B(.35, 1.62, 1.72))), (s.dur, V(*B(1.7, 3.5, 1.95)), V(*B(.32, 1.62, 1.72))), fov=34, focus=m); light(s, 1.1, blur=.7); s.fx('cloth', .8, .5)
-@shot('hold12', 1)
+@shot('hold12', 1, music=1.7)
 def back_to_rocks(s):   # a slow half circle, and under them the rocks
     y, m = embrace(s); y.feel((0, 'resolve')); y.f['open'][:] = .35; y.look((0, V(*B(1.6, 3.2, 1.9))), w=.8); m.look((0, y), w=.8); stones(s, 10); q = np.linspace(0, 1, 6); s.camera(*[(float(u * s.dur), V(*B(.30 + 3.0 * np.sin(.7 - 1.7 * u), 1.6 + 3.0 * np.cos(.7 - 1.7 * u), 1.55 + .35 * u)), V(*B(.30, 1.60, 1.62))) for u in q], fov=36, focus=m, ease='lin'); light(s, 1., blur=.5); s.fx('subdrop', .2, .6)
-@shot('hold13', mood='tender', amb='dead')
+@shot('hold13', mood='tender', amb='dead', music=1.9)
 def in_the_dark(s):
     t = s.t; y, m = embrace(s); y.feel((0, 'tender')); y.f['open'][:] = track(t, [(0, .5), (.8, .06)]); y.blink = False; y.look((0, V(*B(1.25, 3.6, 1.95)))); m.look((0, y), w=.8); s.camera((0, V(*B(1.42, 3.45, 2.04)), V(*B(.62, 1.60, 1.94))), (s.dur, V(*B(1.30, 3.10, 2.04)), V(*B(.62, 1.60, 1.95))), fov=32, focus=y); light(s, 1.1, blur=1.1); s.set(exposure=track(t, [(0, 1.05), (s.dur, .62)]), vignette=.55)
-@shot('hold13', word='You', nth=1)
+@shot('hold13', word='You', nth=1, music=2.2)
 def waking_her(s):   # the evening of the first touch
     y, m, r = by_wall(s, 3); y.feel((0, 'tender')); s.camera((0, V(*B(1.5, 3.5, 3.0)), V(*B(.58, 1.4, 3.1))), (s.dur, V(*B(1.4, 3.25, 3.0)), V(*B(.58, 1.4, 3.1))), fov=32, focus=m); light(s, 1.1, blur=.7); s.set(exposure=.95, vignette=.6, warmth=.6)
-@shot('hold13', 2)
+@shot('hold13', 2, music=2.5)
 def waking_you(s):   # her fingers close around his
     t = s.t; k = s.word('hold13', 'waking', 1) - .1; y, m, r = by_hill(s, 10); m.ch['Lc'] = track(t, [(0, .08), (k, .08), (k + .5, .80)]); m.ch['Li'] = track(t, [(0, .02), (k, .02), (k + .6, .75)]); m.ch['Lt'] = track(t, [(0, 0.), (k, 0.), (k + .5, .7)]); h = V(*(mila_at(10) + ALONG * .335 + V(0, .50, 0) - OUT * .13)); s.camera((0, h + V(*(ALONG * .05 + OUT * .85)) + V(0, .14, 0), h), (s.dur, h + V(*(ALONG * .03 + OUT * .68)) + V(0, .12, 0), h), fov=32, focus=h); s.near = (h, .7); light(s, 1., blur=1.); s.set(exposure=.85, vignette=.55, warmth=.4); s.fx('heart', .3, .7); s.fx('heart', 1.2, .8); s.fx('chimes', k + .1, .8)

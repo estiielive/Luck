@@ -17,6 +17,13 @@ The makers read this after `style.md`; the reviewers do not. After each review r
 - **Do not go behind the scenery.** Simple far-away trees are only for far away.
 - **Living world, living sound.** Every place that is not frozen has its own quiet sound; what the voice says is gone must not be heard.
 - Titles in the picture never lie on a face. Chapters and the description never give away the turn.
+- **The biggest feeling needs the best picture.** For every hug, tear and held hand, draw the shot big and ask: do I see a face? Do I see both hands, and what they hold? A hug from behind is two backs.
+- A raised finger must stand clear of the head, with sky or trees behind it. In the head it disappears, and the gesture is lost.
+- Two people side by side need at least 60 cm between their middles: the heads are wider than the shoulders.
+- A thing that matters later (a scratch, a promise, a broken stone) is shown once for 1 to 2 seconds when it happens, without a word about it.
+- When a picture proves something, show the proof alone for a second, and only then bring in the hand.
+- Count what comes back: three ducks that freeze are three ducks that fly.
+- Words and pictures must agree on size. "A grain of sand a day" and "by one finger" do not fit together; "by one hair" does.
 
 ## Thumbnail
 

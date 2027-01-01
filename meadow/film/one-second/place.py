@@ -21,7 +21,7 @@ P['hug'] = pose(_o=.050, _u=.72, _f=.285, _e=.75, _fo=-1, _fu=.05, _ff=.10, _po=
 P['cradle'] = pose(_o=.040, _u=.625, _f=.215, _e=.55, _fo=-1, _fu=-.05, _ff=.25, _po=0, _pu=.8, _pf=-.7, _c=.35, _i=.3)   # carrying a duck
 P['phone'] = pose(P['phone'], Ro=.325, Rf=.15, Ru=.98, Rfo=0, Rff=-.1, Rpo=-.9, Rpf=-.45, Rc=.4, Ri=.35); PHK = 1.25; P['ear'] = pose(P['phone'])   # the phone stands clear of the hair
 P['show'] = side(pose(P['easy']), 'R', o=.10, u=.80, f=.36, e=.15, fo=-.10, fu=1, ff=.30, po=-.35, pu=.3, pf=-1, c=.55, i=.5, t=.3)   # holding the phone in front of the face
-P['wait'] = side(pose(P['phone']), 'L', o=.20, u=.99, f=.24, e=.5, fo=0, fu=1, ff=.10, po=-.1, pu=0, pf=1, c=1, i=0, t=.85)   # one finger up: one second!
+P['wait'] = side(pose(P['phone']), 'L', o=.455, u=1.05, f=.20, e=.5, fo=0, fu=1, ff=.10, po=-.1, pu=0, pf=1, c=1, i=0, t=.85)   # one finger up: one second!
 P['tug'] = pose(P['push'], cp=-16, hp=-12, hz=-.20, hy=-.08, _f=.33, _u=.66, _o=.055, _fo=-.15, _fu=.1, _ff=1, _pu=-.4, _po=-1, _pf=0, _c=.8, _i=.8, lf=.18, rf=.02, rp=0, lp=-12, np=10)
 P['liedown'] = pose(P['stand'], _o=.30, _u=.62, _f=-.02, _c=.2)
 
@@ -35,11 +35,14 @@ def mila(s, w=0., face=None, **kw):
     for k, v in kw.items(): m.f[k][:] = v
     return m
 KITE = B(.9, 6.2, 6.4)
-def kite(s, w=0., string=True):
+def kite(s, w=0., string=True, hand=None):   # hand: whose hand holds the string, before it snaps
     at = KITE + V(.5, .35, .3) * w * .10; r = ry(np.radians(np.r_[200.])) @ euler(np.r_[-34.], np.r_[0.], np.r_[-16.]); k = s.thing('kite', at, r); tail = at + ap(r, V(0, -.48, 0))[0]; n = 40; u = np.linspace(0, 1, n)[:, None]; pts = tail + V(-.5, -1.9, -1.5) * u + V(.18, .10, .12) * np.sin(u * 9) * u; s.rope(pts, .006, (.75, .72, .62))
     for i in range(5): s.thing('bow', pts[int((i + .6) * 5)], euler(np.r_[20. * i], np.r_[60. * i], np.r_[30.]), 1.25)
     if string:   # the long string, torn: one end flies with the kite, a short one is still in her hand
-        nose = at + ap(r, V(0, .02, .02))[0]; end = V(*B(.32, 2.9, 4.15)); u = np.linspace(0, 1, 60)[:, None]; s.rope(nose + (end - nose) * u + V(0, -.30, 0) * np.sin(np.pi * u) + V(.10, .06, 0) * np.sin(u * 21) * u ** 3, .0032, (.8, .78, .7))
+        nose = at + ap(r, V(0, .02, .02))[0]; end = V(*B(.32, 2.9, 4.15)); u = np.linspace(0, 1, 60)[:, None]
+        if hand is not None:
+            s.later(lambda: s.rope(nose + (hand.hold('R')[0][:, None] - nose) * u + V(0, -.45, 0) * np.sin(np.pi * u), .0032, (.8, .78, .7))); return k
+        s.rope(nose + (end - nose) * u + V(0, -.30, 0) * np.sin(np.pi * u) + V(.10, .06, 0) * np.sin(u * 21) * u ** 3, .0032, (.8, .78, .7))
     return k
 def torn(s, m, w=0.): s.later(lambda: torn_now(s, m, w))   # what is left of the string in her hand
 def torn_now(s, m, w):
@@ -122,8 +125,10 @@ def tag(s, text, t0=.25, t1=None, x=960, y=150, size=64, fill=WHITE, font=1):   
 def mound(s, k, at=None):   # the hill of leaves under her. k: 0..1
     c = B(.42, 1.98, -.30) if at is None else at; r = V(1.75 * k ** .45, 1.24 * k + .06, 1.55 * k ** .45); m = s.thing('mound', c, ry(np.radians(np.r_[yaw(OUT)])), r[None]); g = np.random.default_rng(31); n = int(900 + 6500 * k); u = g.random((n, 2)); a = u[:, 0] * 6.283; e = np.arccos(1 - u[:, 1]); d = np.stack([np.cos(a) * np.sin(e), np.cos(e), np.sin(a) * np.sin(e)], -1); R = ry(np.radians(yaw(OUT))); p = c + (d * r * g.uniform(.985, 1.05, (n, 1))) @ R.T; nn = norm(d / r) @ R.T + g.normal(size=(n, 3)) * .30; ok = p[:, 1] > .0; t, nn = ortho(g.normal(size=(n, 3)), nn); return s.fly(p[ok], g.uniform(.085, .135, n)[ok], t[ok], nn[ok], np.clip(g.normal(1.24, .20, n), .5, 1.49)[ok])
 def hill_top(k): return -.30 + 1.24 * k + .06
-def clasp(s, you, m, w, hand='R', his=None):   # his hand holds hers
-    at = np.broadcast_to(np.broadcast_to(mila_at(w), (s.T, 3)) + ALONG * .335 + V(0, .50, 0) - OUT * .13, (s.T, 3)); f1 = norm(ALONG * .85 + V(0, .10, 0) - OUT * .50); f2 = norm(-ALONG * .55 + V(0, -.15, 0) + OUT * .75) if his is None else norm(np.asarray(his, float)); m.pin('L', at - V(0, .020, 0) - f1 * .052, f1, V(0, 1, 0) - OUT * .2); you.pin(hand, at + V(0, .020, 0) - f2 * .052, f2, V(0, -1, 0) - ALONG * .1); return at
+def clasp(s, you, m, w, hand='R', his=None, open_=False):   # his hand holds hers. open_: hers lies in his, where everybody can see it
+    at = np.broadcast_to(np.broadcast_to(mila_at(w), (s.T, 3)) + ALONG * .335 + V(0, .50, 0) - OUT * .13, (s.T, 3)); f1 = norm(ALONG * .85 + V(0, .10, 0) - OUT * .50); f2 = norm(-ALONG * .55 + V(0, -.15, 0) + OUT * .75) if his is None else norm(np.asarray(his, float)); 
+    if open_: m.ch['Le'][:] = .1; f1 = norm(ALONG * .92 + V(0, -.16, 0) + OUT * .12); f2 = norm(-ALONG * .80 + V(0, .04, 0) + OUT * .42); m.pin('L', at + V(0, .024, 0) - f1 * .060, f1, V(0, -1, 0) + OUT * .25); you.pin(hand, at - V(0, .022, 0) - f2 * .040, f2, V(0, 1, 0) + OUT * .15); return at
+    m.pin('L', at - V(0, .020, 0) - f1 * .052, f1, V(0, 1, 0) - OUT * .2); you.pin(hand, at + V(0, .020, 0) - f2 * .052, f2, V(0, -1, 0) - ALONG * .1); return at
 floor_ = None
 def start(folder, kit):
     global floor_

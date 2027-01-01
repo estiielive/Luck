@@ -39,6 +39,7 @@ def ap(m, v): return (m @ np.broadcast_to(v, m.shape[:-2] + (3,))[..., None])[..
 
 HIPS, CHEST, HEAD, ARML, FOREL, HANDL, FINGL, INDL, THUL, ARMR, FORER, HANDR, FINGR, INDR, THUR, LEGL, SHINL, FOOTL, LEGR, SHINR, FOOTR = range(21); BONES = 21
 A = V(.6428, -.7660, 0) / np.hypot(.6428, .7660); PALM = V(A[1], -A[0], 0); SH = V(.150, .785, 0); UP, LOW = .175, .165; EL = SH + A * UP; WR = EL + A * LOW   # must match `ready` in src/hero.cpp
+TWIST = {}   # the last turn of each hand against its arm: above 2 it looks wrung, then give the elbow (Le, Re) another place
 HIPJ, KNEE, ANK = V(.074, .50, 0), V(.080, .30, .004), V(.086, .085, 0); PIV = dict(hips=V(0, .50, 0), chest=V(0, .60, 0), head=V(0, .86, 0))
 MIR = V(-1, 1, 1)
 
@@ -106,8 +107,9 @@ def solve(root, turn, scale, ch, look=None, pins=None):
         e = g['e'][:, None]; pole = norm(ap(chest, norm(V(.35, -.75, -.75) * m) * (1 - np.abs(e)) + np.where(e > 0, V(1, -.12, -.25) * m, V(-.25, -.9, -.3) * m) * np.abs(e))); pole = pole - (pole * u).sum(-1, keepdims=True) * u; pole = norm(pole)
         k = (UP * UP + r * r - LOW * LOW) / (2 * r); hh = np.sqrt(np.maximum(UP * UP - k * k, 1e-8)); elbow = sh + u * k[:, None] + pole * hh[:, None]; f1, f2 = norm(elbow - sh), norm(wrist - elbow); rest = frame(a[None], V(0, 0, 1)[None])[0]; inv = rest.T
         hr = np.stack([norm(fing), np.cross(norm(np.cross(fing, palm) * m[0]), norm(fing)) * m[0], norm(np.cross(fing, palm) * m[0])], -1); h0 = np.stack([a, np.cross(np.cross(a, w0) * m[0], a) * m[0], np.cross(a, w0) * m[0]], -1)   # axes of the hand: fingers, palm, thumb side
-        hand = hr @ h0.T; fore = frame(f2, -pole); thumbway = ap(hand, V(0, 0, 1)); half = frame(f2, norm(-pole + .9 * (thumbway - (thumbway * f2).sum(-1, keepdims=True) * f2)))
-        put(b, frame(f1, -pole) @ inv, sh, SH * m); put(b + 1, half @ inv, elbow, EL * m); put(b + 2, hand, wrist, WR * m); hx = np.cross(a, w0)   # turning about hx takes the fingers towards the palm
+        hand = hr @ h0.T; fore = frame(f2, -pole); thumbway = ap(hand, V(0, 0, 1)); flat = norm(thumbway - (thumbway * f2).sum(-1, keepdims=True) * f2); twist = np.arctan2((np.cross(-pole, flat) * f2).sum(-1), (-pole * flat).sum(-1)); twist = np.unwrap(twist); twist = np.clip(twist - 2 * np.pi * np.round(np.median(twist) / (2 * np.pi)), -3.4, 3.4)   # a turned hand turns the whole arm: a little in the shoulder, half of the rest in the elbow, half in the wrist
+        lift = np.clip(twist * .3, -.36, .36); half = turn_about(f2, lift + (twist - lift) * .5) @ frame(f2, -pole); upper = turn_about(f1, lift) @ frame(f1, -pole); TWIST[s] = twist
+        put(b, upper @ inv, sh, SH * m); put(b + 1, half @ inv, elbow, EL * m); put(b + 2, hand, wrist, WR * m); hx = np.cross(a, w0)   # turning about hx takes the fingers towards the palm
         for q, ang, u0, w1, z0 in ((3, g['c'] * 1.95, .058, .004, 0), (4, g['i'] * 1.85, .058, .004, .018), (5, g['t'] * -1.0, .016, .004, .022)):
             p0 = WR * m + a * u0 + w0 * w1 + V(0, 0, z0); rot = hand @ (turn_about(hx, ang) if q < 5 else turn_about(a, ang * m[0]) @ turn_about(hx, -ang * .5)); put(b + q, rot, wrist + ap(hand, p0 - WR * m), p0)
         hands[s] = (wrist, hand, a, w0)

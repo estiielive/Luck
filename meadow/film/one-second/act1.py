@@ -15,11 +15,14 @@ def dog_air(s):
     frozen(s, 3, ('dog', 'ball', 'air', 'birds')); s.camera((0, V(-1.55, 1.02, 7.0), V(.02, 1.22, 4.75)), (s.dur, V(-1.15, .92, 7.05), V(.02, 1.24, 4.75)), fov=30, focus=V(-.2, 1.1, 4.8)); light(s, .8, blur=.9); s.fx('plonk', .1, .5)
 @shot('hook2', 1, frozen=True)
 def dog_you(s):
-    frozen(s, 3, ('dog', 'ball', 'air')); y = s.person('later', DOG + V(.86, 0, -.22), turn=-62, worn=.45, tan=.7).on(); y.poses((0, pose(P['crouch'], **CATCH)), (1.5, pose(P['crouch'], **CATCH)), (2.1, P['floor']), (9, P['floor'])); y.look((0, DOG + V(.2, .9, .1)), (1.7, V(-.2, 1.2, 7))); y.feel((0, 'weary'), (1.0, 'playful'))
+    frozen(s, 3, ('dog', 'ball', 'air')); y = s.person('later', DOG + V(.86, 0, -.22), turn=-62, worn=.45, tan=.7).on(); y.poses((0, pose(P['crouch'], **CATCH)), (1.5, pose(P['crouch'], **CATCH)), (2.1, P['floor']), (9, P['floor'])); y.add(hy=-.075 * smooth(1.6, 2.1, s.t)); y.look((0, DOG + V(.2, .9, .1)), (1.7, V(-.2, 1.2, 7))); y.feel((0, 'weary'), (1.0, 'playful'))
     s.camera((0, V(-.75, 1.22, 7.2), V(.16, 1.05, 4.7)), (s.dur, V(-.70, 1.18, 6.9), V(.18, 1.02, 4.7)), fov=33, focus=y); light(s, 1.1, blur=.7); s.fx('wah', 1.7, .5)
 @shot('hook3', frozen=True)
 def abel_still(s):
-    frozen(s, 3, ('abel', 'ducks', 'air'), second=True); s.camera((0, V(3.0, .62, -.7), V(.70, .95, -2.45)), (s.dur, V(2.75, .66, -.95), V(.66, .97, -2.45)), fov=36, focus=V(.9, 1., -2.4)); light(s, 1., blur=.8); s.fx('tick', .2, .4)
+    frozen(s, 3, ('abel', 'ducks', 'air')); s.camera((0, V(3.0, .62, -.7), V(.70, .95, -2.45)), (s.dur, V(2.75, .66, -.95), V(.66, .97, -2.45)), fov=36, focus=V(.9, 1., -2.4)); light(s, 1., blur=.8); s.fx('tick', .2, .4)
+@shot('hook3', word='Nothing', nth=1, frozen=True)
+def no_breath(s):   # close: an eye that does not blink, a crumb that does not land
+    frozen(s, 3, ('abel', 'air')); s.camera((0, V(1.52, 1.40, -1.72), V(.16, 1.42, -2.50)), (s.dur, V(1.32, 1.41, -1.84), V(.16, 1.43, -2.50)), fov=32, focus=V(.30, 1.42, -2.44)); light(s, 1.1, blur=1.); s.fx('tick', .25, .5); s.fx('heart', .9, .5)
 @shot('hook3', 1, frozen=True)
 def except_you(s):
     frozen(s, 3, ('mila', 'kite', 'air', 'birds')); y = s.person('later', worn=.45, tan=.7); s.floor = water; y.walk([(4.2, 5.2), (3.8, 1.5), (3.6, -2.5), (3.2, -7)], start=-5.2, speed=.62); y.look((0, V(1.4, 3.2, -14)), w=.6); y.feel((0, 'ache'))
@@ -94,14 +97,14 @@ def biscuit_keeps(s):
 UP = V(*B(.27, 2.9, 3.3)) * .55 + KITE * .45 - V(0, .9, 0)   # a bit under the kite: she looks up, and her hair stays in the picture
 @shot('even4')
 def bridge_crane(s):
-    t = s.t; m = mila_wall(s); kite(s, 0); air(s, 0, moving=True); s.things[-1]; birds(s, V(-3, 8, -30), t=t); m.look((0, KITE)); c = B(2.4, 6.2, .45); e = B(1.6, 4.2, 3.0); s.camera((0, V(*c), V(*B(.4, 1.0, 2.2))), (s.dur, V(*e), V(*B(.55, 1.8, 3.35))), fov=44, focus=m); light(s, .8, blur=.3); s.fx('wind', .2, .6); s.fx('whoosh', .5, .3)
+    t = s.t; m = mila_wall(s); kite(s, 0, hand=m); air(s, 0, moving=True); birds(s, V(-3, 8, -30), t=t); m.look((0, KITE)); c = B(2.4, 6.2, .45); e = B(1.6, 4.2, 3.0); s.camera((0, V(*c), V(*B(.4, 1.0, 2.2))), (s.dur, V(*e), V(*B(.55, 1.8, 3.35))), fov=44, focus=m); light(s, .8, blur=.3); s.fx('wind', .2, .6); s.fx('whoosh', .5, .3)
 @shot('even4', word='Seven')
 def mila_seven(s):
     t = s.t; m = mila_wall(s); m.look((0, UP), (1.3, V(-1.2, 1.7, 0))); s.camera((0, V(*B(1.35, 2.75, 2.75)), V(*B(.30, 1.22, 2.95))), (s.dur, V(*B(1.15, 2.60, 2.85)), V(*B(.30, 1.22, 3.0))), fov=36, focus=m); light(s, 1.1, blur=.8)
 def red_kite_view(s, w=None): pass
 @shot('even4', word='kite', off=-.2)
 def the_kite(s):
-    kite(s, 0); air(s, 0, moving=True); s.camera((0, V(*B(.6, 2.2, 4.0)), V(*(KITE + V(0, -.1, 0)))), (s.dur, V(*B(.9, 2.5, 4.3)), V(*(KITE + V(.1, 0, 0)))), fov=40, focus=V(*KITE)); light(s, .8, blur=.4); s.fx('cloth', .1, .7)
+    kite(s, 0, hand=mila_wall(s)); air(s, 0, moving=True); s.camera((0, V(*B(.6, 2.2, 4.0)), V(*(KITE + V(0, -.1, 0)))), (s.dur, V(*B(.9, 2.5, 4.3)), V(*(KITE + V(.1, 0, 0)))), fov=40, focus=V(*KITE)); light(s, .8, blur=.4); s.fx('cloth', .1, .7)
 @shot('even4', 1)
 def she_waves(s):   # the same picture comes back after eight minutes, and means something else
     m = mila_wall(s, wave=.25); m.look((0, V(-1.35, 1.7, 2.3))); s.camera((0, V(*B(-.55, 3.35, 2.95)), V(*B(.42, 1.22, 2.98))), (s.dur, V(*B(-.45, 3.15, 2.98)), V(*B(.42, 1.22, 3.0))), fov=33, focus=m); light(s, 1.1, blur=.8); s.fx('ta', .5, .4)
