@@ -1,0 +1,59 @@
+{
+ "out": "b-dog.jpg",
+ "size": [
+  1920,
+  1080
+ ],
+ "pictures": [
+  {
+   "file": "pictures/dog_air.png",
+   "hero": [
+    1.6,
+    3.1
+   ],
+   "back": {
+    "light": 0.95,
+    "colour": 1.6,
+    "warm": -0.25,
+    "blur": 0.0025,
+    "contrast": 1.2
+   },
+   "front": {
+    "light": 1.2,
+    "colour": 1.2,
+    "contrast": 1.06
+   }
+  }
+ ],
+ "glow": {
+  "colour": "#ffe7b0",
+  "strength": 0.5,
+  "size": 0.03
+ },
+ "letters": [
+  {
+   "text": "DAY 1,095",
+   "at": [
+    0.725,
+    0.785
+   ],
+   "height": 0.12,
+   "fit": 0.5,
+   "colour": "#ffe135"
+  }
+ ],
+ "head": [
+  0.17,
+  0.205,
+  0.255,
+  0.4
+ ],
+ "important": {
+  "dog": [
+   0.49,
+   0.18,
+   0.29,
+   0.5
+  ]
+ }
+}

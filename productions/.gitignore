@@ -1,0 +1,8 @@
+# films are too large for the repository; sheets and measurements can be made again
+*.mp4
+sheets/
+sheet-*.jpg
+.marks.json
+pack/
+**/pictures/
+.sheets-*.json

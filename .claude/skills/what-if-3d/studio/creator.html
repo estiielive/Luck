@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>What-if host creator</title>
+<meta name="claude:search" content="A 3D character creator for a cel-shaded what-if video host. Change his head, build, skin, hair, facial hair, eyes, clothes, colours and gear, see him move and react live in a sunny meadow, then copy his settings. A cartoon avatar maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17131a);--ink:light-dark(#17131a,#fbf7ef);--soft:light-dark(#eef4fa,#29232e);--line:light-dark(#17131a,#fbf7ef);--hot:#ff5a36;--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,1fr);height:100%}
+#stage{position:relative;background:#48a8ee;overflow:hidden;min-height:260px}#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+h1{position:absolute;left:20px;top:16px;margin:0;font:400 clamp(24px,3.4vw,40px)/1.05 "Dela Gothic One",Rubik,sans-serif;color:#fff;-webkit-text-stroke:7px #17131a;paint-order:stroke fill;pointer-events:none}
+#load{position:absolute;inset:auto 20px 84px;color:#17131a;font-weight:700}
+#acts{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;display:flex;gap:8px;overflow-x:auto}
+button{font:700 15px/1 Rubik,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;flex:none}
+button[aria-pressed=true]{background:var(--sun);color:#17131a;border-color:#17131a}button:focus-visible,input:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+#acts button{background:#fff;color:#17131a;border-color:#17131a}#acts button[aria-pressed=true]{background:var(--sun)}
+#panel{overflow-y:auto;padding:18px 20px 0;display:flex;flex-direction:column;gap:18px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:900;font-size:17px;padding:0;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.sw button{width:44px;padding:0;border-radius:50%}.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--hot)}
+.sw label{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px}input[type=color]{width:44px;height:44px;padding:0;border:2px solid var(--line);border-radius:10px;background:none}
+input[type=text]{font:700 16px Rubik,sans-serif;width:100%;max-width:300px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:min(100%,300px);height:44px;accent-color:var(--hot)}
+#out{position:sticky;bottom:0;background:var(--sun);color:#17131a;margin:0 -20px;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}#out p{margin:0;flex:1 1 180px;font-weight:700;font-size:15px}#out button{background:#17131a;color:#fff;border-color:#17131a}#out button.b{background:none;color:#17131a}
+textarea{width:100%;height:96px;font:13px/1.4 ui-monospace,monospace;border:2px solid #17131a;border-radius:8px;background:#fff;color:#17131a}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(250px,44%) minmax(0,1fr)}h1{left:16px;top:12px}#acts{padding:8px 16px}#load{bottom:64px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<main><section id="stage"><h1>Build your host</h1><p id="load">Loading the 3D stage…</p><div id="acts" aria-label="Try an action"></div></section>
+<section id="panel"><div id="opts" style="display:contents"></div>
+<div id="out"><p id="msg">Happy with him? Copy his settings and paste them to Claude.</p><button class="b" id="undo">Undo</button><button class="b" id="rand">Shuffle</button><button id="copy">Copy settings</button><textarea id="json" aria-label="Character settings" hidden readonly></textarea></div></section></main>
+<script type="module">
+import * as THREE from 'three';
+import { buildCharacter, OPTIONS, DEFAULT, PRESETS } from './engine/character.js';
+import { POSES, FACES, blend } from './engine/poses.js';
+import { buildWorld } from './engine/world.js';
+import { inkUniforms, clamp } from './engine/toon.js';
+const $ = i => document.getElementById(i), KEY = 'whatif-host', NAMES = { ball: 'Round stickman', human: 'Human', dot: 'Dots', toon: 'Cartoon', cool: 'Cool', none: 'None', tee: 'T-shirt', longsleeve: 'Long sleeve', weights: 'Arm weights' };
+const nice = s => NAMES[s] || s[0].toUpperCase() + s.slice(1);
+const SKIN = ['#f7f5ef', '#ffe0c8', '#f0bf98', '#d99a6c', '#b9763f', '#8f5630', '#633a22', '#4aa8e8'], HAIR = ['#17131a', '#3b2417', '#6b3f22', '#c8862f', '#f0d27a', '#b8411f', '#d9d6d2', '#ff5fa8'], CLOTH = ['#ff5a36', '#f2c230', '#38a35a', '#2f6bff', '#7a4fd0', '#f4f1ea', '#8b929e', '#1f2430'];
+let cfg = { ...DEFAULT, name: 'My host' }, hist = [], rig, act = 'explain', prev = null, t0 = 0, spin = -.3, zoom = 1;
+const clean = c => { const o = { ...DEFAULT }; for (const k in DEFAULT) if (c && typeof c[k] === typeof DEFAULT[k]) o[k] = c[k]; for (const k of ['head', 'build', 'hair', 'facialHair', 'eyes', 'top', 'bottom']) if (!OPTIONS[k].includes(o[k])) o[k] = DEFAULT[k]; for (const k in DEFAULT) if (/^#/.test(DEFAULT[k]) && !/^#[0-9a-f]{6}$/i.test(o[k])) o[k] = DEFAULT[k]; o.extras = (Array.isArray(o.extras) ? o.extras : []).filter(x => OPTIONS.extras.includes(x)); return o; };
+const state = () => ({ cfg, act });
+{ let s = window.claude?.hot?.data; if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch {} if (s?.cfg) { cfg = clean(s.cfg); if (POSES[s.act]) act = s.act; } }
+window.claude?.hot?.snapshot?.(state);
+
+// stage
+const box = $('stage'), gl = new THREE.WebGLRenderer({ antialias: true }); gl.setPixelRatio(Math.min(2, devicePixelRatio)); gl.shadowMap.enabled = true; gl.domElement.setAttribute('aria-label', 'Your character. Drag to turn him.'); box.prepend(gl.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 900), world = buildWorld('meadow', { blades: 14000 }); scene.add(world.group); const turn = new THREE.Group(); scene.add(turn);
+const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; gl.setSize(w, h, false); inkUniforms.uRes.value.set(w * gl.getPixelRatio(), h * gl.getPixelRatio()); inkUniforms.uPx.value = 1.15; cam.aspect = w / h; cam.updateProjectionMatrix(); }; const ro = new ResizeObserver(size); ro.observe(box); size();
+const free = o => o.traverse(m => { m.geometry?.dispose(); if (m.material && !m.userData.ink) { m.material.map?.dispose(); m.material.dispose(); } });
+function rebuild() { if (rig) { turn.remove(rig.group); free(rig.group); } rig = buildCharacter(cfg); turn.add(rig.group); $('json').value = JSON.stringify(cfg, null, 1); try { localStorage.setItem(KEY, JSON.stringify(state())); } catch {} }
+const ACTS = [['explain', 'happy', 'Talk'], ['idle', 'neutral', 'Stand'], ['walk', 'happy', 'Walk'], ['run', 'worried', 'Run'], ['cheer', 'happy', 'Cheer'], ['scared', 'scream', 'Scared'], ['think', 'think', 'Think'], ['trudge', 'strain', 'Heavy'], ['flex', 'smug', 'Flex'], ['float', 'shocked', 'Float'], ['arms_crossed', 'smug', 'Crossed']];
+const poseOf = t => { const a = ACTS.find(a => a[0] === act) || ACTS[0], p = { ...POSES[a[0]](t), ...FACES[a[1]] }; if (act === 'explain') p.mouth = .12 + .5 * Math.abs(Math.sin(t * 9) * Math.sin(t * 3.1)); if (act === 'float') p.y = .45 + Math.sin(t) * .1; return p; };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let last = 0; function frame(ms) { requestAnimationFrame(frame); if (document.hidden || ms - last < 30) return; last = ms; const t = still.matches ? 1 : ms / 1000; const p = prev ? blend(prev, poseOf(t), clamp((ms - t0) / 220)) : poseOf(t); rig.pose(p, t); turn.rotation.y = spin; const tall = cfg.height, d = (cam.aspect < .8 ? 5.6 : 4.9) / zoom; cam.position.set(0, 1.1 * tall + .1, d * tall); cam.lookAt(0, .98 * tall, 0); world.update(t, new THREE.Vector3()); gl.render(scene, cam); }
+let drag = null; gl.domElement.onpointerdown = e => { drag = e.clientX; gl.domElement.setPointerCapture(e.pointerId); }; gl.domElement.onpointermove = e => { if (drag !== null) { spin += (e.clientX - drag) * .01; drag = e.clientX; } }; gl.domElement.onpointerup = gl.domElement.onpointercancel = () => drag = null; gl.domElement.onwheel = e => { e.preventDefault(); zoom = clamp(zoom * (1 - e.deltaY * .001), .7, 2.6); };
+
+// panel
+const FORM = [['Start from', 'preset'], ['Head', 'pick', 'head', ['skin', 'Skin', SKIN]], ['Build', 'pick', 'build'], ['Hair', 'pick', 'hair', ['hairColor', 'Hair', HAIR]], ['Facial hair', 'pick', 'facialHair'], ['Eyes', 'pick', 'eyes', ['eyeColor', 'Eye', ['#4a2c1a', '#17131a', '#2f6f4f', '#2f6bff', '#8a8f99']]], ['Top', 'pick', 'top', ['topColor', 'Top', CLOTH]], ['Bottoms', 'pick', 'bottom', ['bottomColor', 'Bottoms', ['#24304f', '#1c1f2a', '#5b4632', '#8b929e', '#6b1f2e', '#e6dcc4', '#4c6b3c']]], ['Shoes', 'none', '', ['shoeColor', 'Shoe', ['#f4f1ea', '#17131a', '#ff5a36', '#2f6bff', '#f2c230', '#8a5a3a']]], ['Gear', 'many', 'extras', ['extraColor', 'Gear', ['#8c1f3a', '#c8322f', '#e8c14a', '#2f6bff', '#38a35a', '#17131a', '#f4f1ea']]], ['Shirt text', 'text', 'chestText'], ['Head size', 'range', 'headSize', null, .8, 1.35], ['Height', 'range', 'height', null, .75, 1.3]];
+const btn = (txt, on, fn, id) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.id = id; b.setAttribute('aria-pressed', on); b.onclick = fn; return b; };
+const set = (o, keep) => { if (!keep) { hist.push(cfg); if (hist.length > 60) hist.shift(); } cfg = { ...cfg, ...o }; rebuild(); const f = document.activeElement?.id; panel(); if (f) $(f)?.focus({ preventScroll: true }); };
+function panel() {
+  const root = $('opts'); root.replaceChildren(...FORM.map(([title, type, key, sw, lo, hi]) => { const f = document.createElement('fieldset'), l = document.createElement('legend'), r = document.createElement('div'); l.textContent = title; r.className = 'row'; f.append(l, r);
+    if (type === 'preset') for (const p in PRESETS) r.append(btn(PRESETS[p].name, false, () => set({ ...DEFAULT, ...PRESETS[p], extras: [...(PRESETS[p].extras || [])], name: 'My host' }), 'p-' + p));
+    if (type === 'pick') for (const o of OPTIONS[key]) r.append(btn(nice(o), cfg[key] === o, () => set({ [key]: o }), key + '-' + o));
+    if (type === 'many') for (const o of OPTIONS[key]) r.append(btn(nice(o), cfg[key].includes(o), () => set({ [key]: cfg[key].includes(o) ? cfg[key].filter(x => x !== o) : [...cfg[key], o] }), key + '-' + o));
+    if (type === 'text') { const i = document.createElement('input'); i.type = 'text'; i.id = key; i.maxLength = 12; i.placeholder = 'Channel name or number'; i.value = cfg[key]; i.setAttribute('aria-label', title); i.onchange = () => i.value !== cfg[key] && set({ [key]: i.value }); r.append(i); }
+    if (type === 'range') { const i = document.createElement('input'); i.type = 'range'; i.id = key; i.min = lo; i.max = hi; i.step = .01; i.value = cfg[key]; i.setAttribute('aria-label', title); let from = null; i.oninput = () => { from ??= cfg; cfg = { ...cfg, [key]: +i.value }; rebuild(); }; i.onchange = () => { if (from) hist.push(from); from = null; }; r.append(i); }
+    if (sw) { const [k, name, list] = sw, s = document.createElement('div'); s.className = 'sw'; for (const c of list) { const b = btn('', cfg[k].toLowerCase() === c, () => set({ [k]: c }), k + c.slice(1)); b.style.background = c; b.setAttribute('aria-label', `${name} colour ${c}`); s.append(b); } const lab = document.createElement('label'), i = document.createElement('input'); i.type = 'color'; i.id = k + '-any'; i.value = cfg[k]; let from = null; i.oninput = () => { from ??= cfg; cfg = { ...cfg, [k]: i.value }; rebuild(); }; i.onchange = () => { if (from) hist.push(from); from = null; panel(); }; lab.append(i, 'Any colour'); s.append(lab); f.append(s); }
+    return f; })); $('undo').disabled = !hist.length; }
+function acts() { $('acts').replaceChildren(...ACTS.map(([p, , n]) => btn(n, p === act, () => { prev = rig.last; t0 = performance.now(); act = p; acts(); }, 'a-' + p))); }
+$('undo').onclick = () => { if (hist.length) { cfg = hist.pop(); rebuild(); panel(); } };
+$('rand').onclick = () => { const r = a => a[Math.random() * a.length | 0]; set({ head: r(OPTIONS.head), build: r(OPTIONS.build), hair: r(OPTIONS.hair), facialHair: r(OPTIONS.facialHair), eyes: r(OPTIONS.eyes), top: r(OPTIONS.top.slice(0, 6)), bottom: r(OPTIONS.bottom), skin: r(SKIN.slice(0, 7)), hairColor: r(HAIR), topColor: r(CLOTH), bottomColor: r(['#24304f', '#1c1f2a', '#5b4632', '#8b929e', '#6b1f2e']), extraColor: r(['#8c1f3a', '#c8322f', '#e8c14a', '#2f6bff']), extras: OPTIONS.extras.filter(() => Math.random() < .13) }); };
+$('copy').onclick = async () => { const j = 'Use this as my host:\n' + JSON.stringify(cfg); try { await navigator.clipboard.writeText(j); $('msg').textContent = 'Copied. Paste it into your chat with Claude.'; } catch { $('json').hidden = false; $('json').value = j; $('json').select(); $('msg').textContent = 'Select the text below and copy it.'; } };
+await Promise.race([document.fonts.load('900 40px Rubik'), new Promise(r => setTimeout(r, 1500))]); rebuild(); panel(); acts(); $('load').remove(); requestAnimationFrame(frame);
+</script></body></html>

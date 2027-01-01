@@ -1,0 +1,1949 @@
+{
+ "voice": {
+  "name": "teller",
+  "speed": 1
+ },
+ "cast": {
+  "teller": {
+   "role": "a wry, lively storyteller"
+  },
+  "you": {
+   "role": "a young man"
+  },
+  "mum": {
+   "role": "a mother"
+  },
+  "mila": {
+   "role": "a bold little girl",
+   "design": "A little girl, seven years old, American. Bright, bold, clear child voice, a bit cheeky, full of energy, natural film acting.",
+   "line": "Look, look! It is going so high! My grandpa made this kite, and he said it can fly all the way to the moon if you believe in it."
+  },
+  "abel": {
+   "role": "a very old, friendly man",
+   "design": "A very old man, eighty years old, Irish. Creaky, breathy, friendly voice with a smile in it, slow and a little hoarse, natural film acting.",
+   "line": "Sit down, sit down, young man. I have fed these ducks every evening for thirty years, and not one of them has ever said thank you."
+  }
+ },
+ "lines": [
+  {
+   "id": "hook1",
+   "spoken": "This leaf is falling. It has been falling for three years.",
+   "say": "This leaf is falling. It has been falling for three years.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "This leaf is falling.",
+     "emo": "curious",
+     "how": "Speak as a wry, lively storyteller, curious and wondering, voice rising."
+    },
+    {
+     "text": "It has been falling for three years.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "hook2",
+   "spoken": "That dog is jumping. He has not landed since you were seventeen.",
+   "say": "That dog is jumping. He has not landed since you were seventeen.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "That dog is jumping.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "He has not landed since you were seventeen.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "hook3",
+   "spoken": "Nothing moves. Nothing breathes. Nothing, except you.",
+   "say": "Nothing moves. Nothing breathes. Nothing, except you.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Nothing moves. Nothing breathes.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    },
+    {
+     "text": "Nothing, except you.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "spoken": "What if time stopped for everyone except you?",
+   "say": "What if time stopped for everyone except you?",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "What if time stopped",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    },
+    {
+     "text": "for everyone except you?",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "even1",
+   "spoken": "Seven forty-two, on a Tuesday evening. You walk home the way you always walk home.",
+   "say": "Seven forty-two, on a Tuesday evening. You walk home the way you always walk home.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Seven forty-two, on a Tuesday evening.",
+     "emo": "joy",
+     "how": "Speak as a wry, lively storyteller, bursting with joy, smiling and almost laughing."
+    },
+    {
+     "text": "You walk home the way you always walk home.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "even2",
+   "spoken": "Past old Abel, who feeds the ducks, and swears he has not given them names.",
+   "say": "Past old Abel, who feeds the ducks, and swears he has not given them names.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Past old Abel, who feeds the ducks,",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    },
+    {
+     "text": "and swears he has not given them names.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "abel1",
+   "spoken": "Evening, young man! Late again, I see.",
+   "say": "Evening, young man! Late again, I see.",
+   "who": "abel",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Evening, young man!",
+     "emo": "joy",
+     "how": "Speak as a very old, friendly man, bursting with joy, smiling and almost laughing."
+    },
+    {
+     "text": "Late again, I see.",
+     "emo": "mock",
+     "how": "Speak as a very old, friendly man, mocking and amused, sneering."
+    }
+   ]
+  },
+  {
+   "id": "even3",
+   "spoken": "Past Biscuit, who loves to chase the ball, and has never once brought it back.",
+   "say": "Past Biscuit, who loves to chase the ball, and has never once brought it back.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Past Biscuit, who loves to chase the ball,",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "and has never once brought it back.",
+     "emo": "doubt",
+     "how": "Speak as a wry, lively storyteller, hesitant and unsure, trailing off."
+    }
+   ]
+  },
+  {
+   "id": "even4",
+   "spoken": "And past Mila. Seven years old, up on the bridge, with her red kite. She always waves.",
+   "say": "And past Mila. Seven years old, up on the bridge, with her red kite. She always waves.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "And past Mila. Seven years old, up on the bridge, with her red kite.",
+     "emo": "joy",
+     "how": "Speak as a wry, lively storyteller, bursting with joy, smiling and almost laughing."
+    },
+    {
+     "text": "She always waves.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    }
+   ]
+  },
+  {
+   "id": "mila1",
+   "spoken": "Look! Look how high it goes! Hey! You are not looking!",
+   "say": "Look! Look how high it goes! Hey! You are not looking!",
+   "who": "mila",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Look! Look how high it goes!",
+     "emo": "joy",
+     "how": "Speak as a bold little girl, bursting with joy, smiling and almost laughing."
+    },
+    {
+     "text": "Hey! You are not looking!",
+     "emo": "plead",
+     "how": "Speak as a bold little girl, pleading desperately, begging."
+    }
+   ]
+  },
+  {
+   "id": "even5",
+   "spoken": "You are not looking. You are on the phone.",
+   "say": "You are not looking. You are on the phone.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You are not looking.",
+     "emo": "weary",
+     "how": "Speak as a wry, lively storyteller, exhausted and weary, a heavy sigh."
+    },
+    {
+     "text": "You are on the phone.",
+     "emo": "mock",
+     "how": "Speak as a wry, lively storyteller, mocking and amused, sneering."
+    }
+   ]
+  },
+  {
+   "id": "mum1",
+   "spoken": "Dinner is at eight, my love. Are you even listening to me?",
+   "say": "Dinner is at eight, my love. Are you even listening to me?",
+   "who": "mum",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Dinner is at eight, my love.",
+     "emo": "tender",
+     "how": "Speak as a mother, very tender and loving, soft and warm."
+    },
+    {
+     "text": "Are you even listening to me?",
+     "emo": "doubt",
+     "how": "Speak as a mother, hesitant and unsure, trailing off."
+    }
+   ]
+  },
+  {
+   "id": "you1",
+   "spoken": "Mum, I am busy. Can you just wait? One second!",
+   "say": "Mum, I am busy. Can you just wait? One second!",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Mum, I am busy.",
+     "emo": "weary",
+     "how": "Speak as a young man, exhausted and weary, a heavy sigh."
+    },
+    {
+     "text": "Can you just wait? One second!",
+     "emo": "anger",
+     "how": "Speak as a young man, angry, speaking through clenched teeth."
+    }
+   ]
+  },
+  {
+   "id": "stop1",
+   "spoken": "One second, you said. And the whole world waited.",
+   "say": "One second, you said. And the whole world waited.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "One second, you said.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    },
+    {
+     "text": "And the whole world waited.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "mum2",
+   "spoken": "Mum? Hello?",
+   "say": "Mum? Hello?",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Mum?",
+     "emo": "doubt",
+     "how": "Speak as a young man, hesitant and unsure, trailing off."
+    },
+    {
+     "text": "Hello?",
+     "emo": "fear",
+     "how": "Speak as a young man, frightened, breathing fast, voice shaking."
+    }
+   ]
+  },
+  {
+   "id": "still1",
+   "spoken": "No wind. No water. No voice on the phone.",
+   "say": "No wind. No water. No voice on the phone.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "No wind. No water.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    },
+    {
+     "text": "No voice on the phone.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "still2",
+   "spoken": "You let go of the phone. The phone does not let go of the air.",
+   "say": "You let go of the phone. The phone does not let go of the air.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You let go of the phone.",
+     "emo": "curious",
+     "how": "Speak as a wry, lively storyteller, curious and wondering, voice rising."
+    },
+    {
+     "text": "The phone does not let go of the air.",
+     "emo": "shock",
+     "how": "Speak as a wry, lively storyteller, stunned, barely able to speak."
+    }
+   ]
+  },
+  {
+   "id": "still3",
+   "spoken": "You push the ball. It is like pushing a house.",
+   "say": "You push the ball. It is like pushing a house.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You push the ball.",
+     "emo": "curious",
+     "how": "Speak as a wry, lively storyteller, curious and wondering, voice rising."
+    },
+    {
+     "text": "It is like pushing a house.",
+     "emo": "doubt",
+     "how": "Speak as a wry, lively storyteller, hesitant and unsure, trailing off."
+    }
+   ]
+  },
+  {
+   "id": "river1",
+   "spoken": "Then you put one careful foot on the river.",
+   "say": "Then you put one careful foot on the river.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Then you put one careful foot",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    },
+    {
+     "text": "on the river.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "river2",
+   "spoken": "And the river holds you. You are standing on the sky.",
+   "say": "And the river holds you. You are standing on the sky.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "And the river holds you.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    },
+    {
+     "text": "You are standing on the sky.",
+     "emo": "joy",
+     "how": "Speak as a wry, lively storyteller, bursting with joy, smiling and almost laughing."
+    }
+   ]
+  },
+  {
+   "id": "river3",
+   "spoken": "So of course you run. Anybody would.",
+   "say": "So of course you run. Anybody would.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "So of course you run.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "Anybody would.",
+     "emo": "joy",
+     "how": "Speak as a wry, lively storyteller, bursting with joy, smiling and almost laughing."
+    }
+   ]
+  },
+  {
+   "id": "bread1",
+   "spoken": "You get hungry. Abel has bread. But the bread will not come. Not at first.",
+   "say": "You get hungry. Abel has bread. But the bread will not come. Not at first.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You get hungry. Abel has bread.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "But the bread will not come. Not at first.",
+     "emo": "doubt",
+     "how": "Speak as a wry, lively storyteller, hesitant and unsure, trailing off."
+    }
+   ]
+  },
+  {
+   "id": "bread2",
+   "spoken": "So you hold on to it. You wait. And after one whole hour, it lets go.",
+   "say": "So you hold on to it. You wait. And after one whole hour, it lets go.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "So you hold on to it. You wait.",
+     "emo": "resolve",
+     "how": "Speak as a wry, lively storyteller, determined, steady and strong."
+    },
+    {
+     "text": "And after one whole hour, it lets go.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "rule1",
+   "spoken": "That is the rule. You can wake a thing up. But you pay for it, with your own time.",
+   "say": "That is the rule. You can wake a thing up. But you pay for it, with your own time.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "That is the rule.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    },
+    {
+     "text": "You can wake a thing up. But you pay for it, with your own time.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "rule2",
+   "spoken": "A leaf costs one minute. A slice of bread, one hour. The ball, an entire day.",
+   "say": "A leaf costs one minute. A slice of bread, one hour. The ball, an entire day.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "A leaf costs one minute. A slice of bread, one hour.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "The ball, an entire day.",
+     "emo": "proud",
+     "how": "Speak as a wry, lively storyteller, swelling with pride."
+    }
+   ]
+  },
+  {
+   "id": "duck1",
+   "spoken": "And a duck costs exactly one week.",
+   "say": "And a duck costs exactly one week.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "And a duck",
+     "emo": "doubt",
+     "how": "Speak as a wry, lively storyteller, hesitant and unsure, trailing off."
+    },
+    {
+     "text": "costs exactly one week.",
+     "emo": "weary",
+     "how": "Speak as a wry, lively storyteller, exhausted and weary, a heavy sigh."
+    }
+   ]
+  },
+  {
+   "id": "duck2",
+   "spoken": "You hold a duck for a week. And then, the duck looks at you.",
+   "say": "You hold a duck for a week. And then, the duck looks at you.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You hold a duck for a week.",
+     "emo": "weary",
+     "how": "Speak as a wry, lively storyteller, exhausted and weary, a heavy sigh."
+    },
+    {
+     "text": "And then, the duck looks at you.",
+     "emo": "joy",
+     "how": "Speak as a wry, lively storyteller, bursting with joy, smiling and almost laughing."
+    }
+   ]
+  },
+  {
+   "id": "duck3",
+   "spoken": "You call him Second. Because now, there are two of you.",
+   "say": "You call him Second. Because now, there are two of you.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You call him Second.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "Because now, there are two of you.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    }
+   ]
+  },
+  {
+   "id": "years1",
+   "spoken": "It is the longest summer of your life. It is also just the one evening.",
+   "say": "It is the longest summer of your life. It is also just the one evening.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "It is the longest summer of your life.",
+     "emo": "joy",
+     "how": "Speak as a wry, lively storyteller, bursting with joy, smiling and almost laughing."
+    },
+    {
+     "text": "It is also just the one evening.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "years2",
+   "spoken": "You learn to juggle. You learn to dance. You get a tan, on exactly one side.",
+   "say": "You learn to juggle. You learn to dance. You get a tan, on exactly one side.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You learn to juggle. You learn to dance.",
+     "emo": "proud",
+     "how": "Speak as a wry, lively storyteller, swelling with pride."
+    },
+    {
+     "text": "You get a tan, on exactly one side.",
+     "emo": "mock",
+     "how": "Speak as a wry, lively storyteller, mocking and amused, sneering."
+    }
+   ]
+  },
+  {
+   "id": "years3",
+   "spoken": "You walk for a month, into the mountains, to see if the world has stopped there, too.",
+   "say": "You walk for a month, into the mountains, to see if the world has stopped there, too.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You walk for a month, into the mountains,",
+     "emo": "resolve",
+     "how": "Speak as a wry, lively storyteller, determined, steady and strong."
+    },
+    {
+     "text": "to see if the world has stopped there, too.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "years4",
+   "spoken": "It has. And there is nobody to tell.",
+   "say": "It has. And there is nobody to tell.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "It has.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    },
+    {
+     "text": "And there is nobody to tell.",
+     "emo": "ache",
+     "how": "Speak as a wry, lively storyteller, aching with longing, bittersweet."
+    }
+   ]
+  },
+  {
+   "id": "mirror1",
+   "spoken": "There is one other person who still moves. He lives in the river. He always waves back.",
+   "say": "There is one other person who still moves. He lives in the river. He always waves back.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "There is one other person who still moves.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "He lives in the river. He always waves back.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    }
+   ]
+  },
+  {
+   "id": "years5",
+   "spoken": "So you tell Abel. He turns out to be a very good listener.",
+   "say": "So you tell Abel. He turns out to be a very good listener.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "So you tell Abel.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "He turns out to be a very good listener.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    }
+   ]
+  },
+  {
+   "id": "you2",
+   "spoken": "Happy birthday to me, Abel. Eighteen. I think.",
+   "say": "Happy birthday to me, Abel. Eighteen. I think.",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Happy birthday to me, Abel.",
+     "emo": "playful",
+     "how": "Speak as a young man, playful and teasing, with a grin."
+    },
+    {
+     "text": "Eighteen. I think.",
+     "emo": "ache",
+     "how": "Speak as a young man, aching with longing, bittersweet."
+    }
+   ]
+  },
+  {
+   "id": "years6",
+   "spoken": "You tell the phone that you are sorry. Every day. In case it can hear you.",
+   "say": "You tell the phone that you are sorry. Every day. In case it can hear you.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You tell the phone that you are sorry.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    },
+    {
+     "text": "Every day. In case it can hear you.",
+     "emo": "ache",
+     "how": "Speak as a wry, lively storyteller, aching with longing, bittersweet."
+    }
+   ]
+  },
+  {
+   "id": "you3",
+   "spoken": "I am not busy, Mum. I am really not busy anymore.",
+   "say": "I am not busy, Mum. I am really not busy anymore.",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "I am not busy, Mum.",
+     "emo": "guilt",
+     "how": "Speak as a young man, ashamed and guilty, voice small."
+    },
+    {
+     "text": "I am really not busy anymore.",
+     "emo": "ache",
+     "how": "Speak as a young man, aching with longing, bittersweet."
+    }
+   ]
+  },
+  {
+   "id": "bridge1",
+   "spoken": "When you were small, she used to wait for you on that bridge. Every evening. She always had a second.",
+   "say": "When you were small, she used to wait for you on that bridge. Every evening. She always had a second.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "When you were small, she used to wait for you on that bridge.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    },
+    {
+     "text": "Every evening. She always had a second.",
+     "emo": "ache",
+     "how": "Speak as a wry, lively storyteller, aching with longing, bittersweet."
+    }
+   ]
+  },
+  {
+   "id": "years7",
+   "spoken": "Three years. One sunset. You stop counting the days, because there is only the one.",
+   "say": "Three years. One sunset. You stop counting the days, because there is only the one.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Three years. One sunset.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    },
+    {
+     "text": "You stop counting the days, because there is only the one.",
+     "emo": "weary",
+     "how": "Speak as a wry, lively storyteller, exhausted and weary, a heavy sigh."
+    }
+   ]
+  },
+  {
+   "id": "line1",
+   "spoken": "And then you trip. Not over a stone. Over a line.",
+   "say": "And then you trip. Not over a stone. Over a line.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "And then you trip.",
+     "emo": "curious",
+     "how": "Speak as a wry, lively storyteller, curious and wondering, voice rising."
+    },
+    {
+     "text": "Not over a stone. Over a line.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "line2",
+   "spoken": "On your very first day, you scratched a mark in the path, right at the tip of the lamp's shadow.",
+   "say": "On your very first day, you scratched a mark in the path, right at the tip of the lamp's shadow.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "On your very first day, you scratched a mark in the path,",
+     "emo": "curious",
+     "how": "Speak as a wry, lively storyteller, curious and wondering, voice rising."
+    },
+    {
+     "text": "right at the tip of the lamp's shadow.",
+     "emo": "doubt",
+     "how": "Speak as a wry, lively storyteller, hesitant and unsure, trailing off."
+    }
+   ]
+  },
+  {
+   "id": "line3",
+   "spoken": "The shadow is not on the mark. It has moved. By one finger.",
+   "say": "The shadow is not on the mark. It has moved. By one finger.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "The shadow is not on the mark.",
+     "emo": "shock",
+     "how": "Speak as a wry, lively storyteller, stunned, barely able to speak."
+    },
+    {
+     "text": "It has moved. By one finger.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "line4",
+   "spoken": "But shadows only move when the sun does.",
+   "say": "But shadows only move when the sun does.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "But shadows only move",
+     "emo": "doubt",
+     "how": "Speak as a wry, lively storyteller, hesitant and unsure, trailing off."
+    },
+    {
+     "text": "when the sun does.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "line5",
+   "spoken": "Time never stopped. You are just too fast to see it.",
+   "say": "Time never stopped. You are just too fast to see it.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Time never stopped.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    },
+    {
+     "text": "You are just too fast to see it.",
+     "emo": "horror",
+     "how": "Speak as a wry, lively storyteller, horrified, choking on the words."
+    }
+   ]
+  },
+  {
+   "id": "line6",
+   "spoken": "You do the sum, in the dust. Ten years for you is one second for them.",
+   "say": "You do the sum, in the dust. Ten years for you is one second for them.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You do the sum, in the dust.",
+     "emo": "resolve",
+     "how": "Speak as a wry, lively storyteller, determined, steady and strong."
+    },
+    {
+     "text": "Ten years for you is one second for them.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "line7",
+   "spoken": "You asked for one second. You got one.",
+   "say": "You asked for one second. You got one.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You asked for one second.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    },
+    {
+     "text": "You got one.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "line8",
+   "spoken": "So everything is still moving. The leaf. The dog. And Mila.",
+   "say": "So everything is still moving. The leaf. The dog. And Mila.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "So everything is still moving. The leaf. The dog.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    },
+    {
+     "text": "And Mila.",
+     "emo": "fear",
+     "how": "Speak as a wry, lively storyteller, frightened, breathing fast, voice shaking."
+    }
+   ]
+  },
+  {
+   "id": "fall1",
+   "spoken": "You always thought that she was jumping. Jumping, to catch her kite.",
+   "say": "You always thought that she was jumping. Jumping, to catch her kite.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You always thought that she was jumping.",
+     "emo": "doubt",
+     "how": "Speak as a wry, lively storyteller, hesitant and unsure, trailing off."
+    },
+    {
+     "text": "Jumping, to catch her kite.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "fall2",
+   "spoken": "You walk up onto the bridge. You look at her feet. Her feet are standing on nothing.",
+   "say": "You walk up onto the bridge. You look at her feet. Her feet are standing on nothing.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You walk up onto the bridge. You look at her feet.",
+     "emo": "fear",
+     "how": "Speak as a wry, lively storyteller, frightened, breathing fast, voice shaking."
+    },
+    {
+     "text": "Her feet are standing on nothing.",
+     "emo": "horror",
+     "how": "Speak as a wry, lively storyteller, horrified, choking on the words."
+    }
+   ]
+  },
+  {
+   "id": "fall3",
+   "spoken": "The stone broke. The string snapped. She is not jumping. She is falling.",
+   "say": "The stone broke. The string snapped. She is not jumping. She is falling.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "The stone broke. The string snapped.",
+     "emo": "horror",
+     "how": "Speak as a wry, lively storyteller, horrified, choking on the words."
+    },
+    {
+     "text": "She is not jumping. She is falling.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    }
+   ]
+  },
+  {
+   "id": "you7",
+   "spoken": "No. No, no, no. Mila!",
+   "say": "No. No, no, no. Mila!",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "No. No, no, no.",
+     "emo": "shock",
+     "how": "Speak as a young man, stunned, barely able to speak."
+    },
+    {
+     "text": "Mila!",
+     "emo": "horror",
+     "how": "Speak as a young man, horrified, choking on the words."
+    }
+   ]
+  },
+  {
+   "id": "fall4",
+   "spoken": "Two metres of air. And then, the rocks.",
+   "say": "Two metres of air. And then, the rocks.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Two metres of air.",
+     "emo": "cold",
+     "how": "Speak as a wry, lively storyteller, cold and emotionless, flat."
+    },
+    {
+     "text": "And then, the rocks.",
+     "emo": "horror",
+     "how": "Speak as a wry, lively storyteller, horrified, choking on the words."
+    }
+   ]
+  },
+  {
+   "id": "fall5",
+   "spoken": "You walked past her every day, for three years. And she was falling the whole time.",
+   "say": "You walked past her every day, for three years. And she was falling the whole time.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You walked past her every day, for three years.",
+     "emo": "guilt",
+     "how": "Speak as a wry, lively storyteller, ashamed and guilty, voice small."
+    },
+    {
+     "text": "And she was falling the whole time.",
+     "emo": "ache",
+     "how": "Speak as a wry, lively storyteller, aching with longing, bittersweet."
+    }
+   ]
+  },
+  {
+   "id": "price1",
+   "spoken": "You do the sum again. She lands in seven years.",
+   "say": "You do the sum again. She lands in seven years.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You do the sum again.",
+     "emo": "resolve",
+     "how": "Speak as a wry, lively storyteller, determined, steady and strong."
+    },
+    {
+     "text": "She lands in seven years.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "price2",
+   "spoken": "A leaf costs a minute. A duck costs a week. What does a girl cost?",
+   "say": "A leaf costs a minute. A duck costs a week. What does a girl cost?",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "A leaf costs a minute. A duck costs a week.",
+     "emo": "curious",
+     "how": "Speak as a wry, lively storyteller, curious and wondering, voice rising."
+    },
+    {
+     "text": "What does a girl cost?",
+     "emo": "fear",
+     "how": "Speak as a wry, lively storyteller, frightened, breathing fast, voice shaking."
+    }
+   ]
+  },
+  {
+   "id": "price3",
+   "spoken": "You write it down. You check it twice. Seven years.",
+   "say": "You write it down. You check it twice. Seven years.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You write it down. You check it twice.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    },
+    {
+     "text": "Seven years.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "price4",
+   "spoken": "Seven years of holding her hand, and never letting go. All the time that she has left.",
+   "say": "Seven years of holding her hand, and never letting go. All the time that she has left.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Seven years of holding her hand, and never letting go.",
+     "emo": "cold",
+     "how": "Speak as a wry, lively storyteller, cold and emotionless, flat."
+    },
+    {
+     "text": "All the time that she has left.",
+     "emo": "ache",
+     "how": "Speak as a wry, lively storyteller, aching with longing, bittersweet."
+    }
+   ]
+  },
+  {
+   "id": "run1",
+   "spoken": "So you run away. Of course you do. You are twenty years old, and you are scared.",
+   "say": "So you run away. Of course you do. You are twenty years old, and you are scared.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "So you run away.",
+     "emo": "fear",
+     "how": "Speak as a wry, lively storyteller, frightened, breathing fast, voice shaking."
+    },
+    {
+     "text": "Of course you do.",
+     "emo": "guilt",
+     "how": "Speak as a wry, lively storyteller, ashamed and guilty, voice small."
+    },
+    {
+     "text": "You are twenty years old, and you are scared.",
+     "emo": "fear",
+     "how": "Speak as a wry, lively storyteller, frightened, breathing fast, voice shaking."
+    }
+   ]
+  },
+  {
+   "id": "you8",
+   "spoken": "Why me? Somebody else do it. Please. Anybody.",
+   "say": "Why me? Somebody else do it. Please. Anybody.",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Why me?",
+     "emo": "anger",
+     "how": "Speak as a young man, angry, speaking through clenched teeth."
+    },
+    {
+     "text": "Somebody else do it. Please. Anybody.",
+     "emo": "plead",
+     "how": "Speak as a young man, pleading desperately, begging."
+    }
+   ]
+  },
+  {
+   "id": "run2",
+   "spoken": "You run until you cannot see the bridge. And you sit in the fog for nine days.",
+   "say": "You run until you cannot see the bridge. And you sit in the fog for nine days.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You run until you cannot see the bridge.",
+     "emo": "ache",
+     "how": "Speak as a wry, lively storyteller, aching with longing, bittersweet."
+    },
+    {
+     "text": "And you sit in the fog for nine days.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    }
+   ]
+  },
+  {
+   "id": "run3",
+   "spoken": "Second sits with you. He is a duck. He has no advice.",
+   "say": "Second sits with you. He is a duck. He has no advice.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Second sits with you.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    },
+    {
+     "text": "He is a duck. He has no advice.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "run4",
+   "spoken": "But you keep seeing her hand. She was never waving. She was reaching.",
+   "say": "But you keep seeing her hand. She was never waving. She was reaching.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "But you keep seeing her hand.",
+     "emo": "ache",
+     "how": "Speak as a wry, lively storyteller, aching with longing, bittersweet."
+    },
+    {
+     "text": "She was never waving. She was reaching.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "run5",
+   "spoken": "So you go back. And you take it.",
+   "say": "So you go back. And you take it.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "So you go back.",
+     "emo": "resolve",
+     "how": "Speak as a wry, lively storyteller, determined, steady and strong."
+    },
+    {
+     "text": "And you take it.",
+     "emo": "epic",
+     "how": "Speak as a wry, lively storyteller, powerful, epic and intense."
+    }
+   ]
+  },
+  {
+   "id": "hold1",
+   "spoken": "Hi, Mila. So. This might take a while.",
+   "say": "Hi, Mila. So. This might take a while.",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Hi, Mila.",
+     "emo": "tender",
+     "how": "Speak as a young man, very tender and loving, soft and warm."
+    },
+    {
+     "text": "So. This might take a while.",
+     "emo": "playful",
+     "how": "Speak as a young man, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "hold2",
+   "spoken": "The first year, you tell her every story you know. The second year, you make some up.",
+   "say": "The first year, you tell her every story you know. The second year, you make some up.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "The first year, you tell her every story you know.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    },
+    {
+     "text": "The second year, you make some up.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "hold3",
+   "spoken": "Your arm hurts. Then it stops hurting. You do not let go.",
+   "say": "Your arm hurts. Then it stops hurting. You do not let go.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Your arm hurts. Then it stops hurting.",
+     "emo": "weary",
+     "how": "Speak as a wry, lively storyteller, exhausted and weary, a heavy sigh."
+    },
+    {
+     "text": "You do not let go.",
+     "emo": "resolve",
+     "how": "Speak as a wry, lively storyteller, determined, steady and strong."
+    }
+   ]
+  },
+  {
+   "id": "hold3b",
+   "spoken": "So then the dragon says, put that sandwich down.",
+   "say": "So then the dragon says, put that sandwich down.",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "So then the dragon says,",
+     "emo": "playful",
+     "how": "Speak as a young man, playful and teasing, with a grin."
+    },
+    {
+     "text": "put that sandwich down.",
+     "emo": "mock",
+     "how": "Speak as a young man, mocking and amused, sneering."
+    }
+   ]
+  },
+  {
+   "id": "hold4",
+   "spoken": "You cannot leave her. Not for one step. But Second can.",
+   "say": "You cannot leave her. Not for one step. But Second can.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You cannot leave her. Not for one step.",
+     "emo": "ache",
+     "how": "Speak as a wry, lively storyteller, aching with longing, bittersweet."
+    },
+    {
+     "text": "But Second can.",
+     "emo": "curious",
+     "how": "Speak as a wry, lively storyteller, curious and wondering, voice rising."
+    }
+   ]
+  },
+  {
+   "id": "hold5",
+   "spoken": "One day, he brings you a leaf. So you ask him for another one.",
+   "say": "One day, he brings you a leaf. So you ask him for another one.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "One day, he brings you a leaf.",
+     "emo": "curious",
+     "how": "Speak as a wry, lively storyteller, curious and wondering, voice rising."
+    },
+    {
+     "text": "So you ask him for another one.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "hold6",
+   "spoken": "And leaf by leaf by leaf, the two of you begin to build a hill.",
+   "say": "And leaf by leaf by leaf, the two of you begin to build a hill.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "And leaf by leaf by leaf,",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    },
+    {
+     "text": "the two of you begin to build a hill.",
+     "emo": "resolve",
+     "how": "Speak as a wry, lively storyteller, determined, steady and strong."
+    }
+   ]
+  },
+  {
+   "id": "hold6b",
+   "spoken": "He brings bread, too. He eats most of it.",
+   "say": "He brings bread, too. He eats most of it.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "He brings bread, too.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "He eats most of it.",
+     "emo": "mock",
+     "how": "Speak as a wry, lively storyteller, mocking and amused, sneering."
+    }
+   ]
+  },
+  {
+   "id": "hold7",
+   "spoken": "Year five. You have a beard now. You have told her about your mother. And the dinner. And the phone.",
+   "say": "Year five. You have a beard now. You have told her about your mother. And the dinner. And the phone.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Year five. You have a beard now.",
+     "emo": "weary",
+     "how": "Speak as a wry, lively storyteller, exhausted and weary, a heavy sigh."
+    },
+    {
+     "text": "You have told her about your mother. And the dinner. And the phone.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    }
+   ]
+  },
+  {
+   "id": "you4",
+   "spoken": "I told her to wait, Mila. Who says that to their mum?",
+   "say": "I told her to wait, Mila. Who says that to their mum?",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "I told her to wait, Mila.",
+     "emo": "ache",
+     "how": "Speak as a young man, aching with longing, bittersweet."
+    },
+    {
+     "text": "Who says that to their mum?",
+     "emo": "guilt",
+     "how": "Speak as a young man, ashamed and guilty, voice small."
+    }
+   ]
+  },
+  {
+   "id": "hold8",
+   "spoken": "She falls by one grain of sand a day. You see every grain. Nobody has ever been watched so carefully.",
+   "say": "She falls by one grain of sand a day. You see every grain. Nobody has ever been watched so carefully.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "She falls by one grain of sand a day. You see every grain.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    },
+    {
+     "text": "Nobody has ever been watched so carefully.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    }
+   ]
+  },
+  {
+   "id": "hold9",
+   "spoken": "Year seven. Her shoe touches the first leaf. And you remember the fog.",
+   "say": "Year seven. Her shoe touches the first leaf. And you remember the fog.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Year seven. Her shoe touches the first leaf.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    },
+    {
+     "text": "And you remember the fog.",
+     "emo": "fear",
+     "how": "Speak as a wry, lively storyteller, frightened, breathing fast, voice shaking."
+    }
+   ]
+  },
+  {
+   "id": "hold10",
+   "spoken": "Nine days in the fog. You are nine days short.",
+   "say": "Nine days in the fog. You are nine days short.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Nine days in the fog.",
+     "emo": "horror",
+     "how": "Speak as a wry, lively storyteller, horrified, choking on the words."
+    },
+    {
+     "text": "You are nine days short.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    }
+   ]
+  },
+  {
+   "id": "hold11",
+   "spoken": "Her hand is still cold as stone. So you do the only thing that is left.",
+   "say": "Her hand is still cold as stone. So you do the only thing that is left.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Her hand is still cold as stone.",
+     "emo": "doubt",
+     "how": "Speak as a wry, lively storyteller, hesitant and unsure, trailing off."
+    },
+    {
+     "text": "So you do the only thing that is left.",
+     "emo": "resolve",
+     "how": "Speak as a wry, lively storyteller, determined, steady and strong."
+    }
+   ]
+  },
+  {
+   "id": "hold12",
+   "spoken": "You put your arms around her, and your back to the rocks.",
+   "say": "You put your arms around her, and your back to the rocks.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You put your arms around her,",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    },
+    {
+     "text": "and your back to the rocks.",
+     "emo": "epic",
+     "how": "Speak as a wry, lively storyteller, powerful, epic and intense."
+    }
+   ]
+  },
+  {
+   "id": "hold13",
+   "spoken": "And there, in the dark, you understand the last part of the rule. You were not only waking her. She was waking you.",
+   "say": "And there, in the dark, you understand the last part of the rule. You were not only waking her. She was waking you.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "And there, in the dark, you understand the last part of the rule.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    },
+    {
+     "text": "You were not only waking her.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    },
+    {
+     "text": "She was waking you.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "end1",
+   "spoken": "You close your eyes. And then",
+   "say": "You close your eyes. And then",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You close your eyes.",
+     "emo": "hollow",
+     "how": "Speak as a wry, lively storyteller, empty and numb, in shock, barely audible."
+    },
+    {
+     "text": "And then",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "mila2",
+   "spoken": "Whoa! Who are you?",
+   "say": "Whoa! Who are you?",
+   "who": "mila",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Whoa!",
+     "emo": "shock",
+     "how": "Speak as a bold little girl, stunned, barely able to speak."
+    },
+    {
+     "text": "Who are you?",
+     "emo": "curious",
+     "how": "Speak as a bold little girl, curious and wondering, voice rising."
+    }
+   ]
+  },
+  {
+   "id": "end2",
+   "spoken": "The river. You had forgotten that it had a sound.",
+   "say": "The river. You had forgotten that it had a sound.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "The river. You had forgotten",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    },
+    {
+     "text": "that it had a sound.",
+     "emo": "joy",
+     "how": "Speak as a wry, lively storyteller, bursting with joy, smiling and almost laughing."
+    }
+   ]
+  },
+  {
+   "id": "end3",
+   "spoken": "The dog lands. The ducks scream. Every tree in the valley is suddenly bare, and nobody will ever suspect the duck.",
+   "say": "The dog lands. The ducks scream. Every tree in the valley is suddenly bare, and nobody will ever suspect the duck.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "The dog lands. The ducks scream.",
+     "emo": "joy",
+     "how": "Speak as a wry, lively storyteller, bursting with joy, smiling and almost laughing."
+    },
+    {
+     "text": "Every tree in the valley is suddenly bare,",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "and nobody will ever suspect the duck.",
+     "emo": "mock",
+     "how": "Speak as a wry, lively storyteller, mocking and amused, sneering."
+    }
+   ]
+  },
+  {
+   "id": "abel2",
+   "spoken": "Who? Who ate my bread?",
+   "say": "Who? Who ate my bread?",
+   "who": "abel",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Who?",
+     "emo": "shock",
+     "how": "Speak as a very old, friendly man, stunned, barely able to speak."
+    },
+    {
+     "text": "Who ate my bread?",
+     "emo": "anger",
+     "how": "Speak as a very old, friendly man, angry, speaking through clenched teeth."
+    }
+   ]
+  },
+  {
+   "id": "mila3",
+   "spoken": "You look like the boy from the path. But old.",
+   "say": "You look like the boy from the path. But old.",
+   "who": "mila",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You look like the boy from the path.",
+     "emo": "curious",
+     "how": "Speak as a bold little girl, curious and wondering, voice rising."
+    },
+    {
+     "text": "But old.",
+     "emo": "playful",
+     "how": "Speak as a bold little girl, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "you5",
+   "spoken": "I was on the phone. Just for a second.",
+   "say": "I was on the phone. Just for a second.",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "I was on the phone.",
+     "emo": "playful",
+     "how": "Speak as a young man, playful and teasing, with a grin."
+    },
+    {
+     "text": "Just for a second.",
+     "emo": "tender",
+     "how": "Speak as a young man, very tender and loving, soft and warm."
+    }
+   ]
+  },
+  {
+   "id": "end4",
+   "spoken": "The phone. It landed five years ago. And somebody is still talking.",
+   "say": "The phone. It landed five years ago. And somebody is still talking.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "The phone.",
+     "emo": "shock",
+     "how": "Speak as a wry, lively storyteller, stunned, barely able to speak."
+    },
+    {
+     "text": "It landed five years ago.",
+     "emo": "playful",
+     "how": "Speak as a wry, lively storyteller, playful and teasing, with a grin."
+    },
+    {
+     "text": "And somebody is still talking.",
+     "emo": "suspense",
+     "how": "Speak as a wry, lively storyteller, hushed and suspenseful, close and slow."
+    }
+   ]
+  },
+  {
+   "id": "mum3",
+   "spoken": "Love? Are you still there? You went quiet for a second.",
+   "say": "Love? Are you still there? You went quiet for a second.",
+   "who": "mum",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Love? Are you still there?",
+     "emo": "tender",
+     "how": "Speak as a mother, very tender and loving, soft and warm."
+    },
+    {
+     "text": "You went quiet for a second.",
+     "emo": "doubt",
+     "how": "Speak as a mother, hesitant and unsure, trailing off."
+    }
+   ]
+  },
+  {
+   "id": "you6",
+   "spoken": "I am here, Mum. I am here. I am listening.",
+   "say": "I am here, Mum. I am here. I am listening.",
+   "who": "you",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "I am here, Mum.",
+     "emo": "ache",
+     "how": "Speak as a young man, aching with longing, bittersweet."
+    },
+    {
+     "text": "I am here. I am listening.",
+     "emo": "joy",
+     "how": "Speak as a young man, bursting with joy, smiling and almost laughing."
+    }
+   ]
+  },
+  {
+   "id": "mum4",
+   "spoken": "Well, that is new. Stay right there. I am almost at the bridge.",
+   "say": "Well, that is new. Stay right there. I am almost at the bridge.",
+   "who": "mum",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Well, that is new.",
+     "emo": "mock",
+     "how": "Speak as a mother, mocking and amused, sneering."
+    },
+    {
+     "text": "Stay right there. I am almost at the bridge.",
+     "emo": "tender",
+     "how": "Speak as a mother, very tender and loving, soft and warm."
+    }
+   ]
+  },
+  {
+   "id": "end5",
+   "spoken": "You had ten years, and nobody to give them to. All that she ever wanted was one second.",
+   "say": "You had ten years, and nobody to give them to. All that she ever wanted was one second.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "You had ten years, and nobody to give them to.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    },
+    {
+     "text": "All that she ever wanted was one second.",
+     "emo": "awe",
+     "how": "Speak as a wry, lively storyteller, breathless with wonder, almost a whisper."
+    }
+   ]
+  },
+  {
+   "id": "end6",
+   "spoken": "Dinner was at eight. For once, you were early.",
+   "say": "Dinner was at eight. For once, you were early.",
+   "who": "teller",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Dinner was at eight.",
+     "emo": "joy",
+     "how": "Speak as a wry, lively storyteller, bursting with joy, smiling and almost laughing."
+    },
+    {
+     "text": "For once, you were early.",
+     "emo": "tender",
+     "how": "Speak as a wry, lively storyteller, very tender and loving, soft and warm."
+    }
+   ]
+  },
+  {
+   "id": "mum5",
+   "spoken": "Mila! You too, sweetheart! Before it gets cold!",
+   "say": "Mila! You too, sweetheart! Before it gets cold!",
+   "who": "mum",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Mila! You too, sweetheart!",
+     "emo": "joy",
+     "how": "Speak as a mother, bursting with joy, smiling and almost laughing."
+    },
+    {
+     "text": "Before it gets cold!",
+     "emo": "playful",
+     "how": "Speak as a mother, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "mila4",
+   "spoken": "Coming! Just one second!",
+   "say": "Coming! Just one second!",
+   "who": "mila",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Coming!",
+     "emo": "joy",
+     "how": "Speak as a bold little girl, bursting with joy, smiling and almost laughing."
+    },
+    {
+     "text": "Just one second!",
+     "emo": "playful",
+     "how": "Speak as a bold little girl, playful and teasing, with a grin."
+    }
+   ]
+  },
+  {
+   "id": "mila5",
+   "spoken": "Um. Hello?",
+   "say": "Um. Hello?",
+   "who": "mila",
+   "voice": "af_heart",
+   "speed": 1,
+   "beats": [
+    {
+     "text": "Um.",
+     "emo": "doubt",
+     "how": "Speak as a bold little girl, hesitant and unsure, trailing off."
+    },
+    {
+     "text": "Hello?",
+     "emo": "fear",
+     "how": "Speak as a bold little girl, frightened, breathing fast, voice shaking."
+    }
+   ]
+  }
+ ]
+}

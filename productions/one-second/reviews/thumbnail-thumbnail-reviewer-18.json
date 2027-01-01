@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer-18",
+ "mark": "c236963e5168a36b2ae86282",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": 8,
+   "seen": "First look at the row, before the title: a bearded man with spiky hair and a red headband holds a small girl by the hand while she hangs sideways in the air, stones float, and it says '1 SECOND LATER'. That is clear within a second at 336 px. What I asked was 'one second after what?', not 'will she die?'. She lies flat with both boots towards him and partly in front of the wall, so at 336 px it can also be a father swinging his daughter round. The gap in the bridge under her is dark purple on purple and I only noticed it at 1280. The card in his other hand is not readable as a phone call at 336 px.",
+   "fix": "Make it a fall that nobody can take for a game: turn Mila about 35 degrees so that her boots point down to the right, into the gap, and her held arm is the highest part of her. Move the left broken edge of the wall (now about x 1130-1215, y 965-1065) to about x 830, so there is no wall behind her boots (now x 840-1050, y 820-1070), only open air."
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": 8,
+   "seen": "Blurred until the letters are gone, his dark head with the red band (x 220-900) is the heaviest shape and comes first, then Mila's orange and blue, then the letters. The joined hands bring the two together as one group. The rival is the lilac and blue phone at x 140-260, y 515-745: it is the only cold colour on the gold side, has its own white outline, and pulls the eye to the left edge, away from Mila. His eyes look past her to the right, level with the top of her head, and not at her face or at the hands.",
+   "fix": "Take the phone out of his raised hand and put that hand on Mila's wrist too, so that both arms point to her. Turn his irises about 10 px down and to the right, so that he looks at her face (about x 1390, y 690)."
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": 8,
+   "seen": "At 168 px I can still read both bodies (his stretched arm, her spread arms and legs) and Mila's round eyes and small open mouth. On him two open eyes and a raised brow are left; the mouth (x 690-800, y 610-660) disappears in the beard, so at that size he looks only mildly worried. The tired sadness of the sloping brows and heavy lids is there only at 1280 px.",
+   "fix": "Raise the inner ends of his brows by about 15 px and make them a third thicker, and let the mouth open with a strip of teeth about 25 px high (now a thin dark line), so that fear for her is readable at 168 px."
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": 8,
+   "seen": "Spiky hair, red headband and dark hoodie are known at once at 168 px, and beard and long hair belong to his ten years (film 8:04, 8:35, 10:02). Hidden: the red shoes, cut off by the lower edge. The middle of the forehead is the right brown (#9E5B2F, film #AD6337), but the lit temple at x 450-570, y 500-560 is burnt out to yellow (#FFC456; model #d99a6c). The hoodie is clean and new, but in the film at 8:35 it is worn with brown holes in it.",
+   "fix": "Use the worn hoodie of 8:35 with the holes at the pocket and shoulder, which also shows the ten years without a word. Turn the gold light on his left temple down until it is close to #d99a6c. Step back about 15% and bend one knee up in front of the wall, so that one red shoe is in the picture."
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": 5,
+   "seen": "Cut up at full size (1920 x 1080). (1) The handhold, the heart of the picture, does not hold: at x 920-1020, y 635-695 his thumb stands straight up in the air, his fingers curl round nothing, and her hand is a flat pale strip about 50 px wide behind them, without a thumb; there are black specks on his fingertips. This is visible at 1280 too. (2) Mila's hair (x 1370-1610, y 490-780) is sharpened and burnt out until it looks like crumpled foil. (3) Torn coat hem with a black hole above the thigh, x 1080-1150, y 865-900. (4) Solid black blotches in the beard, x 570-675, y 745-815, and a ragged black collar edge under it, y 815-840. (5) The long hair at the back starts with a flat grey cut, x 364-396, y 426-436, and a pale sliver shows between the strands, x 334-342, y 556-600. (6) Two bright yellow specks in the wall joint, x 833, y 888 and 915. The letters are clean, and so are the white outline and the top two corners; bottom left is only wall, bottom right a cut-off stone under the time stamp.",
+   "fix": "Pose the hands again: his thumb closed over the back of her hand, his four fingers under it, and her hand fully visible up to the wrist with her own thumb round his. Draw that area 1.3 times larger. Then halve the sharpening on Mila's hair, and paint over the hem hole, the beard blotches, the flat hair cut and the two yellow specks at the places named."
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": 8,
+   "seen": "In the row my eye went to the blue globe at the top left first and to ours next. Ours is the only orange and purple tile, the only one in real 3D light, and the black spikes on gold make a shape no other tile has. In the blurred row the large white heads and 'DEAD?' are brighter: our right half with purple, grey stones and grey-purple wall is darker than its neighbours. I have only one first look, so 'first, every time' I cannot claim.",
+   "fix": "Make the purple behind Mila about 25% lighter in a round glow with its centre at x 1400, y 680 (towards #A060FF), and leave the edges as dark as now, so that the right half shines as strongly as the gold half."
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": 8,
+   "seen": "The title says ten years and the picture says one second: two numbers that cannot both be true, and the film explains it at 4:58 ('Ten years for you is one second for them'). Mila is a stake that the title keeps quiet. The film has the broken wall with stones in the air (5:33) and the bearded hero who holds her hand (8:04 to 8:35). Not in the film: the phone in his hand while he holds her. He lets go of it at 1:37, it hangs in the air, and it lies on the path at 9:47; he only holds it again, without Mila, at 10:02. The beard also shows once more what 'got older' already says.",
+   "fix": "Take the phone out of his hand (the same change as under focus): both hands on Mila, as in the film. If the phone must stay, let it hang free in the air at the left with at least 60 px between it and his fingers, as at 1:39."
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": false,
+   "why": "Bearded hero holding the falling Mila by the hand: 8:04 to 8:35. Broken wall and floating stones: 5:33. One second against ten years: 4:58 to 5:05. The phone in his hand at that moment is put together from two scenes, but the call is the true cause of the story (1:16 to 1:24), so it does not promise anything false."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": false,
+   "why": "Our own hero and our own Mila, the same models as in the film. I saw no logo and no character from elsewhere; the phone screen has only a neutral figure and a red button."
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": false,
+   "why": "Mila looks startled and is being held. No blood, no wound, no impact, nothing sexual. She is in danger, but not harmed."
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer#2",
+ "mark": "0c9497f32855b2c3dbe733e9",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": 8,
+   "seen": "First look at the row, before reading the title: a boy cut in two by a line of light, clean face left, big dark beard right, both arms up, '1 SECOND LATER'. At 336 px the beard half and the three words are clear at once and I ask how he aged in a second. But without the words it is only a young/old picture, and the raised arms made me think of cheering or surrender: the phone at the left ear is an edge-on dark line and cannot be recognised at 336.",
+   "fix": "Make the phone readable, because the call is why he says 'one second': turn it 35 to 45 degrees to the camera so that its flat side with a lit screen is seen, about 60 px wide in the 1920 file (its dark edge is about 12 px now), and lower both elbows so the arms stop looking like a cheer."
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": 8,
+   "seen": "The face with the light line is the biggest thing (head box x 380-1006, y 348-805 of 1920x1080; the box on the sheet is true). One rival: the letter block takes x 0.62-0.97 of the width, and its yellow '1' (y 65-291) is the brightest and most saturated spot on the right half, higher than the eyes. The finger points up at the letters, which helps to join the two.",
+   "fix": "Make the head bigger, from 42% to about 52% of the height, and let the tips of the hair be cut by the top edge; keep the letters at the size they have."
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": 8,
+   "seen": "At 168 px (enlarged four times to check): two round eyes, the slanted left brow and a small flat mouth can be read as a serious stare. The change from annoyed (left) to shocked (right) is hardly there: one flat mouth runs through both halves, the right brow is half under the headband, and the tear at x 780-798, y 580-632 is gone.",
+   "fix": "In split_old raise 'horror' from .7 to 1.0 and open the mouth inside the beard, with the right brow lifted clear of the headband, so that the two halves show two different feelings at 168 px: annoyed, then shocked."
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": 8,
+   "seen": "Black spikes, red headband and dark hoodie are known at once at 168 px. Not on model: the skin. The cheek measures #FE9933 left and #FC9845 right (saturation 96-99%), while the same cheek in the film is #CE8B50 at 1:21 (57%). In the row his face reads as pumpkin orange, not as warm brown.",
+   "fix": "Bring the skin back to about #D8904F: front.colour from 1.18 to about 0.95 and front.light from 1.16 to about 1.05 in split_young, and the same for split_old; then lift only the headband's red if it gets dull."
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": 5,
+   "seen": "Several faults, the first one visible at 1280 px. (1) Right hand, x 1050-1180, y 575-725: the folded fingers are a separate bright lump beside the palm with a hard gap, and the skin is torn into spikes where it goes into the cuff. (2) Left hand, x 285-355, y 610-655: skin spikes through the cuff. (3) A loose dark red splinter hangs in the air beside the ear, x 400-422, y 610-653. (4) The long hair right of the beard ends in a ruler-straight vertical edge, x about 1011, y 460-727, like a black board. (5) The beard has a wood-grain pattern and glowing orange seams (x 820-850, y 685-700). (6) The tear is a flat see-through strip that looks like a scar. Clean: the letters and their outlines, the light line, the headband across the join, all four corners.",
+   "fix": "Pose the right hand again: straight wrist, folded fingers closed against the palm, cuff pulled 15 px down the arm so no skin comes through. Then remove the splinter beside the ear and break the straight hair edge with three or four loose strands."
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": 5,
+   "seen": "In the row my eye went first to the red dragon (row 1, right), then to the steel head with 'NOPE.' (row 3, left), and to ours third, because of the yellow '1'. Our right half is grey-blue with a dark bridge and the hoodie is a black shape, while the neighbours use one or two flat bright colours and larger faces. In its favour: it is the only one with a bright line through a face and the only real 3D picture.",
+   "fix": "Make the face about a quarter bigger (see focus) and give the right half one clean, lighter colour instead of grey-blue: back.light of split_old from 0.86 to about 1.05 and a stronger blur on the bridge, so that beard and hair stand as a dark shape on a bright ground."
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": 8,
+   "seen": "The title says 10 years, the picture says 1 second: together they make the riddle, and the film delivers it (1:20 'One second!' with phone and finger up; 4:56 'You do the sum' and then 'Ten years for you is one second for them'; 8:06 'You have a beard now'; 10:02 bearded, phone at the ear, 'I am here'). Two weak points: the ageing is told by title and picture both, and the background goes from golden day to cold blue, as if time had passed for the world too, while the title says that only he got older.",
+   "fix": "Let the world stay the same evening on both sides, so that only he changes: back.warm of split_old from -1.35 to about -0.5, and one and the same yellow leaf hanging sharp in the air on each side of the line."
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": false,
+   "why": "No. It is the film's own rule (4:56 ten years for you is one second for them), with the phone and raised finger of 1:20 and the bearded man on the phone at 10:02. The bearded man never lifts the finger in the frames I looked at, but the split picture is the true meaning."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": false,
+   "why": "No. It is the channel's own hero in the film's own valley; I found no logo, no known character and no foreign picture in the file."
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": false,
+   "why": "No. No blood, no wound, nothing sexual, no child in the picture; only a faint tear."
+  }
+ }
+}

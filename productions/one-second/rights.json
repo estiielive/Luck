@@ -1,0 +1,36 @@
+{
+ "used": [
+  {
+   "what": "Voices of all speakers (storyteller George, you, mum, Mila, Abel)",
+   "from": "ElevenLabs, recorded on the free plan",
+   "licence": "free plan: never in videos that earn money, also not after a later upgrade (record them again on a paid plan); otherwise only with \"elevenlabs.io\" in the title. Source: ElevenLabs help center, \"Can I publish the content I generate on the platform?\"",
+   "may_earn_money": false,
+   "credit": "elevenlabs.io",
+   "credit_in": "title"
+  },
+  {
+   "what": "Sound effects and air of the places",
+   "from": ".claude/skills/what-if-3d/kit/CREDITS.md",
+   "licence": "CC0 (public domain)",
+   "may_earn_money": true
+  },
+  {
+   "what": "Music",
+   "from": "played by our own program (what-if-3d kit)",
+   "licence": "own work",
+   "may_earn_money": true
+  },
+  {
+   "what": "3D world, hero, other people, animals",
+   "from": "our own code in meadow/",
+   "licence": "own work",
+   "may_earn_money": true
+  },
+  {
+   "what": "Letters: Rubik, Dela Gothic One",
+   "from": "Google Fonts",
+   "licence": "SIL Open Font License 1.1",
+   "may_earn_money": true
+  }
+ ]
+}

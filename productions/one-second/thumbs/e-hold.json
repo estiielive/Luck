@@ -1,0 +1,180 @@
+{
+ "out": "e-hold.jpg",
+ "size": [
+  1920,
+  1080
+ ],
+ "pictures": [
+  {
+   "file": "pictures/still_hold.png",
+   "crop": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "hero": [
+    2.0,
+    3.85
+   ],
+   "middle": {
+    "between": [
+     3.85,
+     7.6
+    ],
+    "light": 0.9,
+    "colour": 0.95,
+    "warm": -0.1,
+    "contrast": 1.05,
+    "not": [
+     [
+      0,
+      0,
+      0.8,
+      0.5
+     ],
+     [
+      0,
+      0.5,
+      0.12,
+      0.2
+     ]
+    ]
+   },
+   "back": {
+    "light": 1.1,
+    "colour": 1.5,
+    "warm": 0.6,
+    "blur": 0.006,
+    "contrast": 1.1,
+    "fade": {
+     "top": "#ff7a0a",
+     "bottom": "#ffb81f",
+     "right": "#35108a",
+     "from": 0.44,
+     "to": 0.62,
+     "share": 0.88
+    },
+    "light_spots": [
+     {
+      "at": [
+       0.3,
+       0.36
+      ],
+      "size": 0.26,
+      "strength": 0.75,
+      "colour": "#ffe27a"
+     }
+    ]
+   },
+   "front": {
+    "light": 1.14,
+    "colour": 1.08,
+    "warm": 0,
+    "contrast": 1.04
+   },
+   "patches": [
+    {
+     "box": [
+      0.56,
+      0.4,
+      0.26,
+      0.55
+     ],
+     "soft": 0.04,
+     "light": 1.04,
+     "colour": 1.0
+    },
+    {
+     "box": [
+      0.092,
+      0.47,
+      0.072,
+      0.24
+     ],
+     "soft": 0.004,
+     "light": 0.88,
+     "colour": 1.05
+    }
+   ]
+  }
+ ],
+ "outline": {
+  "width": 0.006,
+  "colour": "#fffaf0"
+ },
+ "letters": [
+  {
+   "text": "1 SECOND",
+   "at": [
+    0.728,
+    0.14
+   ],
+   "height": 0.21,
+   "fit": 0.495,
+   "narrow": 0.72,
+   "stroke": 0.11,
+   "turn": 2.5,
+   "colour": "#fff200",
+   "gap": 0.045
+  },
+  {
+   "text": "LATER",
+   "at": [
+    0.742,
+    0.342
+   ],
+   "height": 0.2,
+   "fit": 0.41,
+   "narrow": 0.74,
+   "stroke": 0.11,
+   "turn": 2.5,
+   "colour": "#ffffff",
+   "gap": 0.05
+  }
+ ],
+ "head": [
+  0.175,
+  0.355,
+  0.28,
+  0.405
+ ],
+ "important": {
+  "phone": [
+   0.095,
+   0.475,
+   0.065,
+   0.22
+  ],
+  "hands": [
+   0.5,
+   0.59,
+   0.055,
+   0.09
+  ],
+  "girl: head, arms": [
+   0.53,
+   0.445,
+   0.29,
+   0.48
+  ],
+  "girl: legs": [
+   0.43,
+   0.755,
+   0.165,
+   0.245
+  ]
+ },
+ "shade": [
+  {
+   "at": [
+    0.424,
+    0.735
+   ],
+   "size": [
+    0.022,
+    0.04
+   ],
+   "strength": 0.85
+  }
+ ]
+}

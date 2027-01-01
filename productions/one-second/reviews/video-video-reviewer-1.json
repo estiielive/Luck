@@ -1,0 +1,83 @@
+{
+ "kind": "video",
+ "reviewer": "video-reviewer#1",
+ "mark": "01d0f4f3e67e716d459b8fb1",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "hook": {
+   "question": "The first 30 seconds: does it open inside the most curious moment, and would a stranger stay?",
+   "score": 8,
+   "seen": "Looked at every half second from 0:00 to 0:30. 0:00 a leaf hangs in the air, no logo and no greeting; first words at 0:00.8; 0:02.5 the hero stands behind the same leaf ('falling for three years'); 0:05.4 the dog hangs in front of the ball, 0:07.7 the hero sits down under it ('since you were seventeen'); 0:19.0-0:20.3 the title words land; 0:22 he turns round to us. Two slow places: 0:11.2-0:15.8 is 4.6 s of one almost still wide picture of Abel on two short sentences, and straight after the question the film goes to a 5.7 s wide shot (0:24.1-0:29.8) with the hero about 1/10 of the picture high, no voice until 0:26.0, and only the time card as news.",
+   "fix": "Cut 'even1' (0:24.1-0:29.8) from 5.7 s to 3 s: start the voice at 0:24.6 instead of 0:26.0 (gap even1 2.2 -> 0.7) and start the camera where it is now at 0:27.5. Split 0:11.2-0:15.8 on the word 'breathes' (0:13.9): a close picture of Abel's open eyes with a crumb hanging in front of them."
+  },
+  "promise": {
+   "question": "Does the film give what title and thumbnail promise, early and fully?",
+   "score": 8,
+   "seen": "Title: 10 years, only you get older. Thumbnail: young half and bearded half, '1 second later'. First proof at 0:02.5 and 0:05.4, the sum '10 YEARS = 1 SECOND' at 5:00, beard from 7:57, 'You went quiet for a second' at 9:59.5, 'You had ten years' at 10:15.5. The biggest surprise (she is falling, 5:33-5:41) is bigger than the title. What is missing is the pay-off of 'only you got older': the mother meets a son who is ten years older and has a beard, and it gets no word and no close picture; at 10:14.3-10:19.3 she is small, seen from the side and behind, one hand goes to her mouth, then the hug. Also: the description and the chapter name at 5:18 ('She is not jumping') tell both turns before the film does.",
+   "fix": "At 10:17, before the hug, add one 2 s close picture of the mother's face: she sees the beard, her smile drops, her hand goes to his cheek. And take the turn out of the texts: end the description after 'The dog never lands.' plus the question, and call the chapter at 5:18 'Up on the bridge'."
+  },
+  "story": {
+   "question": "One clear rule, a price, a turn, an end that answers the start. Do all the numbers add up?",
+   "score": 8,
+   "seen": "One rule in one sentence (2:23.6-2:31.0), a price that grows leaf - bread - ball - duck - girl (2:32-2:43, 6:06-6:18), a turn (4:39-5:41), an end that answers the start (1:20 'One second!' and 10:35 'Just one second!'). Sums done again: 3 years + 9 days + (7 years - 9 days) = 10 years = 1 s, fits. 17 at the start, 18 at 3:48, 20 at 6:32, fits. Free fall 0.7 s = 2.4 m, 'two metres' and 'seven years' fit. 2.3 m in 2557 days = 0.9 mm a day, 'one grain of sand a day' fits. Phone falls 1.06 m in 0.46 s = 4.6 years, so it landed 5.4 years before the end, 'five years ago' fits. The soft spot: seven years is the time down to the ROCKS (5:46-6:04), but at 8:29.4 'Year seven. Her shoe touches the first leaf' of a hill that stands clearly higher than the rocks (picture 8:38.6). With the film's own heights (feet 2.64 -> 1.06) she would reach the leaves after about 5.7 years, more than a year early, and exactly there the story counts to nine days. Smaller: a lamp shadow moves 'one finger' in 0.3 s only if the sun is about 3 degrees high and the shadow is about 40 m long; the film shows a shadow about 3.4 m long, with which it would move 0.2 mm.",
+   "fix": "Change line hold9 at 8:29.4 to: 'Year six. Her shoe touches the first leaf. Year seven. The rocks are one hand away. And you remember the fog.' and in the picture 8:28.2-8:32.8 let the boots stand up to the ankles IN the leaves with the dark rock visible under them."
+  },
+  "reveals": {
+   "question": "At least 3 moments per 10 minutes that people would rewind to? Name them with times.",
+   "score": 8,
+   "seen": "Named: 1:53 the river holds him; 2:51 the duck looks at him; 4:39-4:54 the shadow has moved, time never stopped; 5:29-5:41 her feet stand on nothing, she is falling; 7:00.7-7:04 'She was never waving. She was reaching'; 8:36-8:40 nine days short; 9:01.6-9:05 'She was waking you'; 9:28-9:33 all trees bare and the duck with the leaf; 10:35-10:42 Mila says it too. Enough, spread out, growing. The weak one is the hinge of the whole film, the finger: the mark is never shown before 4:24.7, although the line says 'on your very first day', so nobody can remember it; and at 4:42.0-4:44.7 ('It has moved. By one finger') the hero's shoe, his hand and his own shadow lie over the place, the tip of the lamp shadow is a soft grey spot and no gap between line and shadow can be seen.",
+   "fix": "Plant it: 1.5 s in act 2 (for example right after 2:31, before the price list) in which he scratches the line at the tip of the lamp shadow. Then make 4:41.5-4:44.7 readable: a camera straight from above, his foot and body out of the picture, a hard-edged shadow of the lamp head, the white line beside it, and his finger laid exactly into the gap on the word 'finger'."
+  },
+  "acting": {
+   "question": "Do the faces, hands and voices turn within the line? Is anyone a statue?",
+   "score": 5,
+   "seen": "I cannot hear the voices, so this is the faces and hands; the script gives every line two emotions. Good: the week with the duck (2:46-2:53), the hand he pulls back (6:24-6:27), shame with the beard (8:14-8:18), tears on the phone (10:02-10:06), Mila's face at the end (10:36-10:40). Not good, and at the three most important places: (1) Mila has the same open, happy grin with half closed eyes in every picture from 5:17 to 9:08, through seven years of falling; on 'She was reaching' (7:02-7:04) we see a cheerful girl waving. With the sound off nobody would know that she is in danger. (2) At 8:55.6-9:01.6 ('you understand the last part of the rule') and 9:06.0-9:08.0 ('You close your eyes') Mila's grinning head covers his face completely; his eyes are not in the picture at all. (3) At 4:49.4-4:51.8 ('Time never stopped') he smiles, although the line turns to horror; at 6:52-7:00 in the fog, his lowest point, he has a small smile and then a neutral face. More than one or two flat moments, so the lower number.",
+   "fix": "Give Mila four faces on the way down: happy until 5:33; at 7:00.7-7:04 brows up, eyes wide, mouth open; from 8:04 afraid; from 8:29 eyes on him. And turn the camera at 8:55.6 and 9:06.0 to the other side, over HER shoulder onto HIS face, so that we see him understand and see him close his eyes."
+  },
+  "picture": {
+   "question": "Look at a picture of EVERY shot. Holes, wrong hands, jumps, flat light, empty backgrounds?",
+   "score": 5,
+   "seen": "Looked at two pictures of every one of the 205 shots, and at about 50 large ones. Deep backgrounds, warm light and reflections are strong. Things anybody can notice: 4:09.8-4:13.7 the mother hugs a small body without a head (the child's head is completely inside hers), on 'She always had a second'; 4:13.7-4:17.0 'YEAR 3', he sits on the wall right beside the broken gap, but Mila and the flying stones are not there, although she must hang above that gap; 9:10.1-9:12.0 the landing: leaves fly up from bare rocks, no Mila, no hero, no hill; 9:16.2-9:19.9 the same rocks bare and empty, while in the shots before and after both sit there on a thick carpet of leaves; 1:43.5-1:50.0 he 'pushes' the ball, his hands are below and behind it and his back beside it, there is always a gap; 2:10.5-2:14.3 and 2:17.4-2:19.6 he pulls at empty air, half a metre away from the bread in Abel's hand; 2:16.5-2:17.4 his head goes into Abel's head and leaves the neck; 3:21-3:30 the trees on the right are big flat facets. Smaller: 3:06.5-3:07.6 he bows and looks like a pine cone on the path. Captions: 45 of 291 have one word and 70 have more than five (style.md says 2 to 5).",
+   "fix": "First these four: 4:09.8 put the child beside her cheek so that both faces are seen; 4:13.7 call the frozen Mila and the stones into the shot, or move the camera to a wall without the gap; 9:10.1 show the two of them falling back into the hill for the first 0.5 s before the leaves cover them; 9:16.2 put both and the leaves on the rocks. Then the contact: hands ON the ball at 1:43.5 and ON the bread at 2:10.5, because touching is the rule."
+  },
+  "sound": {
+   "question": "Every voice clear, effects on the action, music fits, silence where it counts?",
+   "score": 5,
+   "seen": "I cannot hear; this is measured from the finished file, with the cue list beside it. Good: the storyteller is even (about -14 dB in the loud parts of each line, -16 to -12.6), voices lie about 15 dB above what is under them, 2 s of black with only heartbeats before the second ends (9:08-9:10). Wrong places: 1:31.1-1:34.1 a loud running-water recording starts out of silence and lies exactly under 'No wind. No water.' (1:32.7-1:34.5), in the stopped world. 9:16.1 the river comes back, but at 9:19.2 it is cut off hard; 'You had forgotten that it had a sound' ends at 9:21.3 and he listens with closed eyes until 9:22.6 to nothing (2.5-6 kHz falls from -30 to -57 dB, 6-14 kHz from -29 to -78 dB, as empty as the stopped world). The living world has no air of its own: the evening sound is only set on 0:24.1-0:29.8, all other shots until 1:22 have the same quiet bed ('dead') as the stopped world, so the stop cannot be heard as a loss; the same after 9:19.9. The mother on the phone is 2 to 5 dB below the storyteller, and her most important line is the quietest of the film (9:56.3 'Love? Are you still there?' -18.6 dB against -14). Music changes its mood 74 times in 646 s.",
+   "fix": "1) River: let the water run from 9:16.1 without a cut to the end of the scene at 9:22.6, then softly on under everything until 10:36.9, where it stops with Mila. 2) End the water at 1:31.1 before 'No wind': let it die within 1 s. 3) Set the evening sound (birds, wind, water) on EVERY shot 0:24-1:22 and 9:10-10:37. 4) mum1 +3 dB, mum3 +4 dB, mum4 +2 dB."
+  },
+  "own": {
+   "question": "Is this film clearly its own: new place, new story, new turn, and our style (style.md)?",
+   "score": 10,
+   "seen": "Looked for a copy and found none: compared with the three earlier films in the kit (gravity, born-stolen, one-day-ahead): new place (park, river, bridge), new rule (waking costs your own time), new turn (she was waking you), new friend (the duck). Stopped time is an old idea, but I know no other story with this price and this end. The hero is ours: black spikes, red headband, red shoes, also with the beard (7:57 onwards). Look as in style.md: low sun, fog, reflections, dry voice, the picture makes the joke (9:28-9:33).",
+   "fix": ""
+  }
+ },
+ "veto": {
+  "rights": {
+   "question": "A voice, sound, piece of music, font or picture without a clear licence for this use (rights.json)",
+   "found": true,
+   "why": "rights.json: all voices were recorded on the ElevenLabs FREE plan, 'never in videos that earn money, also not after a later upgrade', may_earn_money false. production.json says earns_money true. And the other way out, 'elevenlabs.io' in the title, is not used either: the title is 'What If Time Stopped for 10 Years and Only You Got Older?'. Record all voices again on a paid plan. Sounds (CC0 list with numbers in kit/CREDITS.md), music (own), letters (OFL) are clear as written; I did not check the web pages behind them."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, story or script",
+   "found": false,
+   "why": "No character, name, logo or line that I recognise from another work. Stopped time is a common idea; the price, the nine days and the end are its own."
+  },
+  "facts": {
+   "question": "A claim presented as real that has no source or is wrong",
+   "found": false,
+   "why": "A made-up story; nothing is presented as a real fact that would need a source. The sums inside the story are judged under 'story'."
+  },
+  "harm": {
+   "question": "Something a child could copy and get hurt by, gore, or sexual content",
+   "found": false,
+   "why": "No blood, no injury, nothing sexual. A seven-year-old stands on a bridge wall (0:52-1:06), but the film shows clearly that this nearly kills her; walking on the river only works because time stands still. Not made for kids."
+  },
+  "broken": {
+   "question": "A missing scene, a missing voice, picture and sound out of step",
+   "found": false,
+   "why": "All spoken lines have a voice (voice-level sound measured under every caption passage), captions sit on the voices, mouths open on the words where I checked (1:20.4, 9:14.1). No scene is missing. But people are missing inside three shots (4:13.7, 9:10.1, 9:16.2) and the river stops before its line ends (9:19.2): judged under picture and sound."
+  }
+ }
+}

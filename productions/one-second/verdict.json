@@ -1,0 +1,139 @@
+{
+ "name": "one-second",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "pass_": false,
+ "scores": {
+  "video": 86.4,
+  "thumbnail": 81.4
+ },
+ "parts": [
+  {
+   "kind": "video",
+   "need": 95.0,
+   "total": 86.4,
+   "stop": [
+    "veto by video-reviewer-5, rights: rights.json says it itself: all voices (storyteller, you, mum, Mila, Abel) were recorded on the ElevenLabs free plan, 'never in videos that earn money, also not after a later upgrade', may_earn_money: false. production.json says earns_money: true. The other way the licence allows, 'elevenlabs.io' in the title, is not met either: the title does not have it, only the description. To solve it: record every line again on a paid plan (same timing) and update rights.json, or set earns_money to false AND put elevenlabs.io in the title. Smaller point: 14 effects used in the film (crack, ding, heart, jump, plink, plonk, powerdown, shimmer, slide, slideup, subdrop, ta, wah, wind) have no row under that name in kit/CREDITS.md; if our own program makes them, write that down.",
+    "veto by video-reviewer-6, rights: rights.json says it itself: the voices of all speakers were recorded on the ElevenLabs free plan, may_earn_money is false ('never in videos that earn money, also not after a later upgrade'). production.json says earns_money is true. Otherwise only with 'elevenlabs.io' in the TITLE; the title does not have it, it stands only in the description. So the licence is broken in both ways. Remove the veto: record all lines again on a paid plan and write the plan and date in rights.json. Or: earns_money false and 'elevenlabs.io' in the title (the title has 57 letters; with ' elevenlabs.io' it has 71, one over the limit of 70 in style.md, so shorten it a little).",
+    "86.4 points, 95 are needed"
+   ],
+   "fix": [
+    "length: 10:46.2 (3 of 4)",
+    "hook 8/10: Take out the fade and the gap: cut shot title_1 at 0:23.1, go straight to the evening on the snap sound, start 'Seven forty-two' at 0:23.6 and shorten even1 from 5.7 s to about 3 s, so that the walking shoes are on screen by 0:26.5.",
+    "story 8/10: Record one word again and change one picture: 4:42.8 'By one finger.' becomes 'By one hair.' (0.16 mm is two hairs, so it is then exactly right), bring the painted shadow tip in line3_1 to just past the chalk line, let him lay a hair from his own head on the gap, and rename chapter 4:23 to 'One hair of shadow'. If one more line is possible: mum at 10:17, 'You need a haircut.'",
+    "reveals 8/10: Give the landing its own picture: after the black, 1.2 s from the side at 1/4 speed in which his back goes into the leaves with Mila on his chest and the leaves close over them, then the burst from far away. Pay for it by cutting mila2_rain (9:11.97-9:13.52) to 0.5 s.",
+    "acting 8/10: Shot mum5 (10:29-10:32.5) and mum5_1: give him a turn. 10:29.3 he looks at mum when she calls, 10:30.5 a smile that lifts the beard and eyes, 10:31.2 he waves to Mila too, weight on the other leg. Mum's hands: see picture.",
+    "picture 5/10: In this order: (a) end5 and end5_nobody: new arm pose for mum, elbows down and in front, both palms visible on her cheeks. (b) fall4: switch off the foreground blur in this shot (put the focus on Mila's head, blur 0) and render it again, then check 6 pictures in a row. (c) Take the floating clump out of the far trees or lower it to the ground (fall2, duck1). (d) Splash in hook3 and still1: a third of the size, clear like water, or leave it out. (e) mila4: start it in the reeds where she was, or put a 0.5 s shot of her running with the kite before it. (f) A little fill light on mum's raised arm in mum5.",
+    "sound 8/10: Shot mila2_burst: lift swoosh, boom, smash and the music hit together by 5 to 6 dB so that 9:10.4-9:11.4 is the loudest second of the film (about -7 LUFS momentary, peak still under -1 dBTP), and let the returning river start under it at 9:11.5 at -16 instead of falling to -21."
+   ],
+   "measured": 39.0,
+   "old": 4,
+   "reviewers": [
+    "video-reviewer-5",
+    "video-reviewer-6"
+   ],
+   "judged": 47.4,
+   "lines": {
+    "hook": [
+     8,
+     8
+    ],
+    "promise": [
+     10,
+     10
+    ],
+    "story": [
+     8,
+     8
+    ],
+    "reveals": [
+     8,
+     8
+    ],
+    "acting": [
+     8,
+     8
+    ],
+    "picture": [
+     5,
+     5
+    ],
+    "sound": [
+     8,
+     8
+    ],
+    "own": [
+     10,
+     10
+    ]
+   }
+  },
+  {
+   "kind": "thumbnail",
+   "need": 95.0,
+   "total": 81.4,
+   "stop": [
+    "81.4 points, 95 are needed"
+   ],
+   "fix": [
+    "question 8/10: Make the danger readable at 336 px: take away the wall under her from x 885 to 1450 down to the bottom edge of the picture (now a lip of stone closes the gap at y 1020-1080), and make the inside of that gap clearly darker than the sky (deep violet, about a third of its brightness) with two or three pointed rocks at the bottom. Then it is 'falling', not 'swinging', in the first second.",
+    "focus 8/10: Keep the card but make it quieter than the two people: white outline at half the width (now about 12 px) and its blue background (#8fe0ff to #2f7cff) about 25% less saturated, and move it about 40 px to the right so that it belongs to his head and not to the edge.",
+    "feeling 8/10: Lower both brows by about 15 px away from the headband, make them nearly twice as thick and lift their inner ends; open the mouth about 30% taller (now x 755-855, y 590-645) and make the inside a clear red, so that a worried open mouth is still there at 168 px.",
+    "hero 8/10: Take the yellow/orange out of the lit side of his face (x 480-700, y 450-600) until the brightest skin is a warm brown near 205,140,95, and use the torn hoodie of the film (holes on chest and sleeve, at least one about 60 px wide at x 560-800, y 860-980). The holes also tell the ten years.",
+    "craft 5/10: First the hole (see 'question': open it to the bottom edge with something deep and dark in it, and give the broken stones real thickness and rough, uneven ends). Then in the same pass: paint the vertical strands of the beard on over the line at y 683 down to about y 740; cover the steps at y 370-422 with the dark of the hair; redraw the skirt edge from (1080,750) to (1190,710) in clean blue before the white outline is made.",
+    "stands_out 8/10: Give the picture its one brightest place at the joined hands: a strong, nearly white-yellow glow behind them (centre x 1030, y 600, about 350 px wide) that fades into the purple, and make the wall on the left (x 0-530, y 860-1080) about 30% lighter, so that the black hoodie stands out as a shape.",
+    "with_title 8/10: Turn her from about 42 to about 15 degrees, feet down above the gap (boots near x 1120-1250, y 960-1030), still held at the same hand, and put the torn string of the kite in her free hand as at 8:08. Then the picture shows the very scene of the film and adds 'she falls' to the title."
+   ],
+   "measured": 25.0,
+   "old": 20,
+   "reviewers": [
+    "thumbnail-reviewer-21",
+    "thumbnail-reviewer-22"
+   ],
+   "judged": 56.4,
+   "lines": {
+    "question": [
+     8,
+     8
+    ],
+    "focus": [
+     8,
+     8
+    ],
+    "feeling": [
+     8,
+     8
+    ],
+    "hero": [
+     8,
+     10
+    ],
+    "craft": [
+     8,
+     5
+    ],
+    "stands_out": [
+     8,
+     8
+    ],
+    "with_title": [
+     8,
+     10
+    ]
+   }
+  }
+ ],
+ "stop": [
+  "video: veto by video-reviewer-5, rights: rights.json says it itself: all voices (storyteller, you, mum, Mila, Abel) were recorded on the ElevenLabs free plan, 'never in videos that earn money, also not after a later upgrade', may_earn_money: false. production.json says earns_money: true. The other way the licence allows, 'elevenlabs.io' in the title, is not met either: the title does not have it, only the description. To solve it: record every line again on a paid plan (same timing) and update rights.json, or set earns_money to false AND put elevenlabs.io in the title. Smaller point: 14 effects used in the film (crack, ding, heart, jump, plink, plonk, powerdown, shimmer, slide, slideup, subdrop, ta, wah, wind) have no row under that name in kit/CREDITS.md; if our own program makes them, write that down.",
+  "video: veto by video-reviewer-6, rights: rights.json says it itself: the voices of all speakers were recorded on the ElevenLabs free plan, may_earn_money is false ('never in videos that earn money, also not after a later upgrade'). production.json says earns_money is true. Otherwise only with 'elevenlabs.io' in the TITLE; the title does not have it, it stands only in the description. So the licence is broken in both ways. Remove the veto: record all lines again on a paid plan and write the plan and date in rights.json. Or: earns_money false and 'elevenlabs.io' in the title (the title has 57 letters; with ' elevenlabs.io' it has 71, one over the limit of 70 in style.md, so shorten it a little).",
+  "video: 86.4 points, 95 are needed",
+  "thumbnail: 81.4 points, 95 are needed",
+  "rights: Voices of all speakers (storyteller George, you, mum, Mila, Abel): the licence (free plan: never in videos that earn money, also not after a later upgrade (record them again on a paid plan); otherwise only with \"elevenlabs.io\" in the title. Source: ElevenLabs help center, \"Can I publish the content I generate on the platform?\") is not cleared for a channel that earns money",
+  "rights: the title must name: elevenlabs.io",
+  "supervisor: stopped it: Video 86.4 and thumbnail 81.4; both need 95.; Rights: all voices come from the ElevenLabs free plan. That licence does not allow a video that earns money (production.json: earns_money true), and otherwise it wants 'elevenlabs.io' in the title, where it is missing. Both film reviewers gave a veto for"
+ ],
+ "marks": {
+  "video": "d67a00b7052837da2633e718",
+  "thumbnail": "7acba72c3d2b8cd6ffc8e79a"
+ },
+ "when": "2027-01-01 04:34 UTC"
+}

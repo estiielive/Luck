@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer#8",
+ "mark": "b477629a97548802d64e32c8",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": 8,
+   "seen": "First look at sheet-row.jpg, before the title: a young man on the phone turns into a bearded, crying man one second later. At 336 px the bright line, the clean cheek on the left, the beard and tear on the right and the 3 words all read in one glance. But only the beard says 'ten years': hair, headband, eye and skin are the same on both sides, so for a moment it is a man without and with a beard, and the impossible part comes from reading '1 SECOND LATER'.",
+   "fix": "Make the right half visibly ten years older, using only what the film shows. The film (10:02, 10:06) gives him long hair hanging beside the face down to the beard; here it has been cut away. Bring it back as one dark lock with a tapered tip, from under the headband (x 935, y 560) to about x 985, y 900, in the colour of the spikes (the lock in pictures/split_old.png changes colour in a hard line, so re-render it or recolour it). Then the outline itself differs left and right, also at 168 px."
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": 8,
+   "seen": "The head is one big shape in the left half and the eye goes there. One rival: the word block on the right (x 1147-1886) is as wide as the head (x 215-950), and the pure yellow '1' with its extra thick black edge is the strongest single shape in the picture. The brightest thing on the head is not an eye but the cream line (about 18 px wide, top to bottom) through the middle of the face. Phone, tear and finger are small and do not compete.",
+   "fix": "Let the face win: narrow the split line from about 18 px to 10 px (split width 0.0045 to 0.0025) with the glow at half strength between y 540 and y 1000, and light the old half of the face about 10% brighter (front light 0.93 to 1.03). Give the '1' the same 10 px black edge as SECOND and LATER instead of about 18 px."
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": 8,
+   "seen": "At 168 px: left eye half closed under a slanting brow (annoyed), right eye wide open with a light speck under it (the tear). That contrast reads. What is lost at 168 px: the right brow, which is mostly hidden under the headband (x 670-770, y 545-600), and the right half of the mouth, a dark patch that melts into the dark beard. So the old half reads as startled, not as sorry, and sorry is the feeling of the film (10:02-10:06 'I am here, Mum', with tears).",
+   "fix": "Right half only: move the brow about 30 px down so that it is free of the headband, with the inner end up and the outer end down, and pull the corner of the mouth down with a lighter lower lip or a strip of skin (about 12 px) between mouth and beard, so that the mouth is separate from the beard at 168 px."
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": 10,
+   "seen": "At 168 px known at once: black spikes, red headband, black hoodie sleeves, round head. Compared with the film at 1:17, 1:21, 10:02 and 10:06 and with host.json: same head, eyes, brows, headband and hoodie; the skin (about #E4A85A) is close to the model's #D99A6C. Shoes are outside this close-up, as they should be. Looked for a wrong feature that makes him somebody else and found none (the missing side hair is counted under question and craft).",
+   "fix": "Nothing needed."
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": 5,
+   "seen": "Full size, several mistakes, not one. (1) The right side of the head is cut off dead straight: headband, hair and cheek all end at x 941-942 from y 530 to y 740 (measured pixel by pixel), with a small orange spike sticking out at x 949, y 527; the left side is round, so the head looks sliced, also at 1280. (2) Raised hand, x 1028-1170, y 755-905: thumb and finger are dark red with a jagged edge beside pale orange knuckles, as if from two hands, and the cuff is sprinkled with skin-coloured pixels at x 1085-1168, y 880-917. The same speckle is on the phone cuff at x 105-200, y 817-850. (3) Grey sliver of the old background between phone and ear, x 207-217, y 650-680, and a dashed grey line beside the cheek, x 232-243, y 775-800. (4) The tear is a hard-edged sticker without a wet track, with a white-orange stub left of its tip at x 707-709, y 746-750. (5) The black edge of the '1' is almost twice as thick as that of the other words. (6) The beard has the grain of polished wood, with loose gold squiggles at x 585-695, y 880-911 and x 750-790, y 862-880. All four corners are clean; the letters are sharp.",
+   "fix": "First the head: remove the straight mask on the right (the 'not' polygon and box that start at x 0.4915-0.505) and let the head end in its own round outline or in a natural lock of hair; no straight edge between y 530 and y 740. Then re-render the raised hand with the same light on thumb, finger and knuckles and with the wrist inside the sleeve so that no skin pokes through the cuff. Then paint out the grey sliver at x 207-217, y 650-680, the grey dashes at x 232-243, y 775-800 and the stub at x 708, y 748."
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": 5,
+   "seen": "In the row I did not see ours first. First came the white ball head on turquoise ('BORN LIKE THIS.'), then 'NOPE.'; ours came third, because of the orange and blue halves. When the sheet is blurred, those two still jump out and ours is one of several. Measured on the sheet: mean lightness 0.42 (9th of 12) and the second lowest light-dark spread of the 12 (0.237). The dull part is the lower right: olive bridge and dark trees, x 960-1920, y 560-1080. For it: the only two-colour picture and the largest single face in the row. Between 'among the first two' and 'one of many', so the lower.",
+   "fix": "Make the right half clean and bright: background light 0.66 to about 0.95 behind the head and the letters, the bridge and trees (x 960-1920, y 560-1080) moved from olive brown to clear blue so that the half is one colour, and the orange half brighter towards the cheek. Then check the blurred row again: the orange and blue block must be one of the two shapes that are left."
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": 10,
+   "seen": "Title: 10 years, only you got older. Picture: 1 second later. The two numbers contradict each other, and that is exactly the rule of the film (4:58 'Ten years for you is one second for them'). No main word is repeated. The film shows both halves: 1:20 'One second!' with phone and raised finger, annoyed, no beard; 10:02-10:06 on the phone with beard and tears, 'I am here, Mum', and 9:59 'You went quiet for a second'. Looked for something the film does not deliver and found only a small liberty: the phone screen faces us, in the film we see its edge.",
+   "fix": "Nothing needed. Keep the words and the title together as they are."
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": false,
+   "why": "Both halves are in the film: 1:20-1:21 (phone, raised finger, no beard, 'One second!') and 10:02-10:06 (phone, beard, tears). 'Ten years for you is one second for them' is said at 4:58. The split is a clear way to put the two moments side by side."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": false,
+   "why": "The channel's own hero from host.json, its own meadow and bridge, a neutral call screen without a logo. I recognise no character, logo or picture of somebody else."
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": false,
+   "why": "One tear, no wound, no blood, nothing sexual, no child in the picture."
+  }
+ }
+}

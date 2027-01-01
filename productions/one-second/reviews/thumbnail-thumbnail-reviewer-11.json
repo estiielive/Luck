@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer-11",
+ "mark": "cb3b07f73fe616a9ab299a08",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": 5,
+   "seen": "336 px, before reading the title: a bearded man with a red headband holds a small lilac thing beside his head, and a red-haired girl lies flat in the air to his right, arms spread, mouth open. She reads as flying or thrown, not as stopped. Nothing else says that time stands still: behind them is only blue and green blur (no bridge, no rocks, no water, no other hanging thing). The link between the two people comes only from reading '10 YEARS LATER'. In the film she hangs upright beside the broken bridge wall (5:37); that cause is gone here.",
+   "fix": "Put the reason back in the empty right side: the broken edge of the bridge wall, sharp and not blurred, entering from the right at about x 1560-1920, y 60-330 (1920 x 1080), and two or three broken stones hanging still between it and the girl's feet. Then 'she is falling and is not landing' is seen without reading."
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": 5,
+   "seen": "Two heads of nearly the same size compete: the hero's from about x 230 to 700, the girl's from about x 990 to 1460, both orange, both with the same cream outline, one in each half. The girl's forehead is the brightest skin in the picture (almost white yellow around x 1400, y 300) and pulls away from the hero. The yellow 10 YEARS is a third strong spot. What helps: his eyes do turn towards her.",
+   "fix": "Make one of them clearly the main one: scale the hero up to about 1.25 (head from 44% to about 55% of the height, still cropped at the chest) and the girl down to about 0.75, keep her at the end of his look, and bring the light on her forehead (x 1300-1460, y 200-480) down by about a third."
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": 8,
+   "seen": "168 px: the girl's open mouth and round eyes still read as a fright. The hero's half-closed lids, eyes turned to the right and mouth bent down still read as tired and dry. Readable, but his is an ordinary 'bored' look: one short brow is visible, the other (x 590-650, y 350) almost disappears under the headband, and the beard covers the lower half of the face. The ten years of care from the film (8:23, 10:06) are not in it.",
+   "fix": "Lift the hero's brow on the left (now x 418-520, y 340-360) by about 25 px and tilt its inner end up, make both brows about 1.5 times as thick, and let the second brow show fully below the headband, so that at 168 px the look says 'still?' with worry and not only boredom."
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": 8,
+   "seen": "168 px: spikes, red headband and dark hoodie are recognised at once. Missing or off: red shoes and light shirt are not in the picture; the hair is brown (measured #563729 and #80592E; the model says #17131a, black); the skin is yellow-orange and partly burnt out (measured #FFD56D forehead, #FEA845 cheek), while in the film at 10:00 it is warm brown (#AA623D).",
+   "fix": "Take the patch with light 1.45 off the hair and the front light from 1.2 to about 1.0 for the hero, until the cheek is near #C98752 and the spikes are near black with only a thin golden edge. That brings back 'black hair, warm brown skin' from style.md."
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": 5,
+   "seen": "Full size (1920 x 1080). Seen without searching: the girl's hair ends in a straight line from about x 1190, y 390 to x 1370, y 200, and behind it the whole side of her head is bare, burnt-out skin up to the ear, so she looks half bald. More: square blocks and a pink star-shaped hole in her hair (x 1040-1100, y 240-300); a ragged brown fringe along her jaw that looks like a beard (x 1400-1445, y 440-540); the hero's lower hand is cut off by the bottom edge, so that two orange stumps remain (x 710-755, y 1020-1080); two hard white patches between his arm and hair (x 165-185, y 620-680 and x 212-242, y 672-695); a white chip at her hem (x 1570, y 637); a pale thread running like a wave through his beard (x 380-700, y 540-600); the black edge of LATER ends only 1 to 2 px above the bottom of the picture. Top left: a blurred lamp; top right: an unexplained purple-pink blot (x 1770-1820, y 0-45). Clean: both pairs of eyes, the phone, the letter shapes.",
+   "fix": "First render the girl again with hair on the side of her head (from the hair line to behind the ear, x 1190-1450, y 180-480) and without the fringe at the jaw, with less light so that the skin does not burn out. In the same render: fill the two white patches at the hero's neck with the background, and raise his lower arm or crop above the wrist."
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": 5,
+   "seen": "sheet-row.jpg, looked at before the title: my eye went first to the yellow DEAD? and DONE. in the bottom row, then to the dark red picture in the middle and the red car with 1%. Ours (bottom right) came after those. It is the only real 3D picture, but its background is soft, hazy and low in contrast, in the same sky blue as several neighbours, and the letters are smaller than those of DEAD?, DONE. and 1%.",
+   "fix": "Give it a colour no neighbour has: the film's own low golden evening (deep orange to dark violet at the top) instead of the blue-to-cyan fade #0f62ff / #8fe0ff, darker than the two figures, so that her blue coat and the cream outline jump out of it."
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": 5,
+   "seen": "Title: 'What If Time Stopped for 10 Years and Only You Got Older?' Picture: 10 YEARS LATER in the largest letters, and a man with a beard. The number is said twice and the beard repeats 'got older'; the hanging girl repeats 'time stopped'. New are only the phone and his look at her. style.md: the picture 'adds to the title and never repeats it'. Against the film: the beard (8:06), the girl hanging in the air (5:37 to 9:08) and the bearded man with the phone at his ear (10:00) are all there, but never together: when he has the phone again, Mila is already safe on the leaves (9:45). The meaning is right ('You are not looking. You are on the phone', 1:07).",
+   "fix": "Replace the words 10 YEARS LATER by 1 SECOND LATER (same place, '1 SECOND' yellow, 'LATER' white). No word of it is in the title, it is exactly the rule of the film (4:58 'Ten years for you is one second for them'), and together with '10 Years' in the title and the beard it makes a riddle instead of a repetition."
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": false,
+   "why": "The single parts are in the film: beard (8:06), girl hanging in the air (5:37 to 9:08), bearded hero with the phone (10:00). The three are never in one shot, but together they are the film's true meaning: he was on the phone and not looking while she fell (1:07, 5:51). No yes, but it is a composed scene."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": false,
+   "why": "Hero, girl and phone are the film's own models (compared with single pictures at 5:37, 8:07 and 10:00). The phone screen shows only a round shape, lines and a red button, no logo. No known character seen."
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": false,
+   "why": "A frightened, clothed child in the air; no wound, no blood, no impact, no rocks below her. In the film she is saved (9:13)."
+  }
+ }
+}

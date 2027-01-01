@@ -1,0 +1,121 @@
+{
+ "kind": "thumbnail",
+ "need": 95,
+ "about": "The thumbnail is judged at three sizes: 1280, 336 and 168 pixels wide, the last one the way a phone shows it.",
+ "judged": [
+  {
+   "id": "question",
+   "points": 15,
+   "ask": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "ten": "One clear impossible thing, and one burning question",
+   "eight": "Clear, but the question is mild",
+   "five": "You must think, or read, to get it",
+   "zero": "Unclear"
+  },
+  {
+   "id": "focus",
+   "points": 10,
+   "ask": "Is there one main thing, and does the eye land on it first?",
+   "ten": "Everything points to it",
+   "eight": "One small rival",
+   "five": "Two things fight",
+   "zero": "A crowd"
+  },
+  {
+   "id": "feeling",
+   "points": 10,
+   "ask": "At 168 px: can you still read the face or the body?",
+   "ten": "Strong, exact, and it is the right feeling for the story",
+   "eight": "Readable, but ordinary",
+   "five": "Only readable when large",
+   "zero": "Blank"
+  },
+  {
+   "id": "hero",
+   "points": 8,
+   "ask": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "ten": "At once",
+   "eight": "Yes, one thing hidden",
+   "five": "Only when large",
+   "zero": "Somebody else"
+  },
+  {
+   "id": "craft",
+   "points": 12,
+   "ask": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "ten": "You looked for a mistake and found none",
+   "eight": "One you must search for",
+   "five": "One anybody sees",
+   "zero": "Broken"
+  },
+  {
+   "id": "stands_out",
+   "points": 10,
+   "ask": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "ten": "First, every time",
+   "eight": "Among the first two",
+   "five": "One of many",
+   "zero": "It disappears"
+  },
+  {
+   "id": "with_title",
+   "points": 10,
+   "ask": "Do title and picture together say more than each alone, and does the film really show this?",
+   "ten": "They complete each other, and the scene or its exact meaning is in the film",
+   "eight": "They fit, with a little repetition",
+   "five": "They say the same thing twice",
+   "zero": "The film does not deliver it"
+  }
+ ],
+ "measured": [
+  {
+   "id": "format",
+   "points": 3,
+   "ask": "At least 1280 x 720, 16:9, below 2 MB"
+  },
+  {
+   "id": "words",
+   "points": 4,
+   "ask": "0 to 4 words, no word of the title repeated as the main word"
+  },
+  {
+   "id": "letters",
+   "points": 4,
+   "ask": "The letters are at least 9% of the height, and stand out (contrast 4.5 or more)"
+  },
+  {
+   "id": "head",
+   "points": 4,
+   "ask": "The hero's face (chin to headband, without the hair) is 28 to 62% of the height"
+  },
+  {
+   "id": "corner",
+   "points": 4,
+   "ask": "Nothing important under the time stamp (bottom right)"
+  },
+  {
+   "id": "cutout",
+   "points": 3,
+   "ask": "The hero stands out from what is behind (difference in brightness or colour around the edge)"
+  },
+  {
+   "id": "small",
+   "points": 3,
+   "ask": "At 168 px the picture keeps its big shapes"
+  }
+ ],
+ "veto": [
+  {
+   "id": "misleading",
+   "ask": "It shows something that does not happen in the film and is not its true meaning"
+  },
+  {
+   "id": "borrowed",
+   "ask": "Somebody else's character, logo or picture"
+  },
+  {
+   "id": "shocking",
+   "ask": "Gore, sexual content, or a child shown as harmed"
+  }
+ ]
+}

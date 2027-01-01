@@ -1,0 +1,10 @@
+// Everybody in Maple Row. One silhouette, one colour, one funny detail each: you should know them from across the square.
+export default {
+  olive: { name: 'Olive', face: 'round', build: 'round', height: .94, skin: '#f0c09a', hair: 'bun', hairColor: '#c9c6d2', glasses: 'round', old: 1, flour: 1, blush: .5, top: 'dress', topColor: '#3f9aa0', extras: ['apron'], apronColor: '#f7efe0', eyeColor: '#5a7a4a', lash: 1, bottomColor: '#d8b08c', shoeColor: '#7a4a33' },
+  finch: { name: 'Finch', face: 'long', build: 'tall', height: 1.1, skin: '#d9a07a', hair: 'slick', hairColor: '#4a3f48', facialHair: 'mustache', hat: 'top', hatColor: '#2d2a45', top: 'blazer', topColor: '#39406e', underColor: '#f1ece0', extras: ['sash'], extraColor: '#e0433c', bottomColor: '#2f3358', shoeColor: '#211d2b', old: 1, nose: 1.3, brows: .05 },
+  pip: { name: 'Pip', face: 'round', build: 'kid', height: .64, headSize: 1.35, skin: '#f4c7a4', hair: 'messy', hairColor: '#d9622b', freckles: 1, bigEyes: 1, blush: .5, top: 'raincoat', topColor: '#ffc928', bottomColor: '#4a6ca8', shoeColor: '#e0433c', eyeColor: '#3f8a5a' },
+  gus: { name: 'Gus', face: 'square', build: 'big', height: 1.03, skin: '#a96b43', hair: 'flat', hairColor: '#2a1d1c', facialHair: 'beard', top: 'overalls', topColor: '#3f5f9a', underColor: '#e8a23a', bottomColor: '#3f5f9a', shoeColor: '#6b4630', brows: .06 },
+  wen: { name: 'Wen', face: 'heart', build: 'slim', height: .98, skin: '#f2cfa8', hair: 'bob', hairColor: '#2a2638', lash: 1, bigEyes: 1, top: 'jacket', topColor: '#d9577a', underColor: '#f7f2e8', bottomColor: '#34405e', shoeColor: '#f2efe8' },
+  ada: { name: 'Ada', face: 'oval', build: 'average', height: 1, skin: '#7a4a32', hair: 'curls', hairColor: '#2b1b1a', lash: 1, top: 'coat', topColor: '#5f9f6a', underColor: '#f7e6c6', extras: ['scarf'], extraColor: '#ffcf3a', bottomColor: '#4a3a5a', shoeColor: '#5a3a2a' },
+  tom: { name: 'Tom', face: 'long', build: 'tall', height: 1.05, skin: '#efc3a0', hair: 'bald', facialHair: 'goatee', glasses: 'square', old: 1, top: 'shirt', topColor: '#a9c7e8', extras: ['tie'], extraColor: '#c9533e', bottomColor: '#5a5a6e', shoeColor: '#2a2633' },
+};

@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer-17",
+ "mark": "c236963e5168a36b2ae86282",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": 8,
+   "seen": "First look at 336 px, before the title: a bearded man with a red headband holds a small girl by the hand, she hangs sideways in the air over a broken wall, stones fly, '1 SECOND LATER' stands above her. The event was clear at once, and I wanted to know whether she falls. That he aged ten years in that second did not reach me from the picture: nothing in it shows that he was young, and I could not tell what the pale card in his other hand was. So the event is clear, but the impossible thing (one second for her, ten years for him) needs the title.",
+   "fix": "Let the phone carry the before. Replace the grey avatar circle on the screen (now about 50 px wide, centre 203,592) by the hero's own young face from the film at 1:16: no beard, red headband, black spikes. Fill at least 90 x 110 px with it, drop the two grey bars, and make the phone 1.4 times as large (about 170 x 320 px, left edge at x = 60). Then the picture alone says: this boy is this man, one second later."
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": 8,
+   "seen": "In a blurred copy at 336 px the eye lands first on the dark head with the red band against gold, then goes down the arm to the blue coat and orange hair, then to the yellow words. The held hand makes man and girl one thing. The rival is the lilac phone at the far left edge (x 140-262, y 518-745): it is the only lilac on the gold side, it pulls away from the hand, and at 336 px it reads as a card with a dot.",
+   "fix": "Make the phone part of the story or quieter: either give it the young face (see question), or turn it 20 degrees towards his head and darken the screen by about 30% so that it no longer shines as a separate patch on the gold."
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": 8,
+   "seen": "At 168 px (looked at in real size and five times enlarged): the girl reads strongly, body flung sideways, both arms out, dark open mouth. He reads as two round eyes under slightly raised brows; his mouth is lost in the beard, so he looks tired or a little absent. His pupils sit in the middle of the eyes and look level to the right, above her face (his eyes y 540, hers y 640-745). In the film at 10:04 the same bearded face has wet eyes, tears and an open mouth, which is far stronger.",
+   "fix": "Use the expression of 10:04 in the film: inner ends of the brows about 20 px higher, a shining tear line under both eyes (at 670,595 and 815,590), mouth slightly open, and the pupils 12 px right and 12 px down so that he looks at her face."
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": 8,
+   "seen": "At 168 px known at once: black spikes, red headband, black hoodie with two cords. Compared with the film at 1:16, 8:05 and 10:04: hair, band and hoodie are right, beard and long side hair belong to the later years. Two things differ. The lit side of his face is yellow-orange (about 254,194,83 at 450-550,510-590) where the film has warm brown (174,106,62 at 1:16; 221,154,96 on the lit cheek at 10:04). The beard is a smooth round bowl, in the film it has ragged, pointed locks. The red shoes, his third mark, are outside the picture.",
+   "fix": "Bring the lit cheek (x 420-620, y 470-640) back to the film's brown, about 215,150,95, and let the lower edge of the beard (x 440-840, y 760-830) end in 8 to 10 separate pointed locks as at 8:05 in the film. Leave the crop as it is: the big head is worth more than the shoes."
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": 5,
+   "seen": "Looked at the full-size file in pieces. The one anybody sees is the grip in the middle of the picture (x 915-1020, y 632-700): his hand is a fist with the thumb sticking up, her pale, chalky hand slides behind his knuckles, no finger closes around the other, so nobody is really holding anybody. By searching I found five more: a torn notch in the hem of her coat with a loose blue splinter and a grey patch where the leg pushes through (x 1070-1116, y 863-876); two bright yellow specks of sky in the wall joint (x 832-836, y 885-918); a hair lock lying over the upper right corner of the phone (x 243-265, y 540-570); a piece of headband behind the lock that turns from red to cream with a grey, frayed patch beside it (x 333-396, y 418-455); broken, jagged pixels where the beard meets the hoodie (x 510-760, y 815-845). Clean: both pairs of eyes, the letters, the outer white line, the top corners and the bottom right corner.",
+   "fix": "Pose the grip again: his four fingers around the back of her hand, thumb across her knuckles and not pointing up, her fingers visible around the edge of his palm, and her hand in the same warm light as her free hand at 1440,985 (about 245,171,102). Then repair the coat hem at 1070-1116,863-876 and paint the two yellow specks at 832-836,885-918 in the dark brown of the joint."
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": 5,
+   "seen": "In the row of twelve I saw the Earth kettlebell (top left) first, then '10000 LB' (bottom left), and ours after that. Ours is the only gold and violet picture among mostly blue ones, and that is what brought me to it. But its largest shape is black and brown, and its words are smaller than those of its neighbours: measured in the row, '1 SECOND' is about 30 px high, 'NOPE.' about 38 and the tilted 'DEAD?' about 57, and both were read earlier. The violet behind the girl is flat and of middle brightness, so that half stays quiet.",
+   "fix": "Make '1' the giant: '1' about 330 px high at the left of the word block, 'SECOND' and 'LATER' stacked to its right, the block from x 930 to 1870 and y 30 to 430. Put a light glow (pale lilac, about 200,170,255, radius about 350 px) behind the girl's head at 1440,680, so that the violet half has a bright centre."
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": 10,
+   "seen": "The title says ten years, the picture says one second, he is old and she is not: together they give the contradiction that neither gives alone, and no word is said twice. The film delivers it: 4:58 'Ten years for you is one second for them', from 7:11 he holds her hand at the broken bridge, at 8:05 (year 5 of 7) with this beard, at 10:04 he stands bearded with the phone at his ear. I looked for something the film does not give: he never holds her and the phone in the same moment (the phone lies on the path at 9:48), and she hangs upright there, not sideways. Both parts are in the film, and together they are its exact meaning: the call, the second, the girl.",
+   "fix": ""
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": false,
+   "why": "No. He holds the falling girl's hand at the broken bridge from 7:11 to 8:50, has this beard from year five (8:05) and is on the phone with it at 10:04. 'Ten years for you is one second for them' is said at 4:58. Girl and phone at the same moment is a compression of the film's true meaning."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": false,
+   "why": "No. Hero, girl, bridge and phone screen are the film's own models; the screen shows only a neutral avatar, two bars and a red button. I saw no logo and no character from elsewhere. rights.json names the letters as Open Font License."
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": false,
+   "why": "No. No blood, no wound, nothing sexual. The girl is in danger but is being held, she looks surprised and not hurt, and in the film she lands safely."
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer-19",
+ "mark": "c33838dab099a94493341258",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": 8,
+   "seen": "First look, in the row, before the title: a bearded man in a red headband holds a frightened girl by the hand while she flies or falls through the air, '1 SECOND LATER', and he has a picture of his younger self. My question: how did he get that old in one second? At 336 px the hold is clear at once. But the thing that makes it impossible, the young face on the phone, is only about 27 x 53 pixels there, at the far left edge and partly covered by a hair strand. Without it he is simply a man with a beard. Whether she falls or flies also stays open.",
+   "fix": "Make the phone half as big again: from 154 x 304 to about 230 x 450 pixels, at x 40-270, y 400-850 (the orange there is empty), and take the long hair strand at x 285-330 off its right edge. Then young and old are compared in the same second."
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": 8,
+   "seen": "The hero's head is the largest thing (x 399-872, y 347-801), and the line phone, shoulders, joined hands, girl reads as one action. Rival: the yellow '1' (x 887-1110, y 24-390). In a squint test at 48 px wide it is the brightest spot, as early as the red headband, and its black edge touches his right hair spike at about (880, 335). The girl's pale head also pulls, but the hold connects her to him.",
+   "fix": "Make the '1' about 20% smaller (height 366 to about 295 pixels, bottom edge at y 320) and move it 30 pixels to the right, so that there is air between his hair spike and the number and the face wins."
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": 8,
+   "seen": "At 168 px I can read his large round eyes, her open mouth and both spread bodies: fright, and holding on. His own feeling is milder than hers: the upper lids cut off the top of both eyes (about y 470-480), so he looks tired or puzzled, and the mouth (x 690-785, y 590-645) is a dark hole in a dark moustache that becomes a smudge at 168 px.",
+   "fix": "His face only: lift both upper lids until the whole iris is free with white above it, and open the mouth to about 130 x 100 pixels with a clear white row of teeth and a red tongue, so that 'I will not let go' can be read at 168 px."
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": 8,
+   "seen": "Black spikes and red headband are known at once at 168 px; dark hoodie with light cords is there; the phone shows him without the beard, on model. Hidden: the red shoes and trousers are outside the picture, and the light shirt is not visible. The skin is also more orange than in the film: about #DC6924 beside the nose and #D8954E on the cheek, against about #89523F (shade) and #B58665 (light) in the film at 8:34.",
+   "fix": "Let him brace one foot against the broken wall: a red shoe in the free place between hoodie and girl's boot (x 750-895, y 890-1070). Bring the skin back to the film's warm brown (light side about #B58665, shade about #89523F)."
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": 5,
+   "seen": "More than one mistake. (1) Hoodie pocket: a dark rectangle with hard straight edges, x 490-560, y 963-1060, with a loose pale arc at x 510-530, y 988-1040; the left half of the pocket has another brightness than the right half (visible at full size without searching). (2) The grip, the heart of the picture, x 925-1015, y 575-675: his fingers are three round balls that lie on her sleeve, and her fingers stick out behind as two loose stubs at (935, 615) and (985, 590); no hand closes around a hand. (3) Under the beard, x 460-680, y 775-810: a smeared grey strip, and both cords begin in torn crumbs. (4) The beard changes at about y 665 from straight strands to round wood-grain swirls. (5) Girl's coat hem and leg, x 1170-1210, y 865-930: a step in the hem and a square notch in the leg and its white edge. Clean: the letters, the spikes, both pairs of eyes, the corners (only fine dot patterns in the wall at the lower left).",
+   "fix": "First render the grip again: his four fingers and thumb closed around her hand, her fingers visible over his, no loose stubs, in the box x 900-1040, y 550-700. Then paint the pocket again in one piece (remove rectangle and arc), replace the grey strip under the beard by a clean shadow edge, and smooth the step at (1172, 865) and the notch at (1200, 900)."
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": 8,
+   "seen": "In the row my eye went first to the baby with the red cap at the top left ('DON'T HURT US'), then to ours. Ours is the only one split in orange and purple, and the only real 3D picture, and that helps. Against it: the same yellow-and-white block letters as its neighbours, and hair, beard and hoodie join into one dark mass (hoodie about #1C1A1C to #302D33) that is quieter than the bright figures around it.",
+   "fix": "Put a strong pale-yellow glow (about #FFF0A0, radius about 500 pixels, centre 640, 450) behind his head and make the right-hand purple deeper (about #4A1E9E) towards the edge, and lift the hoodie to about #45454F so that body and beard come apart at 336 px."
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": 10,
+   "seen": "The title gives ten years and 'only you got older', the picture gives the other side: one second, and a girl who is falling. Together they make the riddle that neither has alone, and 'second' is not in the title. The film delivers it: annoyed on the phone 'One second!' 1:16-1:21, the wall breaks with flying stones 5:33, he takes her hand 7:07, beard and hand in hand 8:06 (on screen 'YEAR 5 OF 7'), 'ten years for you is one second for them' in the sum, she wakes 9:13. The picture of himself on the phone is not a scene (at 9:56 he carries the phone with a dark screen), but it is the exact meaning: the boy of one second ago, with the face of 1:16.",
+   "fix": ""
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": false,
+   "why": "The hold, the beard, the broken wall, the flying stones, the fall and the phone are all in the film (5:33, 7:07, 8:06, 8:34, 9:56). Only the portrait on the screen is invented, and it is the true meaning: one second earlier he was that boy."
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": false,
+   "why": "Hero and girl are the film's own figures, same models as at 5:36 and 8:08. No logo, no foreign character, no brand on the phone."
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": false,
+   "why": "The girl is frightened in the air, but she is held by the hand, unhurt, no blood, no rocks in sight; in the film she lands safely (9:13). Nothing sexual."
+  }
+ }
+}

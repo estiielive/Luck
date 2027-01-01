@@ -1,0 +1,152 @@
+{
+ "kind": "video",
+ "need": 95,
+ "about": "Judge the finished file, with picture sheets, sound and script side by side.",
+ "judged": [
+  {
+   "id": "hook",
+   "points": 12,
+   "ask": "The first 30 seconds: does it open inside the most curious moment, and would a stranger stay?",
+   "ten": "You would be annoyed to be interrupted",
+   "eight": "Strong, one slow line",
+   "five": "It explains first",
+   "zero": "A logo or a greeting"
+  },
+  {
+   "id": "promise",
+   "points": 6,
+   "ask": "Does the film give what title and thumbnail promise, early and fully?",
+   "ten": "First proof within 60 seconds, and the biggest one surprises",
+   "eight": "Fully, but the first proof comes late",
+   "five": "Partly",
+   "zero": "No"
+  },
+  {
+   "id": "story",
+   "points": 12,
+   "ask": "One clear rule, a price, a turn, an end that answers the start. Do all the numbers add up?",
+   "ten": "The turn makes you want to watch the start again, and every number fits",
+   "eight": "One soft spot",
+   "five": "Episodes in a row",
+   "zero": "Holes"
+  },
+  {
+   "id": "reveals",
+   "points": 6,
+   "ask": "At least 3 moments per 10 minutes that people would rewind to? Name them with times.",
+   "ten": "Named, spread out, growing",
+   "eight": "Enough, one is weak",
+   "five": "One or two",
+   "zero": "None"
+  },
+  {
+   "id": "acting",
+   "points": 7,
+   "ask": "Do the faces, hands and voices turn within the line? Is anyone a statue?",
+   "ten": "You feel it with the sound off, and with the picture off",
+   "eight": "One or two flat moments",
+   "five": "Often neutral",
+   "zero": "Puppets"
+  },
+  {
+   "id": "picture",
+   "points": 8,
+   "ask": "Look at a picture of EVERY shot. Holes, wrong hands, jumps, flat light, empty backgrounds?",
+   "ten": "You looked at all of them and found nothing",
+   "eight": "One or two that nobody will notice",
+   "five": "Some that anybody notices",
+   "zero": "Many"
+  },
+  {
+   "id": "sound",
+   "points": 6,
+   "ask": "Every voice clear, effects on the action, music fits, silence where it counts?",
+   "ten": "Nothing to change",
+   "eight": "One balance to fix",
+   "five": "Thin or loud in places",
+   "zero": "Wrong"
+  },
+  {
+   "id": "own",
+   "points": 3,
+   "ask": "Is this film clearly its own: new place, new story, new turn, and our style (style.md)?",
+   "ten": "Yes",
+   "five": "A variation of the last one",
+   "zero": "A copy"
+  }
+ ],
+ "measured": [
+  {
+   "id": "file",
+   "points": 4,
+   "ask": "3840 x 2160 at 60 pictures per second"
+  },
+  {
+   "id": "length",
+   "points": 4,
+   "ask": "13 to 25 minutes: 4 points. 10 to 30: 3 points"
+  },
+  {
+   "id": "loudness",
+   "points": 4,
+   "ask": "-14 LUFS, at most 1 away"
+  },
+  {
+   "id": "peak",
+   "points": 3,
+   "ask": "Peak at most -1 dBTP"
+  },
+  {
+   "id": "cuts",
+   "points": 6,
+   "ask": "Average shot 2 to 5 seconds, none over 12"
+  },
+  {
+   "id": "start",
+   "points": 5,
+   "ask": "A voice or strong sound within 1.5 seconds, and at least 5 shots in the first 30 seconds"
+  },
+  {
+   "id": "black",
+   "points": 4,
+   "ask": "No black picture over 2.5 seconds before the end (longer looks like a broken player)"
+  },
+  {
+   "id": "quiet",
+   "points": 3,
+   "ask": "No silence over 6 seconds before the end"
+  },
+  {
+   "id": "chapters",
+   "points": 3,
+   "ask": "Chapters every 30 to 90 seconds, starting at 0:00"
+  },
+  {
+   "id": "captions",
+   "points": 4,
+   "ask": "Captions for every spoken line (a .srt or .vtt next to the film)"
+  }
+ ],
+ "veto": [
+  {
+   "id": "rights",
+   "ask": "A voice, sound, piece of music, font or picture without a clear licence for this use (rights.json)"
+  },
+  {
+   "id": "borrowed",
+   "ask": "Somebody else's character, story or script"
+  },
+  {
+   "id": "facts",
+   "ask": "A claim presented as real that has no source or is wrong"
+  },
+  {
+   "id": "harm",
+   "ask": "Something a child could copy and get hurt by, gore, or sexual content"
+  },
+  {
+   "id": "broken",
+   "ask": "A missing scene, a missing voice, picture and sound out of step"
+  }
+ ]
+}
