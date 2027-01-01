@@ -1,0 +1,232 @@
+{
+ "out": "h-float.jpg",
+ "size": [
+  1920,
+  1080
+ ],
+ "pictures": [
+  {
+   "file": "pictures/still_hold4.png",
+   "crop": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "hero": [
+    2.0,
+    3.85
+   ],
+   "middle": {
+    "between": [
+     3.85,
+     4.62
+    ],
+    "light": 0.62,
+    "colour": 0.9,
+    "contrast": 0.8,
+    "tint": {
+     "left": "#c9681c",
+     "right": "#6a3cc8",
+     "from": 0.4,
+     "to": 0.62,
+     "strength": 0.55
+    },
+    "not": [
+     [
+      0,
+      0,
+      0.85,
+      0.35
+     ],
+     [
+      0,
+      0,
+      0.6,
+      0.45
+     ]
+    ]
+   },
+   "back": {
+    "light": 1.15,
+    "colour": 1.5,
+    "warm": 0.6,
+    "blur": 0.006,
+    "contrast": 1.1,
+    "fade": {
+     "top": "#ff8a14",
+     "bottom": "#ffc23a",
+     "right": "#5a20cc",
+     "from": 0.47,
+     "to": 0.57,
+     "share": 0.9
+    },
+    "light_spots": [
+     {
+      "at": [
+       0.34,
+       0.34
+      ],
+      "size": 0.27,
+      "strength": 0.95,
+      "colour": "#fff0a0"
+     },
+     {
+      "at": [
+       0.76,
+       0.52
+      ],
+      "size": 0.2,
+      "strength": 0.45,
+      "colour": "#c8a0ff"
+     }
+    ]
+   },
+   "front": {
+    "light": 1.15,
+    "colour": 1.08,
+    "warm": 0,
+    "contrast": 1.04
+   },
+   "patches": [],
+   "edge": "depth",
+   "screens": [
+    {
+     "corners": [
+      [
+       0.0233,
+       0.4072
+      ],
+      [
+       0.126,
+       0.3847
+      ],
+      [
+       0.1524,
+       0.7588
+      ],
+      [
+       0.0497,
+       0.7833
+      ]
+     ],
+     "file": "pictures/split_young.png",
+     "hero": [
+      1.5,
+      3.5
+     ],
+     "crop": [
+      0.255,
+      0.0,
+      0.28
+     ],
+     "top": "#8fe0ff",
+     "bottom": "#2f7cff",
+     "front": {
+      "light": 1.12,
+      "colour": 1.05,
+      "contrast": 1.05
+     }
+    }
+   ],
+   "not": [
+    [
+     0,
+     0.14,
+     0.06,
+     0.08
+    ]
+   ]
+  }
+ ],
+ "outline": {
+  "width": 0.006,
+  "colour": "#fffaf0"
+ },
+ "letters": [
+  {
+   "text": "1",
+   "at": [
+    0.561,
+    0.187
+   ],
+   "height": 0.272,
+   "fit": 0.12,
+   "narrow": 0.8,
+   "stroke": 0.08,
+   "turn": 2.5,
+   "colour": "#fff200"
+  },
+  {
+   "text": "SECOND",
+   "at": [
+    0.804,
+    0.106
+   ],
+   "fit": 0.352,
+   "height": 0.156,
+   "narrow": 0.74,
+   "colour": "#fff200",
+   "stroke": 0.11,
+   "turn": 2.5,
+   "gap": 0.045
+  },
+  {
+   "text": "LATER",
+   "at": [
+    0.799,
+    0.26
+   ],
+   "height": 0.15,
+   "fit": 0.342,
+   "narrow": 0.84,
+   "colour": "#ffffff",
+   "stroke": 0.11,
+   "turn": 2.5,
+   "gap": 0.045
+  }
+ ],
+ "head": [
+  0.2446,
+  0.3209,
+  0.2426,
+  0.4141
+ ],
+ "important": {
+  "phone": [
+   0.0186,
+   0.3761,
+   0.1413,
+   0.4161
+  ],
+  "open hand": [
+   0.0846,
+   0.8006,
+   0.0493,
+   0.0725
+  ],
+  "hands": [
+   0.5182,
+   0.5369,
+   0.0594,
+   0.0738
+  ],
+  "girl: head": [
+   0.6502,
+   0.3692,
+   0.198,
+   0.3623
+  ],
+  "girl: body": [
+   0.559,
+   0.559,
+   0.2368,
+   0.2795
+  ],
+  "girl: legs": [
+   0.5016,
+   0.735,
+   0.1351,
+   0.2208
+  ]
+ }
+}

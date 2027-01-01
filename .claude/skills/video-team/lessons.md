@@ -48,3 +48,7 @@ The makers read this after `style.md`; the reviewers do not. After each review r
 - "Then and now" without words: the young face on the phone (`screens` in the recipe), the old face beside it. The title is not needed any more to understand the picture.
 - Numbers are the strongest word: one giant figure, the other words small beside it in two lines.
 - A hand that holds somebody: fist around the WRIST, her own hand seen behind it, both hands 1.3 times larger than life, thumb laid along the fingers (`thumb_in`, `big_hand` in thumbs.py).
+- Never retouch a 3D picture by hand (dark boxes, copied patches): critics find every one. Repair it in the scene or in the thumbnail's own shader and draw again, it takes two minutes.
+- An open mouth in a dark beard needs a broad row of teeth and a red tongue, or it looks like a dog's nose.
+- A thing that hangs in the air beside an open hand says "time stands still" at once. Keep it free of hair and hands.
+- The giant figure must not touch his hair: 30 pixels of air.

@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "First look at the row, before anything else: a bearded man holds a flying girl by the hand, with a picture of his younger self in the other hand, '1 SECOND LATER'. Man catches falling girl is clear at once. That he grew OLD in one second is not: it takes three things together, the beard, the words, and a phone that is only 29 px wide at 336 px and lies partly behind his long hair. So the one second is shared by two stories (the rescue and the ageing) and neither question is burning yet.",
+   "fix": "Make the before-picture readable in the same glance: enlarge the phone from 8.5% to about 12% of the width (164 -> 230 px), and move it left and down until the long hair (x 285-300, y 470-560) no longer covers its right edge and the whole young face is free."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Blurred, the dark head with the red headband on yellow comes first. The rival is the yellow '1': 34% of the height, the brightest shape in the picture, and its black outline covers the tip of his right hair spike at x 868-885, y 315-345. The girl's head is 40% of the height, his face 42%, so the two faces are nearly equal. Her upper bunch also touches the outline of LATER at x 1340-1375, y 365-375.",
+   "fix": "Scale the '1' to about 82% from its lower right corner, so that 30 px or more of yellow stays between it and his hair, and scale the girl to about 88% from the joined hands (x 975, y 615), so that her bunch comes free of LATER and his face is clearly the larger one."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px: his wide eyes and raised inner brows can be read as worried, turned to her side, and her open mouth and spread arms as frightened. His own mouth is lost: a dark opening inside a black-brown beard, seen only as a dark bow, so at this size half of his face says nothing. What is left is an ordinary startled look; that he has held her for years and will not let go (film 7:28 'You do not let go') is not in the face.",
+   "fix": "Make the open mouth survive at 168 px: at x 690-785, y 590-640 draw the teeth band twice as thick and the tongue a brighter red, and cut the beard back by about 10 px around the lips so that a rim of skin frames the mouth. Then check it at 168 px beside the girl's mouth, which does work."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
+   "score": 10,
+   "seen": "At 168 px known at once, and twice: black-brown spikes, red headband, dark hoodie with light cords, and the same boy without a beard on the phone. Looked for faults against the film: long hair at the side and beard are the same as at 8:04 and 9:42, the headband has the same place and width, the skin is brighter than in the film (#C85A23 against #96492A) but has the same hue. Red shoes are outside the frame, which a head of this size makes unavoidable. None found.",
    "fix": ""
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Not one fault but several, and the first shows at 1280 px without zooming. (1) Hoodie pocket: a dark rectangle with straight edges at x 492-562, y 963-1050, and a stray light arc on it at x 510-533, y 988-1045. (2) Girl's near leg: the top of the stocking bulges out in front of the coat at x 1172-1207, y 863-900, the hem has a step at x 1171, y 865 and loses its white stitching, and the white outline makes a square step at x 1195-1207, y 900-930. (3) Beard: a straight horizontal seam at y 683, x 430-650, with fan-shaped smears below it. (4) Under the chin a blurred strip at x 462-666, y 787-805. (5) Under the hair spike a torn grey edge at x 347-398, y 395-408. (6) The hands lie on each other instead of gripping: four knuckles like marbles, her fingers stick out behind (x 928-1016, y 578-652). Good: letters, eyes, all four corners, the white outline elsewhere.",
+   "fix": "Start with the pocket: mirror the clean right half of the pocket (x 597-705, y 955-1055) around x 597 onto the left half (x 489-597), which also removes the arc. Then cut the stocking off along one smooth hem line from x 1097, y 887 to x 1207, y 850, continue the double white stitching on it and redraw the outline there. Then remove the beard seam at y 683 and the blurred strip at y 787-805 with strands that run from top to bottom. Best of all: render the hoodie and the coat hem again instead of retouching."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "In the row I saw the top left picture first (red hat on bright blue, 'DON'T HURT US') and ours second: the orange and purple halves and the big dark head separate it from the many blue skies, and it is the only real 3D picture. Blurred, it stays among the first two. What pulls it down: the brown and dull purple wall fills the lower quarter (from about y 810-905 down to 1080) and is the greyest part of the picture.",
+   "fix": "Lower the wall by about 120 px (top edge at the left border from about y 905 to y 1025, the same on the right), so that the bright yellow and purple run behind his shoulders and behind the girl, and make the yellow directly behind the hair one step lighter (towards #FFE27A)."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Title '10 years', picture '1 SECOND LATER': together they make the riddle, and it is exactly the sum of the film (4:58 'Ten years for you is one second for them'). The bearded hero holding the girl's hand in the air is in the film (7:07 to 9:07, seen at 8:04), and so is the broken stone (5:33). Against a 10: the phone as before-picture says 'Only You Got Older' a second time, and it goes against the film: he lets go of the phone at 1:38, it hangs in the air, and at 9:52 it lies on the path. He never holds it while he holds her.",
+   "fix": "Take the phone out of his fist: let it hang free in the air beside his open hand, slightly tilted, as at 1:39, with the young face on the screen. Then the same object also says 'time stands still', which nothing else in the picture says now, and it is true to the film."
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "The bearded hero holds the falling girl's hand from 7:07 to 9:07, beside the broken bridge wall, and one second passes for the world. The selfie on the phone is not a scene, but its meaning (the boy he was one second ago) is true."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "Hero and girl are the film's own figures. Lettering and background carry no logo and no sign of another channel."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "The girl is frightened and in the air, but she is held by the hand: no injury, no blood, nothing sexual. In the film she is saved."
   }
  }
 }
