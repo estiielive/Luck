@@ -91,7 +91,7 @@ def make(file):
         nonlocal ink
         for t, (fill, line, _) in zip(r.get('letters', []), T):
             if bool(t.get('behind')) != behind: continue
-            drop = t.get('shadow', .06) * t['height'] * H; sh = blur(np.roll(line, int(drop), 0), drop * .8 + 1); im = im * (1 - .62 * sh[..., None]); im = im * (1 - line[..., None]) + rgb(t.get('edge', '#14100c')) * line[..., None]; c = rgb(t.get('colour', '#ffffff')); y0, y1 = t['at'][1] - t['height'] / 2, t['at'][1] + t['height'] / 2; shade = np.clip((Y - y0) / (y1 - y0), 0, 1)[..., None]; c = c * (1.04 - .16 * shade); im = im * (1 - fill[..., None]) + np.clip(c, 0, 1) * fill[..., None]; ink = np.maximum(ink * (1 - line), fill) if not behind else np.maximum(ink, fill * (1 - m[..., 0]))
+            drop = t.get('shadow', .06) * t['height'] * H; down = np.zeros_like(line); down[int(drop):] = line[:len(line) - int(drop)]; sh = blur(down, drop * .8 + 1); im = im * (1 - .62 * sh[..., None]); im = im * (1 - line[..., None]) + rgb(t.get('edge', '#14100c')) * line[..., None]; c = rgb(t.get('colour', '#ffffff')); y0, y1 = t['at'][1] - t['height'] / 2, t['at'][1] + t['height'] / 2; shade = np.clip((Y - y0) / (y1 - y0), 0, 1)[..., None]; c = c * (1.04 - .16 * shade); im = im * (1 - fill[..., None]) + np.clip(c, 0, 1) * fill[..., None]; ink = np.maximum(ink * (1 - line), fill) if not behind else np.maximum(ink, fill * (1 - m[..., 0]))
         return im
     im = write(back, True); im = im * (1 - m) + front * m
     for q in r.get('drops', []): im = drop(im, q, W, H)

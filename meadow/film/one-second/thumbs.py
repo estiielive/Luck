@@ -30,6 +30,25 @@ def split_old(s):   # the tear is set by bin/thumb.py
 def fall(s):   # ten years older, one second later: he reaches for her, she still hangs in the air
     y = still(s.person('old', V(*B(-.62, 1.62, 1.55)), turn=80)); y.root[:, 1] = deck(-.62); y.poses((0, pose(P['reach1'], Ro=.10, Ru=.98, Rf=.36, cp=10, np=-8))); frozen(s, 5, only=('mila', 'kite', 'stones', 'air')); m = mila_at(5.)
     y.look((0, m + V(0, .8, 0))); y.feel((-1, 'plead')); s.camera((0, V(*B(-.15, 5.6, 2.55)), V(*B(-.10, 1.5, 2.75))), fov=34, focus=y, breathe=0); clean(s)
+def falling(s, at, size=1., turn=0., tilt=(58., 0., 16.), feel=('horror', 1.), gape=.046):   # the girl, in the middle of her fall: arms wide, feet in the air, face to us
+    m = still(s.person('mila', V(*at), turn=turn)); m.poses((0, pose(P['fall'], _o=.40, _u=.98, _f=.10))); m.feel((-1, *feel)); m.tilt = (euler(np.full(s.T, tilt[0]), np.full(s.T, tilt[1]), np.full(s.T, tilt[2])), m.root + V(0, .9, 0)); m.f['gape'][:] = gape; m.f['open'][:] = 1.3; m.f['smile'][:] = -.6; return m
+def air_back(s): frozen(s, 0, only=('kite', 'air', 'birds')); s.eyeOf = None
+def phone_man(s, feel, dx=-.44, turn=3, **look):   # he still holds the phone, as on the first day
+    y = still(s.person('old', H + V(dx, 0, -.15), turn=turn, tan=.8).on()); y.poses((0, side(pose(CALL), 'L', o=.34, u=.52, f=.10, e=.2, fo=0, fu=-1, ff=.1, po=-1, pu=0, pf=0, c=.3, i=.2, t=.2))); y.feel((-1, *feel)); held_phone(s, y, on=1., far=(.160, .030)); y.look((0, V(-1.3, 1.6, 7.)))
+    for k, v in look.items(): y.f[k][:] = v
+    return y
+@scene
+def still_falling(s):   # ten years later he is still on the phone, and she is still falling
+    y = phone_man(s, ('weary', .7)); m = falling(s, H + V(.33, .50, .40), tilt=(64., 0., 20.)); m.look((0, V(-1.0, 1.5, 7.)))
+    air_back(s); s.camera((0, V(-1.16, 1.28, 5.05), V(-1.17, 1.66, 2.2)), fov=23, focus=y, breathe=0); clean(s); lit(s, 1, 0.)
+@scene
+def still_side_eye(s):   # the same, he looks at her: still there?
+    y = phone_man(s, ('doubt', 1.), dx=-.43, turn=8, lid=.25); y.look((0, H + V(.6, 1.45, 1.2))); m = falling(s, H + V(.43, .25, .32), tilt=(62., 6., 52.)); m.look((0, H + V(-.2, .9, 3.)), w=.35); m.ch['np'][:] = -14; m.f['tear'][:] = 0; m.f['wet'][:] = 0
+    air_back(s); s.camera((0, V(-1.16, 1.28, 5.05), V(-1.15, 1.64, 2.2)), fov=24, focus=y, breathe=0); clean(s); lit(s, 1, 0.)
+@scene
+def still_reach(s):   # he reaches for her and cannot pull her out of the air
+    y = still(s.person('old', H + V(-.50, 0, -.15), turn=28, tan=.8).on()); y.poses((0, side(pose(P['easy'], cp=4), 'L', o=.22, u=1.02, f=.34, e=.3, fo=.6, fu=.5, ff=.5, po=0, pu=.3, pf=-1, c=.1, i=.05, t=0))); y.feel((-1, 'plead', 1.)); y.f['gape'][:] = .03; m = falling(s, H + V(.55, .66, -.02), tilt=(40., -30., 30.)); y.look((0, H + V(.5, 1.7, .5))); m.look((0, H + V(-.5, 1.2, 1.2)))
+    air_back(s); s.camera((0, V(-1.16, 1.20, 5.05), V(-1.16, 1.66, 2.2)), fov=27, focus=y, breathe=0); clean(s); lit(s, 1, 0.)
 @scene
 def dog_air(s):   # calm hero, impossible thing: the dog that never lands
     y = still(s.person('later', V(-1.42, .6, 4.35), turn=10, worn=.2, tan=.4).on()); y.poses((0, P['hips'])); y.feel((-1, 'mock')); d = Dog(s, V(-.58, 1.28, 4.55), turn=76).leap(); d.set(headp=-14, headr=10); y.look((0, V(-1.0, 1.7, 9))); frozen(s, 0, only=('kite',)); s.camera((0, V(-.95, 1.42, 6.75), V(-.92, 1.52, 4.3)), fov=33, focus=y, breathe=0); clean(s)
