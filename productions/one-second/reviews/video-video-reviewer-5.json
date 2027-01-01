@@ -6,78 +6,78 @@
  "scores": {
   "hook": {
    "question": "The first 30 seconds: does it open inside the most curious moment, and would a stranger stay?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Looked at 48 pictures from 0:00 to 0:32. 0:00 a yellow leaf hangs still, 0:02.6 the boy looks past it, 0:05.6 the dog hangs in mid-jump, 0:08-0:11 he sits down under it, 0:14 Abel frozen with his mouth open, 0:15.9 the boy walks on the river and Mila already hangs over the bridge (the clue is there), 0:19-0:20 'WHAT IF TIME STOPPED' lands word by word. Then the speed drops: after 'except you?' (0:22.9) there is no voice until 0:26.0, the sound is at -33 to -38 LUFS, the picture fades to black at 0:24.1, and the next shot is a 5.7-second wide shot (0:24.1-0:29.8) in which a small figure walks towards us under '7:42 PM - TUESDAY'.",
+   "fix": "Take out the fade and the gap: cut shot title_1 at 0:23.1, go straight to the evening on the snap sound, start 'Seven forty-two' at 0:23.6 and shorten even1 from 5.7 s to about 3 s, so that the walking shoes are on screen by 0:26.5."
   },
   "promise": {
    "question": "Does the film give what title and thumbnail promise, early and fully?",
-   "score": null,
-   "seen": "",
+   "score": 10,
+   "seen": "Title: time stops for 10 years and only you get older. First proof in the first picture (leaf 0:00, 'for three years' 0:03, dog 0:05). Price and number are shown: '10 YEARS = 1 SECOND' 5:01, YEAR 1 / YEAR 3 / YEAR 1, 2, 5, 7 OF 7, beard from 7:58, grown man 9:14. The thumbnail (bearded man holds the falling girl's hand, phone, '1 second later') is what happens at 7:09-8:48 and 9:44 ('Just for a second'). The biggest proof turns the title round: time never stopped (4:50) and she was falling the whole time (5:39). Looked for a promise that is not kept and found none.",
    "fix": ""
   },
   "story": {
    "question": "One clear rule, a price, a turn, an end that answers the start. Do all the numbers add up?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Rule in one sentence at 2:25, price list 2:32-2:44, turn at 4:50-5:58, end answers the start ('Just one second!' 10:35, world stops for Mila). Calculated again: 17 + 3 = 20 (6:32) fits; 3 + 7 = 10 years = 1 s fits; phone let go at about 1.25 m falls for 0.5 s = year 5 = 'five years ago' (9:48) fits; 2 m in the last 0.7 s from the top of the jump (2.4 m) fits; 2 m in 2,557 days = 0.8 mm a day = a grain of sand fits; nine days in the fog = nine days short fits. DOES NOT FIT: the proof itself. In three of his years the world has lived 0.3 s. With the lamp (2.5 m above the tip, sun at about 36 degrees in that scene) the tip of the shadow moves 0.16 mm in 0.3 s, not 'one finger' (4:43, about 15 mm). A finger needs about half a minute of world time, which would be roughly 300 years. Second soft spot: nobody who knows him says a word about ten years and a beard; mum only holds her face (10:15-10:18) and smiles at 10:18.9.",
+   "fix": "Record one word again and change one picture: 4:42.8 'By one finger.' becomes 'By one hair.' (0.16 mm is two hairs, so it is then exactly right), bring the painted shadow tip in line3_1 to just past the chalk line, let him lay a hair from his own head on the gap, and rename chapter 4:23 to 'One hair of shadow'. If one more line is possible: mum at 10:17, 'You need a haircut.'"
   },
   "reveals": {
    "question": "At least 3 moments per 10 minutes that people would rewind to? Name them with times.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Named: 1:25 the world stands still in the wide shot; 1:56 the river holds him; 2:51 the duck looks at him; 4:42 the shadow has moved; 5:29-5:39 her feet stand on nothing, she is falling; 7:02 she was reaching, not waving; 8:35-8:40 nine days short; 9:10 the hill of leaves bursts; 9:31 the duck with the last leaf; 10:37-10:41 the world stops for Mila. Spread out and growing. The weak one is the biggest: 9:10.1-9:13.5. The fall lasts 0.35 s in a far shot, a white flash covers it (9:10.45), both are gone at 9:10.55, and 9:12.0-9:13.5 is a dark, empty arch with falling leaves. We never see them land.",
+   "fix": "Give the landing its own picture: after the black, 1.2 s from the side at 1/4 speed in which his back goes into the leaves with Mila on his chest and the leaves close over them, then the burst from far away. Pay for it by cutting mila2_rain (9:11.97-9:13.52) to 0.5 s."
   },
   "acting": {
    "question": "Do the faces, hands and voices turn within the line? Is anyone a statue?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "The turns inside the line are there: 1:17-1:21 weary, then angry; 3:47-3:49 'Happy birthday to me, Abel' smiles, 'Eighteen' sinks; 4:51 eyes wide with tears; 8:13-8:18 'I told her to wait' looks at her, then closes his eyes; 10:04 tears and a lifted brow on 'I am here'. Very good: Mila's face goes from joy to fright by a small step per year (5:36, 7:18, 7:33, 8:15, 9:07). Flat: 10:29.0-10:33.8, the hero stands beside his waving mum with the same half-open mouth, the same eyes and hanging arms for almost five seconds (compared at 10:29.0, 10:30.0, 10:31.5, 10:32.4, 10:33.7), in the happiest scene of the film. And mum's shock at 10:15-10:18 is not readable as a gesture, because the hands disappear behind her jaw. The voices themselves I cannot hear.",
+   "fix": "Shot mum5 (10:29-10:32.5) and mum5_1: give him a turn. 10:29.3 he looks at mum when she calls, 10:30.5 a smile that lifts the beard and eyes, 10:31.2 he waves to Mila too, weight on the other leg. Mum's hands: see picture."
   },
   "picture": {
    "question": "Look at a picture of EVERY shot. Holes, wrong hands, jumps, flat light, empty backgrounds?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Looked at one picture of each of the 207 shots in the cut list plus about 150 more. Most are beautiful (1:56, 3:37, 4:12, 7:30, 8:26, 9:11). Mistakes that can be seen without looking for them: (1) 5:46.1-5:47.1, seen from above Mila has a thin dark and light second outline round hair, hand and string, and in 24 pictures in a row from 5:46.3 it disappears on every fifth one, so it flickers about 12 times a second, in the shot 'Two metres of air'. (2) 10:15.0-10:18.6, the big reunion: mum's forearm is folded back into a short open tube beside her face and her hand sits behind her jaw (close at 10:17.9 and 10:18.6). (3) 5:24-5:28 a round dark clump of trees hangs in the air over the meadow, to the right of the middle, with light under it; the same clump behind the duck at 2:40-2:42. (4) 0:11.2-0:13.8 and 1:31.2-1:34.5 the splash of the ducks is about 20 solid cream-coloured balls, like pearls. (5) 10:33.75 Mila bends over the kite in the reeds by the river, 0.2 s later she stands upright on the path and the kite lies on the stones. (6) 10:29-10:32.5 mum's waving sleeve is nearly black, the rest of the coat beige. Not counted: juggling (3:09), fast turns (6:39) and running (2:02) are clean, real motion blur.",
+   "fix": "In this order: (a) end5 and end5_nobody: new arm pose for mum, elbows down and in front, both palms visible on her cheeks. (b) fall4: switch off the foreground blur in this shot (put the focus on Mila's head, blur 0) and render it again, then check 6 pictures in a row. (c) Take the floating clump out of the far trees or lower it to the ground (fall2, duck1). (d) Splash in hook3 and still1: a third of the size, clear like water, or leave it out. (e) mila4: start it in the reeds where she was, or put a 0.5 s shot of her running with the kite before it. (f) A little fill light on mum's raised arm in mum5."
   },
   "sound": {
    "question": "Every voice clear, effects on the action, music fits, silence where it counts?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Measured only, I cannot hear. -14.0 LUFS, range 5.5 LU, true peak about -2.3 dB. Voices at a median of -14 LUFS (loud syllables -10 to -11), gaps with music and effects at a median of -26, so the voices stand clear. Silence where it counts: 0:23-0:24 (-35), 1:27-1:31 after 'the whole world waited' (-36), 9:09.2-9:09.9 before the burst (-35), 10:41.5 after 'Hello?' (-36). Effects are on the action by the cue list: dog lands 9:23.1, crack 5:32, steps, scratches. The one thing that is wrong: the burst of leaves, the biggest event of the story, reaches only -12 LUFS at 9:11.0 and is back at -19 to -21 from 9:12 to 9:13.5, quieter than ordinary sentences before and after it (-9 to -11).",
+   "fix": "Shot mila2_burst: lift swoosh, boom, smash and the music hit together by 5 to 6 dB so that 9:10.4-9:11.4 is the loudest second of the film (about -7 LUFS momentary, peak still under -1 dBTP), and let the returning river start under it at 9:11.5 at -16 instead of falling to -21."
   },
   "own": {
    "question": "Is this film clearly its own: new place, new story, new turn, and our style (style.md)?",
-   "score": null,
-   "seen": "",
+   "score": 10,
+   "seen": "Own place (one park, one bridge, one evening), own rule (a leaf costs a minute, a duck a week, a girl seven years), own turn (time never stopped; she was waking him), own side character (a duck called Second who empties the valley). Our look from style.md: low golden sun, near/middle/far in every shot, hero with black spiky hair, red headband and red shoes, recognisable with a beard too. Nothing from a film, series or another channel that I recognise. Looked for a borrowed design, sign or line and found none.",
    "fix": ""
   }
  },
  "veto": {
   "rights": {
    "question": "A voice, sound, piece of music, font or picture without a clear licence for this use (rights.json)",
-   "found": null,
-   "why": ""
+   "found": true,
+   "why": "rights.json says it itself: all voices (storyteller, you, mum, Mila, Abel) were recorded on the ElevenLabs free plan, 'never in videos that earn money, also not after a later upgrade', may_earn_money: false. production.json says earns_money: true. The other way the licence allows, 'elevenlabs.io' in the title, is not met either: the title does not have it, only the description. To solve it: record every line again on a paid plan (same timing) and update rights.json, or set earns_money to false AND put elevenlabs.io in the title. Smaller point: 14 effects used in the film (crack, ding, heart, jump, plink, plonk, powerdown, shimmer, slide, slideup, subdrop, ta, wah, wind) have no row under that name in kit/CREDITS.md; if our own program makes them, write that down."
   },
   "borrowed": {
    "question": "Somebody else's character, story or script",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No character, line, logo or design that I recognise from somebody else. The idea of stopped time is common; the rule, the girl, the duck and the turn are this film's own."
   },
   "facts": {
    "question": "A claim presented as real that has no source or is wrong",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "The film presents nothing as a real-world fact that needs a source; it is a fairy tale with its own rule. 'Shadows only move when the sun does' is right in this scene. The 'one finger' of shadow does not fit the film's own number and is counted under story, not here."
   },
   "harm": {
    "question": "Something a child could copy and get hurt by, gore, or sexual content",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No blood, no sexual content. Mila stands on the wall of a bridge (0:52-1:06) and he stands there too (7:12-7:30), but the film shows clearly that this is what goes wrong, and everybody is safe at the end. Walking on the river is clearly magic."
   },
   "broken": {
    "question": "A missing scene, a missing voice, picture and sound out of step",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "All 207 shots are there, every line in the script has a caption, no missing scene, longest black 2.0 s on purpose (9:08). Captions, mouths and effect cues fit in the places I checked (1:17-1:21, 5:42-5:45, 9:23, 10:35). Sound only measured, not heard. Five captions are on screen for less than 0.37 s and cannot be read (3:56.4 'In case', 4:01.0 'I am', 4:39.3 'The shadow', 7:12.8 'So.', 8:14.4 'I told'): join them to the next one."
   }
  }
 }

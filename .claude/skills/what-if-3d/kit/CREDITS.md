@@ -184,3 +184,7 @@ Every recording here is CC0 (public domain): free to use, also in paid and monet
 | whip | Swipe Whoosh | qubodup | 60007 |
 | whoosh | Whoosh | jsbarrett | 393943 |
 | zippo | Zippo Lighter  | DapperDaniel | 202748 |
+
+## Made by our own program
+
+These effects have no original: `bin/sound.py` and `bin/story.py` calculate them (a few with one of the recordings above mixed in). They are ours: crack, ding, heart, jump, plink, plonk, powerdown, shimmer, slide, slideup, subdrop, ta, wah, wind.

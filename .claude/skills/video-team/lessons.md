@@ -52,3 +52,7 @@ The makers read this after `style.md`; the reviewers do not. After each review r
 - An open mouth in a dark beard needs a broad row of teeth and a red tongue, or it looks like a dog's nose.
 - A thing that hangs in the air beside an open hand says "time stands still" at once. Keep it free of hair and hands.
 - The giant figure must not touch his hair: 30 pixels of air.
+- Foreground blur on somebody seen from above made a second, flickering outline (5:46 in "One second"): look at six pictures in a row of every blurred close thing, a single picture does not show it.
+- The same small mistakes are found again by every new critic: what one names twice goes to the top of the list (floating treetop, hands between two sleeves, mum's folded sleeve).
+- A landing must be seen: dark, white flash and then faces is not enough for the biggest moment of a film.
+- The sound mix needs 4 GB of memory: never beside four drawing programs.
