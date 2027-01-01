@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "sheet-row.jpg, before reading the title: a bearded man with a headband, and a small girl lying sideways in the air, arms spread, next to him. My first note was: flying, jumping or thrown, I cannot tell. Only the words \"10 YEARS LATER\" make it a girl who still hangs there. At 336 px nothing shows where she came from or where she goes: the background is a blue blur with no bridge, no gap and no ground. In the film (5:28 to 5:46) the broken wall, the snapped string and the rocks tell it. The phone is 14 px wide at 336 and is not noticed.",
+   "fix": "Show why she is in the air: put the broken bridge wall with its gap from film 5:34 into the picture, sharp, entering from the right edge at about x 1500 to 1920, y 560 to 800, below and behind her boots, with two or three loose stones hanging beside her boot. Turn her about 45 degrees more upright, as she hangs in the film at 5:45, so that she reads as falling and not as flying."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Two heads of the same size: his is about 470 px wide (x 230 to 700), hers about 470 px wide (x 990 to 1460), both sharp, both with a white outline, one at each side, with 200 px or more of empty blue between them. Her orange hair and blown-out cheek are the brightest area, his black hair and beard the darkest, and the yellow words are a third pull. At 168 px my eye goes girl, words, man. His pupils do point to her side, but nothing joins the two.",
+   "fix": "Make the two into one: let his free right-hand arm (now hanging down at x 740, y 1000, cut by the lower edge) reach up and hold her near hand (now at x 1065, y 640), as in film 7:07 to 8:30. Make her 20 to 25% smaller than him, so that the order is: his face, the joined hands, the girl."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px his mouth still curves down and his lids are half closed: tired, a bit worried. Her small round open mouth and wide eyes also survive. Both can be read, but he looks more bored than hurt by ten years alone, and she looks surprised, not in danger. In the film at 10:04 his brows are raised in the middle and his eyes are wet, which is much stronger.",
+   "fix": "Give him the face of film 10:04: inner ends of both brows up by about 25 px, upper lids a little higher, a wet shine or one tear at the lower lid of the eye at x 475, y 405. His far brow is now almost hidden under the headband (x 610, y 350): move the headband up 15 px or the brow down, so that both brows can be read."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px I know him at once from the black spikes, the red headband and the dark hoodie. Not all is on model: the skin is light yellow-orange (forehead measured #FFC861 and #EABE6D) where the film and style.md have warm brown (film 1:18 and 10:04 about #C78652 to #D89660), and the red shoes are outside the picture. The beard is right for year ten.",
+   "fix": "Lower the light of the front layer on his skin (c-still.json front light 1.2 to about 0.95, and keep the lifting patch off the face) until the forehead at x 590, y 395 is near #C78652. Keep the hoodie patch as it is."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Full size, several faults. (1) Girl, x 1040 to 1120, y 230 to 300: a broken checker patch with pink squares and a yellow streak in the hair, where the texture folds; seen at 1280 too. (2) Under her chin, x 1400 to 1450, y 460 to 570: a jagged brown fringe that looks like a beard stubble on a child. (3) Her cheek and temple at x 1330 to 1450, y 220 to 350 are burnt out to #FFFFD2. (4) Solid white holes between his arm and hair at x 165 to 185, y 620 to 680 and x 212 to 242, y 672 to 695, and a white triangle beside the phone at x 155 to 163, y 372 to 388. (5) A thin gold wire line runs through the beard, x 320 to 640, y 525 to 580. (6) The phone stands on three ball-shaped fingertips, no thumb, not held. (7) The black outline of LATER runs out of the lower edge: white ends at y 1072, outline still there in the last row, 1079. (8) His other hand is cut by the lower edge at x 730. Good: eyes, headband, hoodie cloth, buttons. Corners: upper left is a blurred lamp, upper right a purple smear (the kite) at x 1795, y 0 to 40, lower right is free. The marked boxes for head and phone are true; the girl box ends about 15 px above the sole of her boot.",
+   "fix": "First repair the girl: paint or re-render the hair at x 1040 to 1120, y 230 to 300 as plain strands, remove the brown fringe under the chin at x 1400 to 1450, y 460 to 570 (clean skin or the blue collar), and take the light on her cheek down until skin colour is left. Then fill the three white holes at his arm and phone with background blue (no outline inside gaps narrower than 40 px), wrap a thumb over the front edge of the phone, and move both lines of letters up by 30 px."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "In the row I saw the yellow \"DEAD?\" first, then \"DONE.\", and ours third or later, in the lower right. It is the only real 3D picture and that helps, but its blue sky is the same blue as at least five others (prison, push-ups, earth, Bermuda, DONE.), its letters are less than half as high as \"DEAD?\", and the middle and the whole background are soft and empty.",
+   "fix": "Change the background from blue to a colour that nobody in the row has: the low sun of the film, gold #FFB030 at the left behind his black hair and hoodie, running to deep violet #2A1458 at the right behind her orange hair and blue coat. Then make the first line of letters about 1.4 times as high."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "They fit: the title gives the rule, the picture gives an older him and a girl who still hangs in the air, which the title does not mention. But the largest words, \"10 YEARS\", stand word for word in the title, and \"LATER\" adds little. Film: she does hang there for all ten years (1:24 to 9:13), he has the beard from year five (8:04), and the call does go on the whole time (9:51). The three are never in one shot: with a beard he holds her hand, not the phone, and he picks the phone up (after 9:47) when she has landed. So it is the true meaning, not a scene.",
+   "fix": "Replace \"10 YEARS LATER\" by \"1 SECOND LATER\" in the same place. It repeats no word of the title, is exactly the film (4:58 \"Ten years for you is one second for them\", 9:59 \"You went quiet for a second\"), and against his beard and the 10 years of the title it makes the question: how can that be one second?"
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. A girl hanging in the air, his beard and the call that is still going are all in the film (5:38, 8:04, 9:51). They are put together in one picture that is not a shot of the film, but that is its true meaning."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. He is the channel's own hero and she is Mila from the film; I see no logo, and nobody from another film, game or channel. The call screen shows only a neutral person sign."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. The girl is surprised and unhurt: no wound, no blood, no impact, dressed from neck to boots."
   }
  }
 }

@@ -8,6 +8,8 @@ A recipe is JSON; paths are relative to it, places go from 0 to 1 (left to right
              back / front: {"light": 1, "colour": 1, "warm": 0, "blur": 0, "contrast": 1} for what is behind, and for the hero
              back also: "file": another picture of the same place; "fade": {"top": "#2f74ff", "bottom": "#7cc4ff", "share": .8}   one clear field of colour, the place only shines through
              "not": [[x, y, w, h, .2]]   these places are not him: the background goes on there (a fifth number: only what is darker than this). Or the corners of any shape: [[x, y], [x, y], [x, y], ...]
+             "fade" also: "right": "#2a1458", "from": .2, "to": .7   another colour towards the right; "light_spots": [{"at": [x, y], "size": .2, "strength": .8, "colour": "#ffd060"}]   a sun behind him
+             "middle": {"between": [4.2, 7.5], "light": 1, ...}   what stands between these distances stays sharp and keeps its own colours (a wall); "not": [[x, y, w, h]] as above
              "patches": [{"box": [x, y, w, h], "soft": .01, "keep_red": true, "light": .7, "colour": .4}]   other colours for a part of the hero (keep_red: not for a red headband or green leaves)
   drops      [{"at": [.4, .5], "size": .02, "from": [.4, .45], "clear": .6}]    a tear: water that bends what is behind it, with a wet line from where it came
   split      {"x": .4, "lean": .03, "width": .004, "colour": "#fff3c4"}    two pictures: the second one begins right of this line
@@ -44,9 +46,17 @@ def pictures(q, here, size, cut=True):
         g = a @ [.3, .6, .1]; edge = follow(g, m, max(2, W // 640)); m = np.where(blur(m, 2) > .995, 1, np.where(blur(m, 2) < .005, 0, np.clip((edge - .08) / .84, 0, 1))).astype('float32')
         return a, m * (1 - np.clip(blur(gone, 1.6) * 2.6, 0, 1)), m
     return a, m, m
+def between(q, here, size):   # the cut-out of what lies between two distances, with the same crop
+    W, H = size; w, h = Image.open(os.path.join(here, q['file'])).size; x, y, k = q.get('crop', [0, 0, 1]); z = np.fromfile(os.path.splitext(os.path.join(here, q['file']))[0] + '.depth', '<f4'); n = int(round((len(z) * 16 / 9) ** .5)); z = z.reshape(-1, n); near, far = q['middle']['between']; k_ = n / w
+    m = np.asarray(Image.fromarray(np.asarray(Image.fromarray(((z > near) & (z < far)).astype('uint8') * 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.7)), 'float32') / 255, 'F').resize((W, H), Image.BILINEAR, box=[v * k_ for v in (x * w, y * h, (x + k) * w, y * h + k * w * H / W)])).copy()
+    for x_, y_, w_, h_ in q['middle'].get('not', []): m[int(y_ * H):int((y_ + h_) * H), int(x_ * W):int((x_ + w_) * W)] = 0
+    return m
 def tone(a, o):
     if not o: return a
     g = (a @ np.array([.2126, .7152, .0722], 'float32'))[..., None]; a = g + (a - g) * o.get('colour', 1); w = o.get('warm', 0); a = a * np.array([1 + .16 * w, 1 + .02 * w, 1 - .20 * w], 'float32') * o.get('light', 1); c = o.get('contrast', 1); a = np.clip(a, 0, 1.2); a = .42 + (a - .42) * c; return np.clip(a, 0, 1)
+def gaps(m):   # the holes inside a cut-out (between arm and hair): an outline would fill them with one white blot
+    h, w = m.shape; im = Image.fromarray((m < .5).astype('uint8') * 255).resize((w // 4, h // 4), Image.BOX).point(lambda v: 255 if v > 90 else 0); big = Image.new('L', (im.width + 2, im.height + 2), 255); big.paste(im, (1, 1)); ImageDraw.floodfill(big, (0, 0), 128); hole = np.asarray(big)[1:-1, 1:-1] == 255
+    near = Image.fromarray(hole.astype('uint8') * 255).filter(ImageFilter.MaxFilter(3)).resize((w, h), Image.BILINEAR); return np.asarray(near, 'float32') / 255
 def patch(a, q, X, Y):
     x, y, w, h = q['box']; e = q.get('soft', .01); f = np.clip(np.minimum(np.minimum(X - x, x + w - X), np.minimum(Y - y, y + h - Y)) / e, 0, 1)
     if q.get('keep_red'): f = f * np.clip((a[..., 1] / np.maximum(a[..., 0], .02) - .24) / .10 + (a[..., 0] < .10), 0, 1) * np.clip((1.02 - a[..., 1] / np.maximum(a[..., 0], .02)) / .12 + (a[..., 0] < .10), 0, 1)
@@ -71,11 +81,13 @@ def letters(t, size):   # one line of letters: its fill, its edge, its place
 def make(file):
     r = json.load(open(file)); here = os.path.dirname(os.path.abspath(file)); W, H = size = r.get('size', [1920, 1080]); P = [pictures(q, here, size) for q in r['pictures']]; X, Y = np.meshgrid((np.arange(W) + .5) / W, (np.arange(H) + .5) / H); backs, fronts, masks = [], [], []
     for (a, m, all_), q in zip(P, r['pictures']):   # the background is blurred without the hero, so that he leaves no halo in it
-        o = q.get('back', {}); k = o.get('blur', 0) * W; own = a; a = pictures(dict(q, file=o['file'], hero=q['hero']), here, size, False)[0] if 'file' in o else a; b = a   # the background may come from another light: same place, same pose
+        o = q.get('back', {}); k = o.get('blur', 0) * W; own = a; a = pictures(dict(q, file=o['file'], hero=q['hero']), here, size, False)[0] if 'file' in o else a; mid = between(q, here, size) if 'middle' in q else None; all_ = all_ if mid is None else np.maximum(all_, mid); b = a   # the background may come from another light: same place, same pose
         if m.any() and k > 0: keep = 1 - np.clip(blur(all_, W / 480) * 3, 0, 1); near = blur(keep, k); sure = np.clip(near / .25, 0, 1)[..., None]; wide = blur(keep, W / 50); b = blur(a * keep[..., None], k) / np.maximum(near, .02)[..., None] * sure + blur(a * keep[..., None], W / 50) / np.maximum(wide, .002)[..., None] * (1 - sure)   # where nothing is known, the colours from further away
         elif k > 0: b = blur(a, k)
         b = tone(b, o)
-        if 'fade' in o: q_ = o['fade']; k_ = q_.get('share', .8); down = np.clip(Y[..., None], 0, 1).astype('float32'); b = b * (1 - k_) + (rgb(q_['top']) * (1 - down) + rgb(q_['bottom']) * down) * k_
+        if 'fade' in o: q_ = o['fade']; k_ = q_.get('share', .8); down = np.clip(Y[..., None], 0, 1).astype('float32'); b = b * (1 - k_) + (rgb(q_['top']) * (1 - down) + rgb(q_['bottom']) * down) * k_ if 'right' not in q_ else b * (1 - k_) + ((rgb(q_['top']) * (1 - down) + rgb(q_['bottom']) * down) * (1 - (across := np.clip((X[..., None] - q_.get('from', .2)) / (q_.get('to', .7) - q_.get('from', .2)), 0, 1).astype('float32'))) + rgb(q_['right']) * across) * k_
+        for g_ in o.get('light_spots', []): b = 1 - (1 - b) * (1 - (np.exp(-(((X - g_['at'][0]) / g_['size']) ** 2 + ((Y - g_['at'][1]) * H / W / g_['size']) ** 2)) * g_['strength'])[..., None].astype('float32') * rgb(g_['colour']))
+        if mid is not None: b = b * (1 - mid[..., None]) + tone(own, q['middle']) * mid[..., None]
         backs.append(b); f = tone(own, q.get('front', {}))
         for u in q.get('patches', []): f = patch(f, u, X, Y)
         fronts.append(f); masks.append(m)
@@ -85,7 +97,7 @@ def make(file):
     for q in r.get('shade', []): (x, y), (w, h) = q['at'], q['size']; back = back * (1 - q['strength'] * np.exp(-(((X - x) / w) ** 2 + ((Y - y) / h) ** 2) * 1.6))[..., None]
     if 'rays' in r: q = r['rays']; an = np.arctan2((Y - q['at'][1]) * H, (X - q['at'][0]) * W); far = np.hypot((X - q['at'][0]) * W, (Y - q['at'][1]) * H) / W; back = back + ((np.sin(an * q.get('count', 14)) > 0) * q['strength'] * np.clip(1 - far / q.get('size', .7), 0, 1))[..., None] * rgb(q.get('colour', '#ffffff'))
     if 'glow' in r: g = r['glow']; k = g.get('size', .06) * W; around = np.clip(blur(m[..., 0], k) * 1.5, 0, 1) * .6 + np.clip(blur(m[..., 0], k * .22) * 1.3, 0, 1) * .4; back = 1 - (1 - back) * (1 - around[..., None] * g.get('strength', .5) * rgb(g['colour']))
-    if 'outline' in r: q = r['outline']; k = q.get('width', .0045) * W; ring = np.clip((blur(np.clip(m[..., 0], 0, 1), k * .62) - q.get('from', .055)) * k * .9, 0, 1)[..., None]; back = back * (1 - ring) + rgb(q.get('colour', '#fff8ea')) * ring
+    if 'outline' in r: q = r['outline']; k = q.get('width', .0045) * W; ring = np.clip((blur(np.clip(m[..., 0], 0, 1), k * .62) - q.get('from', .055)) * k * .9, 0, 1)[..., None] * (1 - gaps(m[..., 0]))[..., None]; back = back * (1 - ring) + rgb(q.get('colour', '#fff8ea')) * ring
     T = [letters(t, size) for t in r.get('letters', [])]; ink = np.zeros((H, W), 'float32')
     def write(im, behind):
         nonlocal ink

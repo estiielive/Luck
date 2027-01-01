@@ -45,6 +45,17 @@ def still_falling(s):   # ten years later he is still on the phone, and she is s
 def still_side_eye(s):   # the same, he looks at her: still there?
     y = phone_man(s, ('doubt', 1.), dx=-.43, turn=8, lid=.25); y.look((0, H + V(.6, 1.45, 1.2))); m = falling(s, H + V(.43, .25, .32), tilt=(62., 6., 52.)); m.look((0, H + V(-.2, .9, 3.)), w=.35); m.ch['np'][:] = -14; m.f['tear'][:] = 0; m.f['wet'][:] = 0
     air_back(s); s.camera((0, V(-1.16, 1.28, 5.05), V(-1.15, 1.64, 2.2)), fov=24, focus=y, breathe=0); clean(s); lit(s, 1, 0.)
+def at_gap(s, tilt=(8., 0., -44.), girl=(.34, 1.30, 2.10), turn=0., cam=(-.39, 5.5, 2.64), hero=(-.90, 2.6, 1.55), face=4., eye=(.9, 4.3, 2.75), fov=24, up=.10, sun=1, front=.95, big=1.6, look=.5, nod=-4., hand={}, far=(.170, .030), seen=None):
+    """The film in one picture: he is near, still on the phone. Behind him the broken wall, the stones in the air and her, one second later."""
+    import place
+    frozen(s, 0, only=('stones', 'air', 'birds')); s.eyeOf = None; C = V(*B(*cam))
+    for k, (a, b, c, q) in enumerate([(.95, 1.5, 2.34, .8), (.74, 1.7, 2.22, .5), (-.12, 1.70, 2.38, .62), (1.12, 1.65, 2.62, .42)]): s.thing(f'chunk{k}', B(a, b, c), euler(np.r_[40. * k], np.r_[70. * k + 20], np.r_[25. * k]), q)
+    y = still(s.person('old', V(*B(*hero)), turn=yaw(OUT) + face, tan=.55)); y.poses((0, pose(side(pose(CALL), 'L', o=.34, u=.52, f=.10, e=.2, fo=0, fu=-1, ff=.1, po=-1, pu=0, pf=0, c=.3, i=.2, t=.2), **hand))); y.feel((-1, 'doubt', 1.)); y.f['lid'][:] = .25
+    old, place.PHK = place.PHK, big; held_phone(s, y, on=1., far=far); s.later(lambda: setattr(place, 'PHK', old))
+    m = still(s.person('mila', V(*B(*girl)), turn=yaw(OUT) + turn)); m.poses((0, pose(P['fall'], _o=.40, _u=.98, _f=.12))); m.feel((-1, 'horror', 1.)); m.f['gape'][:] = .046; m.f['open'][:] = 1.3; m.f['smile'][:] = -.6; m.f['tear'][:] = 0; m.f['wet'][:] = 0; m.tilt = (euler(*(np.full(s.T, q) for q in tilt)), m.root + V(0, .7, 0)); m.ch['np'][:] = nod
+    y.look((0, V(*B(*eye)))); m.look((0, C if seen is None else V(*B(*seen))), w=look); s.camera((0, C, V(*B(cam[0], 1.3, cam[2] + up))), fov=fov, focus=y, breathe=0); clean(s, front); lit(s, sun, 0.); return y, m
+@scene
+def still_wall(s): at_gap(s, tilt=(10., 0., -56.), girl=(.43, 1.75, 1.85), eye=(1.1, 4.3, 2.72), sun=-1, front=1.05, hand=dict(Rc=.15, Ri=.1, Rt=.95), seen=(-1.6, 4.5, 2.64), look=.8)   # the fingers stay behind the phone; she looks over to him
 @scene
 def still_reach(s):   # he reaches for her and cannot pull her out of the air
     y = still(s.person('old', H + V(-.50, 0, -.15), turn=28, tan=.8).on()); y.poses((0, side(pose(P['easy'], cp=4), 'L', o=.22, u=1.02, f=.34, e=.3, fo=.6, fu=.5, ff=.5, po=0, pu=.3, pf=-1, c=.1, i=.05, t=0))); y.feel((-1, 'plead', 1.)); y.f['gape'][:] = .03; m = falling(s, H + V(.55, .66, -.02), tilt=(40., -30., 30.)); y.look((0, H + V(.5, 1.7, .5))); m.look((0, H + V(-.5, 1.2, 1.2)))

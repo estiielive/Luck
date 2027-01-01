@@ -1,5 +1,5 @@
 {
- "mark": "cb3b07f73fe616a9ab299a08",
+ "mark": "7fa9d1f56eb4244e1b7e5e75",
  "tool": "0ee2619a3a13",
  "points": {
   "format": 3.0,
@@ -12,11 +12,11 @@
  },
  "found": {
   "format": "1920 x 1080, 0.78 MB",
-  "words": "3 words, also in the title: 10, years",
-  "letters": "11% of the height, contrast 15.5",
+  "words": "3 words",
+  "letters": "11% of the height, contrast 15.3",
   "head": "44% of the height",
   "corner": "free",
-  "cutout": "difference 68",
-  "small": "contrast 0.25 at 168 pixels"
+  "cutout": "difference 54",
+  "small": "contrast 0.29 at 168 pixels"
  }
 }

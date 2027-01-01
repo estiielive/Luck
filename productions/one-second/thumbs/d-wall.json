@@ -1,0 +1,124 @@
+{
+ "out": "d-wall.jpg",
+ "size": [
+  1920,
+  1080
+ ],
+ "pictures": [
+  {
+   "file": "pictures/still_wall.png",
+   "crop": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "hero": [
+    2.1,
+    4.055
+   ],
+   "middle": {
+    "between": [
+     4.055,
+     7.6
+    ],
+    "light": 0.95,
+    "colour": 1.0,
+    "contrast": 1.05,
+    "not": [
+     [
+      0,
+      0,
+      1,
+      0.69
+     ]
+    ]
+   },
+   "back": {
+    "light": 1.1,
+    "colour": 1.5,
+    "warm": 0.6,
+    "blur": 0.006,
+    "contrast": 1.1,
+    "fade": {
+     "top": "#ff7a0a",
+     "bottom": "#ffb81f",
+     "right": "#35108a",
+     "from": 0.28,
+     "to": 0.7,
+     "share": 0.86
+    },
+    "light_spots": [
+     {
+      "at": [
+       0.24,
+       0.36
+      ],
+      "size": 0.24,
+      "strength": 0.8,
+      "colour": "#ffe27a"
+     }
+    ]
+   },
+   "front": {
+    "light": 1.05,
+    "colour": 1.05,
+    "warm": 0,
+    "contrast": 1.05
+   }
+  }
+ ],
+ "outline": {
+  "width": 0.0045,
+  "colour": "#fffaf0"
+ },
+ "letters": [
+  {
+   "text": "1 SECOND",
+   "at": [
+    0.708,
+    0.13
+   ],
+   "height": 0.17,
+   "fit": 0.53,
+   "colour": "#fff000",
+   "gap": 0.03
+  },
+  {
+   "text": "LATER",
+   "at": [
+    0.708,
+    0.285
+   ],
+   "height": 0.128,
+   "fit": 0.44,
+   "colour": "#ffffff",
+   "gap": 0.04
+  }
+ ],
+ "head": [
+  0.105,
+  0.385,
+  0.315,
+  0.44
+ ],
+ "important": {
+  "phone": [
+   0.075,
+   0.41,
+   0.065,
+   0.23
+  ],
+  "girl: head, arms": [
+   0.715,
+   0.37,
+   0.23,
+   0.48
+  ],
+  "girl: legs": [
+   0.57,
+   0.68,
+   0.17,
+   0.255
+  ]
+ }
+}
