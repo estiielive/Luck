@@ -1,0 +1,14 @@
+[
+{"id":"v01","text":"That bolt hits you in one second.","voice":"am_michael","speed":1.05},
+{"id":"v02","text":"Unless you stop time.","voice":"am_michael","speed":0.95},
+{"id":"v03","text":"You get three seconds. That's it.","voice":"am_michael","speed":1.0},
+{"id":"v04","text":"You can't move the bolt. You can only move you.","voice":"am_michael","speed":1.05},
+{"id":"v05","text":"But his magic always follows you.","voice":"am_michael","speed":1.0},
+{"id":"v06","text":"So, take a walk.","voice":"am_michael","speed":0.92},
+{"id":"v07","text":"Three.","voice":"am_michael","speed":0.9},
+{"id":"v08","text":"Two.","voice":"am_michael","speed":0.9},
+{"id":"v09","text":"One.","voice":"am_michael","speed":0.9},
+{"id":"v10","text":"His mask breaks.","voice":"am_michael","speed":0.95},
+{"id":"v11","text":"And it's you.","voice":"am_michael","speed":0.88},
+{"id":"v12","text":"Only he gets ten.","voice":"am_michael","speed":0.88}
+]
