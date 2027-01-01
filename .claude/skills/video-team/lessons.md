@@ -45,3 +45,6 @@ The makers read this after `style.md`; the reviewers do not. After each review r
 - A wall behind people is tinted like the sky behind it and darkened by a third (`middle` with `tint`), and the gap is really open: only the front wall stays (`between`), the rest is sky.
 - Switch the camera's blur off for a thumbnail (`blur=0`), cut with `"edge": "depth"`, and blur the background afterwards: everything that is cut out is sharp.
 - Zoom into every join at 250% before a review: hands, collar, hem, the holes between arm and body. Critics find exactly these.
+- "Then and now" without words: the young face on the phone (`screens` in the recipe), the old face beside it. The title is not needed any more to understand the picture.
+- Numbers are the strongest word: one giant figure, the other words small beside it in two lines.
+- A hand that holds somebody: fist around the WRIST, her own hand seen behind it, both hands 1.3 times larger than life, thumb laid along the fingers (`thumb_in`, `big_hand` in thumbs.py).

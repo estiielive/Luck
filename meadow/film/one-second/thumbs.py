@@ -56,20 +56,32 @@ def at_gap(s, tilt=(8., 0., -44.), girl=(.34, 1.30, 2.10), turn=0., cam=(-.39, 5
     y.look((0, V(*B(*eye)))); m.look((0, C if seen is None else V(*B(*seen))), w=look); s.camera((0, C, V(*B(cam[0], 1.3, cam[2] + up))), fov=fov, focus=y, breathe=0); clean(s, front); lit(s, sun, 0.); return y, m
 @scene
 def still_wall(s): at_gap(s, tilt=(10., 0., -56.), girl=(.43, 1.75, 1.85), eye=(1.1, 4.3, 2.72), sun=-1, front=1.05, hand=dict(Rc=.15, Ri=.1, Rt=.95), seen=(-1.6, 4.5, 2.64), look=.8)   # the fingers stay behind the phone; she looks over to him
-def hold_on(s, at=(-.33, 2.27, 2.53), girl=(.05, 2.10, 1.78), tilt=(8., 0., -62.), size=.74, hero=(-.80, 2.50, 1.55), cam=(-.39, 5.5, 2.64), up=.03, fov=22.6, grip=(.85, .5), out=.10, big=1.6, slide=(.05, .06, .042), curl=.5, mood=('plead', .6), lid=.0, nod=-12., seen=(-1.2, 4.6, 2.5), eye=(1.0, 4.1, 2.45), front=1.05, mouth=(0, 0, 0), curlL=(.74, .70, .55), hers=.0):
+def big_hand(s, who, side_, k):   # a hand drawn larger, from the wrist on: what must be read at the size of a stamp
+    from rig import HANDL, HANDR, WR, MIR
+    def put():
+        b = who.done(); i = HANDL if side_ == 'L' else HANDR; w = ap(b[:, i, :, :3], WR * (1 if side_ == 'L' else MIR)) + b[:, i, :, 3]; b[:, i:i + 4, :, :3] *= k; b[:, i:i + 4, :, 3] = w[:, None] + k * (b[:, i:i + 4, :, 3] - w[:, None])
+    s.later(put)
+def thumb_in(s, who, deg):   # his left thumb laid along the fingers (turned within the palm): folding it far tears the skin at its root
+    from rig import HANDL, THUL, WR, A, PALM, turn_about
+    def put():
+        b = who.done(); h = b[:, HANDL]; root = ap(b[:, THUL, :, :3], WR + A * .016 + PALM * .004 + V(0, 0, .022)) + b[:, THUL, :, 3]; n = norm(ap(h[:, :, :3], PALM)); R = turn_about(n, np.full(len(b), np.radians(deg))); b[:, THUL, :, 3] = root + ap(R, b[:, THUL, :, 3] - root); b[:, THUL, :, :3] = R @ b[:, THUL, :, :3]
+    s.later(put)
+def hold_on(s, move=0., thumb=0, at=(-.33, 2.27, 2.53), girl=(.05, 2.10, 1.80), tilt=(8., 0., -54.), size=.74, hero=(-.80, 2.50, 1.55), cam=(-.39, 5.5, 2.64), up=.03, fov=22.6, grip=(.85, .5), out=.14, big=2.1, slide=(.066, .075, .046), curl=.5, mood=('plead', .6), lid=.0, nod=-12., seen=(-1.2, 4.6, 2.5), eye=(1.0, 4.1, 2.45), front=1.05, mouth=(.014, -.2, .2), curlL=(.74, .70, .55), hers=.0, behind=.030, hand=1.3, hand2=1.25, f2_=(.45, .85, 0), p2_=(0, 0, 1), p1_=(0, -1, .3)):
     """One hand on the phone, the other one holds her: for ten years. Behind them the wall she fell from, its stones still in the air."""
+    at, girl, hero, cam, eye, seen = [(q[0] + move, *q[1:]) if q is not None and len(q) == 3 else q for q in (at, girl, hero, cam, eye, seen)]   # everybody along the bridge: where the gap is in the picture
     frozen(s, 0, only=('air', 'birds')); s.eyeOf = None; C = V(*B(*cam)); g = lambda k: euler(np.r_[40. * k], np.r_[70. * k + 20], np.r_[25. * k])
-    for k, (a, b, c, q) in enumerate([(.02, 1.42, 2.02, .55), (.62, 1.40, 2.06, .80), (.84, 1.38, 2.70, 1.35), (1.03, 1.36, 2.46, .8), (.60, 1.42, 1.70, .6), (.95, 1.42, 1.86, .9), (.40, 1.40, 2.22, .35)]): s.thing(f'chunk{k % 4}', B(a, b, c), g(k), q)
-    y = still(s.person('old', V(*B(*hero)), turn=yaw(OUT) + 4, tan=.55)); y.poses((0, pose(CALL, Ro=.335 + out, Ru=.93, Rf=.16, Rfo=grip[0], Rfu=grip[1], Rc=curl, Ri=curl, Rt=.6, np=-5, Lc=curlL[0], Li=curlL[1], Lt=curlL[2]))); y.feel((-1, *mood)); y.f['lid'][:] = lid; y.f['gape'][:] = mouth[0]; y.f['smile'][:] += mouth[1]; y.f['wide'][:] += mouth[2]; y.f['browT'][:] = -1.1; y.f['tear'][:] = 0; y.f['wet'][:] = 0
+    for k, (a, b, c, q) in enumerate([(.02, 1.42, 2.02, .55), (.62, 1.40, 2.06, .80), (.84, 1.38, 2.70, 1.35), (1.03, 1.36, 2.46, .8), (.60, 1.42, 1.70, .6), (.95, 1.42, 1.86, .9), (.40, 1.40, 2.22, .35)]): s.thing(f'chunk{k % 4}', B(a + move, b, c), g(k), q)
+    y = still(s.person('old', V(*B(*hero)), turn=yaw(OUT) + 4, tan=.55)); y.poses((0, pose(CALL, Ro=.335 + out, Ru=.93, Rf=.24, Rfo=grip[0], Rfu=grip[1], Rc=curl, Ri=curl, Rt=.6, np=-5, Lc=curlL[0], Li=curlL[1], Lt=curlL[2]))); y.feel((-1, *mood)); y.f['lid'][:] = lid; y.f['gape'][:] = mouth[0]; y.f['smile'][:] += mouth[1]; y.f['wide'][:] += mouth[2]; y.f['browT'][:] = -1.2; y.f['lookX'][:] = 1.; y.f['lookY'][:] = -1.; y.f['tear'][:] = 0; y.f['wet'][:] = .6
     o = Thing(s, 'phone'); o.param[:, 2] = 1.
     def put():   # the phone stands upright, the fingers go around its back and its outer edge
         p, r = y.hold('R', .05, slide[2]); q = norm(r[:, :, 1]); u = norm(V(0, 1, 0) + V(.06, 0, 0) - q * (V(.06, 1, 0) * q).sum(-1, keepdims=True)); x = np.cross(u, q); o.m[:, 0] = matrix(p + x * slide[0] + u * slide[1], np.stack([x, u, q], -1), big)
     s.later(put)
     m = still(s.person('mila', V(*B(*girl)), turn=yaw(OUT), scale=size)); m.poses((0, pose(P['fall'], _o=.40, _u=.98, _f=.12, Rc=.15, Ri=.1, Rt=.3, Lu=.84))); m.feel((-1, 'horror', 1.)); m.f['gape'][:] = .046; m.f['open'][:] = 1.3; m.f['smile'][:] = -.6; m.f['tear'][:] = 0; m.f['wet'][:] = 0; m.tilt = (euler(*(np.full(s.T, q) for q in tilt)), m.root + V(0, .7 * size / .78, 0)); m.ch['np'][:] = nod
-    A_ = V(*B(*at)); f1 = norm(-ALONG * .95 + V(0, .10, 0)); f2 = norm(ALONG * .45 + V(0, .85, 0)); m.pin('R', A_ - f1 * hers, f1, V(0, -1, 0) + OUT * .3); y.pin('L', A_ - f2 * .055 - OUT * .030, f2, OUT + 0)   # his hand comes from behind: the fingers close around her wrist, towards us
+    w3 = lambda q: ALONG * q[0] + V(0, q[1], 0) + OUT * q[2]; A_ = V(*B(*at)); f1 = norm(-ALONG * .95 + V(0, .10, 0)); f2 = norm(w3(f2_)); m.pin('R', A_ - f1 * hers, f1, w3(p1_)); y.pin('L', A_ - f2 * .055 * hand - w3(p2_) * behind, f2, w3(p2_)); thumb and thumb_in(s, y, thumb); big_hand(s, y, 'L', hand); big_hand(s, m, 'R', hand2)   # his hand comes from behind: the fingers close around her wrist, towards us
     y.look((0, V(*B(*eye)))); m.look((0, V(*B(*seen))), w=.8); s.camera((0, C, V(*B(cam[0], 1.3, cam[2] + up))), fov=fov, focus=y, breathe=0); clean(s, front); s.set(blur=0.); lit(s, -1, 0.); return y, m
+G_ = dict(move=.42, tilt=(8., 0., -47.), hers=-.085, behind=.046, p1_=(0, -.3, 1), curlL=(.62, .58, .9), thumb=-65, out=.19, mouth=(.034, -.35, .35), up=-.02)   # the grip: his fist around her wrist, her own hand seen behind it
 @scene
-def still_hold(s): hold_on(s)
+def still_hold(s): hold_on(s, **G_)
 @scene
 def still_reach(s):   # he reaches for her and cannot pull her out of the air
     y = still(s.person('old', H + V(-.50, 0, -.15), turn=28, tan=.8).on()); y.poses((0, side(pose(P['easy'], cp=4), 'L', o=.22, u=1.02, f=.34, e=.3, fo=.6, fu=.5, ff=.5, po=0, pu=.3, pf=-1, c=.1, i=.05, t=0))); y.feel((-1, 'plead', 1.)); y.f['gape'][:] = .03; m = falling(s, H + V(.55, .66, -.02), tilt=(40., -30., 30.)); y.look((0, H + V(.5, 1.7, .5))); m.look((0, H + V(-.5, 1.2, 1.2)))

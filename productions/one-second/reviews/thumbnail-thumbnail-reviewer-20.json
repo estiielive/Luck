@@ -1,0 +1,67 @@
+{
+ "kind": "thumbnail",
+ "reviewer": "thumbnail-reviewer-20",
+ "mark": "c33838dab099a94493341258",
+ "title": "What If Time Stopped for 10 Years and Only You Got Older?",
+ "scores": {
+  "question": {
+   "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "focus": {
+   "question": "Is there one main thing, and does the eye land on it first?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "feeling": {
+   "question": "At 168 px: can you still read the face or the body?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "hero": {
+   "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "craft": {
+   "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "stands_out": {
+   "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  },
+  "with_title": {
+   "question": "Do title and picture together say more than each alone, and does the film really show this?",
+   "score": null,
+   "seen": "",
+   "fix": ""
+  }
+ },
+ "veto": {
+  "misleading": {
+   "question": "It shows something that does not happen in the film and is not its true meaning",
+   "found": null,
+   "why": ""
+  },
+  "borrowed": {
+   "question": "Somebody else's character, logo or picture",
+   "found": null,
+   "why": ""
+  },
+  "shocking": {
+   "question": "Gore, sexual content, or a child shown as harmed",
+   "found": null,
+   "why": ""
+  }
+ }
+}
