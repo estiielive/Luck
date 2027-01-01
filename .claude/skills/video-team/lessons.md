@@ -36,3 +36,8 @@ The makers read this after `style.md`; the reviewers do not. After each review r
 - Golden rim light on a beard looks like carved wood; red light through fingers looks like a second hand. For a thumbnail both go down (`thumbs.sh` does it).
 - A hard light outline (`outline`) and one clear field of colour on each side (`fade`) do more in the row than any detail in the background.
 - Never cut the hero with straight edges. If a part of him disturbs, draw it again in the right colour.
+- A falling person without the place they fall from reads as flying. Show the edge, the gap and a few stones in the air.
+- The largest words must not be in the title. "10 YEARS LATER" under a title with "10 years" was said twice; "1 SECOND LATER" makes a question of it.
+- Two heads of the same size compete. One leads (about 1.7 times as large), the other one is what he looks at.
+- Blue sky is what everybody has. Gold behind the dark hair, violet behind the letters and the light figure: every outline is clear, and nobody in the row looks like it.
+- Turn a girl with side hair so far to the front that no bare temple shows, and keep fingers behind the phone: single finger tips on the glass look like balls.

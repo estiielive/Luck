@@ -85,7 +85,7 @@ def measure_thumbnail(p):
     import numpy as np; from PIL import Image, ImageFilter
     f = p.file('thumbnail'); im = Image.open(f).convert('RGB'); W, H = im.size; L = load(os.path.splitext(f)[0] + '.layout.json')
     if L is None: raise Stop('The thumbnail has no .layout.json next to it (thumb.py writes it): where head, letters and important things are, from 0 to 1')
-    size = os.path.getsize(f); words = [w for t in L['letters'] for w in re.findall(r"[\w'’$,.%]*\w", t['text'])]; title = {w for w in re.findall(r"[a-z']+|\d[\d,]*", p.about['title'].lower())} - STOP; key = [w.lower() for w in words if w.lower() not in STOP]; again = [w for w in key if w in title]
+    size = os.path.getsize(f); words = [w for t in L['letters'] for w in re.findall(r"[\w'’$,.%]*\w", t['text'])]; title = {w for w in re.findall(r"[a-z']+|\d[\d,]*", p.about['title'].lower())} - STOP; key = [w.lower() for w in words if w.lower() not in STOP]; again = [w for w in key if w in title]; main = max(L['letters'], key=lambda t: t['box'][2] * t['box'][3], default=None); main = [w.lower() for w in re.findall(r"[\w'’$,.%]*\w", main['text']) if w.lower() not in STOP] if main else []   # the line with the largest letters
     px = np.asarray(im); part = lambda b: px[int(b[1] * H):max(int((b[1] + b[3]) * H), 1), int(b[0] * W):max(int((b[0] + b[2]) * W), 1)]; ratio = []; ink = os.path.splitext(f)[0] + '.letters.png'
     if L['letters'] and os.path.exists(ink):   # the letters alone: compare them with what surrounds them
         for t in L['letters']:
@@ -101,7 +101,7 @@ def measure_thumbnail(p):
                 if a.sum() > 40 and b.sum() > 40: d.append(np.linalg.norm(q[y:y + 40, x:x + 40][a].mean(0) - q[y:y + 40, x:x + 40][b].mean(0)))
         apart = float(np.median(d)) if d else 0.
     tiny = lab(np.asarray(im.resize((168, 94), Image.LANCZOS)))[..., 0].std() / 100; n = len(words); low = min(high) if high else 1.; con = min(ratio) if ratio else (99. if not L['letters'] else 0.)
-    return dict(format=(1. if W >= 1280 and H >= 720 and abs(W / H - 16 / 9) < .01 and size < 2e6 else 0., f'{W} x {H}, {size / 1e6:.2f} MB'), words=((1. if n <= 4 else scale(n, 4, 7)) * (.4 if key and len(again) == len(key) else 1.), f'{n} words' + (f', also in the title: {", ".join(again)}' if again else '')),
+    return dict(format=(1. if W >= 1280 and H >= 720 and abs(W / H - 16 / 9) < .01 and size < 2e6 else 0., f'{W} x {H}, {size / 1e6:.2f} MB'), words=((1. if n <= 4 else scale(n, 4, 7)) * (.4 if main and all(w in title for w in main) else 1.), f'{n} words' + (f', also in the title: {", ".join(again)}' if again else '')),
         letters=(.5 * (1. if low >= .09 else scale(low, .09, .045)) + .5 * (1. if con >= 4.5 else scale(con, 4.5, 1.5)), 'no letters' if not L['letters'] else f'{low * 100:.0f}% of the height, contrast {con:.1f}'), head=(1. if .28 <= head <= .62 else scale(head, .28, .14) if head < .28 else scale(head, .62, .9), f'{head * 100:.0f}% of the height'),
         corner=(0. if under else 1., 'under the time stamp: ' + ', '.join(under) if under else 'free'), cutout=(0. if apart is None else scale(apart, 28, 8), 'no .hero.png' if apart is None else f'difference {apart:.0f}'), small=(scale(tiny, .20, .10), f'contrast {tiny:.2f} at 168 pixels'))
 
