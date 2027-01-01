@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "336 px, one second, picture first (in the row sheet the title stands right below it, so I could not shut it out completely): a bearded man with a spiky head and a red headband stands by a stone wall, a small girl in a blue coat hangs sideways in the air with her mouth open, stones around her, '1 SECOND LATER' above. My question was 'why does he just stand there while she falls?'. Clear, but nothing in the picture says that time stands still: girl and stones read as an ordinary fall or a throw, not as something impossible. That only comes with the title. The phone did not help at 336 px, I read it as a purple card behind his head.",
+   "fix": "Make the impossible thing visible without the title. Put the bearded hero's free hand (now cut off at the bottom edge near x 850, y 1080) up into the picture so that one finger or the flat hand touches a falling stone that hangs at about x 1040, y 700 (take the one that now sticks to her left boot, x 1140, y 770). Then a man calmly touches a stone that should be falling, and the girl beside it reads as frozen."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Squint test (blurred at 336 px): first the red headband with the lit cheek at x 380-800, y 420-640, then the yellow '1 SECOND', then the girl, blue and orange on purple. He is the largest, his head is turned to her and his eyes are level with her face, so it reads in one order from him to her. She is no small rival though: about 760 x 610 px and the most colourful thing in the picture. The roughly seven white-rimmed stones round her feet (x 1110-1860, y 735-1080) and the white-rimmed phone at the left are extra spots.",
+   "fix": "Take the white outline off the stones at x 1470-1570, y 930-1060 and x 1580-1650, y 995-1080 and off the big block at x 1160-1400, y 930-1080, and darken those three by about 30% so that they belong to the wall. Keep the white rim for the hero and the girl only."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "168 px: the girl's round eyes, open mouth and thrown arms read as fright at once. The hero reads as tired or indifferent: upper lids flat across both irises, mouth a small closed arc in the beard, only one eyebrow visible (x 585-680, y 505-530); the far one is almost completely under the headband (x 740-780, y 505). In the film he looks at her with horror (5:42) and later with tenderness (8:06, 8:35), never bored.",
+   "fix": "Hero's face: raise both upper lids until the whole iris is free, as in the film at 8:35, lift the inner ends of both eyebrows by about 15 px and move the headband up by about 20 px on the right side so that the far eyebrow shows. Calm stays, but it becomes 'I have known this moment for ten years' instead of 'I do not care'."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "168 px: spiky hair, red headband, brown skin and dark hoodie are there at once, and the beard and long side hair are those of the film from 8:06 on. Hidden: the red shoes (picture ends at his belly) and the light shirt. The beard and side hair are red-brown (x 260-780, y 640-850), while the film shows them almost black, the same as the spikes.",
+   "fix": "Turn the warm light on the beard and side hair down until they are the same near-black as the spikes, with only a thin gold edge on the left. At x 380-680, y 700-850 no more orange-brown patches. The shoes may stay outside, the face needs the room."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Full size, faults in several places. (1) Phone, x 145-258, y 455-685: a black hair spike goes straight across the screen and covers half of the contact picture (tip x 197, y 563), the screen faces us instead of his ear, and no finger holds it: it stands on the cuff with only a strip of skin below it. This one is visible without zoom. (2) A falling stone sits on the girl's left boot, x 1112-1165, y 740-805, as if glued to it. (3) Hoodie at the raised shoulder, x 365-420, y 855-920: folded, overlapping surfaces with black gaps. (4) Lower edge of the beard, x 455-620, y 820-865: torn grey and orange shreds over the collar. (5) Girl's hair: star-shaped pole with a square seam and a pasted yellow strand, x 1670-1760, y 500-600. (6) Small black peg below the beard, x 741, y 806. (7) Two stones stuck into each other, x 1290-1405, y 935-1050, and a ragged white rim on their right side. Good: letters clean, both of the girl's hands have proper fingers, all four corners clean.",
+   "fix": "First the phone: remove the side spike at x 197-260, y 490-565 (only for this picture), turn the phone so that its narrow side is towards us and the screen towards his ear, with the fingers round its back, exactly as the film shows it at 10:03. Then move the stone off the boot into free air, to about x 1040, y 700. Then render the shoulder with the arm 10 degrees lower so that the sleeve no longer folds into itself, and cover the torn beard edge with the same dark hair as the spikes."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "In the row I saw the green 'DONE.' and the red dragon with 'MOM, STOP!' first, then ours, although ours has the best place (top left). To test it I put ours in the middle of the second row: again third. Blurred, ours is one of the duller fields: dark brown head, grey-brown wall along the whole bottom, and a muddy mauve-brown zone in the middle (x 800-1150) where orange turns to purple. The letters are thinner than 'DONE.' and 'MOM, STOP!'. In its favour: the only 3D picture and the only orange-purple one.",
+   "fix": "Make the change from orange to purple short and hard: from 42% to 52% of the width instead of 28% to 70%, so that the grey-brown middle goes away. Lighten the wall by about 25% and make it warmer. Set '1 SECOND' about 25% taller (from 120 to 150 px) by using a narrower cut of the letter, and let 'LATER' follow at the same height as now."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Title: ten years, time stopped, only you got older. Picture: '1 SECOND LATER' beside a man with a full beard. Ten years against one second is the rule of the film (4:58 'Ten years for you is one second for them'), and no main word is repeated. Compared with the film: the girl does fall from the broken bridge (5:27-5:47), he has the beard from 8:06, he holds the phone with the beard at 10:02-10:06. But these three are never together: when he is on the phone with a beard she is already safe, and while she falls he holds her hand. In every film picture I took of the fall (5:30 to 5:47, 7:04, 7:13, 7:20, 7:27, 8:06, 8:35) she hangs upright with one arm up, not sideways. So the meaning is true, the scene is put together. And nobody who sees only this can tell that he was a boy a second ago, so 'later' has no 'before'.",
+   "fix": "Bring it to a moment that exists: turn the girl about 60 degrees back to upright, one arm up with the torn kite string in her hand (film 5:36-5:40), and let the bearded hero hold her other hand as in the film at 8:06 instead of the phone (then the phone faults under 'craft' are gone too). Smaller step if the phone must stay: only turn the girl upright and give her the torn string."
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "The fall from the bridge (5:27-5:47), the beard after ten years (8:06) and the one second on the phone (1:20, 10:02) are all in the film. The combination in one picture is not a scene of the film, and in the film pictures I took the girl hangs upright, not sideways, but it says exactly what the film says: ten years for him, one second for her."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "Hero, girl, coat and wall are the film's own models. The phone shows a neutral contact symbol and a red button, no brand. No logo or foreign figure found in any part or corner."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "A frightened child in the air with stones, but no blood, no wound, no impact and nobody who harms her. In the film she is saved unhurt (9:13). Close to the limit because of the sideways body among broken stones; upright as in the film it would be milder."
   }
  }
 }

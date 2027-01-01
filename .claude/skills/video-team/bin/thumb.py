@@ -16,7 +16,7 @@ A recipe is JSON; paths are relative to it, places go from 0 to 1 (left to right
   outline    {"width": .0045, "colour": "#fff8ea"}                        a hard light line around the hero, like a sticker
   glow       {"colour": "#ffd27a", "strength": .5, "size": .1}             light around the hero
   shade      [{"at": [.8, .3], "size": [.3, .3], "strength": .4}]          quiet, darker places behind the letters
-  letters    [{"text": "1 SECOND", "at": [.78, .2], "height": .13, "colour": "#ffe135", "edge": "#14100c", "turn": -4, "fit": .36, "gap": .05, "behind": false}]   fit: never wider than this; gap: more room between the letters; behind: the hero stands in front of them
+  letters    [{"text": "1 SECOND", "at": [.78, .2], "height": .13, "colour": "#ffe135", "edge": "#14100c", "turn": -4, "fit": .36, "gap": .05, "behind": false}]   fit: never wider than this; gap: more room between the letters; narrow: .8 makes them slimmer, so they can be taller; behind: the hero stands in front of them
   head       [x, y, width, height]   the hero's face, chin to headband        important  {"finger": [x, y, w, h]}
 It writes the picture, and next to it what the scoring needs: .layout.json, .hero.png (cut-out) and .letters.png."""
 import json, os, sys
@@ -70,11 +70,11 @@ def drop(im, q, W, H):   # looks through the water: upside down and wider; brigh
     see = see * (1 - .42 * np.clip(dd - .72, 0, 1) / .28 * np.clip(.75 - .5 * Vv - .3 * U, 0, 1))[..., None] + (np.exp(-(((U + .36) / .17) ** 2 + ((Vv + .22) / .30) ** 2) * 1.4) * 1.25)[..., None] + (np.exp(-(((U - .26) / .42) ** 2 + ((Vv - .58) / .20) ** 2) * 1.2) * .60)[..., None]
     low = blur(np.roll(a, int(r * .20), 0), r * .22)[box_]; o = im[box_] * (1 - .30 * (low * (1 - A))[..., None]); im[box_] = o * (1 - A[..., None]) + np.clip(see, 0, 1.1) * A[..., None]; return im
 def letters(t, size):   # one line of letters: its fill, its edge, its place
-    W, H = size; gap = t.get('gap', 0); wide = lambda h: (lambda b: b[2] - b[0])(ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), int(h * H / .70)).getbbox(t['text'])) + gap * h * H * (len(t['text']) - 1); t['height'] *= min(1, t.get('fit', 9) * W / wide(t['height'])); big = int(t['height'] * H / .70); f = ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), big); x0, y0, x1, y1 = f.getbbox(t['text']); edge = int(t.get('stroke', .085) * t['height'] * H); pad = edge * 2 + 12; more = gap * t['height'] * H
+    W, H = size; gap = t.get('gap', 0); wide = lambda h: (lambda b: b[2] - b[0])(ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), int(h * H / .70)).getbbox(t['text'])) + gap * h * H * (len(t['text']) - 1); slim = t.get('narrow', 1); t['height'] *= min(1, t.get('fit', 9) * W / (wide(t['height']) * slim)); big = int(t['height'] * H / .70); f = ImageFont.truetype(FONT + t.get('font', 'Dela.ttf'), big); x0, y0, x1, y1 = f.getbbox(t['text']); edge = int(t.get('stroke', .085) * t['height'] * H); pad = edge * 2 + 12; more = gap * t['height'] * H
     def one(st):   # letter after letter, so that no edge bites into its neighbour
         im = Image.new('L', (int(x1 - x0 + 2 * pad + more * (len(t['text']) - 1)), y1 - y0 + 2 * pad), 0); pen = ImageDraw.Draw(im)
         for i, c in enumerate(t['text']): pen.text((pad - x0 + f.getlength(t['text'][:i + 1]) - f.getlength(c) + more * i, pad - y0), c, font=f, fill=255, stroke_width=st, stroke_fill=255)
-        return im
+        return im if slim == 1 else im.resize((max(1, int(im.width * slim)), im.height), Image.LANCZOS)
     fill, line = one(0), one(edge); turn = lambda im: im.transform(im.size, Image.AFFINE, (1, t.get('slant', .0), -t.get('slant', .0) * im.height / 2, 0, 1, 0), Image.BICUBIC).rotate(t.get('turn', 0), Image.BICUBIC, expand=True); fill, line = turn(fill), turn(line); x, y = int(t['at'][0] * W - fill.width / 2), int(t['at'][1] * H - fill.height / 2); out = []
     for im in (fill, line): a = Image.new('L', (W, H), 0); a.paste(im, (x, y)); out.append(np.asarray(a, 'float32') / 255)
     b = Image.fromarray((out[0] > .5).astype('uint8') * 255).getbbox() or (0, 0, 1, 1); return out[0], out[1], [b[0] / W, b[1] / H, (b[2] - b[0]) / W, (b[3] - b[1]) / H]

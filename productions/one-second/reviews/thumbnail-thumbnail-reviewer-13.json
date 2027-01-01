@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "336 px, one second, before reading the title: a bearded man with a red headband, something phone-like behind his head, and a small girl tipping sideways off a breaking stone wall; '1 SECOND LATER' above her. I read it as the moment of an accident. My question was 'will she be hurt, and why does he only look?' The event is clear at once. What is impossible (time stands still, he aged ten years in one second) is not in the picture: a falling child next to an adult is an ordinary accident until the title is read.",
+   "fix": "Show that she is held in the air. Bring his free arm (now cut off at the bottom edge, x 700-860, y 900-1080) up to the right, and let his hand hold her nearer hand (now at x 1475, y 490; stretch that arm towards about x 1080, y 700). One hand on the phone, one hand on a girl who lies in the air: that is impossible at a glance, and it is the film from 7:11 to 8:50."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "336 and 168 px: his dark head (44% of the height) against the yellow comes first, then the letters, then the girl. He looks towards her, so the two belong together. The rival: seven loose stones at the lower right (x 1110-1860, y 735-1080) have the same white outline as the two people, so the outline shouts for rubble too, and the area around her boots is busy.",
+   "fix": "Give the white outline only to the man and the girl. Delete the stones at (1142,772), (1718,889) and (1813,789), and keep two or three smaller ones without outline below her lower boot (x 1300-1600, y 950-1060)."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "168 px: her open mouth, round eyes and thrown-out arms still read as fright. His face reads as calm or tired: half-closed lids, flat closed mouth; the brow of his far eye is only a black speck under the headband at (745,510). Beside a falling child this looks like indifference. In the film at 8:06 he watches her with care, at 10:04 he has wet eyes.",
+   "fix": "Change only his face: upper lids up by about 12 px so that both irises are whole (near eye lid now at y 548), inner ends of both brows raised, the far brow moved down about 20 px so that it is clear of the headband, and the tear line of 10:04 under the near eye. Then look at it again at 168 px."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "168 px: spikes, red headband and dark hoodie are recognised at once, also with the beard. Hidden: the red shoes are outside the picture and the light shirt is covered by the beard. The hair, which should be black, is lit dark brown, and the side locks and beard are red-brown (x 255-790, y 460-860).",
+   "fix": "Take the red-brown out of the side locks and the beard (saturation about -50%, darker, as at 9:51 in the film), so that hair and beard are the black of the model, and keep only the thin golden rim light on the spikes."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Full size. (1) The phone has no hand: it stands on the end of a sleeve at (210,690), with only two slivers of skin left and right of the cuff; a pointed lock of hair lies across the screen from (258,520) to (196,562). It is seen without searching. In the film at 10:04 the fingers are clearly around it. (2) A stone is stuck into the toe of her left boot at (1142,772), another one is fused to her hand at (1718,889). (3) A pale, burnt-out slab (x 1165-1410, y 940-1080) with two blocks pushed into each other at (1350,1010). (4) The underside of the beard breaks into torn stripes on the hoodie (x 380-560, y 820-865), plus a loose black drip at (741,805). (5) Her crown: a star-shaped pinch in the hair with square dark patches at (1737,545). (6) Grey facets in his armpit (x 328-380, y 870-912). (7) Yellow-green saw-tooth edge of the wall against the purple (x 1740-1920, y 847-890). (8) Hard highlights on her two collar halves at (1467,700) and (1503,733) make them look like bulges instead of a flat collar. Without fault: the letters, the iris reflections, the two upper corners and the lower left corner.",
+   "fix": "First the phone: turn the wrist so that four fingers lie visibly around the left and lower edge (x 150-215, y 560-690) as at 10:04, move the phone about 40 px to the left, and take away the lock that crosses it. In the same new picture: delete the stones at (1142,772) and (1718,889), and paint over the torn stripes under the beard and the star in her hair."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "In the sheet my eye went to the red dragon with 'MOM, STOP!' first, 'DONE.' second, ours third, although ours has the best place (top left). With the same twelve pictures in another order: 'DONE.' first, ours about level with the dragon. Ours is the only orange-and-purple one, which helps. Against it: the letters are 11% of the height where 'DONE.' is more than twice that, and the beige-grey wall fills the lower quarter with a dull colour next to saturated neighbours.",
+   "fix": "Make the letters higher, not wider: a narrower bold cut, both lines about 170 px high (now 120 and 137), left edge of both at x 850, '1 SECOND' at y 50-220, 'LATER' at y 240-410 and ending before x 1440, so that her pigtail stays free. Also darken the wall by about a third towards purple, so that the blue coat and the orange hair burn against it."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Title: ten years, only you got older. Picture: '1 SECOND LATER' with a beard. Together they tell the rule of the film (4:58 'Ten years for you is one second for them'), which neither tells alone. In the film: the broken wall and stones at 5:34, 'She is falling' at 5:40, the beard next to the hanging girl at 8:06, beard and phone at 10:04. Not the same: beard, phone and falling girl are never together (he lets go of the phone at 1:38 and takes it again only after she is safe); she hangs upright and never tumbles sideways; and in the film he holds her hand for seven years, while here he stands by with a phone. The beard repeats 'got older' a little.",
+   "fix": "Let him hold her hand, as at 8:06 (place: see 'question'). Then the picture shows what he did with the ten years of the title, and no longer a man who phones while a child falls."
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. The scene is put together from several moments, but each part is in the film: wall and stones 5:34, she falls 5:40, beard beside her 8:06, beard and phone 10:04, and 'ten years is one second' at 4:58 and 6:00. That she fell while he was on the phone is the story itself (1:09 to 1:24). Her sideways tumble is stronger than in the film, where she hangs upright."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. Hero and girl are the same models as in the film, the phone shows a general call symbol without a brand, there is no logo, and the letters are listed as free fonts in rights.json. I compared with the film only, not with the whole internet."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. The girl is frightened and in the air, fully dressed, without blood, wound or impact, and the film lets her land unhurt at 9:13. It is a child in danger, not a child shown as harmed: do not add rocks below her, pain or an impact."
   }
  }
 }
