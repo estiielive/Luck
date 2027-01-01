@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "First look, in the row at 336 px (I had already seen the title in the form, so the look was not fully blind): a bearded man with black spikes has a small girl by the hand, she flies sideways in the air, big yellow/white '1 SECOND LATER', and last of all a small card on the left with a younger him. I got 'he got old in one second' only after the words plus the card. Whether he swings, throws or saves the girl was not clear at first: she lies 42 degrees sideways, and the gap in the wall (x 885-1450, y 890-1030) is the same flat purple as the sky, so no drop is seen. Two impossible things (old in a second, girl in the air) share the question.",
+   "fix": "Make the danger readable at 336 px: take away the wall under her from x 885 to 1450 down to the bottom edge of the picture (now a lip of stone closes the gap at y 1020-1080), and make the inside of that gap clearly darker than the sky (deep violet, about a third of its brightness) with two or three pointed rocks at the bottom. Then it is 'falling', not 'swinging', in the first second."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "In our picture the eye goes to the big spiky head with the red band first (hair and face x 285-965, y 30-815), then to '1 SECOND LATER', then along his arm to the girl. Arm, look and joined hands link the two people, so they read as one group. The rival: the card at the far left (x 30-305, y 400-855) has its own white outline, a strong blue that is nowhere else on that side, and a second face that looks straight at us; it pulls the eye out of the group to the edge.",
+   "fix": "Keep the card but make it quieter than the two people: white outline at half the width (now about 12 px) and its blue background (#8fe0ff to #2f7cff) about 25% less saturated, and move it about 40 px to the right so that it belongs to his head and not to the edge."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px (and enlarged 8 times) his two white eyes with brown irises read well: wide open, startled. The girl's round eyes and open mouth read too. But his mouth is a thin pale crescent of teeth, dark red inside a nearly black beard, and his brows lie directly under the red band (full size x 683-900, y 415-460), the right one is gone at 168 px. So it reads as 'surprised', not exactly as 'I must not let go of her'.",
+   "fix": "Lower both brows by about 15 px away from the headband, make them nearly twice as thick and lift their inner ends; open the mouth about 30% taller (now x 755-855, y 590-645) and make the inside a clear red, so that a worried open mouth is still there at 168 px."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "At 168 px known at once from black spikes, red headband and dark hoodie; the young face on the card with the same hair and band confirms it. Not quite on model: the lit skin is bright orange (about 252,160,72 on the cheek) while style.md says warm brown and the film shows a softer brown, about 197,149,112 in the light and 159,81,45 on the cheek (8:34). The red shoes are outside the picture. His hoodie is as good as new, while in the film it has holes on the chest and belly in these years (8:08, 8:34, 8:50).",
+   "fix": "Take the yellow/orange out of the lit side of his face (x 480-700, y 450-600) until the brightest skin is a warm brown near 205,140,95, and use the torn hoodie of the film (holes on chest and sleeve, at least one about 60 px wide at x 560-800, y 860-980). The holes also tell the ten years."
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Looked at 100% to 600%. No mistake that anybody sees at once, but several when you search: (1) the joined hands (x 990-1115, y 575-675): three pale fingers of hers stick out on the left of his fist and two knobs of his on the right, so close up it looks like one hand with fingers on both sides; his fist has no separate fingers. (2) Behind the headband at x 400-435, y 380-425 a loose orange/red patch with a frayed edge shows between the strands, and a straight dark seam runs across three spikes at x 350-555, y 370-395. (3) The beard ends at the right in a hard flat corner (x 900-935, y 600-720), like a cut block. (4) Hoodie strings have a sharp sideways kink under the beard (x 635-715, y 802-815). (5) Card and fingers almost touch (card's edge about y 855, fingertips y 862). Eyes, letters, outlines and all four corners are clean; the boxes of the maker are true, and bottom right holds only stone.",
+   "fix": "Render the joined hands again: his four fingers visible and closed around her wrist, her fingers hidden in his fist or clearly on his sleeve, in two clearly different skin tones, no pale tips at x 990-1040, y 580-645. In the same render cover the orange patch at x 400-435, y 380-425 with hair and round off the corner of the beard at x 935, y 645."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "In the row of twelve my eye went first to the red car with the glowing blue shield right beside ours, then to ours. Ours holds its place by the orange/purple halves, the huge black hair and the yellow '1'. What holds it back: its middle and bottom (hoodie, beard, wall) are one large dark brown-black area, and nothing in it shines as the blue shield does.",
+   "fix": "Give the picture its one brightest place at the joined hands: a strong, nearly white-yellow glow behind them (centre x 1030, y 600, about 350 px wide) that fades into the purple, and make the wall on the left (x 0-530, y 860-1080) about 30% lighter, so that the black hoodie stands out as a shape."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Title: ten years, only you older. Picture: one second later, and a girl in the air. The two numbers contradict each other and that makes you curious; no word of the title is repeated. The film delivers it: 4:58 'Ten years for you is one second for them', 5:33 the stone broke and she falls, 7:11 to 8:35 he holds her hand in the air and gets the beard, 9:39 'You look like the boy from the path. But old.' A little repetition: beard plus card say 'only you got older' again. And in the film (5:37, 7:28, 8:08, 8:34) she hangs upright, feet down, with the torn kite string in her other hand; here she flies sideways without a string, so the falling of the film is lost.",
+   "fix": "Turn her from about 42 to about 15 degrees, feet down above the gap (boots near x 1120-1250, y 960-1030), still held at the same hand, and put the torn string of the kite in her free hand as at 8:08. Then the picture shows the very scene of the film and adds 'she falls' to the title."
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. He holds the falling girl's hand beside the broken wall and gets a beard (7:11 to 8:35), and ten years for him are one second for the others (4:58). The floating card with the young face is not a scene, but its meaning is true: the phone hangs in the air at 1:39, and he was that boy. Sideways pose and purple sky are exaggeration, not a false promise."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. Hero and girl are the same figures as in the film, made with the channel's own code; the picture on the card is the hero himself. No logo, no foreign character seen anywhere in the picture."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "No. The girl is frightened and in the air, but she is held by the hand; no wound, no blood, nothing sexual."
   }
  }
 }

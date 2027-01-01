@@ -6,62 +6,62 @@
  "scores": {
   "question": {
    "question": "After ONE second at 336 px: what is happening, and what do you want to know?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Row sheet, before reading the title: a man with a big beard holds a flying girl by the hand, '1 SECOND LATER', and a small picture of the same boy without a beard. So the impossible thing (a beard in one second) arrives at the first look. What does not arrive at 336 px: that she is FALLING. Both mouths are open, his arm is easy, her boots hang level with the wall, and the gap under her (x 890-1440, y 890-1050) has the same flat violet as the sky: no river, no rocks, no depth. It can also be read as a man swinging a child for fun. Clear, but the burning half of the question (will he save her?) is mild.",
+   "fix": "Show the drop: take the wall away under the girl from x 960 to 1420 right down to the bottom edge (now a sill of stone closes it at y 1000-1050) and put dark rocks and white water small and far below in that opening, darker than the sky. Keep the falling stones, but let two of them fall below her boots."
   },
   "focus": {
    "question": "Is there one main thing, and does the eye land on it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Blurred at 336 px, the dark head with the red headband on orange is the biggest shape and comes first; his eyes and his arm lead to the girl. The yellow '1' (x 975-1190, y 25-380), as tall as his face and the strongest contrast in the picture, pulls at the same moment. The phone is small and stays third or fourth. One rival.",
+   "fix": "Make the '1' about 20% smaller (from 313 to about 250 px high) with its foot on the same line as LATER, and move the whole block about 30 px to the right, so that there is air between the '1' and the hair tip at (965,325)."
   },
   "feeling": {
    "question": "At 168 px: can you still read the face or the body?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "168 px: two white eyes looking to the girl, raised brows, her round mouth: startled or worried, and it can be read. His mouth is a white arc of about 4 pixels in a dark beard and looks as much like a frown as like a cry. His body says nothing: the trunk stands straight, the shoulders are level, the arm holds a whole child without weight. Readable, but an ordinary startle; not 'I must not let go', which is the feeling of 7:07 to 8:50 in the film.",
+   "fix": "Put the weight of her into him: lean trunk and head 12 to 15 degrees back to the left, away from her, right shoulder pulled down towards her, arm fully stretched. Open the mouth about 40% larger (now about 100 px wide at (805,615)) and push the inner ends of the brows up."
   },
   "hero": {
    "question": "Is it our hero, on model (style.md), and known from hair, headband and clothes at 168 px?",
-   "score": null,
-   "seen": "",
+   "score": 10,
+   "seen": "168 px: black-brown spikes, red headband and dark hoodie are there at once, and the phone shows the same hair and headband without the beard, so the beard does not hide who he is. Compared with the film at 1:20 (young, annoyed) and 8:07 (beard, long side hair): the same model, same eyes, same cords on the hoodie. Searched for something off model and found nothing; the red shoes are outside the picture because it is a close shot.",
    "fix": ""
   },
   "craft": {
    "question": "At full size: hands, eyes, edges, light, letters, joins. Look at every corner.",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 5,
+   "seen": "Letters, eyes, her face, both hands (his fist around her wrist, her fingers past it) and all four corners are clean. But I found more than one mistake, so 8 ('one you must search for') is not true, and between 8 and 5 I take the lower as my instructions say. (1) Easiest to see, no zoom needed: the hole in the wall under the girl, x 890-1440, y 890-1050, is a neat six-sided flat violet shape with a thin rim; at 336 px it looks like a sheet of purple paper. (2) Beard: a straight horizontal line at y 683 from x 475 to 670, above it vertical strands, below it fans of another texture and hard black patches at (640-720, 715-760). (3) Hair: straight dark steps across the back spikes at y 370-392, x 342-555, and again at y 422, x 405-470; beside it the headband ends frayed at x 465-480 and an orange-red scrap sits loose at (400-433, 385-425). (4) Coat: the white outline eats the edge of the girl's skirt and leaves a ragged grey smear from (1080,750) to (1190,710). (5) At 200%: dot patterns on her forehead and on the wall (bottom left, y 980), stair steps on the right edge of the phone. 2 to 5 need zoom or a careful look.",
+   "fix": "First the hole (see 'question': open it to the bottom edge with something deep and dark in it, and give the broken stones real thickness and rough, uneven ends). Then in the same pass: paint the vertical strands of the beard on over the line at y 683 down to about y 740; cover the steps at y 370-422 with the dark of the hair; redraw the skirt edge from (1080,750) to (1190,710) in clean blue before the white outline is made."
   },
   "stands_out": {
    "question": "In the row of other videos (the sheet that `check` draws): do you see it first?",
-   "score": null,
-   "seen": "",
-   "fix": ""
+   "score": 8,
+   "seen": "Row sheet, 12 pictures: I saw the red woolly hat with '100X GRAVITY' (top left) first and ours second, because it is the only one with a warm orange and a violet half. The crashed car with '1%.' next to it came third. In its own line of four ours comes first. Among the first two, not first every time: the right half is a middle violet with grey-violet stones, duller than the neighbours' blue.",
+   "fix": "Raise the contrast of the right half: violet about 15% lighter and cleaner directly behind the girl (x 1000-1650, y 380-800), falling off to deep violet at the right edge, and the wall clearly darker than now, so that she and the letters jump out."
   },
   "with_title": {
    "question": "Do title and picture together say more than each alone, and does the film really show this?",
-   "score": null,
-   "seen": "",
+   "score": 10,
+   "seen": "Title: 10 years, time stopped, only you got older. Picture: 1 second later, a beard, and a girl who would fall. '1 second' against '10 years' is the riddle, and the girl is not in the title at all: she is the price. The film delivers it: 1:20 'One second!' with this annoyed face and the phone; 4:58 'Ten years for you is one second for them'; 5:33 to 5:40 the broken stone and the girl falling; 7:07 he takes her hand; 8:07 'You have a beard now', hand in hand at the broken wall. The phone hangs in the air in the film too. Three words, none of them the main word of the title; title 57 letters. Looked for something the film does not do: her lying sideways and both of them crying out is pushed further than the still scene at 8:07, but the meaning is exact.",
    "fix": ""
   }
  },
  "veto": {
   "misleading": {
    "question": "It shows something that does not happen in the film and is not its true meaning",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "The beard, the held hand, the broken bridge wall, the falling girl and the annoyed young face with the phone are all in the film (1:20, 5:33, 7:07, 8:07), and ten years for him are one second for the world (4:58). Only the pose is stronger than in the film."
   },
   "borrowed": {
    "question": "Somebody else's character, logo or picture",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "Hero and girl are the film's own models; the phone has no logo, the letters are plain. Nothing of the other channels in the row is used."
   },
   "shocking": {
    "question": "Gore, sexual content, or a child shown as harmed",
-   "found": null,
-   "why": ""
+   "found": false,
+   "why": "A child in danger, but held by the hand, whole and unhurt; no blood, no wound, nothing sexual. In the film she is saved."
   }
  }
 }
