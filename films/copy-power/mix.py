@@ -10,6 +10,8 @@ from core.audio import sampler as S
 from core.audio.pluck import pluck
 from core.audio.sfx import *
 HERE = os.path.dirname(os.path.abspath(__file__)); TL = json.load(open(f'{HERE}/timeline.json')); SH = {s['id']: s for s in TL['shots']}; BT = {k: s.get('B') or [l['t'] for l in s['L']] for k, s in SH.items()}; rng = np.random.default_rng(3); S.seed(4); TAIL = 5.
+# a recorded narrator: voice/narrator/<line>.flac, placed by voice/narrator.json (start, length, loudness of each line); without the recordings the built-in voice speaks
+NARR = json.load(open(f'{HERE}/voice/narrator.json')) if os.path.isdir(f'{HERE}/voice/narrator') else {}
 mid = lambda p: S.midi(p) if isinstance(p, str) else p
 hz = lambda p: 440 * 2 ** ((mid(p) - 69) / 12)
 tone = lambda f, d, ph=0: np.sin(2 * np.pi * f * t_(d) + ph)
@@ -269,7 +271,7 @@ def chapter(c):
     for s in ss:
         for l in s['L']:
             if 'id' not in l: continue
-            p = f"{HERE}/voice/{l['id']}.wav"; x, sr = sf.read(p if os.path.exists(p) else f"{HERE}/voice/flac/{l['id']}.flac", dtype='float32'); x = soxr.resample(x, sr, SR); x = hp(x, 85); x = compress(norm(x, .9), .16, 3.); x = x + bp(x, 2500, 6500) * .22; m = np.abs(x) > .03; x = x * (.14 / (np.sqrt(np.mean(x[m] ** 2)) + 1e-9)); y = np.stack([x, x], 1).astype(np.float32); w = {'HEAD': .30, 'N': .05}.get(l['who'], .10)
+            n_ = NARR.get(l['id']); l = {**l, 't': n_['t'], 'd': n_['d']} if n_ else l; p = f"{HERE}/voice/narrator/{l['id']}.flac" if n_ else f"{HERE}/voice/{l['id']}.wav"; x, sr = sf.read(p if os.path.exists(p) else f"{HERE}/voice/flac/{l['id']}.flac", dtype='float32'); x = soxr.resample(x, sr, SR); x = hp(x, 85); x = compress(norm(x, .9), .16, 3.); x = x + bp(x, 2500, 6500) * .22; m = np.abs(x) > .03; x = x * (.14 / (np.sqrt(np.mean(x[m] ** 2)) + 1e-9)) * (n_['g'] if n_ else 1); y = np.stack([x, x], 1).astype(np.float32); w = {'HEAD': .30, 'N': .05}.get(l['who'], .10)
             y = np.pad(y, ((0, int(.8 * SR)), (0, 0))); y = y + S.room(y, size=.35 if l['who'] == 'HEAD' else .16, mix=1.)[:len(y)] * w; pan = {'KADE': .18, 'MIRA': .15, 'BIX': .15, 'GOR': .15, 'PELL': .25, 'PELL2': -.25}.get(l['who'], 0); y *= np.array([1 - max(0, pan), 1 + min(0, pan)], np.float32); i = int((s['t'] + l['t'] - T0) * SR); y = y[:N - i]; vo[i:i + len(y)] += y
     duck = uniform_filter1d(uniform_filter1d((np.abs(vo[:, 0]) + np.abs(vo[:, 1]) > .03).astype(np.float32), int(.3 * SR)).clip(0, .35) / .35, int(.16 * SR))[:, None]; env = np.sqrt(uniform_filter1d((mus ** 2).mean(1), int(.5 * SR)) + 1e-9)[:, None]; low = np.minimum(.5, .14 * 10 ** (-12 / 20) / env); np.save(f'{HERE}/out/_c{c}.npy', np.stack([vo, fx * (1 - .42 * duck), mus * (1 - duck + duck * low)]).astype(np.float32)); return c, T0, T1, sorted(set(missing))
 def lufs(x, f='/dev/shm/_l.wav'):

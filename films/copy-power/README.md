@@ -18,3 +18,5 @@ The finished videos are not stored here (too big for git); `sh build.sh` makes t
 | `art.js` | The channel banner and logo, and the teaser's last card. |
 
 See one shot: serve the page with `?id=l20`, or a stretch with `?from=720&to=764`.
+
+The published film uses a recorded narrator. Put its lines in `voice/narrator/<line id>.flac`; `voice/narrator.json` says when each one starts, how long it runs and how loud it is. Without that folder the built-in narrator speaks instead.

@@ -12,6 +12,7 @@ FONTS (SIL Open Font License 1.1; licence texts in fonts/)
 
 VOICES
 - Kokoro-82M (Apache 2.0) through kokoro-onnx (MIT), generated locally from voice/lines.json: am_michael (narrator), am_puck (Bix), am_fenrir (Kade), bf_emma (Mira), am_onyx (Gor), am_liam and am_eric (Pell), bm_george (Headmaster), af_heart (Wren). They are AI voices.
+- Narrator in the published film: "Mike - 2D & 3D POV/Storytime", an AI voice from the ElevenLabs voice library, generated with Eleven v4 on a paid plan. The recordings are not stored here.
 
 MUSIC SAMPLES
 - VS Chamber Orchestra: Community Edition (Versilian Studios), CC0 1.0.
