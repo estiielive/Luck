@@ -5,7 +5,7 @@ import { PAL, HERO, MAGE, LIGHT, KITS, drawHero, drawMage, heroParts, mageParts,
 import { HOR, mixc } from './sets.js';
 import { makePost } from './post.js';
 import { makeWorld } from './world.js';
-import './places.js'; import './places2.js';
+import './places.js'; import './places2.js'; import './places3.js';
 import { lens, move, floorY, floorAt, toFilm } from './camera.js';
 import * as F from './fx.js';
 export { clamp, lerp, seg, ss, eio, eo, ei, back, hash, vnoise, TAU, PAL, KITS, F, poly, curve, circle, line, add, rotv, drawParts, tube, maskPath, maskFace, mixc, HOR, walk };
@@ -18,7 +18,7 @@ export const setFx = o => Object.assign(fx, o);
 const T2 = t => Math.floor(t * 12 + 1e-6) / 12;
 // ---------- camera: size name or zoom; a slow push is always on unless told otherwise
 const SIZE = { wide: [.84, 565], full: [1.18, 610], med: [1.72, 590], mid: [2.15, 560], close: [2.75, 530], face: [3.7, 512] };
-export function shot(x, size = 'med', o = {}) { const [z0, y0] = typeof size === 'number' ? [size, o.y ?? 560] : SIZE[size], k = (o.push ?? 0) * .5, sh = o.shake ?? 0, t = T.abs, vz = V ? (o.vz ?? (z0 > 2 ? .74 : z0 > 1.5 ? .8 : .95)) : 1, bx = V && o.vx !== undefined ? o.vx : x; cam = { x: bx + (o.pan ?? 0) * (T.u - .5), y: (o.y ?? y0) + (o.tilt ?? 0) * (T.u - .5), z: z0 * vz * (1 + k * (T.u - .3)), z0: o.z0 ?? z0 * vz, r: o.r ?? 0, px: bx, pitch: o.pitch ?? 0, yaw: o.yaw ?? 0 }; if (window.SC) window.SC.base = { ...cam }; else if (!o.own) cam = move(cam, NOW, T.t, VW); else { cam.sx = o.sx ?? 0; cam.mb = o.mb ?? 0; } cam.x += (vnoise(t * 17) - .5) * 2 * sh; cam.y += (vnoise(t * 19 + 40) - .5) * 2 * sh; cam.r += sh ? (vnoise(t * 13 + 9) - .5) * .0012 * sh : 0; return cam; }
+export function shot(x, size = 'med', o = {}) { const [z0, y0] = typeof size === 'number' ? [size, o.y ?? 560] : SIZE[size], k = (o.push ?? 0) * .5, sh = o.shake ?? 0, t = T.abs, vz = V ? (o.vz ?? (z0 > 2 ? .74 : z0 > 1.5 ? .8 : .95)) : 1, bx = V && o.vx !== undefined ? o.vx : x; cam = { x: bx + (o.pan ?? 0) * (T.u - .5), y: (o.y ?? y0) + (o.tilt ?? 0) * (T.u - .5), z: z0 * vz * (1 + k * (T.u - .3)), z0: o.z0 ?? z0 * vz, r: o.r ?? 0, px: bx, pitch: o.pitch ?? 0, yaw: o.yaw ?? 0 }; if (window.SC) window.SC.base = { ...cam }; else if (!o.own) cam = move(cam, NOW, T.t, VW); else { cam.sx = o.sx ?? 0; cam.mb = o.mb ?? 0; cam.fov = o.fov; if (o.px !== undefined) cam.px = o.px; } cam.x += (vnoise(t * 17) - .5) * 2 * sh; cam.y += (vnoise(t * 19 + 40) - .5) * 2 * sh; cam.r += sh ? (vnoise(t * 13 + 9) - .5) * .0012 * sh : 0; return cam; }
 function tr(f, c = cam) { const z = 1 + (c.z - 1) * f; return [z * B, W / 2 + (c.sx ?? 0) * W - (960 + (c.x - 960) * f) * z * B, H / 2 - (540 + (c.y - 540) * f) * z * B]; }
 export const project = (x, y, f = 1) => { const [s, tx, ty] = tr(f); return [x * s + tx, y * s + ty]; };
 export function use(g, f = 1) { const [s, tx, ty] = tr(f), k = g === e ? .5 : 1, r = cam.r || 0; g.setTransform(k, 0, 0, k, 0, 0); if (r) { g.translate(W / 2, H / 2); g.rotate(r); g.translate(-W / 2, -H / 2); } g.transform(s, 0, 0, s, tx, ty); return g; }
@@ -147,6 +147,9 @@ const r0 = v => v && v > 0;
 let SH = {}, CH = Q => Q; export const register = o => { for (const k in o) SH[k] ??= o[k]; };
 function clear() { for (const g of [w, a, e]) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); } e.globalCompositeOperation = 'lighter'; TXT.length = 0; fx = {}; SET = null; ACT = []; }
 let HOOK = null;
+// play a moment of another shot inside this one
+export function replay(id, t) { const s = TL.shots.find(q => q.id === id), Q = s.B ?? s.L.map(l => l.t), sv = { ...T }; Object.assign(T, { id: 'r_' + id, t, tt: T2(t), d: s.d, u: clamp(t / s.d), at: k => Q[k] ?? 1e9, l: k => t - (Q[k] ?? 1e9), cut: (...k) => k.filter(i => t >= (Q[i] ?? 1e9) - .09).length, L: [], talk: null }); SH[id](T); Object.assign(T, sv); }
+export const FILM = () => TL.shots.at(-1).t + TL.shots.at(-1).d, startOf = id => TL.shots.find(q => q.id === id).t;
 export function frame(abs) { clear(); let i = 0, j = TL.shots.length - 1; while (i < j) { const m = (i + j + 1) >> 1; if (TL.shots[m].t <= abs + 1e-6) i = m; else j = m - 1; } const s = TL.shots[i], t = abs - s.t, L = s.L; const Q = (s.B ?? s.L.map(l => l.t)); let talk = null; for (const l of L) if (l.id && t >= l.t && t < l.t + l.d) talk = { who: l.who, k: +(env[l.id]?.[Math.floor((t - l.t) * 12)] ?? 0) / 9 };
   T = { id: s.id, cut: (...k) => k.filter(i => t >= (Q[i] ?? 1e9) - .09).length,  t, tt: T2(t), d: s.d, u: clamp(t / s.d), abs, l: k => t - (Q[k] ?? 1e9), at: k => Q[k] ?? 1e9, L, talk }; if (window.SC) window.SC = { act: [], t, id: s.id }; const mv = PLAN[s.id]; NOW = mv ? mv.find((q, k) => t < q.t1 - 1e-4 || k === mv.length - 1) : null; shot(2000, 'med'); const f = SH[s.id]; if (f) f(T); else { flat('#8A5A78'); txt(s.id + ' ' + L.map(l => l.text ?? '').join(' ').slice(0, 40), 0, 540, 60, -9); }
   if (HOOK !== null && abs - HOOK < 3.4) { T.t = abs - HOOK; const out = 3.2; txt('WHAT IF YOU COULD', 0, 168, 56, -9, { out }); txt('COPY ANY POWER?', 0, 240, 66, -9, { col: '#FFC23D', out }); T.t = t; }   // the short opens with the question
