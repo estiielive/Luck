@@ -1,6 +1,6 @@
-Three Seconds: demo film of the Ink & Ember style.
+What If You Could COPY Any Superpower... But It Has To HIT You First?  An episode in the Ink & Ember style.
 
-No AI-generated images, no stock footage, no outside pictures: every figure, place and effect is drawn by the code in this folder.
+Story, characters, pictures, music and sound effects were made for this film. No stock footage, no outside pictures: every figure, place and effect is drawn by the code in this folder.
 
 CODE
 - Uses helper functions of, and is rendered with, Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar), loaded from the library folder at build time.
@@ -10,9 +10,9 @@ FONTS (SIL Open Font License 1.1; licence texts in fonts/)
 - Caveat Brush: Google Inc. (fonts/CaveatBrush-Regular.ttf)
 - Bangers: The Bangers Project Authors, github.com/googlefonts/bangers (fonts/Bangers-Regular.ttf)
 
-VOICE
-- Kokoro-82M (Apache 2.0) through kokoro-onnx (MIT), voice am_michael, generated locally from voice/lines.json.
+VOICES
+- Kokoro-82M (Apache 2.0) through kokoro-onnx (MIT), generated locally from voice/lines.json: am_michael (narrator), am_puck (Bix), am_fenrir (Kade), bf_emma (Mira), am_onyx (Gor), am_liam and am_eric (Pell), bm_george (Headmaster), af_heart (Wren). They are AI voices.
 
 MUSIC SAMPLES
 - VS Chamber Orchestra: Community Edition (Versilian Studios), CC0 1.0.
-All other sounds (magic, snaps, steps, clock, impact) are synthesized by mix.py with the library's core/audio/sfx.py.
+The score is written in mix.py. Harp and music box are synthesized, and so are all the sound effects (mix.py with the library's core/audio/sfx.py and pluck.py).

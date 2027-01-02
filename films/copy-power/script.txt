@@ -310,7 +310,7 @@ o22 | [3.6]
 o23 | And the mask screams.
 o24 | It isn't her. It was never her. / It grabs her arm, and it swings.
 o25 | And you put one hand on the mask, / and you read the words on your arm.
-o26 | Give. It. Back.
+o26 | Give. / It. / Back.
 o27 | [3.4]
 ## 16 EVERYTHING GOES HOME
 p1 | Everything goes home.

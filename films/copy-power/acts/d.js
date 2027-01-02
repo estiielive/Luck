@@ -131,5 +131,5 @@ function trail(x, y, an, T) { for (let i = 1; i < 12; i++) F.glow(E(), x - Math.
 // a memory comes back: the card lands on you and the scene warms
 function home(T, n, t, face, k) { const sizes = ['mid', 'close', 'face'], r = one('plaza:dawn', 'hero', sizes[k], { pose: 'stiff', face: [[0, 'stare'], [T.at(k > 1 ? 2 : k && T.L.length > 1 ? 1 : 0) + .45, face]], off: 0, head: [.25, 0] }); const u = eio(clamp(t / .5)); if (t < .5) card(n, lerp(2420, 2030, u), lerp(180, 440, u), 84 * (1 - .6 * u), 1.2 * (1 - u)); else F.glow(E(), 2000, 490, 560, '#FFD98A', .8 * Math.exp(-(t - .5) * 2.5)); dust(14); }
 // the three words on your arm
-function arm2(T) { const t = T.at(2); arm([['GIVE IT', -60, 30, 190, t + .1], ['BACK', 380, 40, 190, t + .7]]); }
+function arm2(T) { const t = T.at(2); arm([['GIVE IT', -130, 45, 190, t + .1], ['BACK', 380, 50, 190, t + .7]]); }
 function arm3(T, d) { arm([['GIVE IT', -130, 45, 200, -d], ['BACK', 380, 50, 200, -d]]); }
