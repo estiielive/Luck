@@ -190,7 +190,7 @@ Object.assign(KITS, {
   lady: kit('#D8A04A', '#96643A', '#B88038', '#7C4E34', '#96634A', '#5C3A3E', '#2B2238', '#191226', { hair: 'bun' }),
   bixpj: kit('#8FC0E8', '#5A86BC', '#74A6D4', '#46709E', '#CF9566', '#8C5B50', '#4A2E2A', '#2A1822', { hair: 'curls', glasses: 1 }),
 });
-KITS.pell2 = KITS.pell; KITS.old = { ...KITS.wren, hair: null };
+KITS.pell2 = KITS.pell; KITS.kid2 = { ...KITS.kid, scarf: PAL.scarf, scarfS: PAL.scarfS, tails: 1 }; KITS.old = { ...KITS.wren, hair: null };
 // hair, in head units: +x is the way the face looks, y down. `back` goes behind the head, `front` on top of it
 const HAIR = {
   spikes: { front: [[[-1.0, .2], [-1.34, -.3], [-1.02, -.42], [-1.3, -.95], [-.78, -.86], [-.78, -1.45], [-.28, -1.06], [.02, -1.6], [.36, -1.04], [.84, -1.36], [.8, -.8], [1.04, -.5], [.6, -.6], [.36, -.4], [.1, -.66], [-.2, -.42], [-.46, -.68], [-.72, -.2]]], sharp: 1 },

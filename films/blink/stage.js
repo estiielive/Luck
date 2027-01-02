@@ -42,7 +42,7 @@ export const ruin = () => { SET.tags.add('ruin'); SET.tags.delete('crowd'); };
 const DIAL = { plaza: [2460, 1620, -2960], roof: [2420, 1393, -2208], arena: [2900, 2025, -5780], tower: [1950, 680, -860] };
 export const at3 = p => toFilm(L3(), p);
 // things that move in the 3D world (built once round their own origin): prop3('bus', { x, y, z, ry, rx, rz, k })
-export const prop3 = (name, q) => { SET.tags.add(name); (SET.move ??= {})[name] = q; };
+export const prop3 = (name, q) => { SET.tags.add(name); if (name === 'bus' && !q.empty) SET.tags.add('busfolk'); (SET.move ??= {})[name] = q; };
 export const on3 = (q, p) => { const c = Math.cos(q.ry ?? 0), s = Math.sin(q.ry ?? 0), cp = Math.cos(q.rx ?? 0), sp = Math.sin(q.rx ?? 0), k = q.k ?? 1, y = p[1] * cp - p[2] * sp, z = p[1] * sp + p[2] * cp; return at3([(p[0] * c + z * s) * k + (q.x ?? 0), y * k + (q.y ?? 0), (-p[0] * s + z * c) * k + (q.z ?? 0)]); };
 // the world stands still: leaves, flames and crowds stop too
 export const still = t => { SET.still = t; };
