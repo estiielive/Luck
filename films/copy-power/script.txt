@@ -1,0 +1,352 @@
+# What If You Could COPY Any Superpower... But It Has To HIT You First?
+# id | voice lines, separated by " / ".  A tag like "KADE:" changes the speaker; no tag is the narrator.  [1.6] = seconds of picture with no voice.
+## 1 THE HOOK
+a1 | You are about to get hit by lightning.
+a2 | On purpose.
+a3 | [1.5]
+a4 | Because anything that hits you... / becomes yours.
+a5 | You can copy any superpower in the world. / But it has to hit you first.
+a6 | So. How many hits can you take?
+a7 | Oh, and there's one more thing. / Every time you take a power, something small falls out of your head.
+a8 | You won't notice. / Not until you need it.
+## 2 NUMBER FIVE HUNDRED
+b1 | One week earlier.
+b2 | This is Emberfall Academy. / Five hundred students. / Four hundred and ninety-nine superpowers.
+b3 | You're the other one.
+b4 | They tested you for powers twice. / The second time, the machine said sorry.
+b5 | That big board is called the Ladder. / Beat someone in a fight, and you take their number.
+b6 | At the top is Kade. / Lightning. / He once electrocuted a vending machine, because it was out of chips.
+b7 | Number two is Mira. Ice. / She could be number one. / She says letting Kade have it keeps him quiet.
+b8 | Number three is Gor. Super strength. / Gor once hugged a bus. / It's a smaller bus now.
+b9 | Then there's Pell. / Pell is number four. / And five. And six. And seven.
+b10 | And if you keep going down... / past the cobwebs... / past the lamp that nobody fixes...
+b11 | Number five hundred. / Hello.
+b12 | One place above you is your best friend, Bix.
+b13 | Bix's power is called Return. / Anything he touches goes back to whoever it belongs to.
+b14 | So far, he has returned eleven pencils.
+b15 | [1.3] / BIX: Sorry!
+b16 | BIX: It's not really a fighting power. / No. It really isn't.
+## 3 WREN
+c1 | So why stay at a school where you're last at everything?
+c2 | Because of her.
+c3 | Wren. / Your big sister.
+c4 | Four years ago, she was number one. / She won the final, and the whole school screamed her name.
+c5 | The winner gets to climb the clock tower, and meet the Headmaster. / That's the prize.
+c6 | So up she went.
+c7 | And she never came back down.
+c8 | HEAD: She left town. / HEAD: Very sudden. / HEAD: Very sad.
+c9 | That's what the Headmaster said.
+c10 | But her shoes were still by the front door.
+c11 | Who leaves town without their shoes?
+c12 | Before all that, she taught you one thing. Up on the roof. / A whistle. Five notes.
+c13 | [3.0]
+c14 | WREN: If you ever get lost, whistle that. / WREN: I'll whistle back.
+c15 | You've whistled it every night, for four years.
+c16 | [3.8]
+c17 | Nothing.
+## 4 THE SANDWICH
+d1 | Then, on Monday, Kade wants your lunch.
+d2 | KADE: Sandwich. Now.
+d3 | You say no. / You're not being brave. / It's just a really good sandwich.
+d4 | KADE: Wrong answer.
+d5 | [1.3]
+d6 | And the whole world turns blue.
+d7 | For one second, you can see how lightning works. / Where it starts. / Where it wants to go. / Like somebody drew you the instructions.
+d8 | Then something small slips out of the back of your head.
+d9 | You don't notice. / You're busy being on fire.
+d10 | Kade laughs. / Everybody laughs.
+d11 | You point at him. / You only want to say, hang on a second.
+d12 | [1.7]
+d13 | Nobody's laughing now.
+d14 | Kade is in the wall. / Not near the wall. / In it.
+d15 | BIX: Did you... / BIX: always have that?
+d16 | You look at your hand. / It's still fizzing.
+d17 | HEAD: Well, well.
+d18 | The Headmaster never comes downstairs. / Never.
+d19 | HEAD: We haven't held the Ladder finals in four years. / HEAD: I think it's time.
+d20 | HEAD: Sixteen fighters. One winner. / HEAD: And the winner comes up to see me.
+d21 | Up the tower. / Where Wren went.
+d22 | You sign your name before he finishes the sentence.
+## 5 THE RULES
+e1 | So Bix makes a list.
+e2 | BIX: Rule one. It has to hit you.
+e3 | You test it. He throws a shoe at you. / Nothing. / It's just a shoe.
+e4 | You walk into a door. / And suddenly, you can... / no. You've just walked into a door.
+e5 | BIX: Rule two. It really hurts.
+e6 | You both agree on rule two.
+e7 | BIX: Rule three.
+e8 | Bix stops writing.
+e9 | BIX: I don't know what rule three is. / BIX: But there's always a rule three.
+e10 | At lunch, there are strawberries. / Your favorite. You've loved them since you were two.
+e11 | You take a bite.
+e12 | It tastes like wet paper.
+e13 | And across the room, Kade is on his ninth bowl.
+e14 | KADE: Since when do I like these?
+e15 | Weird.
+## 6 ROUND ONE: PELL
+f1 | Round one. / You, against Pell.
+f2 | And Pell. / And Pell. / And Pell.
+f3 | PELL: There's twelve of us. / PELL2: Thirteen. / PELL: Who's that?
+f4 | The bell rings.
+f5 | You throw lightning. It's a great shot. / You get one.
+f6 | The other twelve are now annoyed.
+f7 | [2.2]
+f8 | You can't outrun them. You can't out-punch them. / So you do something nobody has ever done in the Ladder.
+f9 | You stop. / You put your hands down. / And you smile.
+f10 | Twelve fists land at the same time.
+f11 | [0.9] / Blue again. / One becomes two. Two becomes four. / Oh, that's smart.
+f12 | And something slips out of your head. / It has a waggy tail.
+f13 | You don't notice.
+f14 | Because now there are two of you. / Now there are ten. / Now there are a hundred.
+f15 | A hundred of you look at Pell. / Pell looks at a hundred of you.
+f16 | PELL: I give up. / PELL2: Me too. / PELL: Me three.
+f17 | Round one. You win.
+f18 | That night, you ask your clones to do your homework. / They take a vote. / They vote no.
+f19 | But here's where it gets strange.
+f20 | Outside the gate, there's a little dog. / It's so happy to see you, it falls over.
+f21 | You scratch its ears. You say, what a nice dog. / Whose is it?
+f22 | Bix stops smiling.
+f23 | BIX: That's... / BIX: your dog.
+f24 | You laugh. / Bix doesn't.
+f25 | PELL: Biscuit! Here, Biscuit!
+f26 | And the dog runs straight to Pell.
+f27 | PELL: How do I know his name?
+## 7 THE HOLLOW
+g1 | You tell yourself you're just tired. / You've been hit by lightning, and by twelve Pells. / Anyone would be tired.
+g2 | Besides, there are bigger things to be scared of.
+g3 | There's a reason the school has walls.
+g4 | It comes at night. It wears a mask made of bone. / People call it the Hollow.
+g5 | It doesn't talk. It doesn't run. / It just walks up to someone with a power... / and touches them.
+g6 | And then they don't have a power anymore.
+g7 | Firefighters. Soldiers. Heroes with their own lunchboxes. / Forty-one people, so far.
+g8 | It keeps every single power it takes. / And nobody has ever made it stop.
+g9 | It first showed up four years ago.
+g10 | Remember that. / You won't.
+## 8 ROUND TWO: MIRA
+h1 | Round two. / Mira.
+h2 | Now, Mira is smart. / She watched your last fight six times. / With a notebook.
+h3 | The bell rings.
+h4 | And Mira sits down.
+h5 | MIRA: You copy whatever hits you. / MIRA: So, I'm not going to hit you.
+h6 | And she opens a book.
+h7 | You throw lightning. / She puts up a wall of ice. / She doesn't look up.
+h8 | You send in a hundred clones. / She freezes the floor.
+h9 | [2.4]
+h10 | She turns a page.
+h11 | You can't win unless she hits you. And she is never going to hit you. / So you need a plan. / Something brave. Something brilliant.
+h12 | You run head first into the wall.
+h13 | [1.4]
+h14 | Everyone goes quiet.
+h15 | MIRA: Did you just...
+h16 | Technically... / it hit you.
+h17 | Blue. / Cold is just things holding very, very still. / Who knew?
+h18 | Something slips out of your head. / This one has a blue door.
+h19 | You don't attack Mira. / You freeze the floor under her chair.
+h20 | And then you give it a little push.
+h21 | [2.8]
+h22 | MIRA: That... / MIRA: was the stupidest thing I have ever seen.
+h23 | And she's out of the ring. / Round two. You win.
+h24 | You walk home feeling brilliant. / Two fights. Three powers. One more win, and you're in the final.
+h25 | You get to the corner by the clock. / And you stop.
+h26 | Left? / Or right?
+h27 | You have walked home from here every day of your life. / Left... or right?
+h28 | You stand there for eleven minutes.
+h29 | MIRA: It's left.
+h30 | Mira is behind you, with her book.
+h31 | MIRA: Left, then the blue door. / MIRA: Watch the third step. It squeaks.
+h32 | You have never told her where you live.
+h33 | She has never been to your house.
+h34 | Mira goes pale. / And Mira was already pretty pale.
+## 9 RULE THREE
+i1 | She drags you both to the library, and she draws it out.
+i2 | MIRA: It isn't copying. / MIRA: It's a swap.
+i3 | MIRA: A power goes in. / MIRA: So something has to come out.
+i4 | A memory.
+i5 | MIRA: And it goes to whoever hit you.
+i6 | Kade got the taste of strawberries. / Pell got your dog. / And Mira got the way home.
+i7 | Bix takes out the list. / And he fills in rule three.
+i8 | BIX: So stop. / BIX: Please. Before it takes something big.
+i9 | He's right. You know he's right.
+i10 | But out of the window, there's the tower. / One more fight, then the final. / And then you get to go up there, and ask him where she is.
+i11 | So you make a deal with yourself. / One more hit. / Just one.
+i12 | Mira writes your address on your arm. / In pen. / Just in case.
+## 10 ROUND THREE: GOR
+j1 | Round three. / Gor.
+j2 | Gor is nine feet tall. / He sends flowers to everyone he beats.
+j3 | One punch from Gor isn't a swap. / It's a funeral. / With very nice flowers.
+j4 | So what you need is a very, very small hit.
+j5 | GOR: Sorry in advance!
+j6 | [1.8]
+j7 | You slide. You dodge. / You leave clones behind you, like a trail of bad ideas.
+j8 | You try lightning. / It tickles.
+j9 | So you stop right in front of him. You point at your own forehead. / And you say, bet you can't do a little one.
+j10 | Gor thinks about it. / Gor is a very polite boy.
+j11 | He holds out one finger...
+j12 | [1.2]
+j13 | You go through the wall. / You go through the wall behind that. / You go through the cafeteria.
+j14 | Blue. / Oh. / So that's what strong feels like.
+j15 | Something comes loose. / This one's heavy. / It has candles on it.
+j16 | And then you walk back. / It takes a while.
+j17 | Gor swings. / You catch it.
+j18 | The floor cracks. / The crowd forgets to breathe.
+j19 | You pick up Gor. All of him. / And you put him down outside the ring. / Gently. He did say sorry.
+j20 | You win.
+j21 | But Gor is sitting on the sand, crying.
+j22 | GOR: It was such a nice party. / GOR: Your mom made the cake herself.
+j23 | You smile at him. / You have no idea what he's talking about.
+## 11 THE NIGHT BEFORE
+k1 | You find your house, because it's written on your arm.
+k2 | Blue door. / Third step. / Squeak.
+k3 | Mom asks if you're okay.
+k4 | You look at her face for a second too long. / Just checking.
+k5 | Then you go up to your room, and you take out the photo.
+k6 | Wren. / You've still got her.
+k7 | You've got her laugh. You've got the shoes by the door. / You've got all five notes.
+k8 | You check again. / You check all night.
+## 12 THE FINAL
+l1 | The final. / You, against Kade. / Winner goes up the tower.
+l2 | But Kade isn't putting his fists up.
+l3 | KADE: I keep having this dream. / KADE: Strawberries, in a garden. Some girl, laughing.
+l4 | KADE: It isn't mine, is it?
+l5 | You shake your head.
+l6 | KADE: So take it back. / KADE: It makes me sad, and I don't even know why.
+l7 | You'd love to. / You don't know how.
+l8 | And that's when five hundred people stop cheering at the same time.
+l9 | [2.0]
+l10 | It doesn't break down the gate. / It just walks in.
+l11 | Gor gets there first. He swings. / It puts one hand on his chest.
+l12 | And now Gor is just a big, scared kid.
+l13 | Thirteen Pells run at it. / One Pell falls over.
+l14 | Mira's ice turns into rain.
+l15 | Every power that could stop it is now walking toward you, in one pair of hands.
+l16 | Then Kade steps in front of you. / Kade.
+l17 | KADE: Run, you idiot.
+l18 | It takes him with one finger.
+l19 | And then there's just you.
+l20 | You throw everything. Lightning. Ice. / A hundred clones. Gor's best punch.
+l21 | It walks through all of it. / Like it's weather.
+l22 | And it hits you.
+l23 | [1.6]
+l24 | Blue. / And this time, it doesn't stop.
+l25 | Fire. Wind. Wings. Gravity. / Forty-five stolen powers, all at once.
+l26 | And you know what comes next. / So you hold on to her. / With everything you've got.
+l27 | Not this one. / Please. Take anything else.
+l28 | Not this one.
+l29 | [4.2]
+l30 | You stand up.
+l31 | You feel amazing. / You've never been this strong.
+l32 | You just can't work out why you're crying.
+## 13 THE WHISTLE
+m1 | And the Hollow has stopped.
+m2 | It's holding its head. / Like something just got in.
+m3 | It backs away, into the smoke. / And it's gone.
+m4 | There's no roof. There's no Ladder. / Kade, Mira, Gor and Pell have got nothing left. / And you've got all of it.
+m5 | Bix finds you sitting in the rubble. He's holding a photo.
+m6 | BIX: You dropped this.
+m7 | Two kids on a roof. / One of them is you.
+m8 | So you ask him. Who's the other one?
+m9 | Bix sits down.
+m10 | BIX: That's Wren.
+m11 | Nothing.
+m12 | BIX: That's your sister.
+m13 | You look at it for a long time. / She's got your hair. / She looks nice.
+m14 | So Bix tells you all of it. The tower. The shoes. The whistle.
+m15 | It's a sad story. / It sounds like it happened to somebody else.
+m16 | MIRA: Wait. / MIRA: The memory goes to whoever hit you.
+m17 | MIRA: So who's got Wren now?
+m18 | Nobody answers. / Because outside, down in the square... / somebody is whistling.
+m19 | [3.6]
+m20 | Five notes. / Over and over. / Like it's lost.
+m21 | MIRA: When did your sister disappear?
+m22 | BIX: Four years ago.
+m23 | MIRA: And when did the Hollow show up?
+m24 | [2.4]
+m25 | Oh.
+## 14 THE WEAKEST POWER IN SCHOOL
+n1 | You could fight her. / You've got every power she's got.
+n2 | You'd flatten the whole city. / And nobody would get anything back.
+n3 | You don't have to beat her. / You have to give it back. / All of it.
+n4 | Everybody looks at Bix.
+n5 | BIX: No. No, no, no. / BIX: I do pencils.
+n6 | MIRA: Anything you touch goes back to whoever it belongs to.
+n7 | BIX: Pencils!
+n8 | But Bix would never get near her. / You would.
+n9 | So there's one more power you need. / The weakest one in the school.
+n10 | BIX: It'll take something. / BIX: It could take anything.
+n11 | You know.
+n12 | You close your eyes. / You say, hit me.
+n13 | Bix has never hit anyone in his life.
+n14 | [1.8]
+n15 | Blue. / Just one line, this time. / From a thing, to the person it belongs to.
+n16 | It's the simplest power of all.
+n17 | And something slips out. / You don't see what.
+n18 | Bix opens his eyes. / And he says a name.
+n19 | You look behind you... / to see who he's talking to.
+n20 | [2.0]
+n21 | Mira takes your arm. She crosses out the address. / And she writes three words.
+## 15 THE WALK
+o1 | So here's what you've got left. / No name. No home. No idea who she is.
+o2 | And three words on your arm.
+o3 | You walk.
+o4 | She hits you with fire. / You keep walking. / And your first day of school is gone.
+o5 | Wind. / Keep walking. / There goes the sea.
+o6 | Stone. / There goes your favorite song.
+o7 | Every hit gives you something. / Every hit takes something.
+o8 | Learning to swim. / Snow. / Your mom, singing in the car.
+o9 | You forget who Bix is. / You forget why it hurts.
+o10 | You forget why you're walking.
+o11 | You keep walking anyway.
+o12 | And then you're right in front of her. / And she lifts her hand for the last one.
+o13 | But there's something in her head that isn't hers.
+o14 | A roof. A summer night. / A little kid, trying to whistle, and getting it wrong.
+o15 | And a big sister, laughing so hard she nearly falls off.
+o16 | Her hand stops.
+o17 | And she whistles.
+o18 | [3.4]
+o19 | You don't know the song. You don't know her. / You don't even know you.
+o20 | But it turns out there are some things nobody can hit out of you.
+o21 | You whistle back.
+o22 | [3.6]
+o23 | And the mask screams.
+o24 | It isn't her. It was never her. / It grabs her arm, and it swings.
+o25 | And you put one hand on the mask, / and you read the words on your arm.
+o26 | Give. It. Back.
+o27 | [3.4]
+## 16 EVERYTHING GOES HOME
+p1 | Everything goes home.
+p2 | Lightning goes home to Kade. / Ice goes home to Mira.
+p3 | Pell is thirteen people again. / They all hug.
+p4 | Gor picks up a bus. He's so happy. / Somebody help the bus.
+p5 | And all over the city, forty-one people look down at their own hands.
+p6 | Then the little things come home.
+p7 | Strawberries. / A blue door. A squeaky step.
+p8 | A cake with too many candles.
+p9 | A dog... / called Biscuit.
+p10 | Your mom, singing in the car.
+p11 | Your name.
+p12 | And a girl on a roof, who said, if you ever get lost, whistle.
+p13 | The mask falls off.
+p14 | She's got your hair.
+p15 | She looks at you for a really long time.
+p16 | WREN: You got tall.
+p17 | [4.5]
+## 17 THE OWNER
+q1 | So that's it. / You've got no powers now. Not one.
+q2 | Number five hundred.
+q3 | You buy some strawberries. They're perfect. / Kade still wants nine bowls.
+q4 | And Bix is a hero. / He's up to fourteen pencils.
+q5 | So everything went back to where it belongs. / Everything.
+q6 | And that's the problem.
+q7 | Because down in the square, in the dust, / the mask is moving.
+q8 | It was never Wren's. / Somebody gave it to her.
+q9 | And now it's going back to whoever it belongs to.
+q10 | Over the rooftops. Over the school. / Up, and up, and up the side of the clock tower.
+q11 | And a hand in a white glove... / catches it.
+q12 | HEAD: There you are.
+q13 | Down in the hall, what's left of the Ladder starts to turn.
+q14 | You beat the Hollow. / Nobody has ever beaten the Hollow.
+q15 | So every name in the school moves down by one. / And yours goes to the top.
+q16 | HEAD: Congratulations.
+q17 | HEAD: Do come up.
+q18 | [3.2]
+q19 | So. What memory would you trade for a superpower? / [14]
