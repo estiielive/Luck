@@ -46,6 +46,7 @@ for s in TL:
             talk = next((l.get('who') for l in s['L'] if l['t'] <= a + .3 < l['t'] + l.get('d', 0)), None); cand = [w for w in who if w[2] < 90 and w[1][3] > 250]; pk = [w for w in cand if w[0][0].upper() == talk] or cand; k0 = prev.get('k', 1) if prev else 1
             if pk and z < 2.9 and len(who) <= 3 and k0 <= 1 and not ownp:
                 w = r.choice(pk); A = w[1]; nz = min(3.5, max(z * 1.42, 2.0)) if z < 2 else min(3.6, z * 1.34); nz /= (A[3] / 560) ** .9; q['k'] = round(max(1.12, nz / z), 3); nz = z * q['k']; fx = A[4] * 70 / nz; q['dx'] = round(A[1] + fx - fm['c'][0]); q['dy'] = round(A[2] - (.7 if nz > 1.9 else .6) * A[3] - fm['c'][1]); q['px'] = A[1]; big = nz > 2.3; z = nz; wide = False
+                if re.search(r'\b(card|slip|ic|mask)\(', body): q['k'] = min(q['k'], 1.14); q['dx'] = round(q['dx'] * .3); q['dy'] = round(q['dy'] * .3)   # keep the picture he is talking about in frame
             elif k0 < 1: q['k'] = 1
             else: q['k'] = .8 if z > 1 else .9; wide = z * .8 < 1.15
         elif not hard and i: q['k'] = [.9, 1.12][i % 2] if prev.get('k', 1) == 1 else 1
@@ -76,7 +77,7 @@ for s in TL:
         q['pitch'] = 0 if flat or tilted or m in ('hero', 'high', 'crane', 'rise', 'drop') else round(r.choice([-.09, -.05, 0, 0, .05, .1]) if not wide else r.choice([-.05, 0, .07, .13, .18]) if not plan else r.choice([.08, .14, .2]), 3)
         q['roll'] = 0 if m in ('hero', 'high') or r.random() < .62 or plan else round(r.choice([-1, 1]) * r.uniform(.012, .035), 3)
         if fm['set'] and fm['set'][1] in ('fire', 'doom') and m == 'push' and r.random() < .5: q['roll'] = round(r.choice([-1, 1]) * r.uniform(.03, .07), 3)
-        fx = FIX.get(s['id'], {}).get('q', [])
+        fx = FIX.get(s['id'], {}).get('short' if SHORT and 'short' in FIX.get(s['id'], {}) else 'q', [])
         if i < len(fx) and fx[i]: q.update(fx[i])
         L.append({k: v for k, v in q.items() if v != 0 or k in ('t0',)}); prev = q; stat[q['m']] = stat.get(q['m'], 0) + 1
     res[s['id']] = L

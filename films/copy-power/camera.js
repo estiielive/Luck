@@ -21,7 +21,7 @@ export const MOVES = {
   orbit: (t, D, s) => ({ yaw: s * (t / D - .5) * .42 * Math.min(1.4, D / 2), zoom: 1 }),
   pull: (t, D) => { const e = out(t, Math.min(1.3, D * .85)); return { zoom: 1 + .5 * e, pitch: -.05 * e, creep: -.018 }; },
   crane: (t, D, s) => { const e = 1 - ss(clamp(t / Math.min(1.7, D * .9))); return { pitch: .3 * e, zoom: 1 - .12 * e, yaw: s * .2 * e, dy: -60 * e }; },
-  rise: (t, D, s) => { const e = 1 - out(t, Math.min(1.1, D * .6)); return { py: .36 * e, zoom: 1 + .12 * e, yaw: s * .1 * e }; },
+  rise: (t, D, s) => { const e = out(t, Math.min(1.1, D * .6)); return { py: .36 * e, zoom: 1 + .12 * e, yaw: s * .1 * e }; },
   drop: (t, D, s) => { const e = 1 - ss(clamp(t / Math.min(1.4, D * .9))); return { py: -.42 * e, pitch: -.1 * e, yaw: s * .1 * e }; },
   swoop: (t, D, s) => { const e = Math.pow(1 - clamp(t / Math.min(2.1, D * .92)), 2.4); return { yaw: s * (.85 * e - .01 * t), pitch: .2 * e, zoom: 1 - .3 * e, dy: -70 * e, px: -s * .06 * e }; },   // down and round into the scene
   whip: (t, D, s) => { const e = out(t, .34); return { sx: s * 1.05 * e, yaw: -s * .12 * e }; },
