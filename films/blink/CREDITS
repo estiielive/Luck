@@ -1,0 +1,20 @@
+What If You Could STOP TIME... But Only Until You BLINK?  An episode in the Ink & Ember style.
+
+Story, characters, pictures, music and sound effects were made for this film. No stock footage, no outside pictures: every figure, place and effect is drawn by the code in this folder.
+
+CODE
+- Uses helper functions of, and is rendered with, Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar), loaded from the library folder at build time.
+  MIT License, Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab. Full text: LICENSES/MIT.txt in that repository.
+
+FONTS (SIL Open Font License 1.1; licence texts in fonts/)
+- Caveat Brush: Google Inc. (fonts/CaveatBrush-Regular.ttf)
+- Bangers: The Bangers Project Authors, github.com/googlefonts/bangers (fonts/Bangers-Regular.ttf)
+
+VOICES
+- Narrator: "Mike - 2D & 3D POV/Storytime", an AI voice from the ElevenLabs voice library, generated with Eleven v4 on a paid plan.
+- The other characters: AI voices from ElevenLabs (Liam, Harry, Bill, Callum, Chris), made the same way.
+The recordings are not stored here.
+
+MUSIC SAMPLES
+- VS Chamber Orchestra: Community Edition (Versilian Studios), CC0 1.0.
+The score is written in mix.py. Harp and music box are synthesized, and so are all the sound effects (mix.py with the library's core/audio/sfx.py and pluck.py).

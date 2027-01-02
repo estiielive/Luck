@@ -1,0 +1,206 @@
+# What If You Could STOP TIME... But Only Until You BLINK?
+# id | voice lines, separated by " / ".  (tone) goes before the words it colours.  A tag like "BIX:" changes the speaker; no tag is the narrator.  [1.6] = seconds of picture with no voice.
+## 1 DON'T BLINK
+a1 | (serious, quiet) Don't blink.
+a2 | (tense) Because the second you do... / this bus starts moving again.
+a3 | [1.5]
+a4 | (excited) You can stop time. / All of it. / The rain. The cars. That pigeon.
+a5 | (teasing) There's just one catch. / It only lasts until you blink.
+a6 | (strained) And right now... / your eyes really, really hurt.
+a7 | (quiet) Oh. And one more thing. / (whispers) See that man, at the back?
+a8 | (ominous) Last time you blinked... / (whispers) he was further away.
+a9 | (cheerful) Okay. Let's go back a bit.
+## 2 TWO HUNDRED AND ELEVEN
+b1 | (warm) This is you. Bolt. / (deadpan) You're bad at math. You're bad at soccer. / You once lost a race to a man carrying a couch.
+b2 | (proud) But there's one thing you do better than anyone alive.
+b3 | (dramatic) Staring contests. / (bragging) Two hundred and eleven wins. Zero losses.
+b4 | (fast, playful) You've beaten everyone in your school. / You've beaten an owl. / (deadpan) You beat a painting. It took all weekend.
+b5 | (curious) So how did you get this good at not blinking? / (softly) There's a reason. / (casual) We'll get to it.
+b6 | (excited) Friday. Lunch. / The big one. You, against Kade.
+b7 | KADE: (mocking) You're going down, lightbulb.
+b8 | (tense) One minute. / Two minutes. / His eye starts to twitch.
+b9 | (intense) Three minutes. Nobody's even chewing. / (confused) And then you notice the fly.
+b10 | (puzzled) It's just... hanging there. / In the air.
+b11 | [1.6]
+b12 | (slowly, amazed) Nobody's moving.
+b13 | (deadpan) You poke Kade in the nose. / (whispers) Nothing.
+b14 | (nervous) So you do what anyone would do. / You blink.
+b15 | [1.0] / KADE: (yelling) OW! My nose!
+b16 | (smug) Two hundred and twelve.
+## 3 THREE RULES
+c1 | (excited) You tell one person. Your best friend, Bix. / (deadpan) He's wearing a helmet before you finish the sentence.
+c2 | BIX: (thrilled) Do it again. Do it again! / BIX: (shouting, laughing) Do it AGAIN!
+c3 | (explaining) By Sunday night, you've got three rules.
+c4 | (clear) Rule one. / Stare hard enough, and the world stops. / (impressed) The first time, it took three minutes. Now it takes three seconds.
+c5 | (firm) Rule two. / Blink, and it all starts again.
+c6 | (mischievous) And rule three is the fun one. / Anything you hit while the world is stopped... / (whispers) waits.
+c7 | (playful) So you kick a ball. / Once. Twice. Ten times. Twenty. / (deadpan) It doesn't move.
+c8 | (grinning) And then you blink.
+c9 | [2.2]
+c10 | BIX: (awed) We're gonna need another ball.
+c11 | (excited) Every single hit lands at the same time. / (teasing) Remember that. You're going to need it.
+## 4 THE BLUR
+d1 | (gleeful) So now you've got the greatest superpower in the world. / (deadpan) And you use it to steal fries.
+d2 | (fast, playful) You swap the teacher's pen for a fish. / You win a soccer match, by carrying the goalkeeper away.
+d3 | (amused) You draw a mustache on Kade. / He finds out on Thursday.
+d4 | (serious) Then, one morning, a little kid runs into the road.
+d5 | [1.8]
+d6 | (softly) She never even knew. / (quiet, proud) But you did.
+d7 | (energetic) So you start doing that, instead. / A falling piano. A kitchen fire. / A cat, stuck up a tree. / (deadpan) The cat did not say thank you.
+d8 | (impressed) The news calls you the Blur. / (amused) They've got nine seconds of video. You're in none of it.
+d9 | (explaining) Your only limit is your eyes. / (flat) Nineteen seconds. That's your record. / So Bix trains you.
+d10 | (playful) Wind. / Feathers. / (pained) Onions. So many onions.
+d11 | (amused) He even builds you these. Goggles, that hold your eyes open. / (wincing) You wear them once. / (deadpan) Never again.
+d12 | (building, excited) Thirty seconds. / Forty-five. / One minute! / One minute, fifty-eight!
+d13 | (triumphant) Nothing in the world can touch you.
+d14 | (quiet, ominous) And then Bix calls, at two in the morning.
+## 5 THE MAN AT THE BACK
+e1 | BIX: (scared, whispering) Come over. Right now. / BIX: (shaky) And Bolt? Try not to blink.
+e2 | (uneasy) Bix films everything. Every test. Every rescue. / And tonight, he watched it all back.
+e3 | BIX: (whispering) Who is that?
+e4 | (quiet) There's a man. Right at the back. / Long coat. / (whispers) Eyes shut.
+e5 | (uneasy) He's in the next one, too. / And the next one. / (whispers) And every time, he's a little bit closer.
+e6 | BIX: (frightened) Bolt. He's in all of them.
+e7 | (slowly, ominous) He's in this video, too. / (whispers) He's been here since the first minute.
+e8 | (daring) Go back and look. / (quiet) I'll wait.
+e9 | [1.8]
+## 6 BLINK
+f1 | (hushed) You walk home in the rain. / Every window's dark. / And at the far end of your street...
+f2 | (whispers) there he is.
+f3 | (tense) So you do the one thing you're good at. / You stop the world.
+f4 | [2.0]
+f5 | (quiet) He doesn't move. / (relieved) Okay. Good. He's frozen, just like everything else.
+f6 | (strained) Ten seconds. Twenty. Your eyes start to burn. / (quiet) And you blink.
+f7 | [1.2]
+f8 | (alarmed) He's closer.
+f9 | (realizing) He doesn't move when time is stopped. / He doesn't move when time is running. / (whispers) He moves when your eyes are shut.
+f10 | (panicked) So don't shut them. / Don't shut them. / (straining) Don't...
+f11 | [1.1]
+f12 | (whispers) Too late.
+f13 | (breathless) And you don't know why you do it, / but you close one eye.
+f14 | [1.3]
+f15 | (amazed) One eye open... / and the whole world goes slow.
+f16 | (fast, playful) So that's how you get home. Left eye. Right eye. Left eye. Right eye. / (deadpan) You look ridiculous. / (relieved) But you're alive.
+f17 | [1.3]
+f18 | POPS: (grave) You've seen him. Haven't you?
+## 7 THE SANDMAN
+g1 | (warm) This is Pops. Your grandfather. You live above his clock shop. / (amused) He owns four hundred clocks, and he's late for everything.
+g2 | (quiet) He isn't smiling now.
+g3 | POPS: (grave) They call him the Sandman. / POPS: He collects the seconds when your eyes are shut.
+g4 | POPS: (quiet) Every blink. Every night's sleep. That's the deal. / POPS: (heavy) And you, kid... you've been stealing from him.
+g5 | (uneasy) You add it all up. Every test. Every rescue. Every fry. / (quiet) Thirty-one minutes.
+g6 | (nervous) So what happens when he wants it back?
+g7 | POPS: (softly) He doesn't take minutes. / POPS: (grim) He takes people.
+g8 | (dread) One for every minute.
+g9 | (quiet) On Monday, your teacher doesn't wake up. / Then the mailman. / Then Kade.
+g10 | (soft) They're okay. They're breathing. / (whispers) They just won't open their eyes.
+g11 | (heavy) By Friday, it's twenty-nine. / (whispers) He's got two more to go.
+## 8 THE BUS
+h1 | (determined) So you stop. / No more stopping time. Not one second.
+h2 | (hopeful) And for one whole day, nothing happens.
+h3 | BIX: (cheerful) See? Maybe he got bored. / BIX: (yawning) Maybe he's...
+h4 | (alarmed) And Bix lies down, in the middle of the road. / Thirty.
+h5 | (urgent) And at the top of the hill, a bus driver closes his eyes. / (whispers) Thirty-one.
+h6 | [1.6]
+h7 | (serious, quiet) So. Here we are again. / Don't blink.
+h8 | (tense) You can't move a bus. / But you can move Bix.
+h9 | [1.5]
+h10 | (strained) Forty seconds. / (alarmed) But there are fourteen people on that bus. And it's pointed at a wall.
+h11 | (determined) So you go back. / (counting, urgent) One. Two. Three. Four.
+h12 | (straining) One minute, thirty. / Your eyes are on fire. / Eight. Nine. Ten.
+h13 | (tight) One minute, fifty-eight. / (whispers) That's your record.
+h14 | (gritted) Eleven. / Twelve. / Thirteen.
+h15 | (barely) And the driver.
+h16 | [1.0]
+h17 | (gasping) Fourteen.
+h18 | [2.6]
+h19 | (breathless, joyful) Everybody's alive. / You did it!
+h20 | (happy) You turn around, to tell Bix.
+h21 | [1.4]
+h22 | (broken) Bix doesn't wake up.
+## 9 ONE HUNDRED PUNCHES
+i1 | (low, angry) So you stop the world one more time. / You walk right up to him. / (growling) And you hit him.
+i2 | (rising) Ten times. Fifty times. / (furious) One hundred times!
+i3 | (cold) And then you blink.
+i4 | [2.0]
+i5 | (hollow) Nothing. / Just sand.
+i6 | POPS: (gentle) You can't hurt him out here, kid. That's only his shadow. / POPS: (quiet) The real one lives where the blinks go.
+i7 | (thinking) Where the blinks go. / (whispers) On the inside of your eyelids.
+i8 | POPS: (worried) You'd have to fall asleep to get there. / POPS: And when you're asleep, your eyes are shut. No eyes, no power.
+i9 | (slowly) Unless... / (deadpan) you sleep with your eyes open.
+i10 | [1.5]
+i11 | (deadpan, miserable) You hate these goggles so much.
+i12 | (tender) So Pops sits by your bed. / And he finally asks you. / POPS: (softly) Why do you never blink, kid?
+i13 | (quiet, sad) You were six. Your dad was getting on a train. / Back by Sunday, he said.
+i14 | (fragile) And you thought, if I don't blink... he can't disappear.
+i15 | (softly) So you didn't blink. / You didn't blink for so long that the train stopped. / The birds stopped.
+i16 | (whispers) And then you blinked. / (broken) And he was gone.
+i17 | POPS: (very gentle) He never got on that train, Bolt.
+i18 | [1.8]
+i19 | POPS: (quiet) That was the first minute you ever stole.
+## 10 WHERE THE BLINKS GO
+j1 | (hushed, wonder) It isn't dark in here. / It's that color you see, when you close your eyes in the sun.
+j2 | (awed) It's a desert. / And every grain of sand is a second that somebody slept through.
+j3 | (quiet) And then you see the glass. / Hourglasses. As tall as houses. / (whispers) And there's a person in every one.
+j4 | (relieved) Your teacher. The mailman. / (deadpan) Kade. Even asleep, he looks annoyed.
+j5 | (soft) Bix.
+j6 | (quiet) And at the very back, under nine years of dust... / the oldest one.
+j7 | [3.0]
+j8 | (breaking) He hasn't changed at all. / He's still waving.
+j9 | SAND: (slow, rasping whisper) Little thief.
+j10 | SAND: (calm, rasping) Nine years. And you walk in here all by yourself.
+j11 | (scared) And the desert stands up.
+j12 | [1.8]
+j13 | (fast, intense) You can't fight that. / (daring) But you can stop it.
+j14 | [1.7]
+j15 | (thrilled) The goggles work! / (pumped) So you run up the wave.
+j16 | [1.8]
+j17 | (fierce) And you hit him. / Ten. Twenty. Thirty!
+j18 | (alarmed) And then the glass cracks.
+j19 | (tense, slow) One eye shuts. / (whispers) And then the other one.
+j20 | [2.6]
+j21 | (hopeful) Thirty hits. All at once. / (flat) He gets back up.
+j22 | (breathless) No goggles. / No Bix. / (whispers) And he isn't even angry. He's just closer.
+## 11 ZERO LOSSES
+k1 | SAND: (gentle, rasping) Close your eyes. It doesn't hurt.
+k2 | (exhausted) You're on your knees. You've got nothing left. No tricks. No goggles.
+k3 | (slowly, realizing) Just the one thing you've always been good at.
+k4 | (steady) So you look up. / (quiet, strong) And you stare.
+k5 | [2.0]
+k6 | (proud, low) Two hundred and twelve wins. / Zero losses.
+k7 | (tense) The sand stops. The wind stops. / He stops.
+k8 | (determined) And you get up, and you start hitting.
+k9 | (building) Ten. Fifty. / One hundred!
+k10 | (strained) Two minutes. There's sand in your eyes. / You don't blink.
+k11 | (rising) Two hundred. Three hundred!
+k12 | (raw) Three minutes. You can't see. You can't feel your hands. / (fierce) You don't blink!
+k13 | (shouting) Four hundred! Five hundred!
+k14 | [1.2]
+k15 | (panting, quiet) And that's enough. It has to be enough. / All you have to do now is blink.
+k16 | [2.0]
+k17 | (breaking) And you can't.
+k18 | (soft) Because he's right there. One hand up. / (whispers) And if you blink, this second is over.
+k19 | (fragile) If the Sandman breaks, every glass in here breaks, too. / You don't know what happens to the people inside. / Nobody does.
+k20 | (gentle) You were six. You thought, if I never blink, he never leaves. / (quiet, sad) And you've been staring at that train ever since.
+k21 | [3.0]
+k22 | (tender) So you look at him, one last time. / (whispers) And for the first time in your life...
+k23 | (barely) you let it go.
+k24 | [5.0]
+## 12 SUNDAY
+m1 | [2.6]
+m2 | (soft, warm) A bus driver opens his eyes. / So does a teacher. / So does Kade. (amused) He's annoyed about it.
+m3 | BIX: (groggy) Did we win? / BIX: (confused) Why am I in pajamas?
+m4 | (quiet) And nine years late, on an empty platform... / (whispers) somebody puts down a suitcase.
+m5 | [2.4]
+m6 | DAD: (confused, gentle) Hey, buddy. / DAD: (soft, unsure) Is it Sunday?
+m7 | [4.0]
+m8 | (warm) You've never stopped time again. / You tried, once. It didn't work. / (soft) Maybe you just didn't want it to.
+m9 | (playful) But that night, you have a staring contest with your dad. / (mock serious) Two hundred and twelve wins. Zero losses.
+m10 | (laughing) You last four seconds. / (warm) Because you can't stop laughing.
+m11 | (content, soft) Best one you ever lost.
+m12 | [1.6]
+m13 | (casual) Oh. And one more thing. / (quiet) You can't really break sand.
+m14 | (conversational) You've blinked about two hundred times since this video started.
+m15 | (whispers) And he moves... every time you do.
+m16 | (very quiet, slow) So. / (whispers) Don't look behind you.
+m17 | [3.0]
