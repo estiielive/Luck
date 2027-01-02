@@ -4,7 +4,7 @@ Glossy comic thumbnails for the Bolt channel, drawn by code. `node make.mjs copy
 
 ## The style, as rules
 
-1. **One crazy idea, understood in one second.** Bolt grinning while a giant fist hits him. Never two stories in one picture.
+1. **One crazy idea, understood in one second.** Bolt beaten up, a power in each hand, asking for more (`scenes/again.js`). Never two stories in one picture.
 2. **Bolt is huge.** His head is about half the picture height, and his lightning-bolt hair is always fully visible: it is his trademark.
 3. **One big feeling on his face.** Cocky, terrified, crying, furious. Nothing in between.
 4. **Something oversized next to him.** A fist, a photo, a monster hand. It touches him or he holds it.

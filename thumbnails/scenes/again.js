@@ -1,0 +1,34 @@
+// "What If You Could COPY Any Superpower... But It Has To HIT You First?"   One idea: beaten up, loaded with powers, and he wants more.
+import { W, H, TAU, layer, stamp, frame, words, bolt, speed, rocks, spark, glow, rays, finish, smooth, poly, oval, tube, pen, form, grad, ball, blur, rnd, lerp, INK } from '../kit.js';
+import { head, scarf, scarfTail, sleeve, openHand, cloth, orb } from '../bolt.js'; import { arena } from '../places.js';
+// a ball of fire: tongues that lean up and away from the middle, four colours deep
+function fireball(g, x, y, r, seed = 3) { const R = rnd(seed), n = 9, Q = [...Array(n)].map((_, i) => ({ a: -Math.PI * 1.16 + Math.PI * 1.32 * i / (n - 1), l: (.55 + .5 * R()) * (i % 2 ? .72 : 1.1), d: (R() - .5) * .3 }));
+  const shape = (k, lift) => { const c = [x, y + lift], P = new Path2D(), at = (a, q) => [c[0] + Math.cos(a) * q, c[1] + Math.sin(a) * q], h = Math.PI * 1.32 / (n - 1) / 2; P.moveTo(...at(Q[0].a - h, r * k)); for (const q of Q) { const up = .5 + .5 * Math.max(0, -Math.sin(q.a)), m = at(q.a, r * k), tip = [m[0] + Math.cos(q.a) * r * k * q.l * .75 + q.d * r, m[1] - r * k * q.l * up * 1.35], e = at(q.a + h, r * k); P.quadraticCurveTo(...at(q.a - h * .9, r * k * 1.28), ...tip); P.quadraticCurveTo(...at(q.a + h * .5, r * k * 1.2), ...e); } const e = Q[n - 1].a + h; P.arc(c[0], c[1], r * k, e, Q[0].a - h + TAU); P.closePath(); return P; };
+  const o = shape(1, 0); g.strokeStyle = INK; g.lineWidth = 20; g.stroke(o); [['#E3200C', 1, 0], ['#FF7310', .83, .05], ['#FFC21E', .63, .11], ['#FFF6B4', .4, .17]].forEach(([c, k, l]) => { g.fillStyle = c; g.fill(shape(k, r * l)); }); blur(g, r * .12, () => { g.fillStyle = 'rgba(255,255,255,.95)'; g.fill(oval(x, y + r * .22, r * .26)); }); }
+const CUP = [[[-.34, -.1], [-.74, -.44], [-.96, -.96], .37, .41], [[-.04, -.22], [-.14, -.5], [-.18, -.74], .41, .46], [[.3, -.14], [.6, -.5], [.78, -1.0], .37, .41], [[.32, .2], [.9, .1], [1.24, -.34], .39, .43]], flip = F => F.map(([a, b, c, w, v]) => [a, b, c].map(([x, y]) => [-x, y]).concat([w, v]));
+export default function (g) { const C0 = [1010, 505]; arena(g, { focus: [1010, 430], blur: 11, hot: '#FFB04A' });
+  // hot on the left, cold on the right: the two hands light the whole stadium
+  for (const [op, a] of [['multiply', .85], ['screen', .42]]) { g.save(); g.globalCompositeOperation = op; g.globalAlpha = a; g.fillStyle = grad(g, 0, 0, W, 0, op === 'screen' ? [[0, '#FF5A0A'], [.42, '#8A1E5A'], [.6, '#3A1E9A'], [1, '#0A7CFF']] : [[0, '#FFB070'], [.5, '#B090FF'], [1, '#70C8FF']]); g.fillRect(0, 0, W, H); g.restore(); }
+  rays(g, 1010, 430, '#FFF0B0', 22, .4, 6); speed(g, 1010, 470, 40, 520, 1500, 'rgba(255,255,255,.42)', 9); glow(g, 1010, 430, 620, '#FFE08A', .85);
+  const B = layer(), M = frame(...C0, 288, .07), T = frame(1010, 1020, 350, 0);
+  scarfTail(B, M, [[-.3, 1.02], [-.95, .86], [-1.35, 1.0], [-1.75, .74]], .34);
+  // arms come at the camera: thin at the shoulder, huge at the hand
+  sleeve(B, [[850, 985], [640, 1110], [380, 1130]], [220, 250, 250], T, { from: [-1.9, -.4], to: [-.3, .5], cap: 0, folds: [[1, -1, .6]] }); sleeve(B, [[1170, 985], [1400, 1110], [1600, 1130]], [220, 250, 250], T, { from: [.4, -.5], to: [1.8, .5], cap: 0, folds: [[1, 1, .6]] });
+  cloth(B, smooth([[-.72, -.34], [-.3, -.5], [.3, -.5], [.72, -.34], [.84, .1], [.86, .6], [-.86, .6], [-.84, .1]].map(p => T(...p)), true, .5), T, { deco: q => { pen(q, [T(-.52, -.1), T(-.36, .04), T(-.3, .24)], 13); pen(q, [T(.54, -.1), T(.38, .04), T(.32, .24)], 13); } });
+  scarf(B, M);
+  const bruise = q => { blur(q, 9, () => { q.fillStyle = 'rgba(120,40,160,.72)'; q.fill(oval(...M(-.12, .03), 92, 86)); q.fillStyle = 'rgba(70,16,120,.55)'; q.fill(oval(...M(-.12, .12), 66, 44)); q.fillStyle = 'rgba(190,60,120,.4)'; q.fill(oval(...M(.72, .38), 46, 40)); }); };
+  head(B, M, { lean: .22, tint: bruise, face: { ox: .2, blush: .25, eyes: [{ kind: 'half', s: 1.06, lid: -.02, tilt: .05, look: [.5, .5], dx: -.02 }, { kind: 'half', s: 1.2, lid: -.14, tilt: -.07, look: [.3, .1] }], brows: [{ p: [[-.6, -.3], [-.4, -.33], [-.22, -.26], [-.06, -.14]], w: .135 }, { p: [[.1, -.2], [.24, -.38], [.42, -.49], [.64, -.5]], w: .135 }], mouth: 'grin' } });
+  // the price so far: a plaster, a missing tooth, a split brow
+  const E = frame(...M(.5, -.66), 62, .62); for (const r of [0, 1]) { const F = frame(...M(.5, -.66), 66, .5 + r * 1.45), q = smooth([[-1, -.34], [1, -.34], [1.14, 0], [1, .34], [-1, .34], [-1.14, 0]].map(p => F(...p)), true, .4); form(B, q, { base: grad(B, ...F(-1, -.3), ...F(1, .3), ['#FFD9A8', '#E9A06A']), lw: 8, sh: [[-4, -5, 3, 'rgba(170,70,40,.45)']] }); } B.fillStyle = '#FFF1DA'; B.fill(oval(...M(.5, -.66), 15, 15)); void E;
+  const F = (u, v) => M(u + .2 * (1 - .25 * Math.abs(v)), v); B.save(); B.fillStyle = '#3A0A26'; B.fill(smooth([F(-.07, .375), F(.115, .37), F(.11, .5), F(-.04, .505)], true, .35)); B.restore(); for (const q of [[[-.62, .42], [-.5, .5], [-.44, .6]], [[-.68, .52], [-.56, .6]]]) pen(B, q.map(p => M(...p)), 10, '#A0305A');
+  stamp(g, B, { glow: [['rgba(255,250,220,.95)', 20, 2]] });
+  // a little of each power in his eyes
+  for (const [x, y, c, r] of [[...F(-.3, .02), '#FF6A1A', 130], [...F(.34, -.02), '#2FB4FF', 150]]) glow(g, x, y, r, c, .42);
+  // left hand: fire.  right hand: lightning
+  const H1 = layer(), L = frame(330, 1000, 262, -.06); openHand(H1, L, { fingers: flip(CUP), light: { dark: 'rgba(200,60,30,.5)', dark2: 'rgba(120,20,60,.3)', soft: 'rgba(255,240,180,.8)', warm: '#FFE08A', cool: '#FFB04A' } }); stamp(g, H1, { glow: [['rgba(255,170,40,1)', 26, 2]] });
+  const A = layer(); fireball(A, 345, 748, 150, 5); stamp(g, A, { glow: [['rgba(255,110,10,1)', 50, 2]] }); glow(g, 345, 766, 420, '#FF9A2A', .5);
+  const H2 = layer(), R = frame(1640, 965, 262, .06); openHand(H2, R, { fingers: CUP }); stamp(g, H2, { glow: [['rgba(70,215,255,1)', 28, 2]] }); const O = [1632, 640];
+  for (const [q, w, sd] of [[[1420, 190], 34, 9], [[1665, 60], 38, 4], [[1890, 200], 34, 12], [[1900, 640], 28, 3], [[1440, 560], 20, 6]]) { const d = Math.hypot(q[0] - O[0], q[1] - O[1]); bolt(g, [O[0] + (q[0] - O[0]) / d * 130, O[1] + (q[1] - O[1]) / d * 130], q, { w, seed: sd, forks: 2 }); } orb(g, ...O, 162);
+  const Q = rnd(8); for (let i = 0; i < 34; i++) { const x = Q() * 690, y = 470 + Q() * 560, r = 5 + 11 * Q(); if (x > 470 && y > 860) continue; glow(g, x, y, r * 5, '#FF8A1E', .9); g.fillStyle = '#FFF3B0'; g.fill(oval(x, y, r * .6)); } for (const [x, y, r] of [[1380, 300, 30], [1845, 470, 24], [1500, 420, 20]]) spark(g, x, y, r, '#fff', .3);
+  words(g, 'HIT ME', 52, 196, 190, { fit: 560, col: ['#FFFFFF', '#FFFFFF', '#DCE6FF'], rot: -.06, edge: .18 }); words(g, 'AGAIN.', 44, 420, 300, { fit: 700, col: ['#FFFBC8', '#FFE62E', '#FFB416'], rot: -.06, edge: .17 });
+  finish(g, { sat: 1.12, vig: .35 }); }
